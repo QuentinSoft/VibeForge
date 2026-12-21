@@ -3299,7 +3299,16 @@ namespace PadForge.Services
                             // device's actual stick/trigger position.
                             var physical = BuildPerDeviceSticksFromInputState(selected.InstanceGuid, us);
                             int edgeMask = _inputManager.IsRunning && selected.IsOnline ? us?.TemporaryEdgeActiveMask ?? 0 : 0;
-                            padVm.UpdateDeviceState(physical, selected.IsOnline ? us?.OutputState : default(Gamepad), edgeMask);
+                            // The selected assignment is not necessarily the final
+                            // combined slot: other assignments and later mapping
+                            // layers can contribute to it. Keep raw input and
+                            // trigger previews per device, but show the combined
+                            // engine stick command for an active gamepad slot.
+                            Gamepad? combinedStickOutput = _inputManager.IsRunning
+                                && (_inputManager.SlotControllerTypes[i] is VirtualControllerType.Xbox or VirtualControllerType.PlayStation)
+                                ? gp : null;
+                            padVm.UpdateDeviceState(physical, selected.IsOnline ? us?.OutputState : default(Gamepad),
+                                edgeMask, combinedStickOutput);
                         }
                     }
                     else if (_inputManager.SlotRawHidSurface[i])

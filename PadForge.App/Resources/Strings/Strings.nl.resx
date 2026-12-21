@@ -7283,7 +7283,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="VibeForge_TemporaryWidthY" xml:space="preserve"><value>Tijdelijke Y-breedte</value></data>
   <data name="VibeForge_TemporaryDurationMs" xml:space="preserve"><value>Duur</value></data>
   <data name="VibeForge_StickMonitor" xml:space="preserve"><value>Live stickmonitor</value></data>
-  <data name="VibeForge_MonitorNormalized" xml:space="preserve"><value>Getekende coördinaten (−1 tot +1). Beweeg de muis voor hardwarewaarden.</value></data>
+  <data name="VibeForge_MonitorNormalized" xml:space="preserve"><value>Coördinaten (−1 tot +1). Bij actieve gamepaduitvoer wordt het gecombineerde enginesignaal vóór reportcodering getoond. Beweeg de muis voor gehele waarden.</value></data>
   <data name="VibeForge_MonitorCenter" xml:space="preserve"><value>Centrumdeadzone</value></data>
   <data name="VibeForge_MonitorDirectional" xml:space="preserve"><value>Richtings- / buitenzones</value></data>
   <data name="VibeForge_MonitorTrail" xml:space="preserve"><value>Bewegingsspoor</value></data>

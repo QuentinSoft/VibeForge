@@ -994,6 +994,14 @@ namespace PadForge.Common.Input
                 Engine.Common.LfeOutputState.Pack(ffbLeft, ffbRight, 0, 0));
         }
 
+        // A signed 16-bit axis has 32768 negative steps and 32767 positive
+        // steps. Reversing its unsigned word is 65535 - (value + 32768).
+        // On Xbox the old 32768 - value encoded neutral one word too high
+        // (XInput read -1 on both Y axes), and down exceeded 1.0.
+        // Leave the other controller families' existing encoding intact.
+        internal static float EncodeStickY(short value, VirtualControllerType type)
+            => ((type == VirtualControllerType.Xbox ? 32767f : 32768f) - value) / 65535f;
+
         public void SubmitGamepadState(Gamepad gp)
         {
             if (_target == null) return;
@@ -1031,10 +1039,11 @@ namespace PadForge.Common.Input
             //       (v + 32768) / 65535
             //   * Stick Y: Y+ = up in XInput, Y+ = down in HID convention
             //     (which is what HM's encoder writes to the wire), so flip:
-            //       (32768 - v) / 65535
+            //       Xbox: (32767 - v) / 65535
             //     ThumbLY=+32767 (XInput up)   -> 0.0 (HM up)
             //     ThumbLY=-32768 (XInput down) -> 1.0 (HM down)
-            //     ThumbLY=0      (centered)    -> 0.5
+            //     ThumbLY=0      (centered)    -> 32767/65535 (exact neutral word)
+            //     Other controller families retain the previous conversion.
             //   * Trigger: already unsigned, just divide.
             //
             // Hot-path: overwrite the 6 standard slots in the pre-seeded
@@ -1043,9 +1052,9 @@ namespace PadForge.Common.Input
             // extra-axis entries seeded by the constructor must persist
             // or HM's encoder would default those bytes to logical mid.
             if (_axLeftStickX  != HMAxis.None) _axesScratch[_axLeftStickX]  = (gp.ThumbLX  + 32768f) / 65535f;
-            if (_axLeftStickY  != HMAxis.None) _axesScratch[_axLeftStickY]  = (32768f - gp.ThumbLY)  / 65535f;
+            if (_axLeftStickY  != HMAxis.None) _axesScratch[_axLeftStickY]  = EncodeStickY(gp.ThumbLY, _type);
             if (_axRightStickX != HMAxis.None) _axesScratch[_axRightStickX] = (gp.ThumbRX  + 32768f) / 65535f;
-            if (_axRightStickY != HMAxis.None) _axesScratch[_axRightStickY] = (32768f - gp.ThumbRY)  / 65535f;
+            if (_axRightStickY != HMAxis.None) _axesScratch[_axRightStickY] = EncodeStickY(gp.ThumbRY, _type);
             if (_axLeftTrigger  != HMAxis.None) _axesScratch[_axLeftTrigger]  = gp.LeftTrigger  / 65535f;
             if (_axRightTrigger != HMAxis.None) _axesScratch[_axRightTrigger] = gp.RightTrigger / 65535f;
             if (_axLeftTriggerField  != HMAxis.None) _axesScratch[_axLeftTriggerField]  = gp.LeftTrigger  / 65535f;
@@ -1151,9 +1160,9 @@ namespace PadForge.Common.Input
             // profile's full axis set at rest values so extra-axis entries
             // survive frame to frame.
             if (_axLeftStickX  != HMAxis.None) _axesScratch[_axLeftStickX]  = (gp.ThumbLX  + 32768f) / 65535f;
-            if (_axLeftStickY  != HMAxis.None) _axesScratch[_axLeftStickY]  = (32768f - gp.ThumbLY)  / 65535f;
+            if (_axLeftStickY  != HMAxis.None) _axesScratch[_axLeftStickY]  = EncodeStickY(gp.ThumbLY, _type);
             if (_axRightStickX != HMAxis.None) _axesScratch[_axRightStickX] = (gp.ThumbRX  + 32768f) / 65535f;
-            if (_axRightStickY != HMAxis.None) _axesScratch[_axRightStickY] = (32768f - gp.ThumbRY)  / 65535f;
+            if (_axRightStickY != HMAxis.None) _axesScratch[_axRightStickY] = EncodeStickY(gp.ThumbRY, _type);
             if (_axLeftTrigger  != HMAxis.None) _axesScratch[_axLeftTrigger]  = gp.LeftTrigger  / 65535f;
             if (_axRightTrigger != HMAxis.None) _axesScratch[_axRightTrigger] = gp.RightTrigger / 65535f;
             if (_axLeftTriggerField  != HMAxis.None) _axesScratch[_axLeftTriggerField]  = gp.LeftTrigger  / 65535f;

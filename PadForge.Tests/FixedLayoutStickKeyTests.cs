@@ -60,6 +60,41 @@ namespace PadForge.Tests
         private static float At(HMGamepadState s, HMAxis axis, float rest)
             => s.Axes.TryGetValue(axis, out float v) ? v : rest;
 
+        [Theory]
+        [InlineData("xbox-360-wired", false)]
+        [InlineData("xbox-series-xs-bt", false)]
+        [InlineData("xbox-360-wired", true)]
+        [InlineData("xbox-series-xs-bt", true)]
+        public void XboxSubmitEncodesExactNeutralYOnBothSticks(string profileId, bool extendedOverload)
+        {
+            var profile = System.Linq.Enumerable.Single(HMaestroProfileCatalog.XboxProfiles, p => p.Id == profileId);
+            var rec = new Recorder();
+            var shell = (HMContext)System.Runtime.CompilerServices.RuntimeHelpers
+                .GetUninitializedObject(typeof(HMContext));
+            using var vc = new HMaestroVirtualController(shell, profile, VirtualControllerType.Xbox)
+            {
+                CreateControllerSeam = (_, _) => null,
+                SubmitTargetSeam = () => rec,
+            };
+
+            vc.Connect();
+            var gp = new Gamepad { ThumbLX = -32765, ThumbLY = 0, ThumbRX = 0, ThumbRY = 0 };
+            if (extendedOverload)
+                vc.SubmitGamepadState(gp, default, default, 100, false, default);
+            else
+                vc.SubmitGamepadState(gp);
+
+            var state = rec.Last();
+            var sticks = profile.Sticks;
+            Assert.True(sticks.Count >= 2);
+            // The actual state delivered to the fake SDK submit target must
+            // have the exact expected neutral word, not an approx. 0.5.
+            Assert.Equal(3f / 65535f, state.Axes[sticks[0].XAxis]);
+            Assert.Equal(32767f / 65535f, state.Axes[sticks[0].YAxis]);
+            Assert.Equal(32768f / 65535f, state.Axes[sticks[1].XAxis]);
+            Assert.Equal(32767f / 65535f, state.Axes[sticks[1].YAxis]);
+        }
+
         [Fact]
         public void EveryXboxAndPlayStationProfile_GetsItsSticksAndTriggersAtItsOwnKeys()
         {

@@ -199,6 +199,97 @@ namespace PadForge.Tests
             => Assert.Equal(expected, PadViewModel.StickPlotPosition(value));
 
         [Fact]
+        public void XboxYEncodingRoundTripsTheEntireSigned16BitRange()
+        {
+            // Expected 16-bit unsigned HID word, and the inverse Y sign
+            // convention. This checks our encoding math, not a live driver.
+            for (int value = short.MinValue; value <= short.MaxValue; value++)
+            {
+                float normalized = HMaestroVirtualController.EncodeStickY((short)value, VirtualControllerType.Xbox);
+                Assert.InRange(normalized, 0f, 1f);
+                int encoded = (int)MathF.Round(normalized * 65535f);
+                Assert.Equal(32767 - value, encoded);
+                Assert.Equal(value, 32767 - encoded);
+            }
+
+            Assert.Equal(32767f / 65535f, HMaestroVirtualController.EncodeStickY(0, VirtualControllerType.Xbox));
+            Assert.Equal(0f, HMaestroVirtualController.EncodeStickY(short.MaxValue, VirtualControllerType.Xbox));
+            Assert.Equal(1f, HMaestroVirtualController.EncodeStickY(short.MinValue, VirtualControllerType.Xbox));
+        }
+
+        [Theory]
+        [InlineData(VirtualControllerType.PlayStation)]
+        [InlineData(VirtualControllerType.Extended)]
+        public void XboxYCorrectionDoesNotChangeOtherControllerFamilies(VirtualControllerType type)
+        {
+            foreach (short value in new short[] { short.MinValue, -1, 0, 1, short.MaxValue })
+                Assert.Equal((32768f - value) / 65535f, HMaestroVirtualController.EncodeStickY(value, type));
+        }
+
+        [Theory]
+        [InlineData(-32750, 3000, true)]
+        [InlineData(32750, -3000, true)]
+        [InlineData(3000, -32750, false)]
+        [InlineData(-3000, 32750, false)]
+        public void FullTravelOuterEdgeCoreProducesExactCardinalCommandsOnBothSticks(int x, int y, bool horizontal)
+        {
+            var ps = new PadSetting
+            {
+                LeftThumbOuterWidthX = "40", LeftThumbOuterWidthY = "40",
+                RightThumbOuterWidthX = "40", RightThumbOuterWidthY = "40"
+            };
+            var gp = new Gamepad
+            {
+                ThumbLX = (short)x, ThumbLY = (short)y,
+                ThumbRX = (short)x, ThumbRY = (short)y
+            };
+            InputManager.ApplyPadSettingTuningForTest(ref gp, ps);
+            short expectedMajor = (horizontal ? x : y) < 0 ? short.MinValue : short.MaxValue;
+            Assert.Equal(horizontal ? expectedMajor : (short)0, gp.ThumbLX);
+            Assert.Equal(horizontal ? (short)0 : expectedMajor, gp.ThumbLY);
+            Assert.Equal(gp.ThumbLX, gp.ThumbRX);
+            Assert.Equal(gp.ThumbLY, gp.ThumbRY);
+        }
+
+        [Theory]
+        [InlineData(VirtualControllerType.Xbox)]
+        [InlineData(VirtualControllerType.PlayStation)]
+        public void StickMonitorPrefersCombinedCommandButKeepsSelectedRawInputAndTriggerPreview(VirtualControllerType outputType)
+        {
+            var pad = new PadViewModel(0) { OutputType = outputType, LinkStickTuning = false };
+            var raw = new Gamepad { ThumbLX = -30000, ThumbLY = 500, ThumbRX = 700, ThumbRY = 29000 };
+            var assignment = new Gamepad { ThumbLX = -27000, ThumbLY = 0, ThumbRX = 0, ThumbRY = 28000, LeftTrigger = 12345 };
+            var combined = new Gamepad { ThumbLX = -27000, ThumbLY = 321, ThumbRX = 456, ThumbRY = 28000, LeftTrigger = 50000 };
+            pad.UpdateDeviceState(raw, assignment, combinedStickOutput: combined);
+
+            Assert.Equal(raw.ThumbLX, pad.StickConfigs[0].HardwareRawX);
+            Assert.Equal(raw.ThumbLY, pad.StickConfigs[0].HardwareRawY);
+            Assert.Equal(raw.ThumbRX, pad.StickConfigs[1].HardwareRawX);
+            Assert.Equal(raw.ThumbRY, pad.StickConfigs[1].HardwareRawY);
+            Assert.Equal(combined.ThumbLX, pad.StickConfigs[0].RawX);
+            Assert.Equal(combined.ThumbLY, pad.StickConfigs[0].RawY);
+            Assert.Equal(combined.ThumbRX, pad.StickConfigs[1].RawX);
+            Assert.Equal(combined.ThumbRY, pad.StickConfigs[1].RawY);
+            Assert.Equal(1.0 - PadViewModel.StickPlotPosition(321), pad.StickConfigs[0].LiveY);
+            Assert.Equal(assignment.LeftTrigger / 65535.0, pad.TriggerConfigs[0].LiveValue);
+
+            // Without a combined command the existing per-assignment and
+            // mathematical fallback behaviors remain available.
+            pad.UpdateDeviceState(raw, assignment);
+            Assert.Equal((short)0, pad.StickConfigs[0].RawY);
+            Assert.Equal((short)0, pad.StickConfigs[1].RawX);
+        }
+
+        [Fact]
+        public void ActiveGamepadMonitorGetsSlotCommandAtItsCallSite()
+        {
+            var service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
+            Assert.Contains("Gamepad? combinedStickOutput = _inputManager.IsRunning", service);
+            Assert.Contains("is VirtualControllerType.Xbox or VirtualControllerType.PlayStation", service);
+            Assert.Contains("edgeMask, combinedStickOutput);", service);
+        }
+
+        [Fact]
         public void GamepadFallbackPreviewMatchesTheActualStaticPipeline()
         {
             var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, LinkStickTuning = false };

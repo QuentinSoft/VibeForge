@@ -58,6 +58,7 @@ $classes = @(
     'CurveEditorPointEditTests'
 )
 $cases = @(
+    'FixedLayoutStickKeyTests.XboxSubmitEncodesExactNeutralYOnBothSticks',
     'AuditRound36FixTests.LegacyDriverStatus_IsDemandGatedBeforeTheRailIsBuilt',
     'AuditRound36FixTests.MidiEndpointJanitor_SchedulesOnlyForLegacyMidiOutput',
     'AboutPageTests.ThePageReadsTopToBottomAsItsBoard',

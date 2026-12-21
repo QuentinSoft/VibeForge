@@ -9981,11 +9981,15 @@ namespace PadForge.ViewModels
 
         /// <summary>
         /// Updates per-device stick/trigger values for the stick and trigger tab previews.
-        /// Shows only the selected device's input, not the combined slot.
+        /// Shows the selected device's raw input. For Xbox/PlayStation,
+        /// the caller can supply the running slot's combined stick command
+        /// separately from the per-device output used by trigger previews.
         /// Also syncs live values to StickConfigs/TriggerConfigs items.
         /// </summary>
-        public void UpdateDeviceState(Gamepad gp, Gamepad? actualOutput = null, int temporaryEdgeMask = 0)
+        public void UpdateDeviceState(Gamepad gp, Gamepad? actualOutput = null, int temporaryEdgeMask = 0,
+            Gamepad? combinedStickOutput = null)
         {
+            var stickOutput = combinedStickOutput ?? actualOutput;
             DeviceRawLeftTrigger = gp.LeftTrigger;
             DeviceRawRightTrigger = gp.RightTrigger;
             DeviceLeftTrigger = gp.LeftTrigger / 65535.0;
@@ -10007,7 +10011,7 @@ namespace PadForge.ViewModels
                 {
                     StickConfigs[0].TemporaryEdgesActive = (temporaryEdgeMask & 1) != 0;
                     UpdateGamepadStickPreview(StickConfigs[0], gp.ThumbLX, gp.ThumbLY,
-                        actualOutput?.ThumbLX, actualOutput?.ThumbLY);
+                        stickOutput?.ThumbLX, stickOutput?.ThumbLY);
                 }
                 else
                 {
@@ -10041,7 +10045,7 @@ namespace PadForge.ViewModels
                 {
                     StickConfigs[1].TemporaryEdgesActive = (temporaryEdgeMask & 2) != 0;
                     UpdateGamepadStickPreview(StickConfigs[1], gp.ThumbRX, gp.ThumbRY,
-                        actualOutput?.ThumbRX, actualOutput?.ThumbRY);
+                        stickOutput?.ThumbRX, stickOutput?.ThumbRY);
                 }
                 else
                 {
@@ -10089,8 +10093,10 @@ namespace PadForge.ViewModels
             => Common.Input.InputManager.ApplyTriggerDeadZone(value, item.DeadZone,
                 item.AntiDeadZone, item.MaxRange, Common.CurveLut.GetOrBuild(item.SensitivityCurve)) / 65535.0;
 
-        // Gamepad readouts use the real, per-assignment output when known.
-        // Do not run a second, approximate deadzone pipeline in the UI.
+        // Gamepad readouts use the supplied engine command when known,
+        // preferring the combined slot command while the engine is running.
+        // This is before final submission / report encoding, not an
+        // independent read of the virtual device or a measurement in-game.
         private static void UpdateGamepadStickPreview(StickConfigItem item, short x, short y,
             short? actualX, short? actualY)
         {
