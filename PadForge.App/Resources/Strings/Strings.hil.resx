@@ -112,7 +112,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>segundo</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Wala naka-assign</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -152,7 +152,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Nag-untat ang engine</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Ginahulat ang mga device</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Wala nag-obra ang virtual controller</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ginapanday</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ginahanda</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Naka-on ang mga virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Naka-off ang mga virtual controller</value></data>
@@ -4530,7 +4530,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Ano nga pindot ang makita sang mga game kon ginauyatan ang duha ka key sang isa ka pares</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Ginatipigan ang diutay nga paghulag sang stick agud padayon nga ipakita sang mga game ang mga prompt sang controller</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ginapanday</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Senyas kon ang pagmaneho umabot sa full lock</value></data>
   <data name="Pad_Steering_Lock_PulseMs" xml:space="preserve"><value>Kalawig sang pulse</value></data>
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Rumble halin sa bass sang audio sang sistema</value></data>
@@ -5417,10 +5417,10 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Pamatasan sang pagsugod kag pag-minimize.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>I-minimize sa system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isira sa system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nagadalagan ang PadForge kon i-click mo ang Close ukon pinduton ang Alt+F4. Gamita ang Exit sa menu sang system tray para mag-guwa.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin ang PadForge sa notification area kon i-minimize mo ang window, imbes sa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nagasugod ang PadForge sa system tray, ukon naka-minimize sa taskbar kon naka-off ang I-minimize sa system tray. Nagadalagan kag nagama-map ini pareho sang kinaandan.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdan ang PadForge kon mag-sign in ka sa Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nagadalagan ang VibeForge kon i-click mo ang Close ukon pinduton ang Alt+F4. Gamita ang Exit sa menu sang system tray para mag-guwa.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin ang VibeForge sa notification area kon i-minimize mo ang window, imbes sa taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nagasugod ang VibeForge sa system tray, ukon naka-minimize sa taskbar kon naka-off ang I-minimize sa system tray. Nagadalagan kag nagama-map ini pareho sang kinaandan.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdan ang VibeForge kon mag-sign in ka sa Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Ang PadForge nagadalagan halin sa {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Wala mahimo sang PadForge ang lock nga nagapabilin sini sa isa lang ka nagadalagan nga kopya, gani wala ini nagsugod.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Pirme ipakita sa system tray</value></data>

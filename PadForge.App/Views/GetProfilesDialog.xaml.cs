@@ -29,6 +29,7 @@ namespace PadForge.Views
         public GetProfilesDialog(SettingsViewModel settings, GetProfilesTab tab)
         {
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+            if (tab == GetProfilesTab.Community) tab = GetProfilesTab.File;
             InitializeComponent();
             // A file dropped from Explorer while PadForge runs with rights
             // the shell lacks (ShellDrop). The target's visibility event

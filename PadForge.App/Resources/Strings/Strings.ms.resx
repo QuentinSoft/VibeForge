@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minit (0 = tidak pernah)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Belum ditetapkan</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Enjin dihentikan</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Menunggu peranti</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Pengawal maya gagal</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Menempa</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Memulakan</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Pengawal Maya Didayakan</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Pengawal Maya Dinyahdayakan</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Tekanan mana yang dilihat permainan apabila kedua-dua kekunci dalam sepasang ditahan</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Menahan pesongan kayu bedik yang kecil supaya permainan terus menunjukkan paparan pengawal</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Menempa</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Aktif: {0} daripada {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Pilih makro dalam senarai, atau tekan + di sebelah Makro untuk mencipta satu.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Mentah</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Tingkah laku permulaan dan pengecilan.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Kecilkan ke Dulang Sistem</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tutup ke Dulang Sistem</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pastikan PadForge terus berjalan apabila anda klik Tutup atau tekan Alt+F4. Gunakan Keluar dalam menu dulang sistem untuk keluar.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pastikan PadForge dalam kawasan pemberitahuan apabila anda mengecilkan tetingkap, dan bukan pada bar tugas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge dimulakan dalam dulang sistem, atau diminimumkan pada bar tugas apabila Kecilkan ke Dulang Sistem dimatikan. Ia berjalan dan memetakan seperti biasa.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Mulakan PadForge secara automatik apabila anda log masuk ke Windows. Semasa ini dihidupkan, PadForge juga bermula tanpa gesaan Windows daripada pintasan, skrip atau program lain.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pastikan VibeForge terus berjalan apabila anda klik Tutup atau tekan Alt+F4. Gunakan Keluar dalam menu dulang sistem untuk keluar.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pastikan VibeForge dalam kawasan pemberitahuan apabila anda mengecilkan tetingkap, dan bukan pada bar tugas.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge dimulakan dalam dulang sistem, atau diminimumkan pada bar tugas apabila Kecilkan ke Dulang Sistem dimatikan. Ia berjalan dan memetakan seperti biasa.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Mulakan VibeForge secara automatik apabila anda log masuk ke Windows. Semasa ini dihidupkan, VibeForge juga bermula tanpa gesaan Windows daripada pintasan, skrip atau program lain.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge berjalan dari {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge tidak dapat membuat kunci yang mengehadkannya kepada satu salinan yang berjalan, jadi ia tidak dimulakan.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Sentiasa Tunjuk dalam Dulang Sistem</value></data>

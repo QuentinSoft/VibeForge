@@ -88,6 +88,11 @@ namespace PadForge.Controls
         private readonly List<Ellipse> _pointEllipses = new();
         private int _dragIndex = -1;
         private bool _isDragging;
+        private bool _publishingPoints;
+        private double[] _dragLut;
+        private long _lastCurvePublishMs, _lastDragVisualMs;
+        private const long LivePublishIntervalMs = 33;
+        private const long DragVisualIntervalMs = 16;
         // The point the keys act on while the editor holds keyboard focus.
         private int _keyIndex;
 
@@ -146,6 +151,7 @@ namespace PadForge.Controls
         {
             InitializeComponent();
             ChartCanvas.LostMouseCapture += Canvas_LostMouseCapture;
+            DataContextChanged += (_, _) => CancelExternalDrag();
             // The parts are built when the editor loads, and again in the
             // look's tones when a look is put on while it shows (#591).
             PadForge.Common.Themes.ThemeTokens.Follow(this, InitVisuals);
@@ -292,49 +298,33 @@ namespace PadForge.Controls
         }
 
         /// <summary>Map a signed input value (-1..+1 or 0..1) to full pipeline output pixel position.</summary>
+        private double[] DisplayLut => _isDragging ? _dragLut : CurveLut.GetOrBuild(CurveString);
+
         private (double px, double py) InputToPixel(double input)
+            => InputToPixel(input, IsSigned, DeadZone / 100.0,
+                MaxRange / 100.0, MaxRangeNeg / 100.0, DisplayLut, PlotWidth, PlotHeight);
+
+        private static (double px, double py) InputToPixel(double input, bool signed,
+            double dz, double maxPos, double maxNeg, double[] lut, double width, double height)
         {
-            double w = PlotWidth, h = PlotHeight;
-            double dzN = DeadZone / 100.0;
+            double mag = signed ? Math.Abs(input) : Math.Clamp(input, 0, 1);
+            double max = Math.Clamp(signed && input < 0 ? maxNeg : maxPos, 0, 1);
+            dz = Math.Clamp(dz, 0, 1);
+            if (max <= dz) max = Math.Min(dz + .01, 1.0);
 
-            if (IsSigned)
+            // Match the runtime's inclusive deadzone, even when a custom
+            // curve starts above zero or the deadzone is 100%.
+            double mapped = 0;
+            if (mag > dz && max > dz)
             {
-                // Pick max range based on direction of input.
-                double mrN = (input >= 0 ? MaxRange : MaxRangeNeg) / 100.0;
-                if (mrN <= dzN) mrN = dzN + 0.01;
-
-                double sign = Math.Sign(input);
-                double mag = Math.Abs(input);
-                double output;
-                if (mag < dzN)
-                    output = 0;
-                else
-                {
-                    double rem = Math.Min((mag - dzN) / (mrN - dzN), 1.0);
-                    var lut = CurveLut.GetOrBuild(CurveString);
-                    output = sign * (lut != null ? CurveLut.Lookup(lut, rem) : rem);
-                }
-                return ((input + 1.0) * (w / 2.0), (1.0 - output) * (h / 2.0));
+                double rem = Math.Clamp((mag - dz) / (max - dz), 0, 1);
+                mapped = lut == null ? rem : CurveLut.Lookup(lut, rem);
             }
-            else
-            {
-                double mrN = MaxRange / 100.0;
-                if (mrN <= dzN) mrN = dzN + 0.01;
 
-                double output;
-                if (input < dzN)
-                    output = 0;
-                else
-                {
-                    double rem = Math.Min((input - dzN) / (mrN - dzN), 1.0);
-                    var lut = CurveLut.GetOrBuild(CurveString);
-                    output = lut != null ? CurveLut.Lookup(lut, rem) : rem;
-                }
-                return (input * w, (1.0 - output) * h);
-            }
+            return signed
+                ? ((input + 1.0) * width / 2.0, (1.0 - Math.Sign(input) * mapped) * height / 2.0)
+                : (input * width, (1.0 - mapped) * height);
         }
-
-        // ── Drawing ──
 
         private void ParseAndDraw()
         {
@@ -375,28 +365,24 @@ namespace PadForge.Controls
 
         private void DrawCurveLine()
         {
-            int samples = Math.Max((int)PlotWidth, 2);
+            // Cache WPF dependency values and the LUT once per redraw,
+            // not once for every pixel. Use at most 256 samples per half.
+            double width = PlotWidth, height = PlotHeight;
+            bool signed = IsSigned;
+            double dz = DeadZone / 100.0, max = MaxRange / 100.0, maxNeg = MaxRangeNeg / 100.0;
+            var lut = DisplayLut;
+            int samples = Math.Clamp((int)width, 2, signed ? 512 : 256);
             var pts = new PointCollection(samples + 1);
 
-            if (IsSigned)
+            for (int i = 0; i <= samples; i++)
             {
-                for (int i = 0; i <= samples; i++)
-                {
-                    double input = (double)i / samples * 2.0 - 1.0; // -1..+1
-                    var (px, py) = InputToPixel(input);
-                    pts.Add(new Point(px, py));
-                }
-            }
-            else
-            {
-                for (int i = 0; i <= samples; i++)
-                {
-                    double input = (double)i / samples; // 0..1
-                    var (px, py) = InputToPixel(input);
-                    pts.Add(new Point(px, py));
-                }
+                double input = (double)i / samples;
+                if (signed) input = input * 2.0 - 1.0;
+                var (px, py) = InputToPixel(input, signed, dz, max, maxNeg, lut, width, height);
+                pts.Add(new Point(px, py));
             }
 
+            pts.Freeze();
             _curveLine.Points = pts;
         }
 
@@ -527,6 +513,9 @@ namespace PadForge.Controls
             {
                 // Start dragging
                 _dragIndex = hit;
+                _dragLut = CurveLut.GetOrBuild(CurveString);
+                _lastCurvePublishMs = Environment.TickCount64 - LivePublishIntervalMs;
+                _lastDragVisualMs = Environment.TickCount64 - DragVisualIntervalMs;
                 _isDragging = true;
                 ChartCanvas.CaptureMouse();
                 DrawControlPoints(); // recolor the grabbed handle ember-hot
@@ -577,11 +566,39 @@ namespace PadForge.Controls
 
             var pos = e.GetPosition(ChartCanvas);
             var (cx, cy) = PixelToCurve(pos.X, pos.Y);
+            var before = _controlPoints[_dragIndex];
             DragPoint(_controlPoints, _dragIndex, cx, cy);
+            if (_controlPoints[_dragIndex] == before) return;
 
-            // Update visuals immediately during drag
+            // Render the actual draft, not the previously committed curve.
+            // Rebuild a single local LUT; do not retain every mouse position
+            // in the global cache. Publish at most once per UI engine tick.
+            long now = Environment.TickCount64;
+            // Keep the latest pointer position, but cap the expensive visual
+            // work near the display frame rate. Mouse-up always commits the
+            // latest point, even when its redraw was coalesced.
+            if (now - _lastDragVisualMs < DragVisualIntervalMs)
+            {
+                e.Handled = true;
+                return;
+            }
+            _lastDragVisualMs = now;
+            _dragLut = CurveLut.BuildUncached(_controlPoints);
+            if (now - _lastCurvePublishMs >= LivePublishIntervalMs)
+            {
+                _lastCurvePublishMs = now;
+                PublishPoints();
+            }
             DrawCurveLine();
-            DrawControlPoints();
+            if (_dragIndex < _pointEllipses.Count)
+            {
+                var point = _controlPoints[_dragIndex];
+                var ellipse = _pointEllipses[_dragIndex];
+                var (px, py) = CurveToPixel(point.X, point.Y);
+                Canvas.SetLeft(ellipse, px - PointRadius);
+                Canvas.SetTop(ellipse, py - PointRadius);
+                ellipse.ToolTip = $"({point.X:F2}, {point.Y:F2})";
+            }
             UpdateLiveDot();
             UpdateDragReadout();
             e.Handled = true;
@@ -663,13 +680,37 @@ namespace PadForge.Controls
             return insertAt;
         }
 
+        private void PublishPoints()
+        {
+            string serialized = CurveLut.Serialize(_controlPoints);
+            if (serialized == CurveString) return;
+            _publishingPoints = true;
+            try
+            {
+                // Keep the existing TwoWay binding alive during editing.
+                SetCurrentValue(CurveStringProperty, serialized);
+                GetBindingExpression(CurveStringProperty)?.UpdateSource();
+            }
+            finally { _publishingPoints = false; }
+        }
+
         private void CommitPoints()
         {
-            // Invalidate LUT cache for old string
-            CurveString = CurveLut.Serialize(_controlPoints);
-            DrawCurveLine();
-            DrawControlPoints();
-            UpdateLiveDot();
+            PublishPoints();
+            _dragLut = null;
+            // Canonicalize the local points to the exact persisted values.
+            ParseAndDraw();
+        }
+
+        private void CancelExternalDrag()
+        {
+            if (!_isDragging) return;
+            _isDragging = false;
+            _dragIndex = -1;
+            _dragLut = null;
+            ChartCanvas.ReleaseMouseCapture();
+            HideDragReadout();
+            ParseAndDraw();
         }
 
         // ── Keyboard editing ──
@@ -853,8 +894,15 @@ namespace PadForge.Controls
 
         private static void OnCurveStringChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is CurveEditor editor && editor.IsLoaded)
-                editor.ParseAndDraw();
+            if (d is CurveEditor editor && editor.IsLoaded && !editor._publishingPoints)
+            {
+                // A preset/profile switch during a drag owns the new value.
+                // Never commit the previous profile's point over it.
+                if (editor._isDragging)
+                    editor.CancelExternalDrag();
+                else
+                    editor.ParseAndDraw();
+            }
         }
 
         private static void OnDisplayParamChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

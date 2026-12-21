@@ -73,13 +73,8 @@ namespace PadForge.ViewModels
         /// until the user turns it on.</summary>
         public bool EnablePlugins
         {
-            get => _enablePlugins;
-            set
-            {
-                if (!SetProperty(ref _enablePlugins, value)) return;
-                if (_pluginsStatus == null) OnPropertyChanged(nameof(PluginsStatus));
-                RaiseReplayCommands();
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _isPluginsRunning;

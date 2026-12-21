@@ -45,15 +45,12 @@ namespace PadForge.Views
         /// and on the X when none can.</summary>
         public void FocusFirstChoice()
         {
-            foreach (var list in new[] { CommonTiles, MoreTiles })
+            for (int i = 0; i < CommonTiles.Items.Count; i++)
             {
-                for (int i = 0; i < list.Items.Count; i++)
-                {
-                    if (list.ItemContainerGenerator.ContainerFromIndex(i) is DependencyObject container
-                        && FindTile(container) is PadForge.Controls.AvailabilityButton tile && tile.IsAvailable
-                        && tile.Focus())
-                        return;
-                }
+                if (CommonTiles.ItemContainerGenerator.ContainerFromIndex(i) is DependencyObject container
+                    && FindTile(container) is PadForge.Controls.AvailabilityButton tile && tile.IsAvailable
+                    && tile.Focus())
+                    return;
             }
             CloseButton.Focus();
         }

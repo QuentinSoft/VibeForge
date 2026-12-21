@@ -110,7 +110,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>metsotso (0 = le ka mohla)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ha e a abelwa</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -423,10 +423,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Boitshwaro ba ho qala le ba ho nyenyefatsa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Nyenyefatsa ho tray ya sistimi</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kwala ho tray ya sistimi</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Boloka PadForge e sebetsa ha o tobetsa Kwala kapa Alt+F4. Sebedisa Tswa ho menu ya tray ya sistimi ho tswa.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Boloka PadForge sebakeng sa ditsebiso ha o nyenyefatsa fensetere, ho ena le ho taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qala PadForge ho tray ya sistimi, kapa e nyenyefaditswe ho taskbar ha Nyenyefatsa ho tray ya sistimi e timile. E sebetsa mme e etsa mapping jwalo ka tlwaelo.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala PadForge ka bo yona ha o kena ho Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Boloka VibeForge e sebetsa ha o tobetsa Kwala kapa Alt+F4. Sebedisa Tswa ho menu ya tray ya sistimi ho tswa.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Boloka VibeForge sebakeng sa ditsebiso ha o nyenyefatsa fensetere, ho ena le ho taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qala VibeForge ho tray ya sistimi, kapa e nyenyefaditswe ho taskbar ha Nyenyefatsa ho tray ya sistimi e timile. E sebetsa mme e etsa mapping jwalo ka tlwaelo.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala VibeForge ka bo yona ha o kena ho Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge e sebetsa ho tswa ho {0}.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Tlosa HIDMaestro</value></data>
   <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Sena ke seo se tla tloswa ho PC ena. PadForge e kenya HIDMaestro hape le controller ya yona e latelang ya virtual.</value></data>

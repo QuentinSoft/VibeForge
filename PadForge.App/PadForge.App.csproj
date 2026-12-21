@@ -28,11 +28,11 @@
     -->
     <NoWarn>$(NoWarn);CA1416;WFO0003</NoWarn>
 
-    <Product>PadForge</Product>
-    <Company>PadForge</Company>
+    <Product>VibeForge</Product>
+    <Company>VibeForge Contributors</Company>
     <Copyright>Copyright © PadForge Contributors</Copyright>
-    <Description>PadForge — Modern controller mapping application.</Description>
-    <ApplicationIcon>Resources\PadForge.ico</ApplicationIcon>
+    <Description>VibeForge — precision controller tuning, based on PadForge.</Description>
+    <ApplicationIcon>Resources\VibeForge.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <StartupObject>PadForge.Program</StartupObject>
   </PropertyGroup>
@@ -97,9 +97,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Resources\PadForge.ico" />
-    <Resource Include="Resources\PadForge-logo.png" />
-    <Resource Include="Resources\PadForge-icon.png" />
+    <!-- VibeForge's two active brand assets. Upstream artwork remains in the
+         source tree for attribution, but is no longer embedded. -->
+    <Resource Include="Resources\VibeForge-icon.png" />
+    <Resource Include="Resources\VibeForge.ico" />
     <!-- Galactic Basic draws the interface in SilvinoR's Aurebesh font (#590, OFL-1.1, Reserved
          Font Name AUREBESH), byte for byte its dist/Aurebesh.ttf: the license lets it keep that
          name only unmodified. Its license and attribution sit beside it. -->
@@ -196,12 +197,6 @@
     <Content Include="Resources\OpenXInput\$(NativeArch)\xinput1_4.dll" Link="xinput1_4.dll" Condition="Exists('Resources\OpenXInput\$(NativeArch)\xinput1_4.dll')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <!-- libvosk for the ARM64 build. The x64 build gets its libvosk.dll from
-         the Vosk package's own targets, which carry nothing for ARM64. See
-         DropX64OnlyNativesOnArm64 near the bottom of this file. -->
-    <Content Include="Resources\Vosk\arm64\libvosk.dll" Link="libvosk.dll" Condition="'$(NativeArch)' == 'arm64' And Exists('Resources\Vosk\arm64\libvosk.dll')">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <EmbeddedResource Include="gamecontrollerdb_padforge.txt" />
     <!-- What the bundled SDL3.dll carries of the community controller
          database (#600), written by tools\gen_controller_database_baseline.py
@@ -209,9 +204,6 @@
          keeps only the rows that are new or changed against it. -->
     <EmbeddedResource Include="gamecontrollerdb_baseline.txt" />
     <!-- The script libraries Save a Library writes (#600). -->
-    <EmbeddedResource Include="Resources\Automation\PadForge.ahk" LogicalName="PadForge.Automation.PadForge.ahk" />
-    <EmbeddedResource Include="Resources\Automation\padforge.py" LogicalName="PadForge.Automation.padforge.py" />
-    <EmbeddedResource Include="Resources\Automation\PadForge.psm1" LogicalName="PadForge.Automation.PadForge.psm1" />
     <!-- The plugin kit Save the Plugin Kit writes (#600): a small plugin in
          C# and one for each library's language. The C# file is the kit's
          and never part of PadForge's own build. PadForge.PluginProbe, which
@@ -258,7 +250,6 @@
     <!-- 2D controller model assets (Gamepad-Asset-Pack by AL2009man, MIT license) -->
     <Resource Include="2DModels\**\*.png" />
     <!-- Web controller frontend assets (embedded, served by WebControllerServer) -->
-    <EmbeddedResource Include="WebAssets\**\*" />
     <!-- The starter themes (#591): each is a theme file, the same file
          Settings' Save a Copy writes (tools/gen_starter_themes.py). -->
     <EmbeddedResource Include="Resources\Themes\*.pftheme" LogicalName="PadForge.Themes.%(Filename)%(Extension)" />
@@ -271,11 +262,6 @@
          window shows inside itself included. -->
     <EmbeddedResource Include="Views\*Dialog.xaml;Views\AutomationRequestCard.xaml;Views\AddControllerView.xaml;Views\SearchPanel.xaml;Views\RecordingReviewView.xaml;Views\HomePage.xaml;Views\AboutPage.xaml;MainWindow.xaml"
                       LogicalName="PadForge.CatalogSources.%(Filename)%(Extension)" WithCulture="false" />
-    <!-- Offline voice recognition (#317). The model ships INSIDE the exe.
-         It used to download on first use, which made voice macros unusable
-         on a machine with no internet and wrote 68 MB into LocalAppData,
-         neither of which was ever asked for. Packed by EmbedPackedArt below,
-         which gets it to 35 MB. -->
   </ItemGroup>
 
   <ItemGroup>
@@ -293,11 +279,6 @@
          satisfies an older reference. -->
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
-    <PackageReference Include="System.Speech" Version="10.0.13" />
-    <!-- Vosk (Apache-2.0, Alpha Cephei): modern offline recognizer for voice
-         macros. Phrase-list grammar with an [unk] bucket, so non-phrase audio
-         decodes as unknown instead of force-matching the nearest phrase. -->
-    <PackageReference Include="Vosk" Version="0.3.38" />
     <!-- Opus encoder (pure C#) for the DualSense Bluetooth speaker stream -->
     <PackageReference Include="Concentus" Version="2.2.2" />
     <!-- Driver-store install, class filters, and USB CyclePort for the BthPS3
@@ -368,15 +349,6 @@
     <!-- Steam Workshop community-config import (#9): anonymous Steam clients,
          VDF parser, typed Steam Input model, translator, cache. -->
     <ProjectReference Include="..\PadForge.SteamWorkshop\PadForge.SteamWorkshop.csproj" />
-    <!-- DSX.exe, the stand-in some DSX game mods look for (#529). A .NET
-         Framework program, so it is built for its own framework and none of
-         this app's, and its file is embedded below rather than referenced. -->
-    <ProjectReference Include="..\PadForge.DsxStandIn\PadForge.DsxStandIn.csproj"
-                      ReferenceOutputAssembly="false"
-                      SkipGetTargetFrameworkProperties="true"
-                      UndefineProperties="TargetFramework;RuntimeIdentifier;SelfContained;PublishSingleFile"
-                      OutputItemType="DsxStandInBuilt"
-                      Private="false" />
     <!-- HIDMaestro SDK, pre-built release DLL, NOT a ProjectReference.
          Using a ProjectReference would build from source and pick up
          unstable in-progress work from the HIDMaestro repo. Update by
@@ -918,10 +890,6 @@
     <ItemGroup>
       <ArtSource Include="3DModels\**\*.obj" />
       <ArtSource Include="3DModels\**\*.png" />
-      <!-- The Vosk model rides in both builds. 4.5.1 left it out of the
-           ARM64 one, because that build had no libvosk to read it with. It
-           has one now (Resources\Vosk\arm64). -->
-      <ArtSource Include="VoiceModels\*.zip" />
     </ItemGroup>
     <!-- PackerFile is this project file BY NAME, never $(MSBuildThisFileFullPath).
          WPF compiles XAML through a second pass over a generated copy of this
@@ -949,27 +917,6 @@
     </ItemGroup>
   </Target>
 
-  <!-- ARM64 (4.5.1, preliminary).
-
-       Vosk's own targets file adds its win-x64 natives whenever the BUILD
-       machine is Windows, with no regard for the target architecture, so an
-       ARM64 publish from this x64 bench would carry an x64 libvosk.dll and
-       three MinGW runtime DLLs an ARM64 process cannot load. The items are
-       taken back out here. NativeLibs is the item name Vosk.targets defines.
-
-       The ARM64 build gets its own libvosk.dll from Resources\Vosk\arm64
-       (the Content item near the top of this file). Vosk publishes no
-       Windows ARM64 binary, but its maintainer wrote the recipe for one
-       (vosk-api 1b308a30, travis/Dockerfile.winaarch64) and never shipped
-       the output. tools/build-libvosk-arm64.sh is that recipe with every
-       source pinned, run here. The DLL links its C++ runtime statically, so
-       it needs no companion DLLs, where the x64 one needs three. -->
-  <Target Name="DropX64OnlyNativesOnArm64" BeforeTargets="AssignTargetPaths"
-          Condition="'$(NativeArch)' == 'arm64'">
-    <ItemGroup>
-      <None Remove="@(NativeLibs)" />
-    </ItemGroup>
-  </Target>
 
   <!-- SDL3.dll, libusb-1.0.dll and xinput1_4.dll come from outside this
        repository and are delivered here as binaries. Their Content items are
@@ -1004,8 +951,6 @@
            Text="Publish refused: Resources\Corsair\x64\iCUESDK.x64_2019.dll is missing. It is the redist library of Corsair's iCUE SDK 4.0.84. Without it Corsair devices are left to iCUE while it runs." />
     <Error Condition="'$(NativeArch)' == 'x64' And !Exists('Resources\MysticLight\x64\MysticLight_SDK_x64.dll')"
            Text="Publish refused: Resources\MysticLight\x64\MysticLight_SDK_x64.dll is missing. It is the x64 library of MSI's Mystic Light SDK 1.0.0.8. Without it MSI devices are left to Mystic Light while it runs." />
-    <Error Condition="'$(NativeArch)' == 'arm64' And !Exists('Resources\Vosk\arm64\libvosk.dll')"
-           Text="Publish refused: Resources\Vosk\arm64\libvosk.dll is missing. The Vosk package carries no ARM64 library, so the ARM64 build bundles its own, built by tools/build-libvosk-arm64.sh. Without it voice macros lose the Vosk recognizer on ARM64." />
   </Target>
   <Target Name="NoteMissingBundledNatives" BeforeTargets="PrepareForBuild"
           Condition="!Exists('Resources\SDL3\$(NativeArch)\SDL3.dll') Or !Exists('Resources\SDL3\$(NativeArch)\libusb-1.0.dll') Or !Exists('Resources\OpenXInput\$(NativeArch)\xinput1_4.dll')">
@@ -1049,17 +994,6 @@
        WriteOnlyWhenDifferent keeps an unchanged commit from recompiling, and
        the target is harmless in WPF's second compile pass over the
        _wpftmp copy of this project: it writes the same file. -->
-  <!-- DSX.exe rides inside the app under one name (#529), and DsxStandIn
-       writes it to the temp folder and starts it. A build without it would
-       leave Run a DSX.exe Stand-In doing nothing, so its absence stops the
-       build. -->
-  <Target Name="EmbedDsxStandIn" AfterTargets="ResolveProjectReferences">
-    <Error Condition="'@(DsxStandInBuilt)' == '' and '$(DesignTimeBuild)' != 'true'"
-           Text="PadForge.DsxStandIn produced no DSX.exe to embed." />
-    <ItemGroup>
-      <EmbeddedResource Include="@(DsxStandInBuilt)" LogicalName="PadForge.DsxStandIn.exe" WithCulture="false" />
-    </ItemGroup>
-  </Target>
 
   <Target Name="StampBuildIdentity" BeforeTargets="CoreCompile">
     <PropertyGroup>

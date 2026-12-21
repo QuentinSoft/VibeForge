@@ -104,11 +104,6 @@ namespace PadForge.Views
         /// <summary>Raised by a type tile of the first page, with its type.</summary>
         public event EventHandler<VirtualControllerType> FirstRunTypeChosen;
 
-        /// <summary>Raised by the first page's link to the other types, with
-        /// the link, which takes the focus back when Add a Controller
-        /// closes.</summary>
-        public event EventHandler<IInputElement> FirstRunMoreTypesRequested;
-
         /// <summary>Raised by the first page's pairing link.</summary>
         public event EventHandler FirstRunPairRequested;
 
@@ -121,9 +116,6 @@ namespace PadForge.Views
             if (sender is FrameworkElement { DataContext: ViewModels.ControllerTypeChoice choice } && choice.IsAvailable)
                 FirstRunTypeChosen?.Invoke(this, choice.Type);
         }
-
-        private void MoreTypes_Click(object sender, RoutedEventArgs e)
-            => FirstRunMoreTypesRequested?.Invoke(this, sender as IInputElement);
 
         private void PairLink_Click(object sender, RoutedEventArgs e) => FirstRunPairRequested?.Invoke(this, EventArgs.Empty);
 

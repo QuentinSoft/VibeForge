@@ -118,7 +118,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = saan a pulos)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Saan a naitudingan</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -137,7 +137,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Nagsardeng ti engine</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Agur-uray kadagiti device</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Napaay ti virtual controller</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Agpanpanday</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Agsagsagana</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Naka-on dagiti virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Naka-off dagiti virtual controller</value></data>
@@ -4011,7 +4011,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_Socd_FoldHint" xml:space="preserve"><value>No ania a pindot ti makita dagiti ay-ayam no maiggaman ti dua a button ti maysa a pares</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>No ania a pindot ti makita dagiti ay-ayam no maiggaman ti dua a key ti maysa a pares</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Agpanpanday</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Senial no dumanon ti panagmaneho iti pagpatinggaan</value></data>
   <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>No dumanon iti naan-anay a lock ti stick nga adda iti mode ti panagmaneho, ti input a Kiling ti galaw wenno ti input a Mouse Travel, agpatokar iti cue (rumble, trigger wenno lightbar) tapno marikna ti beddeng. Naiddep amin a kas default.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Pulse ti rumble iti lock</value></data>
@@ -4685,10 +4685,10 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Panagrugi ken panangpabassit.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Pabassiten iti system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Irikep iti system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Agtalinaed nga agtartaray ti PadForge no i-click-mo ti Close wenno ipindotmo ti Alt+F4. Usarem ti Exit iti menu ti system tray tapno rumuar.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Agtalinaed ti PadForge iti notification area no pabassitem ti window, imbes nga iti taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mangrugi ti PadForge iti system tray, wenno a napabassit iti taskbar no naiddep ti Pabassiten iti system tray. Agtaray ken ag-map a kas kadawyan.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiko nga irugi ti PadForge no sumrekka iti Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Agtalinaed nga agtartaray ti VibeForge no i-click-mo ti Close wenno ipindotmo ti Alt+F4. Usarem ti Exit iti menu ti system tray tapno rumuar.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Agtalinaed ti VibeForge iti notification area no pabassitem ti window, imbes nga iti taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mangrugi ti VibeForge iti system tray, wenno a napabassit iti taskbar no naiddep ti Pabassiten iti system tray. Agtaray ken ag-map a kas kadawyan.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiko nga irugi ti VibeForge no sumrekka iti Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Agtaray ti PadForge manipud iti {0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Kanayon nga ipakita iti system tray</value></data>
   <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Agtalinaed a makita ti tray icon bayat a nakalukat ti window, tapno ti Exit iti menu-na ket kanayon a maysa laeng nga click.</value></data>

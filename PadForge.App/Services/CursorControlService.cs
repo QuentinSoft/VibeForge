@@ -56,7 +56,7 @@ namespace PadForge.Services
         /// the cursor where it is while the window in front runs with rights
         /// (ProgramInputGate).</summary>
         private static bool SetCursorPos(int X, int Y, OutputCause cause)
-            => !PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits && !PadForge.Common.Input.ProgramInputGate.HoldsKeys(cause) && SetCursorPosNative(X, Y);
+            => false; // Controller-only: never move the desktop pointer.
 
         [DllImport("user32.dll")]
         private static extern IntPtr MonitorFromPoint(POINT pt, uint dwFlags);

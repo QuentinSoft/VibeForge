@@ -83,6 +83,7 @@ namespace PadForge.Common.Input
             // The slots whose rows may be reused on this pass
             // (InputManager.SlotQuiet.cs).
             PrepareSlotSkips(snapshotCount);
+            KeepCleanupSlotsActive(snapshotCount);
             if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.SlotSkips);
 
             // The bench meter's parts (PADFORGE_DIAG), compiled out without it.
@@ -110,6 +111,7 @@ namespace PadForge.Common.Input
                     UserDevice ud = FindFirstDeviceByInstanceGuid(us.InstanceGuid);
                     if (ud == null)
                     {
+                        ForgetStickCleanup(us);
                         NeutralizeOutputStates(us);
                         continue;
                     }
@@ -121,6 +123,7 @@ namespace PadForge.Common.Input
                     // offline one feeds the slot nothing, as a removed one.
                     if (!ud.IsOnline || ud.InputState == null)
                     {
+                        ForgetStickCleanup(us);
                         if (ud.IsOnline) KeepSteeringResistance(us.MapTo);
                         continue;
                     }
@@ -128,13 +131,17 @@ namespace PadForge.Common.Input
                     // Get the PadSetting with mapping rules.
                     PadSetting ps = us.GetPadSetting();
                     if (ps == null)
+                    {
+                        ForgetStickCleanup(us);
                         continue;
+                    }
 
                     // Map the input state to a gamepad. Phase 1c-2 routes
                     // descriptor reading through MappingSet when one is
                     // available for this slot; tuning still comes from
                     // PadSetting until Phase 1c-3.
                     int slotIndex = us.MapTo;
+                    var cleanup = GetStickCleanup(us, ps, slotIndex);
                     MappingSet ms = (slotIndex >= 0 && slotIndex < SettingsManager.SlotMappingSets.Length)
                         ? SettingsManager.SlotMappingSets[slotIndex]
                         : null;
@@ -143,14 +150,16 @@ namespace PadForge.Common.Input
                     if (ms != null && ms.Rows != null && ms.Rows.Count > 0)
                     {
                         us.OutputState = MapInputToGamepadFromMappingSet(
-                            ud.InputState, ms, us.InstanceGuidString, ps, slotIndex, out rawMapped);
+                            ud.InputState, ms, us.InstanceGuidString, ps, slotIndex, out rawMapped, cleanup);
                     }
                     else
                     {
                         us.OutputState = MapInputToGamepad(ud.InputState, ps,
-                            us.InstanceGuidString, slotIndex, out rawMapped);
+                            us.InstanceGuidString, slotIndex, out rawMapped, cleanup);
                     }
                     us.RawMappedState = rawMapped;
+                    int temporaryMask = cleanup?.TemporaryEdgeMask ?? 0;
+                    if (us.TemporaryEdgeActiveMask != temporaryMask) us.TemporaryEdgeActiveMask = temporaryMask;
                     if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsGamepad);
 
                     // Raw physical touchpad click (SDL_GAMEPAD_BUTTON_TOUCHPAD = Buttons[16],
@@ -274,6 +283,7 @@ namespace PadForge.Common.Input
                     // Don't zero OutputState. Keep last valid state to prevent
                     // transient glitches from propagating through the pipeline.
                     // The steering resistance keeps its value the same way.
+                    ForgetStickCleanup(us);
                     KeepSteeringResistance(us.MapTo);
                     RaiseDeviceError($"Error mapping device {us.InstanceGuid}", ex);
                 }
@@ -288,6 +298,128 @@ namespace PadForge.Common.Input
             // skips this is an uncaught throw above, and the next pass's
             // BeginDeviceStateMemo clears before arming anyway.
             EndDeviceStateMemo();
+        }
+
+        // Poll-owned and weakly keyed by UserSetting, which is an individual
+        // physical-device/virtual-slot assignment (not a deduplicated PadSetting).
+        // Thread-local storage also isolates an old polling run after a bounded
+        // Stop join from its successor.
+        [ThreadStatic] private static System.Runtime.CompilerServices.ConditionalWeakTable<UserSetting, StickCleanupRuntime> t_stickCleanup;
+        [ThreadStatic] private static InputManager t_stickCleanupOwner;
+        [ThreadStatic] private static int t_stickCleanupRun;
+
+        private sealed class StickCleanupRuntime
+        {
+            public StickCleanupState Left, Right;
+            public TemporaryEdgeState LeftTemporary, RightTemporary;
+            public int TemporaryEdgeMask => (LeftTemporary.Active ? 1 : 0) | (RightTemporary.Active ? 2 : 0);
+            // The poll's immutable snapshot is refreshed by GetStickCleanup
+            // before mapping. Use the same geometry and filter options for
+            // this sample, including when a UI edit arrives during mapping.
+            public CompiledGamepadTuning CompiledTuning;
+            public Guid Device;
+            public int Slot;
+            public string ProfileChecksum;
+            public PadSetting Profile;
+        }
+
+        private bool SupportsStickCleanup(int slot)
+            => (uint)slot < MaxPads && SlotControllerTypes[slot] is
+                VirtualControllerType.Xbox or VirtualControllerType.PlayStation;
+
+        private static bool CleanupSettingOn(string value)
+            => !string.IsNullOrEmpty(value) && value != "0";
+
+        private static bool HasStickCleanup(PadSetting ps)
+            => ps != null && (CleanupSettingOn(ps.LeftThumbSmoothingMs)
+                || CleanupSettingOn(ps.RightThumbSmoothingMs)
+                || CleanupSettingOn(ps.LeftThumbAntiSnapbackStrength)
+                || CleanupSettingOn(ps.RightThumbAntiSnapbackStrength)
+                || CleanupSettingOn(ps.LeftThumbJitterAmount)
+                || CleanupSettingOn(ps.RightThumbJitterAmount)
+                || ps.LeftThumbTemporaryEdgesEnabled == "1"
+                || ps.RightThumbTemporaryEdgesEnabled == "1");
+
+        // A quiet raw sample can still have a changing FILTERED output.
+        // Disable the whole-slot skip before any of its settings are evaluated.
+        private void KeepCleanupSlotsActive(int snapshotCount)
+        {
+            for (int i = 0; i < snapshotCount; i++)
+            {
+                var us = _settingSnapshotBuffer[i];
+                int slot = us.MapTo;
+                if ((uint)slot >= MaxPads || !_slotSkip[slot] || !SupportsStickCleanup(slot)) continue;
+                try
+                {
+                    if (us.TemporaryEdgeActiveMask != 0 || HasStickCleanup(us.GetPadSetting()))
+                        _slotSkip[slot] = false;
+                    else
+                        ForgetStickCleanup(us);
+                }
+                catch
+                {
+                    // Let the regular per-device mapping/error path handle it.
+                    _slotSkip[slot] = false;
+                }
+            }
+        }
+
+        private void ForgetStickCleanup(UserSetting us)
+        {
+            if (us.TemporaryEdgeActiveMask != 0) us.TemporaryEdgeActiveMask = 0;
+            if (ReferenceEquals(t_stickCleanupOwner, this))
+                t_stickCleanup?.Remove(us);
+        }
+
+        private static StickCleanupOptions ReadStickCleanupOptions(PadSetting ps, bool left)
+            => new StickCleanupOptions(
+                TryParseDoubleStatic(left ? ps.LeftThumbSmoothingMs : ps.RightThumbSmoothingMs, 0),
+                TryParseDoubleStatic(left ? ps.LeftThumbAntiSnapbackStrength : ps.RightThumbAntiSnapbackStrength, 0),
+                TryParseDoubleStatic(left ? ps.LeftThumbAntiSnapbackWindowMs : ps.RightThumbAntiSnapbackWindowMs, 25),
+                TryParseDoubleStatic(left ? ps.LeftThumbJitterAmount : ps.RightThumbJitterAmount, 0),
+                TryParseIntStatic(left ? ps.LeftThumbJitterAxis : ps.RightThumbJitterAxis, 2));
+
+        private StickCleanupRuntime GetStickCleanup(UserSetting us, PadSetting ps, int slot)
+        {
+            if (!ReferenceEquals(t_stickCleanupOwner, this) || t_stickCleanupRun != t_runStamp)
+            {
+                t_stickCleanupOwner = this;
+                t_stickCleanupRun = t_runStamp;
+                t_stickCleanup = null;
+            }
+
+            if (!SupportsStickCleanup(slot) || !HasStickCleanup(ps))
+            {
+                t_stickCleanup?.Remove(us);
+                return null;
+            }
+
+            var tuning = GetCompiledGamepadTuning(ps);
+            var left = tuning.Left.Cleanup;
+            var right = tuning.Right.Cleanup;
+            if (!left.Enabled && !right.Enabled && !tuning.Left.TemporaryEdges.Enabled && !tuning.Right.TemporaryEdges.Enabled)
+            {
+                t_stickCleanup?.Remove(us);
+                return null;
+            }
+
+            t_stickCleanup ??= new();
+            var state = t_stickCleanup.GetValue(us, static _ => new StickCleanupRuntime());
+            if (state.Device != us.InstanceGuid || state.Slot != slot
+                || !string.Equals(state.ProfileChecksum, ps.PadSettingChecksum, StringComparison.Ordinal)
+                || (string.IsNullOrEmpty(ps.PadSettingChecksum) && !ReferenceEquals(state.Profile, ps)))
+            {
+                state.Left.Reset();
+                state.Right.Reset();
+                state.LeftTemporary.Reset();
+                state.RightTemporary.Reset();
+                state.Device = us.InstanceGuid;
+                state.Slot = slot;
+                state.ProfileChecksum = ps.PadSettingChecksum;
+                state.Profile = ps;
+            }
+            state.CompiledTuning = tuning;
+            return state;
         }
 
         // ─────────────────────────────────────────────
@@ -307,7 +439,7 @@ namespace PadForge.Common.Input
         /// per-(device, slot) tuning into the engine-owned evaluators.</param>
         /// <returns>A populated Gamepad struct.</returns>
         private static Gamepad MapInputToGamepad(CustomInputState state, PadSetting ps,
-            string deviceGuid, int slotIndex, out Gamepad rawMapped)
+            string deviceGuid, int slotIndex, out Gamepad rawMapped, StickCleanupRuntime cleanup = null)
         {
             rawMapped = default;
             var gp = new Gamepad();
@@ -402,7 +534,7 @@ namespace PadForge.Common.Input
             // for the UI preview so it can apply its own pipeline without double-processing.
             rawMapped = gp;
 
-            ApplyPadSettingTuning(ref gp, ps, slotIndex);
+            ApplyPadSettingTuning(ref gp, ps, slotIndex, cleanup);
             return gp;
         }
 
@@ -423,7 +555,7 @@ namespace PadForge.Common.Input
             string thisDeviceGuid,
             PadSetting ps,
             int slotIndex,
-            out Gamepad rawMapped)
+            out Gamepad rawMapped, StickCleanupRuntime cleanup = null)
         {
             rawMapped = default;
             var gp = new Gamepad();
@@ -432,81 +564,151 @@ namespace PadForge.Common.Input
             ApplyMappingSetToGamepad(state, mappingSet, thisDeviceGuid, gt, slotIndex, ref gp);
 
             rawMapped = gp;
-            ApplyPadSettingTuning(ref gp, ps, slotIndex);
+            ApplyPadSettingTuning(ref gp, ps, slotIndex, cleanup);
             return gp;
         }
 
 
 
         /// <summary>
-        /// Applies the per-(VC × Device) tuning shared by both Step 3
-        /// paths: trigger deadzones / curves, stick center offsets,
-        /// stick deadzones / curves / shape. Today these read from
-        /// <see cref="PadSetting"/>; Phase 1c-3 will move them to
-        /// <see cref="DeviceTuning"/> while keeping this signature.
-        /// <paramref name="slotIndex"/> keys the Workshop deadzone-shape
-        /// overlay (v18); -1 keeps the plain PadSetting read.
+        /// Applies the compiled per-device tuning shared by both gamepad
+        /// mapping paths. Order and quantization match the original pipeline.
         /// </summary>
-        private static void ApplyPadSettingTuning(ref Gamepad gp, PadSetting ps, int slotIndex = -1)
+        private static void ApplyPadSettingTuning(ref Gamepad gp, PadSetting ps, int slotIndex = -1,
+            StickCleanupRuntime cleanup = null, long? timestampOverride = null, long? frequencyOverride = null)
         {
             if (ps == null) return;
+            // Stateful assignments already resolved this snapshot before
+            // mapping. No second weak-cache lookup (or mixed revision) here.
+            var tuning = cleanup?.CompiledTuning ?? GetCompiledGamepadTuning(ps);
+            // The common case is a mapped controller with no active tuning.
+            // Avoid all conversions (and quantization) in that case.
+            if (cleanup == null && tuning.IsPassthrough) return;
+            var left = tuning.Left;
+            var right = tuning.Right;
+            long cleanupTimestamp = cleanup == null ? 0 : timestampOverride ?? System.Diagnostics.Stopwatch.GetTimestamp();
+            long cleanupFrequency = cleanup == null ? 0 : frequencyOverride ?? System.Diagnostics.Stopwatch.Frequency;
 
-            // ── Trigger deadzones ──
-            gp.LeftTrigger = ApplyTriggerDeadZone(gp.LeftTrigger,
-                TryParseDoubleStatic(ps.LeftTriggerDeadZone, 0),
-                TryParseDoubleStatic(ps.LeftTriggerAntiDeadZone, 0),
-                TryParseDoubleStatic(ps.LeftTriggerMaxRange, 100),
-                Common.CurveLut.GetOrBuild(ps.LeftTriggerSensitivityCurve));
-            gp.RightTrigger = ApplyTriggerDeadZone(gp.RightTrigger,
-                TryParseDoubleStatic(ps.RightTriggerDeadZone, 0),
-                TryParseDoubleStatic(ps.RightTriggerAntiDeadZone, 0),
-                TryParseDoubleStatic(ps.RightTriggerMaxRange, 100),
-                Common.CurveLut.GetOrBuild(ps.RightTriggerSensitivityCurve));
+            bool leftTemporary = false, rightTemporary = false;
+            if (cleanup != null)
+            {
+                if (left.TemporaryEdges.Enabled || cleanup.LeftTemporary.Initialized)
+                    leftTemporary = cleanup.LeftTemporary.Update(in left.TemporaryEdges, in gp, cleanupTimestamp, cleanupFrequency);
+                if (right.TemporaryEdges.Enabled || cleanup.RightTemporary.Initialized)
+                    rightTemporary = cleanup.RightTemporary.Update(in right.TemporaryEdges, in gp, cleanupTimestamp, cleanupFrequency);
+            }
 
-            // ── Center offsets (applied before deadzone) ──
-            gp.ThumbLX = ApplyCenterOffset(gp.ThumbLX, TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0));
-            gp.ThumbLY = ApplyCenterOffset(gp.ThumbLY, TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0));
-            gp.ThumbRX = ApplyCenterOffset(gp.ThumbRX, TryParseDoubleStatic(ps.RightThumbCenterOffsetX, 0));
-            gp.ThumbRY = ApplyCenterOffset(gp.ThumbRY, TryParseDoubleStatic(ps.RightThumbCenterOffsetY, 0));
+            if (!tuning.LeftTrigger.IsPassthrough)
+                gp.LeftTrigger = ApplyTriggerDeadZone(gp.LeftTrigger,
+                    tuning.LeftTrigger.DeadZone, tuning.LeftTrigger.AntiDeadZone,
+                    tuning.LeftTrigger.MaxRange, tuning.LeftTrigger.Curve);
+            if (!tuning.RightTrigger.IsPassthrough)
+                gp.RightTrigger = ApplyTriggerDeadZone(gp.RightTrigger,
+                    tuning.RightTrigger.DeadZone, tuning.RightTrigger.AntiDeadZone,
+                    tuning.RightTrigger.MaxRange, tuning.RightTrigger.Curve);
 
-            // ── Circular reshaping (#174): warp the measured boundary onto a
-            //    unit circle BEFORE the dead zone, so the dead-zone and curve
-            //    chain below operates on circle-true values at every angle.
-            //    Null LUT (no calibration) is a no-op. ──
-            Common.StickBoundary.Reshape(ref gp.ThumbLX, ref gp.ThumbLY,
-                Common.StickBoundary.GetOrBuild(ps.LeftThumbBoundaryMap));
-            Common.StickBoundary.Reshape(ref gp.ThumbRX, ref gp.ThumbRY,
-                Common.StickBoundary.GetOrBuild(ps.RightThumbBoundaryMap));
+            ApplyCompiledStick(ref gp.ThumbLX, ref gp.ThumbLY, left,
+                cleanup, true, cleanupTimestamp, cleanupFrequency, leftTemporary);
+            ApplyCompiledStick(ref gp.ThumbRX, ref gp.ThumbRY, right,
+                cleanup, false, cleanupTimestamp, cleanupFrequency, rightTemporary);
+        }
 
+        private static void ApplyCompiledStick(ref short x, ref short y,
+            CompiledStickTuning tuning, StickCleanupRuntime cleanup, bool left, long timestamp, long frequency, bool temporaryActive)
+        {
+            if (cleanup == null && tuning.IsPassthrough) return;
 
-            // ── Dead zones ──
-            ApplyDeadZone(ref gp.ThumbLX, ref gp.ThumbLY,
-                TryParseDoubleStatic(ps.LeftThumbDeadZoneX, 0),
-                TryParseDoubleStatic(ps.LeftThumbDeadZoneY, 0),
-                TryParseDoubleStatic(ps.LeftThumbAntiDeadZoneX, 0),
-                TryParseDoubleStatic(ps.LeftThumbAntiDeadZoneY, 0),
-                TryParseDoubleStatic(ps.LeftThumbLinear, 0),
-                TryParseDoubleStatic(ps.LeftThumbMaxRangeX, 100),
-                TryParseDoubleStatic(ps.LeftThumbMaxRangeY, 100),
-                TryParseDoubleStatic(ps.LeftThumbMaxRangeXNeg, TryParseDoubleStatic(ps.LeftThumbMaxRangeX, 100)),
-                TryParseDoubleStatic(ps.LeftThumbMaxRangeYNeg, TryParseDoubleStatic(ps.LeftThumbMaxRangeY, 100)),
-                Common.CurveLut.GetOrBuild(ps.LeftThumbSensitivityCurveX),
-                Common.CurveLut.GetOrBuild(ps.LeftThumbSensitivityCurveY),
-                ResolveThumbDeadZoneShape(slotIndex, left: true, ps));
+            CalibrateStickInput(ref x, ref y, tuning.CenterOffsetX, tuning.CenterOffsetY, tuning.Boundary);
+            if (cleanup != null)
+            {
+                if (left)
+                    cleanup.Left.BeforeDeadzone(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
+                else
+                    cleanup.Right.BeforeDeadzone(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
+            }
 
-            ApplyDeadZone(ref gp.ThumbRX, ref gp.ThumbRY,
-                TryParseDoubleStatic(ps.RightThumbDeadZoneX, 0),
-                TryParseDoubleStatic(ps.RightThumbDeadZoneY, 0),
-                TryParseDoubleStatic(ps.RightThumbAntiDeadZoneX, 0),
-                TryParseDoubleStatic(ps.RightThumbAntiDeadZoneY, 0),
-                TryParseDoubleStatic(ps.RightThumbLinear, 0),
-                TryParseDoubleStatic(ps.RightThumbMaxRangeX, 100),
-                TryParseDoubleStatic(ps.RightThumbMaxRangeY, 100),
-                TryParseDoubleStatic(ps.RightThumbMaxRangeXNeg, TryParseDoubleStatic(ps.RightThumbMaxRangeX, 100)),
-                TryParseDoubleStatic(ps.RightThumbMaxRangeYNeg, TryParseDoubleStatic(ps.RightThumbMaxRangeY, 100)),
-                Common.CurveLut.GetOrBuild(ps.RightThumbSensitivityCurveX),
-                Common.CurveLut.GetOrBuild(ps.RightThumbSensitivityCurveY),
-                ResolveThumbDeadZoneShape(slotIndex, left: false, ps));
+            if (!tuning.DeadzonePassthrough)
+                ApplyDeadZone(ref x, ref y, tuning.DeadZoneX, tuning.DeadZoneY,
+                    tuning.AntiDeadZoneX, tuning.AntiDeadZoneY, tuning.Linear,
+                    tuning.MaxRangeX, tuning.MaxRangeY, tuning.MaxRangeXNeg, tuning.MaxRangeYNeg,
+                    tuning.CurveX, tuning.CurveY, tuning.DeadZoneShape, tuning.RadialCurve);
+
+            ApplyStickOutputTuning(ref x, ref y, tuning, cleanup, left, timestamp, frequency, temporaryActive);
+        }
+
+        internal static void CalibrateStickInput(ref short x, ref short y,
+            double centerOffsetX, double centerOffsetY, double[] boundary)
+        {
+            x = ApplyCenterOffset(x, centerOffsetX);
+            y = ApplyCenterOffset(y, centerOffsetY);
+            if (boundary != null) Common.StickBoundary.Reshape(ref x, ref y, boundary);
+        }
+
+        private static void ApplyStickOutputTuning(ref short x, ref short y,
+            CompiledStickTuning tuning, StickCleanupRuntime cleanup, bool left, long timestamp, long frequency, bool temporaryActive)
+        {
+            if (tuning.ApplyAxisTuning)
+                StickOutputTransform.ApplyAxisTuning(ref x, ref y,
+                    tuning.GainX, tuning.GainY, tuning.InvertX, tuning.InvertY);
+
+            // Filter in the calibrated, gain-adjusted domain. Shape the final
+            // vector afterwards so temporal smoothing cannot exceed its boundary.
+            if (cleanup != null)
+            {
+                if (left)
+                    cleanup.Left.AfterGain(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
+                else
+                    cleanup.Right.AfterGain(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
+            }
+
+            double widthX = temporaryActive ? tuning.TemporaryEdges.WidthX : tuning.OuterWidthX;
+            double widthY = temporaryActive ? tuning.TemporaryEdges.WidthY : tuning.OuterWidthY;
+            if (widthX != 0 || widthY != 0)
+                StickEdgeTuning.ApplyOuterEdges(ref x, ref y, widthX, widthY);
+            StickOutputTransform.Apply(ref x, ref y, in tuning.OutputGeometry);
+            if (tuning.MaxOutput != 100)
+                StickEdgeTuning.ApplyMaxOutput(ref x, ref y, tuning.MaxOutput);
+        }
+
+        /// <summary>Test seam for the shared gamepad tuning path.</summary>
+        internal static void ApplyPadSettingTuningForTest(ref Gamepad gp, PadSetting ps)
+            => ApplyPadSettingTuning(ref gp, ps);
+
+        internal static void ApplyPadSettingCleanupForTest(ref Gamepad gp, PadSetting ps,
+            ref StickCleanupState left, ref StickCleanupState right, long timestamp, long frequency)
+        {
+            var tuning = GetCompiledGamepadTuning(ps);
+            var runtime = new StickCleanupRuntime
+            {
+                Left = left,
+                Right = right,
+                CompiledTuning = tuning
+            };
+            ApplyPadSettingTuning(ref gp, ps, -1, runtime, timestamp, frequency);
+            left = runtime.Left;
+            right = runtime.Right;
+        }
+
+        /// <summary>
+        /// Synthetic benchmark session. Reuses one cleanup runtime just as a
+        /// physical-device assignment does, without querying hardware or
+        /// starting the polling engine. It intentionally excludes assignment
+        /// lookup, report encoding, virtual devices and USB transport.
+        /// </summary>
+        internal sealed class StickTuningTestSession
+        {
+            private readonly PadSetting _profile;
+            private readonly StickCleanupRuntime _cleanup = new();
+
+            public StickTuningTestSession(PadSetting profile) => _profile = profile;
+
+            public int TemporaryEdgeMask => _cleanup.TemporaryEdgeMask;
+
+            public void Apply(ref Gamepad gp, long timestamp, long frequency)
+            {
+                _cleanup.CompiledTuning = GetCompiledGamepadTuning(_profile);
+                ApplyPadSettingTuning(ref gp, _profile, -1, _cleanup, timestamp, frequency);
+            }
         }
 
         /// <summary>Test seam for <see cref="ApplyKbmStickSpeed"/>.</summary>
@@ -544,20 +746,6 @@ namespace PadForge.Common.Input
             if (v > short.MaxValue) return short.MaxValue;
             if (v < short.MinValue) return short.MinValue;
             return (short)v;
-        }
-
-        /// <summary>Effective per-thumb deadzone shape: the device
-        /// PadSetting's own shape, which the Dead Zone Shape control
-        /// edits.</summary>
-        private static DeadZoneShape ResolveThumbDeadZoneShape(int slotIndex, bool left, PadSetting ps)
-        {
-            // No Workshop overlay here any more. An import's deadzone
-            // shape is folded into this PadSetting when the device is
-            // assigned (WorkshopTuningApplier), so the user's own Dead
-            // Zone Shape control is the single source of truth. Reading
-            // the slot stamp first meant editing that control did
-            // nothing on an imported profile, silently.
-            return ParseDeadZoneShape(left ? ps.LeftThumbDeadZoneShape : ps.RightThumbDeadZoneShape);
         }
 
         /// <summary>
@@ -1938,6 +2126,13 @@ namespace PadForge.Common.Input
                 antiDeadZoneX, antiDeadZoneY, linear, maxRangeX, maxRangeY,
                 maxRangeXNeg, maxRangeYNeg, lutX, lutY, shape);
 
+        private static bool IsIdentityDeadzone(double dzX, double dzY, double antiX, double antiY,
+            double maxX, double maxY, double maxXNeg, double maxYNeg,
+            double[] lutX, double[] lutY, double[] radialLut)
+            => dzX <= 0 && dzY <= 0 && antiX <= 0 && antiY <= 0
+                && maxX >= 100 && maxY >= 100 && maxXNeg >= 100 && maxYNeg >= 100
+                && lutX == null && lutY == null && radialLut == null;
+
         /// <summary>
         /// Applies deadzone, anti-deadzone, and linear scaling to a pair
         /// of thumbstick axes (X and Y) using the specified deadzone shape algorithm.
@@ -1948,8 +2143,26 @@ namespace PadForge.Common.Input
             double maxRangeX, double maxRangeY,
             double maxRangeXNeg, double maxRangeYNeg,
             double[] lutX, double[] lutY,
-            DeadZoneShape shape)
+            DeadZoneShape shape, double[] radialLut = null)
         {
+            if ((axisX == 0 && axisY == 0)
+                || IsIdentityDeadzone(deadZoneX, deadZoneY, antiDeadZoneX, antiDeadZoneY,
+                    maxRangeX, maxRangeY, maxRangeXNeg, maxRangeYNeg, lutX, lutY, radialLut))
+                return;
+
+            // Axial with a non-linear radial response uses the same independent
+            // deadzone/range gates, then curves the pair before scalar anti-DZ.
+            // Legacy and identity radial mode retain the original fast path.
+            if (shape == DeadZoneShape.Axial && radialLut != null)
+            {
+                double axialX = RemapAxialForRadialCurve(axisX, deadZoneX, maxRangeX, maxRangeXNeg);
+                double axialY = RemapAxialForRadialCurve(axisY, deadZoneY, maxRangeY, maxRangeYNeg);
+                Common.RadialResponseCurve.Apply(ref axialX, ref axialY, radialLut);
+                axisX = ApplyPostDeadZone(axialX, Math.Sign(axisX), antiDeadZoneX, linear, axialX);
+                axisY = ApplyPostDeadZone(axialY, Math.Sign(axisY), antiDeadZoneY, linear, axialY);
+                return;
+            }
+
             // Axial: existing independent per-axis behavior.
             if (shape == DeadZoneShape.Axial)
             {
@@ -1959,9 +2172,9 @@ namespace PadForge.Common.Input
             }
 
             // ── Common normalization to [-1, 1] ──
-            double nx = axisX / 32768.0;
-            double ny = axisY / 32768.0;
-            double signX = Math.Sign(nx), signY = Math.Sign(ny);
+            double nx = NormalizeDeadzoneAxis(axisX);
+            double ny = NormalizeDeadzoneAxis(axisY);
+            double signX, signY;
             double magX = Math.Abs(nx), magY = Math.Abs(ny);
             double dzXn = deadZoneX / 100.0, dzYn = deadZoneY / 100.0;
             // Pick max range based on direction of input.
@@ -1970,34 +2183,8 @@ namespace PadForge.Common.Input
             if (mrXn <= dzXn) mrXn = Math.Min(dzXn + 0.01, 1.0);
             if (mrYn <= dzYn) mrYn = Math.Min(dzYn + 0.01, 1.0);
 
-            double remX, remY;
-
-            switch (shape)
-            {
-                case DeadZoneShape.Radial:
-                    ComputeRadial(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        rescale: false, out remX, out remY);
-                    break;
-                case DeadZoneShape.ScaledRadial:
-                    ComputeRadial(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        rescale: true, out remX, out remY);
-                    break;
-                case DeadZoneShape.SlopedAxial:
-                    ComputeSloped(magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        rescale: false, out remX, out remY);
-                    break;
-                case DeadZoneShape.SlopedScaledAxial:
-                    ComputeSloped(magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        rescale: true, out remX, out remY);
-                    break;
-                case DeadZoneShape.Hybrid:
-                    ComputeHybrid(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        out remX, out remY, out signX, out signY);
-                    break;
-                default:
-                    remX = magX; remY = magY;
-                    break;
-            }
+            ComputeShapedDeadzone(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
+                shape, out double remX, out double remY, out signX, out signY);
 
             // ── Post-DZ pipeline: curve → pair-radial anti-DZ → linear → output ──
             // The curves apply per axis, then the anti-deadzone floors the
@@ -2014,10 +2201,27 @@ namespace PadForge.Common.Input
             // authored curve may start above zero (CurveLut keeps a user
             // point at x=0 with y > 0), and looking such a curve up at rest
             // would re-open the rest drift the guard exists to stop.
-            double remLutX = remX > 0 && lutX != null
-                ? Common.CurveLut.Lookup(lutX, Math.Clamp(remX, 0, 1)) : remX;
-            double remLutY = remY > 0 && lutY != null
-                ? Common.CurveLut.Lookup(lutY, Math.Clamp(remY, 0, 1)) : remY;
+            double remLutX = remX, remLutY = remY;
+            if (radialLut != null)
+                Common.RadialResponseCurve.Apply(ref remLutX, ref remLutY, radialLut);
+            else
+            {
+                remLutX = remX > 0 && lutX != null
+                    ? Common.CurveLut.Lookup(lutX, remX) : remX;
+                remLutY = remY > 0 && lutY != null
+                    ? Common.CurveLut.Lookup(lutY, remY) : remY;
+            }
+            // With both anti-deadzones disabled, neither the pair magnitude
+            // nor the elliptical ramp affects either output. Preserve the
+            // post-curve linear scaling and signed-short conversion exactly.
+            if ((antiDeadZoneX == 0 && antiDeadZoneY == 0 || linear >= 100)
+                && double.IsFinite(dzXn) && double.IsFinite(dzYn))
+            {
+                axisX = ApplyPostDeadZone(remLutX, signX, 0, linear, 0);
+                axisY = ApplyPostDeadZone(remLutY, signY, 0, linear, 0);
+                return;
+            }
+
             double pairMag = Math.Sqrt(remLutX * remLutX + remLutY * remLutY);
             // The floor RAMPS in over the configured deadzone ellipse instead
             // of switching at its boundary: rampFactor is the raw pair's
@@ -2048,6 +2252,94 @@ namespace PadForge.Common.Input
             axisY = ApplyPostDeadZone(remLutY, signY, antiDeadZoneY * rampFactor, linear, pairMag);
         }
 
+        private static double NormalizeDeadzoneAxis(short value)
+            => value == short.MaxValue ? 1.0 : value / 32768.0;
+
+        private static void ComputeShapedDeadzone(double nx, double ny, double magX, double magY,
+            double dzXn, double dzYn, double mrXn, double mrYn, DeadZoneShape shape,
+            out double remX, out double remY, out double signX, out double signY)
+        {
+            signX = Math.Sign(nx);
+            signY = Math.Sign(ny);
+            switch (shape)
+            {
+                case DeadZoneShape.Radial:
+                    ComputeRadial(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
+                        rescale: false, out remX, out remY);
+                    break;
+                case DeadZoneShape.ScaledRadial:
+                    ComputeRadial(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
+                        rescale: true, out remX, out remY);
+                    break;
+                case DeadZoneShape.SlopedAxial:
+                    ComputeSloped(magX, magY, dzXn, dzYn, mrXn, mrYn,
+                        rescale: false, out remX, out remY);
+                    break;
+                case DeadZoneShape.SlopedScaledAxial:
+                    ComputeSloped(magX, magY, dzXn, dzYn, mrXn, mrYn,
+                        rescale: true, out remX, out remY);
+                    break;
+                case DeadZoneShape.Hybrid:
+                    ComputeHybrid(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
+                        out remX, out remY, out _, out _);
+                    break;
+                case DeadZoneShape.Square:
+                    StickEdgeTuning.ComputeSquare(nx, ny, dzXn, dzYn, mrXn, mrYn,
+                        out remX, out remY);
+                    break;
+                case DeadZoneShape.DiagonalCross:
+                    StickEdgeTuning.ComputeDiagonalCross(nx, ny, dzXn, dzYn, mrXn, mrYn,
+                        out remX, out remY, out signX, out signY);
+                    break;
+                default:
+                    remX = magX; remY = magY;
+                    break;
+            }
+
+        }
+
+        // Radial editor dot uses the pre-curve magnitude from the SAME
+        // deadzone/range geometry as the output pipeline.
+        internal static double GetRadialPreviewInput(short x, short y,
+            double deadZoneX, double deadZoneY, double maxRangeX, double maxRangeY,
+            double maxRangeXNeg, double maxRangeYNeg, DeadZoneShape shape)
+        {
+            if (shape == DeadZoneShape.Axial)
+                return Common.RadialResponseCurve.Magnitude(
+                    RemapAxialForRadialCurve(x, deadZoneX, maxRangeX, maxRangeXNeg),
+                    RemapAxialForRadialCurve(y, deadZoneY, maxRangeY, maxRangeYNeg));
+            double nx = NormalizeDeadzoneAxis(x), ny = NormalizeDeadzoneAxis(y);
+            double dzX = deadZoneX / 100.0, dzY = deadZoneY / 100.0;
+            double mrX = (nx >= 0 ? maxRangeX : maxRangeXNeg) / 100.0;
+            double mrY = (ny >= 0 ? maxRangeY : maxRangeYNeg) / 100.0;
+            if (mrX <= dzX) mrX = Math.Min(dzX + 0.01, 1.0);
+            if (mrY <= dzY) mrY = Math.Min(dzY + 0.01, 1.0);
+            ComputeShapedDeadzone(nx, ny, Math.Abs(nx), Math.Abs(ny), dzX, dzY, mrX, mrY,
+                shape, out double remX, out double remY, out _, out _);
+            return Common.RadialResponseCurve.Magnitude(remX, remY);
+        }
+
+        internal static void ApplyPreviewDeadzone(ref short x, ref short y,
+            double dzX, double dzY, double antiX, double antiY, double linear,
+            double maxX, double maxY, double maxXNeg, double maxYNeg,
+            double[] lutX, double[] lutY, DeadZoneShape shape, double[] radialLut)
+            => ApplyDeadZone(ref x, ref y, dzX, dzY, antiX, antiY, linear,
+                maxX, maxY, maxXNeg, maxYNeg, lutX, lutY, shape, radialLut);
+
+        // Axial inner gate/range remap without curve or anti-deadzone.
+        private static double RemapAxialForRadialCurve(short value, double deadZone,
+            double maxRangePos, double maxRangeNeg)
+        {
+            double norm = NormalizeDeadzoneAxis(value);
+            double magnitude = Math.Abs(norm);
+            double dz = Math.Clamp(deadZone / 100.0, 0, 1);
+            if (magnitude <= dz) return 0;
+            double max = Math.Clamp((norm >= 0 ? maxRangePos : maxRangeNeg) / 100.0, 0, 1);
+            if (max <= dz) max = Math.Min(dz + 0.01, 1);
+            if (max <= dz) return 0;
+            return Math.Clamp((magnitude - dz) / (max - dz), 0, 1);
+        }
+
         /// <summary>
         /// Post-deadzone processing: anti-deadzone floored over the pair
         /// magnitude, then linear. Input remapped is [0,1] post-curve, sign is
@@ -2065,8 +2357,12 @@ namespace PadForge.Common.Input
             // oscillated between the two at rest. ApplySingleDeadZone, the
             // Axial sibling of this pipeline, returns 0 inside the deadzone
             // unconditionally; this now matches it.
-            if (remapped <= 0)
+            if (remapped <= 0 || !double.IsFinite(remapped))
                 return 0;
+            // Do not blend an already-identical value with itself. Besides
+            // saving work, that multiplication could move a sample by 1 LSB.
+            if (antiDeadZone <= 0 || linear >= 100)
+                return QuantizeDeadzoneOutput(remapped, sign);
 
             // Clamped: the field is parsed from persisted text with no upper
             // bound, and a value past 100 would make the radial branch's
@@ -2095,8 +2391,14 @@ namespace PadForge.Common.Input
                 output = remapped * linearFactor + floored * (1.0 - linearFactor);
             }
 
-            double result = sign * output * 32767.0;
-            return (short)Math.Clamp(result, short.MinValue, short.MaxValue);
+            return QuantizeDeadzoneOutput(output, sign);
+        }
+
+        private static short QuantizeDeadzoneOutput(double output, double sign)
+        {
+            if (output >= 1.0)
+                return sign > 0 ? short.MaxValue : sign < 0 ? short.MinValue : (short)0;
+            return (short)Math.Clamp(sign * output * 32767.0, short.MinValue, short.MaxValue);
         }
 
         /// <summary>
@@ -2115,15 +2417,21 @@ namespace PadForge.Common.Input
                 return;
             }
 
-            // Elliptical distance: (nx/dzX)² + (ny/dzY)² < 1 means inside DZ.
+            // Elliptical distance: (nx/dzX)² + (ny/dzY)² <= 1 means inside DZ.
             const double eps = 1e-10;
             double effDzX = Math.Max(dzXn, eps);
             double effDzY = Math.Max(dzYn, eps);
-            double edx = nx / effDzX;
-            double edy = ny / effDzY;
-            double ellipDist = Math.Sqrt(edx * edx + edy * edy);
+            double rawSquared = nx * nx + ny * ny;
+            bool inside;
+            if (effDzX == effDzY)
+                inside = rawSquared <= effDzX * effDzX;
+            else
+            {
+                double edx = nx / effDzX, edy = ny / effDzY;
+                inside = edx * edx + edy * edy <= 1.0;
+            }
 
-            if (ellipDist < 1.0)
+            if (inside)
             {
                 remX = 0; remY = 0;
                 return;
@@ -2138,18 +2446,26 @@ namespace PadForge.Common.Input
             }
 
             // Scaled Radial: rescale magnitude from [dzR, mrR] to [0, 1].
-            double rawMag = Math.Sqrt(nx * nx + ny * ny);
+            double rawMag = Math.Sqrt(rawSquared);
             if (rawMag < eps) { remX = 0; remY = 0; return; }
 
             double ux = nx / rawMag, uy = ny / rawMag; // unit direction
 
-            // DZ ellipse radius in this direction.
-            double dxu = ux / effDzX, dyu = uy / effDzY;
-            double dzR = 1.0 / Math.Sqrt(dxu * dxu + dyu * dyu);
+            // A circular deadzone/range has a direction-independent radius.
+            // Keep the elliptical calculation for separately tuned axes.
+            double dzR = effDzX;
+            if (effDzX != effDzY)
+            {
+                double dxu = ux / effDzX, dyu = uy / effDzY;
+                dzR = 1.0 / Math.Sqrt(dxu * dxu + dyu * dyu);
+            }
 
-            // Max-range ellipse radius in this direction.
-            double mxu = ux / mrXn, myu = uy / mrYn;
-            double mrR = 1.0 / Math.Sqrt(mxu * mxu + myu * myu);
+            double mrR = mrXn;
+            if (mrXn != mrYn)
+            {
+                double mxu = ux / mrXn, myu = uy / mrYn;
+                mrR = 1.0 / Math.Sqrt(mxu * mxu + myu * myu);
+            }
             if (mrR <= dzR) mrR = dzR + 0.01;
 
             double scaledMag = Math.Clamp((rawMag - dzR) / (mrR - dzR), 0, 1);
@@ -2251,50 +2567,12 @@ namespace PadForge.Common.Input
             if (deadZone <= 0 && antiDeadZone <= 0 && maxRangePos >= 100 && maxRangeNeg >= 100 && lut == null)
                 return value;
 
-            // Normalize to float (-1.0 to 1.0).
-            double norm = value / 32768.0;
-            double sign = Math.Sign(norm);
-            double magnitude = Math.Abs(norm);
-
-            // Deadzone: values within the deadzone are zeroed. The explicit
-            // zero-deflection guard is belt-and-suspenders here: at exact
-            // zero, Math.Sign(0) already zeroed the result at the tail, so
-            // this early-out documents the contract rather than changing it.
-            // The lane that genuinely had the dz=0 rest hole was the trigger
-            // pipeline (ApplyTriggerDeadZone), which has its own guard now.
-            if (magnitude <= 0)
-                return 0;
-            double dzNorm = deadZone / 100.0;
-            if (magnitude < dzNorm)
-                return 0;
-
-            // Max range: cap the input ceiling so full output is reached at this %.
-            // Pick positive or negative direction max range based on input sign.
-            double maxNorm = (norm >= 0 ? maxRangePos : maxRangeNeg) / 100.0;
-            if (maxNorm <= dzNorm)
-                maxNorm = Math.Min(dzNorm + 0.01, 1.0);
-
-            // Remap from [dzNorm, maxNorm] to [0, 1].
-            double remapped = Math.Min((magnitude - dzNorm) / (maxNorm - dzNorm), 1.0);
-
-            // Sensitivity curve: spline LUT lookup.
-            if (lut != null)
-                remapped = Common.CurveLut.Lookup(lut, remapped);
-
-            // Anti-deadzone: offset the output minimum.
-            double adzNorm = antiDeadZone / 100.0;
-            double output = adzNorm + remapped * (1.0 - adzNorm);
-
-            // Linear adjustment (simplified: 0 = default curve, 100 = fully linear).
-            if (linear > 0)
-            {
-                double linearFactor = linear / 100.0;
-                output = remapped * linearFactor + output * (1.0 - linearFactor);
-            }
-
-            // Apply sign and clamp to short range.
-            double result = sign * output * 32767.0;
-            return (short)Math.Clamp(result, short.MinValue, short.MaxValue);
+            // The same inclusive gate is used by radial-response Axial
+            // and scalar-response Axial, including the 100% deadzone case.
+            double remapped = RemapAxialForRadialCurve(value, deadZone, maxRangePos, maxRangeNeg);
+            if (remapped <= 0) return 0;
+            if (lut != null) remapped = Common.CurveLut.Lookup(lut, remapped);
+            return ApplyPostDeadZone(remapped, Math.Sign(value), antiDeadZone, linear, remapped);
         }
 
         /// <summary>
@@ -2322,7 +2600,7 @@ namespace PadForge.Common.Input
             if (norm <= 0)
                 return 0;
             double dzNorm = deadZone / 100.0;
-            if (norm < dzNorm)
+            if (norm <= dzNorm)
                 return 0;
 
             // Max range: cap the input ceiling.
@@ -2344,9 +2622,8 @@ namespace PadForge.Common.Input
             return (ushort)Math.Clamp((int)(output * 65535.0), 0, 65535);
         }
 
-        // Poll-hot parse memo: ApplyPadSettingTuning re-parses ~26 tuning
-        // strings per device per tick, and the profiler put
-        // System.Number.TryParseFloat on the poll thread inside it. The
+        // Numeric parse memo: legacy mapping paths still read strings
+        // per poll, while the gamepad tuning config compiles on mutation. The
         // distinct-string population is tiny (user-entered tuning values), so
         // cache the parse outcome per string. Same shape as the shipped
         // SourceCoercion.s_typeIndexCache. The null sentinel marks an

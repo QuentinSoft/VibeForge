@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>fēnzhōng (0 = cóngbù)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Wèi fēnpèi</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Yǐnqíng yǐ tíngzhǐ</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Děngdài shèbèi</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Xūnǐ kòngzhìqì chuàngjiàn shībài</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Duànzào zhōng</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Zhèngzài chūshǐhuà</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Xūnǐ kòngzhìqì yǐ qǐyòng</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Xūnǐ kòngzhìqì yǐ jìnyòng</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Yī duì jiàn tóngshí ànzhù shí yóuxì kàndào nǎ yī cì ànxià</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Bǎochí yáogǎn qīngwēi piānyí, ràng yóuxì jìxù xiǎnshì kòngzhìqì tíshì</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Duànzào zhōng</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Yùnxíng: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Zài lièbiǎo zhōng xuǎnzé yí gè hóng, huò diǎnjī “Hóng” pángbiān de + xīnjiàn yí gè.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Yuánshǐ</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Qǐdòng hé zuìxiǎohuà xíngwéi.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Zuìxiǎohuà dào xìtǒng tuōpán</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Guānbì shí zuìxiǎohuà dào xìtǒng tuōpán</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Diǎnjī guānbì ànniǔ huò àn Alt+F4 hòu, PadForge jiāng jìxù yùnxíng. Yào tuìchū chéngxù, qǐng zài xìtǒng tuōpán càidān zhōng xuǎnzé “Tuìchū”.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Zuìxiǎohuà chuāngkǒu shí jiāng PadForge liú zài tōngzhī qūyù, ér bú shì rènwùlán.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge qǐdòng shí jìnrù xìtǒng tuōpán, rú guānbì le “Zuìxiǎohuà dào xìtǒng tuōpán”, zé zuìxiǎohuà dào rènwùlán. Tā zhàocháng yùnxíng bìng jìnxíng yìngshè.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Dēnglù Windows shí zìdòng qǐdòng PadForge. Cǐ xiàng kāiqǐ shí, cóng kuàijié fāngshì, jiǎoběn huò qítā chéngxù qǐdòng PadForge yě bú huì xiǎnshì Windows de tíshì.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Diǎnjī guānbì ànniǔ huò àn Alt+F4 hòu, VibeForge jiāng jìxù yùnxíng. Yào tuìchū chéngxù, qǐng zài xìtǒng tuōpán càidān zhōng xuǎnzé “Tuìchū”.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Zuìxiǎohuà chuāngkǒu shí jiāng VibeForge liú zài tōngzhī qūyù, ér bú shì rènwùlán.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge qǐdòng shí jìnrù xìtǒng tuōpán, rú guānbì le “Zuìxiǎohuà dào xìtǒng tuōpán”, zé zuìxiǎohuà dào rènwùlán. Tā zhàocháng yùnxíng bìng jìnxíng yìngshè.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Dēnglù Windows shí zìdòng qǐdòng VibeForge. Cǐ xiàng kāiqǐ shí, cóng kuàijié fāngshì, jiǎoběn huò qítā chéngxù qǐdòng VibeForge yě bú huì xiǎnshì Windows de tíshì.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge cóng {0} yùnxíng.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge wúfǎ chuàngjiàn quèbǎo zhǐ yùnxíng yí gè fùběn de suǒ, yīncǐ wèi qǐdòng.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Shǐzhōng xiǎnshì zài xìtǒng tuōpán</value></data>

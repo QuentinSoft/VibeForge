@@ -123,7 +123,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>amaminithi (0 = akusoze)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Akwabiwe</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -165,7 +165,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injini imisiwe</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Kulindwe amadivayisi</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Isilawuli esibonakalayo sehlulekile</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Iyasebenza</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Kuqaliswa</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Izilawuli ezibonakalayo zinikwe amandla</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Izilawuli ezibonakalayo zikhutshaziwe</value></data>
@@ -382,7 +382,7 @@
   <data name="Pad_Socd_FoldHint" xml:space="preserve"><value>Ukucindezela imidlalo ekubonayo lapho zombili izinkinobho zombhangqwana zibanjiwe</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Ukucindezela imidlalo ekubonayo lapho bobabili okhiye bombhangqwana bebanjiwe</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Iyasebenza</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Pad_Tab_Preview" xml:space="preserve"><value>Buka kuqala</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Okwengeziwe</value></data>
   <data name="Extras_Subtitle" xml:space="preserve"><value>Izici ongazikhetha. Ngasinye asiphazamisi uze usivule.</value></data>
@@ -699,10 +699,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Ukuqala nokunciphisa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Nciphisa uye kuthreyi yesistimu</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Vala uye kuthreyi yesistimu</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-PadForge isebenza uma uchofoza okuthi Vala noma ucindezela u-Alt+F4. Sebenzisa okuthi Exit kumenyu yethreyi yesistimu ukuze uphume.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gcina i-PadForge endaweni yezaziso uma unciphisa iwindi, esikhundleni sokuba kubha yemisebenzi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qala i-PadForge kuthreyi yesistimu, noma incishisiwe ku-taskbar uma isilungiselelo esithi Nciphisa uye kuthreyi yesistimu sivaliwe. Isebenza futhi imaphe njengenjwayelo.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala i-PadForge ngokuzenzakalelayo uma ungena ku-Windows. Uma lokhu kuvuliwe, i-PadForge iqala futhi ngaphandle komyalezo we-Windows uma iqalwa yisinqamuleli, iskripthi noma olunye uhlelo.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-VibeForge isebenza uma uchofoza okuthi Vala noma ucindezela u-Alt+F4. Sebenzisa okuthi Exit kumenyu yethreyi yesistimu ukuze uphume.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gcina i-VibeForge endaweni yezaziso uma unciphisa iwindi, esikhundleni sokuba kubha yemisebenzi.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qala i-VibeForge kuthreyi yesistimu, noma incishisiwe ku-taskbar uma isilungiselelo esithi Nciphisa uye kuthreyi yesistimu sivaliwe. Isebenza futhi imaphe njengenjwayelo.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala i-VibeForge ngokuzenzakalelayo uma ungena ku-Windows. Uma lokhu kuvuliwe, i-VibeForge iqala futhi ngaphandle komyalezo we-Windows uma iqalwa yisinqamuleli, iskripthi noma olunye uhlelo.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>I-PadForge isebenza isuka ku-{0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>I-PadForge ayikwazanga ukwenza isikhiya esiyigcina ikhophi eyodwa esebenzayo, ngakho ayiqalanga.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Bonisa njalo kuthreyi yesistimu</value></data>

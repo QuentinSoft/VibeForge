@@ -107,7 +107,7 @@
             <controls:SettingRow x:Name="ZoomRow" MinHeight="44" Visibility="Collapsed">
                 <TextBlock Style="{StaticResource ScreenLabel}"
                            Text="{Binding KeyboardScreen_Zoom_Label, Source={x:Static strings:Strings.Instance}}"/>
-                <ui:TextBox x:Name="ZoomBox" Style="{StaticResource ScreenNumber}" LostFocus="ZoomBox_LostFocus"
+                <ui:TextBox Width="72" common:PercentEdit.MaxDecimals="0" x:Name="ZoomBox" Style="{StaticResource ScreenNumber}" LostFocus="ZoomBox_LostFocus"
                             AutomationProperties.AutomationId="ScreenOverlay_ZoomBox"
                             AutomationProperties.Name="{Binding KeyboardScreen_Zoom_Label, Source={x:Static strings:Strings.Instance}}"/>
                 <TextBlock Style="{StaticResource DialogUnit}" Margin="6,0,0,0" Text="%"/>

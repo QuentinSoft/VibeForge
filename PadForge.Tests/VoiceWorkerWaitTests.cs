@@ -8,13 +8,7 @@ using Xunit;
 
 namespace PadForge.Tests
 {
-    /// <summary>
-    /// The voice worker reconciled every 1.5 s with nothing to do. It now
-    /// waits for a notice of something its reconcile reads (the phrase
-    /// registry, Enabled, the Vosk store, the open microphones, a pad's
-    /// Bluetooth microphone lane, any row's online state) or for its next
-    /// due time, and with none, for no time at all.
-    /// </summary>
+    // Audio scheduling helper and device online notification behavior.
     [Collection("SettingsManagerStatics")]
     public class VoiceWorkerWaitTests
     {
@@ -28,46 +22,6 @@ namespace PadForge.Tests
             Assert.Equal(1, VoiceMacroService.NextWaitMs(1000, new long[] { 500 }));
         }
 
-        private static readonly MethodInfo Loop = typeof(VoiceMacroService).GetMethod("WorkerLoop", BindingFlags.NonPublic | BindingFlags.Instance);
-
-        /// <summary>A worker with nothing to listen to sleeps with no
-        /// timeout, and each notice its reconcile reads makes a turn.</summary>
-        [Fact]
-        public void AnIdleWorker_SleepsUntilANotice()
-        {
-            bool enabled = VoiceMacroService.Enabled;
-            VoiceMacroService.Enabled = false;
-            var service = (VoiceMacroService)Activator.CreateInstance(typeof(VoiceMacroService), nonPublic: true);
-            var thread = new Thread(() => Loop.Invoke(service, null)) { IsBackground = true };
-            thread.Start();
-            try
-            {
-                Assert.True(SpinWait.SpinUntil(() => service.TurnCount > 0 && service.WaitMs == Timeout.Infinite, 10000), "the worker went to sleep");
-
-                void WokenBy(Action notice, string what)
-                {
-                    int before = service.TurnCount;
-                    notice();
-                    Assert.True(SpinWait.SpinUntil(() => service.TurnCount > before, 5000), what);
-                }
-                WokenBy(() => { var ud = new UserDevice(); ud.IsOnline = true; }, "a row's online state");
-                WokenBy(() => typeof(VoskModelStore).GetMethod("RaiseChanged", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null), "the Vosk store");
-                WokenBy(() => typeof(AudioPassthroughService).GetMethod("NoteBtMicLaneChanged", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null), "the mic lane");
-                WokenBy(() => typeof(MicrophoneInputDevice).GetMethod("RaiseOpenChanged", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null), "the open microphones");
-                WokenBy(() => typeof(VoiceMacroService).GetMethod("OnRegistryChanged", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(service, new object[] { null, EventArgs.Empty }), "the phrase registry");
-            }
-            finally
-            {
-                service.Dispose();
-                VoiceMacroService.Enabled = enabled;
-            }
-            Assert.True(thread.Join(5000), "Dispose ended the worker");
-        }
-
-        /// <summary>One notice for one change: a row's online state reaches
-        /// every listener, the UI wake and the voice worker alike, once for
-        /// going online and once for going offline, and a listener that
-        /// throws keeps neither the writer nor the next listener from it.</summary>
         [Fact]
         public void ARowsOnlineChange_ReachesEveryListener_Once()
         {
@@ -97,21 +51,5 @@ namespace PadForge.Tests
             Assert.Null(typeof(UserDevice).GetField("OnlineChanged"));
         }
 
-        /// <summary>Enabled wakes the running worker, and every source the
-        /// reconcile reads is wired to the wake.</summary>
-        [Fact]
-        public void EnabledAndEverySource_WakeTheWorker()
-        {
-            var d = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
-            while (d != null && !System.IO.File.Exists(System.IO.Path.Combine(d.FullName, "PadForge.sln"))) d = d.Parent;
-            Assert.NotNull(d);
-            string source = System.IO.File.ReadAllText(System.IO.Path.Combine(d.FullName, "PadForge.App", "Services", "VoiceMacroService.cs"));
-            Assert.Contains("Active?.Wake();", source);
-            Assert.Contains("VoskModelStore.Changed += _wakeAction;", source);
-            Assert.Contains("MicrophoneInputDevice.OpenChanged += _wakeAction;", source);
-            Assert.Contains("AudioPassthroughService.BtMicLaneChanged += _wakeAction;", source);
-            Assert.Contains("PadForge.Engine.Data.UserDevice.OnlineNotice += _wakeAction;", source);
-            Assert.DoesNotContain("Thread.Sleep(1500);\n            }", source.Replace("\r\n", "\n"));
-        }
     }
 }

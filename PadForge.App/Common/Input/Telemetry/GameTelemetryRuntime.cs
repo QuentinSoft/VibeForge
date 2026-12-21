@@ -52,13 +52,8 @@ namespace PadForge.Common.Input.Telemetry
 
         public static bool Enabled
         {
-            get => _enabled;
-            set
-            {
-                if (_enabled == value) return;
-                _enabled = value;
-                _version++;
-            }
+            get => false;
+            set { }
         }
 
         /// <summary>The UDP port the row listens on.</summary>

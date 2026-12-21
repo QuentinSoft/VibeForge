@@ -210,6 +210,7 @@ namespace PadForge.Common.Input
         public static bool CanSlotTakeType(Engine.VirtualControllerType type,
             System.Func<int, Engine.VirtualControllerType> slotType, int excludingSlot = -1)
         {
+            if (!ControllerOnlyPolicy.AllowsOutput(type)) return false;
             if (type != Engine.VirtualControllerType.Vr) return true;
             if (slotType == null) return true;
             int count = 0;

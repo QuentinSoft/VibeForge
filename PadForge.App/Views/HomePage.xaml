@@ -538,8 +538,7 @@
             <TextBlock x:Name="FirstRunBody" Text="{Binding FirstRunBody}" Margin="0,8,0,0" FontSize="15"
                        TextWrapping="Wrap" LineHeight="21.75" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
-            <!-- Three tiles that grow from 200 and wrap, a lone tile taking
-                 the whole row, as the board's flex row does. -->
+            <!-- The supported controller outputs wrap on small windows. -->
             <ItemsControl x:Name="FirstRunTypes" ItemsSource="{Binding FirstRunTypes}" Margin="0,24,0,0"
                           ItemTemplate="{StaticResource FirstRunTypeTile}"
                           KeyboardNavigation.DirectionalNavigation="Contained"
@@ -551,11 +550,7 @@
                 </ItemsControl.ItemsPanel>
             </ItemsControl>
 
-            <!-- The other four types, as a link that opens Add a Controller
-                 (the three runs sit on one line of markup, since a line break
-                 between runs would add a space). -->
-            <TextBlock x:Name="MoreTypesLine" Margin="0,18,0,0" FontSize="14" TextWrapping="Wrap" LineHeight="20.3" LineStackingStrategy="BlockLineHeight"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"><Run Text="{Binding MoreTypesLead, Mode=OneWay}"/><Hyperlink x:Name="MoreTypesLink" Click="MoreTypes_Click" Foreground="{DynamicResource EmberHotBrush}" AutomationProperties.AutomationId="Home_FirstRun_MoreTypes"><Run Text="{Binding MoreTypesLink, Mode=OneWay}"/></Hyperlink><Run Text="{Binding MoreTypesTail, Mode=OneWay}"/></TextBlock>
+
 
             <!-- The foot: what making a controller does with the device, and
                  the ways in for a controller not yet paired or a profile not
@@ -1443,7 +1438,7 @@
                  opens that page. With none on, the section introduces the
                  Extras page in the page's own words, with a button to it.
                  ExtrasPageTests holds these tiles to the catalog's fifteen keys. -->
-            <TextBlock x:Name="ExtrasHeading" Margin="0,28,0,12">
+            <TextBlock x:Name="ExtrasHeading" Visibility="Collapsed" Margin="0,28,0,12">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock" BasedOn="{StaticResource PageSectionTitle}">
                         <Setter Property="Text" Value="{Binding Home_ExtrasInUse, Source={x:Static strings:Strings.Instance}}"/>
@@ -1455,7 +1450,7 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
-            <controls:TileGridPanel x:Name="ExtrasInUseRows" MinItemWidth="300" Gap="16" FillRows="True"
+            <controls:TileGridPanel x:Name="ExtrasInUseRows" Visibility="Collapsed" MinItemWidth="300" Gap="16" FillRows="True"
                                     controls:Heat.IsLive="{Binding IsEngineOn}"
                                     controls:ExtraTile.OpenRequested="ExtraInUse_OpenRequested">
                 <controls:ExtraTile Style="{StaticResource HomeExtraTile}" Key="WebController" Glyph="&#xE774;"
@@ -1554,7 +1549,7 @@
                  since a line break between runs would add a space). With
                  none on: the Extras page's own subtitle and a button to it.
                  With all fifteen on: nothing. -->
-            <StackPanel x:Name="ExtrasFoot" Margin="0,14,0,0">
+            <StackPanel x:Name="ExtrasFoot" Visibility="Collapsed" Margin="0,14,0,0">
                 <TextBlock x:Name="ExtrasLine" FontSize="13" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                            Visibility="{Binding ShowsExtrasRestLine, Converter={StaticResource BoolToVisibilityConverter}}"><Run Text="{Binding ExtrasRestLead, Mode=OneWay}"/><Hyperlink x:Name="ExtrasLink" Click="OpenExtras_Click" Foreground="{DynamicResource EmberHotBrush}" AutomationProperties.AutomationId="Home_ExtrasLink"><Run Text="{Binding ExtrasRestLink, Mode=OneWay}"/></Hyperlink><Run Text="{Binding ExtrasRestTail, Mode=OneWay}"/></TextBlock>

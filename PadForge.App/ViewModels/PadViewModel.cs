@@ -5653,7 +5653,7 @@ namespace PadForge.ViewModels
             // mapping tab to the exact scrolled location"), and the stale
             // MappingsViewLoaded let the grid-to-domain writer treat the
             // dead grid as a source of truth inside the delete window.
-            SelectedConfigTab = 0;
+            SelectedConfigTab = 3;
             ResetSectionMemory();
             MappingsViewLoaded = false;
             // The ViewModel half of the shift-layer clear above. Menus,
@@ -5707,6 +5707,30 @@ namespace PadForge.ViewModels
         /// <summary>Resets all deadzone, anti-deadzone, linear, and trigger settings to defaults.</summary>
         private void ResetDeadZoneSettings()
         {
+            LinkStickTuning = false;
+            LeftOutputShape = StickOutputShape.Default;
+            LeftHybridStrength = 100;
+            LeftGainX = 100;
+            LeftGainY = 100;
+            LeftInvertX = false;
+            LeftInvertY = false;
+            LeftHybridSideAngle = 30;
+            LeftHybridExpansionStart = 65;
+            LeftOuterWidthX = 0;
+            LeftOuterWidthY = 0;
+            LeftMaxOutput = 100;
+            LeftTemporaryEdgesEnabled = false;
+            LeftTemporaryEdgeButton = 0;
+            LeftTemporaryWidthX = 0;
+            LeftTemporaryWidthY = 0;
+            LeftTemporaryDurationMs = 150;
+            LeftSmoothingMs = 0;
+            LeftAntiSnapbackStrength = 0;
+            LeftAntiSnapbackWindowMs = 25;
+            LeftJitterAmount = 0;
+            LeftJitterAxis = 2;
+            LeftCurveMode = 0;
+            LeftRadialCurve = Common.RadialResponseCurve.Linear;
             LeftDeadZoneShape = (int)DeadZoneShape.ScaledRadial;
             LeftDeadZoneX = 0; LeftDeadZoneY = 0;
             LeftAntiDeadZoneX = 0; LeftAntiDeadZoneY = 0;
@@ -5722,6 +5746,29 @@ namespace PadForge.ViewModels
             // (round 34).
             LeftMaxRangeXNeg = 100; LeftMaxRangeYNeg = 100;
             LeftThumbBoundaryMap = "";
+            RightOutputShape = StickOutputShape.Default;
+            RightHybridStrength = 100;
+            RightGainX = 100;
+            RightGainY = 100;
+            RightInvertX = false;
+            RightInvertY = false;
+            RightHybridSideAngle = 30;
+            RightHybridExpansionStart = 65;
+            RightOuterWidthX = 0;
+            RightOuterWidthY = 0;
+            RightMaxOutput = 100;
+            RightTemporaryEdgesEnabled = false;
+            RightTemporaryEdgeButton = 0;
+            RightTemporaryWidthX = 0;
+            RightTemporaryWidthY = 0;
+            RightTemporaryDurationMs = 150;
+            RightSmoothingMs = 0;
+            RightAntiSnapbackStrength = 0;
+            RightAntiSnapbackWindowMs = 25;
+            RightJitterAmount = 0;
+            RightJitterAxis = 2;
+            RightCurveMode = 0;
+            RightRadialCurve = Common.RadialResponseCurve.Linear;
             RightDeadZoneShape = (int)DeadZoneShape.ScaledRadial;
             RightDeadZoneX = 0; RightDeadZoneY = 0;
             RightAntiDeadZoneX = 0; RightAntiDeadZoneY = 0;
@@ -5736,6 +5783,167 @@ namespace PadForge.ViewModels
         }
 
         // ── Left Stick ──
+        private StickOutputShape _leftOutputShape;
+        public StickOutputShape LeftOutputShape
+        {
+            get => _leftOutputShape;
+            set => SetProperty(ref _leftOutputShape, value);
+        }
+
+        private double _leftGainX = 100;
+        public double LeftGainX
+        {
+            get => _leftGainX;
+            set => SetProperty(ref _leftGainX, double.IsFinite(value) ? Math.Clamp(value, 0, 200) : 100);
+        }
+
+        private double _leftGainY = 100;
+        public double LeftGainY
+        {
+            get => _leftGainY;
+            set => SetProperty(ref _leftGainY, double.IsFinite(value) ? Math.Clamp(value, 0, 200) : 100);
+        }
+
+        private bool _leftInvertX = false;
+        public bool LeftInvertX
+        {
+            get => _leftInvertX;
+            set => SetProperty(ref _leftInvertX, value);
+        }
+
+        private bool _leftInvertY = false;
+        public bool LeftInvertY
+        {
+            get => _leftInvertY;
+            set => SetProperty(ref _leftInvertY, value);
+        }
+
+        private double _leftHybridSideAngle = 30;
+        public double LeftHybridSideAngle
+        {
+            get => _leftHybridSideAngle;
+            set => SetProperty(ref _leftHybridSideAngle, double.IsFinite(value) ? Math.Clamp(value, 0, 44) : 30);
+        }
+
+        private bool _leftTemporaryEdgesEnabled = false;
+        public bool LeftTemporaryEdgesEnabled
+        {
+            get => _leftTemporaryEdgesEnabled;
+            set => SetProperty(ref _leftTemporaryEdgesEnabled, value);
+        }
+
+        private int _leftTemporaryEdgeButton = 0;
+        public int LeftTemporaryEdgeButton
+        {
+            get => _leftTemporaryEdgeButton;
+            set => SetProperty(ref _leftTemporaryEdgeButton, Engine.TemporaryEdgeOptions.ClampButton(value));
+        }
+
+        private double _leftTemporaryWidthX = 0;
+        public double LeftTemporaryWidthX
+        {
+            get => _leftTemporaryWidthX;
+            set => SetProperty(ref _leftTemporaryWidthX, Engine.TemporaryEdgeOptions.ClampWidth(value));
+        }
+
+        private double _leftTemporaryWidthY = 0;
+        public double LeftTemporaryWidthY
+        {
+            get => _leftTemporaryWidthY;
+            set => SetProperty(ref _leftTemporaryWidthY, Engine.TemporaryEdgeOptions.ClampWidth(value));
+        }
+
+        private int _leftTemporaryDurationMs = 150;
+        public int LeftTemporaryDurationMs
+        {
+            get => _leftTemporaryDurationMs;
+            set => SetProperty(ref _leftTemporaryDurationMs, Engine.TemporaryEdgeOptions.ClampDuration(value));
+        }
+
+        private double _leftOuterWidthX = 0;
+        public double LeftOuterWidthX
+        {
+            get => _leftOuterWidthX;
+            set => SetProperty(ref _leftOuterWidthX, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private double _leftOuterWidthY = 0;
+        public double LeftOuterWidthY
+        {
+            get => _leftOuterWidthY;
+            set => SetProperty(ref _leftOuterWidthY, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private double _leftMaxOutput = 100;
+        public double LeftMaxOutput
+        {
+            get => _leftMaxOutput;
+            set => SetProperty(ref _leftMaxOutput, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 100);
+        }
+
+        private double _leftHybridExpansionStart = 65;
+        public double LeftHybridExpansionStart
+        {
+            get => _leftHybridExpansionStart;
+            set => SetProperty(ref _leftHybridExpansionStart, double.IsFinite(value) ? Math.Clamp(value, 0, 95) : 65);
+        }
+
+        private double _leftSmoothingMs = 0;
+        public double LeftSmoothingMs
+        {
+            get => _leftSmoothingMs;
+            set => SetProperty(ref _leftSmoothingMs, double.IsFinite(value) ? Math.Clamp(value, 0, 50) : 0);
+        }
+
+        private double _leftAntiSnapbackStrength = 0;
+        public double LeftAntiSnapbackStrength
+        {
+            get => _leftAntiSnapbackStrength;
+            set => SetProperty(ref _leftAntiSnapbackStrength, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private double _leftAntiSnapbackWindowMs = 25;
+        public double LeftAntiSnapbackWindowMs
+        {
+            get => _leftAntiSnapbackWindowMs;
+            set => SetProperty(ref _leftAntiSnapbackWindowMs, double.IsFinite(value) ? Math.Clamp(value, 5, 50) : 25);
+        }
+
+        private double _leftJitterAmount = 0;
+        public double LeftJitterAmount
+        {
+            get => _leftJitterAmount;
+            set => SetProperty(ref _leftJitterAmount, double.IsFinite(value) ? Math.Clamp(value, 0, 5) : 0);
+        }
+
+        private int _leftJitterAxis = 2;
+        public int LeftJitterAxis
+        {
+            get => _leftJitterAxis;
+            set => SetProperty(ref _leftJitterAxis, value is >= 0 and <= 2 ? value : 2);
+        }
+
+        private int _leftCurveMode;
+        public int LeftCurveMode
+        {
+            get => _leftCurveMode;
+            set => SetProperty(ref _leftCurveMode, value == 1 ? 1 : 0);
+        }
+
+        private string _leftRadialCurve = Common.RadialResponseCurve.Linear;
+        public string LeftRadialCurve
+        {
+            get => _leftRadialCurve;
+            set => SetProperty(ref _leftRadialCurve, string.IsNullOrEmpty(value) ? Common.RadialResponseCurve.Linear : value);
+        }
+
+        private double _leftHybridStrength = 100;
+        public double LeftHybridStrength
+        {
+            get => _leftHybridStrength;
+            set => SetProperty(ref _leftHybridStrength, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 100);
+        }
+
         private int _leftDeadZoneShape = (int)DeadZoneShape.ScaledRadial;
         private static readonly int MaxDeadZoneShape = Enum.GetValues(typeof(DeadZoneShape)).Length - 1;
         public int LeftDeadZoneShape { get => _leftDeadZoneShape; set => SetProperty(ref _leftDeadZoneShape, Math.Clamp(value, 0, MaxDeadZoneShape)); }
@@ -5764,6 +5972,167 @@ namespace PadForge.ViewModels
         public double KbmMouseMomentumGlide { get => _kbmMouseMomentumGlide; set => SetProperty(ref _kbmMouseMomentumGlide, Math.Clamp(value, 0.80, 1.00)); }
 
         // ── Right Stick ──
+        private StickOutputShape _rightOutputShape;
+        public StickOutputShape RightOutputShape
+        {
+            get => _rightOutputShape;
+            set => SetProperty(ref _rightOutputShape, value);
+        }
+
+        private double _rightGainX = 100;
+        public double RightGainX
+        {
+            get => _rightGainX;
+            set => SetProperty(ref _rightGainX, double.IsFinite(value) ? Math.Clamp(value, 0, 200) : 100);
+        }
+
+        private double _rightGainY = 100;
+        public double RightGainY
+        {
+            get => _rightGainY;
+            set => SetProperty(ref _rightGainY, double.IsFinite(value) ? Math.Clamp(value, 0, 200) : 100);
+        }
+
+        private bool _rightInvertX = false;
+        public bool RightInvertX
+        {
+            get => _rightInvertX;
+            set => SetProperty(ref _rightInvertX, value);
+        }
+
+        private bool _rightInvertY = false;
+        public bool RightInvertY
+        {
+            get => _rightInvertY;
+            set => SetProperty(ref _rightInvertY, value);
+        }
+
+        private double _rightHybridSideAngle = 30;
+        public double RightHybridSideAngle
+        {
+            get => _rightHybridSideAngle;
+            set => SetProperty(ref _rightHybridSideAngle, double.IsFinite(value) ? Math.Clamp(value, 0, 44) : 30);
+        }
+
+        private bool _rightTemporaryEdgesEnabled = false;
+        public bool RightTemporaryEdgesEnabled
+        {
+            get => _rightTemporaryEdgesEnabled;
+            set => SetProperty(ref _rightTemporaryEdgesEnabled, value);
+        }
+
+        private int _rightTemporaryEdgeButton = 0;
+        public int RightTemporaryEdgeButton
+        {
+            get => _rightTemporaryEdgeButton;
+            set => SetProperty(ref _rightTemporaryEdgeButton, Engine.TemporaryEdgeOptions.ClampButton(value));
+        }
+
+        private double _rightTemporaryWidthX = 0;
+        public double RightTemporaryWidthX
+        {
+            get => _rightTemporaryWidthX;
+            set => SetProperty(ref _rightTemporaryWidthX, Engine.TemporaryEdgeOptions.ClampWidth(value));
+        }
+
+        private double _rightTemporaryWidthY = 0;
+        public double RightTemporaryWidthY
+        {
+            get => _rightTemporaryWidthY;
+            set => SetProperty(ref _rightTemporaryWidthY, Engine.TemporaryEdgeOptions.ClampWidth(value));
+        }
+
+        private int _rightTemporaryDurationMs = 150;
+        public int RightTemporaryDurationMs
+        {
+            get => _rightTemporaryDurationMs;
+            set => SetProperty(ref _rightTemporaryDurationMs, Engine.TemporaryEdgeOptions.ClampDuration(value));
+        }
+
+        private double _rightOuterWidthX = 0;
+        public double RightOuterWidthX
+        {
+            get => _rightOuterWidthX;
+            set => SetProperty(ref _rightOuterWidthX, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private double _rightOuterWidthY = 0;
+        public double RightOuterWidthY
+        {
+            get => _rightOuterWidthY;
+            set => SetProperty(ref _rightOuterWidthY, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private double _rightMaxOutput = 100;
+        public double RightMaxOutput
+        {
+            get => _rightMaxOutput;
+            set => SetProperty(ref _rightMaxOutput, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 100);
+        }
+
+        private double _rightHybridExpansionStart = 65;
+        public double RightHybridExpansionStart
+        {
+            get => _rightHybridExpansionStart;
+            set => SetProperty(ref _rightHybridExpansionStart, double.IsFinite(value) ? Math.Clamp(value, 0, 95) : 65);
+        }
+
+        private double _rightSmoothingMs = 0;
+        public double RightSmoothingMs
+        {
+            get => _rightSmoothingMs;
+            set => SetProperty(ref _rightSmoothingMs, double.IsFinite(value) ? Math.Clamp(value, 0, 50) : 0);
+        }
+
+        private double _rightAntiSnapbackStrength = 0;
+        public double RightAntiSnapbackStrength
+        {
+            get => _rightAntiSnapbackStrength;
+            set => SetProperty(ref _rightAntiSnapbackStrength, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private double _rightAntiSnapbackWindowMs = 25;
+        public double RightAntiSnapbackWindowMs
+        {
+            get => _rightAntiSnapbackWindowMs;
+            set => SetProperty(ref _rightAntiSnapbackWindowMs, double.IsFinite(value) ? Math.Clamp(value, 5, 50) : 25);
+        }
+
+        private double _rightJitterAmount = 0;
+        public double RightJitterAmount
+        {
+            get => _rightJitterAmount;
+            set => SetProperty(ref _rightJitterAmount, double.IsFinite(value) ? Math.Clamp(value, 0, 5) : 0);
+        }
+
+        private int _rightJitterAxis = 2;
+        public int RightJitterAxis
+        {
+            get => _rightJitterAxis;
+            set => SetProperty(ref _rightJitterAxis, value is >= 0 and <= 2 ? value : 2);
+        }
+
+        private int _rightCurveMode;
+        public int RightCurveMode
+        {
+            get => _rightCurveMode;
+            set => SetProperty(ref _rightCurveMode, value == 1 ? 1 : 0);
+        }
+
+        private string _rightRadialCurve = Common.RadialResponseCurve.Linear;
+        public string RightRadialCurve
+        {
+            get => _rightRadialCurve;
+            set => SetProperty(ref _rightRadialCurve, string.IsNullOrEmpty(value) ? Common.RadialResponseCurve.Linear : value);
+        }
+
+        private double _rightHybridStrength = 100;
+        public double RightHybridStrength
+        {
+            get => _rightHybridStrength;
+            set => SetProperty(ref _rightHybridStrength, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 100);
+        }
+
         private int _rightDeadZoneShape = (int)DeadZoneShape.ScaledRadial;
         public int RightDeadZoneShape { get => _rightDeadZoneShape; set => SetProperty(ref _rightDeadZoneShape, Math.Clamp(value, 0, MaxDeadZoneShape)); }
 
@@ -5891,6 +6260,40 @@ namespace PadForge.ViewModels
         // ═══════════════════════════════════════════════
 
         public ObservableCollection<StickConfigItem> StickConfigs { get; } = new();
+
+        // UI-only selection: never modify tuning values or mark a profile dirty
+        // just because the user switches the visible stick.
+        private StickConfigItem _selectedStickConfig;
+        private int _preferredStickIndex;
+        private bool _rebuildingStickConfigs;
+        public StickConfigItem SelectedStickConfig
+        {
+            get => _selectedStickConfig;
+            set
+            {
+                // A ComboBox transiently writes null while StickConfigs is
+                // rebuilt. Keep the preferred index, then resolve the fresh item.
+                if (_rebuildingStickConfigs || value == null || !StickConfigs.Contains(value)) return;
+                _preferredStickIndex = value.Index;
+                SetSelectedStickConfig(value);
+            }
+        }
+
+        private void SetSelectedStickConfig(StickConfigItem value)
+        {
+            bool was = SuppressSettingsDirty;
+            SuppressSettingsDirty = true;
+            try { SetProperty(ref _selectedStickConfig, value, nameof(SelectedStickConfig)); }
+            finally { SuppressSettingsDirty = was; }
+        }
+
+        private void RefreshSelectedStickConfig()
+        {
+            var selected = StickConfigs.FirstOrDefault(stick => stick.Index == _preferredStickIndex)
+                ?? StickConfigs.FirstOrDefault();
+            SetSelectedStickConfig(selected);
+        }
+
         public ObservableCollection<TriggerConfigItem> TriggerConfigs { get; } = new();
 
         private bool _syncingConfigItems;
@@ -5901,6 +6304,17 @@ namespace PadForge.ViewModels
         /// For Extended Custom: N sticks based on ThumbstickCount.
         /// </summary>
         public void RebuildStickConfigs()
+        {
+            _rebuildingStickConfigs = true;
+            try { RebuildStickConfigsCore(); }
+            finally
+            {
+                _rebuildingStickConfigs = false;
+                RefreshSelectedStickConfig();
+            }
+        }
+
+        private void RebuildStickConfigsCore()
         {
             foreach (var item in StickConfigs)
                 item.PropertyChanged -= OnStickConfigPropertyChanged;
@@ -5956,7 +6370,11 @@ namespace PadForge.ViewModels
                 // (#174): gamepad L/R and Extended sticks 0/1, which the Step 3
                 // warp covers. Extended custom sticks 2+ are deferred.
                 var item = new StickConfigItem(i, title, xiIdx, yiIdx, iconLabel,
-                    supportsBoundaryCalibration: i <= 1);
+                    supportsBoundaryCalibration: i <= 1)
+                {
+                    SupportsOutputShape = OutputType is VirtualControllerType.Xbox or VirtualControllerType.PlayStation,
+                    SupportsRawStickTuning = isExtended
+                };
                 SyncStickItemFromVm(item);
                 item.PropertyChanged += OnStickConfigPropertyChanged;
                 StickConfigs.Add(item);
@@ -6041,6 +6459,33 @@ namespace PadForge.ViewModels
                 switch (item.Index)
                 {
                     case 0:
+                        if (item.SupportsOutputShape)
+                        {
+                            item.OutputShape = LeftOutputShape;
+                            item.HybridStrength = LeftHybridStrength;
+                            item.GainX = LeftGainX;
+                            item.GainY = LeftGainY;
+                            item.InvertX = LeftInvertX;
+                            item.InvertY = LeftInvertY;
+                            item.HybridSideAngle = LeftHybridSideAngle;
+                            item.HybridExpansionStart = LeftHybridExpansionStart;
+                            item.OuterWidthX = LeftOuterWidthX;
+                            item.OuterWidthY = LeftOuterWidthY;
+                            item.MaxOutput = LeftMaxOutput;
+                            item.TemporaryEdgesActive = false;
+                            item.TemporaryEdgesEnabled = LeftTemporaryEdgesEnabled;
+                            item.TemporaryEdgeButton = LeftTemporaryEdgeButton;
+                            item.TemporaryWidthX = LeftTemporaryWidthX;
+                            item.TemporaryWidthY = LeftTemporaryWidthY;
+                            item.TemporaryDurationMs = LeftTemporaryDurationMs;
+                            item.SmoothingMs = LeftSmoothingMs;
+                            item.AntiSnapbackStrength = LeftAntiSnapbackStrength;
+                            item.AntiSnapbackWindowMs = LeftAntiSnapbackWindowMs;
+                            item.JitterAmount = LeftJitterAmount;
+                            item.JitterAxis = LeftJitterAxis;
+                            item.CurveMode = LeftCurveMode;
+                            item.RadialCurve = LeftRadialCurve;
+                        }
                         item.DeadZoneShape = (DeadZoneShape)LeftDeadZoneShape;
                         item.DeadZoneX = LeftDeadZoneX;
                         item.DeadZoneY = LeftDeadZoneY;
@@ -6061,6 +6506,33 @@ namespace PadForge.ViewModels
                         item.BoundaryMap = LeftThumbBoundaryMap;
                         break;
                     case 1:
+                        if (item.SupportsOutputShape)
+                        {
+                            item.OutputShape = RightOutputShape;
+                            item.HybridStrength = RightHybridStrength;
+                            item.GainX = RightGainX;
+                            item.GainY = RightGainY;
+                            item.InvertX = RightInvertX;
+                            item.InvertY = RightInvertY;
+                            item.HybridSideAngle = RightHybridSideAngle;
+                            item.HybridExpansionStart = RightHybridExpansionStart;
+                            item.OuterWidthX = RightOuterWidthX;
+                            item.OuterWidthY = RightOuterWidthY;
+                            item.MaxOutput = RightMaxOutput;
+                            item.TemporaryEdgesActive = false;
+                            item.TemporaryEdgesEnabled = RightTemporaryEdgesEnabled;
+                            item.TemporaryEdgeButton = RightTemporaryEdgeButton;
+                            item.TemporaryWidthX = RightTemporaryWidthX;
+                            item.TemporaryWidthY = RightTemporaryWidthY;
+                            item.TemporaryDurationMs = RightTemporaryDurationMs;
+                            item.SmoothingMs = RightSmoothingMs;
+                            item.AntiSnapbackStrength = RightAntiSnapbackStrength;
+                            item.AntiSnapbackWindowMs = RightAntiSnapbackWindowMs;
+                            item.JitterAmount = RightJitterAmount;
+                            item.JitterAxis = RightJitterAxis;
+                            item.CurveMode = RightCurveMode;
+                            item.RadialCurve = RightRadialCurve;
+                        }
                         item.DeadZoneShape = (DeadZoneShape)RightDeadZoneShape;
                         item.DeadZoneX = RightDeadZoneX;
                         item.DeadZoneY = RightDeadZoneY;
@@ -6167,6 +6639,28 @@ namespace PadForge.ViewModels
         // user-config change — must not flag the document dirty.
         private static readonly System.Collections.Generic.HashSet<string> StickConfigPropertyNames = new()
         {
+            nameof(StickConfigItem.OutputShape), nameof(StickConfigItem.HybridStrength),
+            nameof(StickConfigItem.GainX),
+            nameof(StickConfigItem.GainY),
+            nameof(StickConfigItem.InvertX),
+            nameof(StickConfigItem.InvertY),
+            nameof(StickConfigItem.HybridSideAngle),
+            nameof(StickConfigItem.HybridExpansionStart),
+            nameof(StickConfigItem.OuterWidthX),
+            nameof(StickConfigItem.OuterWidthY),
+            nameof(StickConfigItem.MaxOutput),
+            nameof(StickConfigItem.TemporaryEdgesEnabled),
+            nameof(StickConfigItem.TemporaryEdgeButton),
+            nameof(StickConfigItem.TemporaryWidthX),
+            nameof(StickConfigItem.TemporaryWidthY),
+            nameof(StickConfigItem.TemporaryDurationMs),
+            nameof(StickConfigItem.SmoothingMs),
+            nameof(StickConfigItem.AntiSnapbackStrength),
+            nameof(StickConfigItem.AntiSnapbackWindowMs),
+            nameof(StickConfigItem.JitterAmount),
+            nameof(StickConfigItem.JitterAxis),
+            nameof(StickConfigItem.CurveMode),
+            nameof(StickConfigItem.RadialCurve),
             nameof(StickConfigItem.DeadZoneShape),
             nameof(StickConfigItem.DeadZoneX), nameof(StickConfigItem.DeadZoneY),
             nameof(StickConfigItem.AntiDeadZoneX), nameof(StickConfigItem.AntiDeadZoneY),
@@ -6204,12 +6698,141 @@ namespace PadForge.ViewModels
             nameof(TriggerConfigItem.SensitivityCurve),
         };
 
+        private bool _linkStickTuning;
+        public bool LinkStickTuning
+        {
+            get => _linkStickTuning;
+            // Programmatic profile loads set the flag but do not copy any values.
+            set => SetProperty(ref _linkStickTuning, value);
+        }
+
+        private bool _mirroringStickTuning;
+        private RelayCommand _applyStickLinkCommand;
+        public RelayCommand ApplyStickLinkCommand => _applyStickLinkCommand ??= new RelayCommand(() =>
+        {
+            // On enabling the checkbox, intentionally use the left stick as
+            // the source. Never copy physical calibration (center, range, boundary).
+            if (LinkStickTuning && StickConfigs.Count == 2
+                && StickConfigs[0].SupportsOutputShape && StickConfigs[1].SupportsOutputShape)
+            {
+                _mirroringStickTuning = true;
+                try
+                {
+                    var left = StickConfigs[0];
+                    var right = StickConfigs[1];
+                    right.OutputShape = left.OutputShape;
+                    right.HybridStrength = left.HybridStrength;
+                    right.GainX = left.GainX;
+                    right.GainY = left.GainY;
+                    right.InvertX = left.InvertX;
+                    right.InvertY = left.InvertY;
+                    right.HybridSideAngle = left.HybridSideAngle;
+                    right.HybridExpansionStart = left.HybridExpansionStart;
+                    right.OuterWidthX = left.OuterWidthX;
+                    right.OuterWidthY = left.OuterWidthY;
+                    right.MaxOutput = left.MaxOutput;
+                    right.TemporaryEdgesEnabled = left.TemporaryEdgesEnabled;
+                    right.TemporaryEdgeButton = left.TemporaryEdgeButton;
+                    right.TemporaryWidthX = left.TemporaryWidthX;
+                    right.TemporaryWidthY = left.TemporaryWidthY;
+                    right.TemporaryDurationMs = left.TemporaryDurationMs;
+                    right.SmoothingMs = left.SmoothingMs;
+                    right.AntiSnapbackStrength = left.AntiSnapbackStrength;
+                    right.AntiSnapbackWindowMs = left.AntiSnapbackWindowMs;
+                    right.JitterAmount = left.JitterAmount;
+                    right.JitterAxis = left.JitterAxis;
+                    right.CurveMode = left.CurveMode;
+                    right.RadialCurve = left.RadialCurve;
+                    right.DeadZoneShape = left.DeadZoneShape;
+                    right.DeadZoneX = left.DeadZoneX;
+                    right.DeadZoneY = left.DeadZoneY;
+                    right.AntiDeadZoneX = left.AntiDeadZoneX;
+                    right.AntiDeadZoneY = left.AntiDeadZoneY;
+                    right.Linear = left.Linear;
+                    right.SensitivityCurveX = left.SensitivityCurveX;
+                    right.SensitivityCurveY = left.SensitivityCurveY;
+                }
+                finally { _mirroringStickTuning = false; }
+            }
+            ConfigItemDirtyCallback?.Invoke();
+        });
+
+        internal void ApplyPortableStickPreset(StickConfigItem item, Common.StickTuningPreset preset)
+        {
+            if (item == null || !item.SupportsOutputShape || preset == null
+                || item.Index is < 0 or > 1 || !StickConfigs.Contains(item))
+                return;
+            preset.Validate();
+            bool was = _mirroringStickTuning;
+            _mirroringStickTuning = true;
+            try
+            {
+                preset.Apply(item);
+                if (LinkStickTuning && StickConfigs.Count == 2)
+                {
+                    var partner = StickConfigs[1 - item.Index];
+                    if (partner.SupportsOutputShape) preset.Apply(partner);
+                }
+            }
+            finally { _mirroringStickTuning = was; }
+            if (!was) ConfigItemDirtyCallback?.Invoke();
+        }
+
+        private void MirrorStickTuning(StickConfigItem source, string property)
+        {
+            if (!LinkStickTuning || _mirroringStickTuning || !source.SupportsOutputShape
+                || StickConfigs.Count != 2 || source.Index is < 0 or > 1)
+                return;
+            var target = StickConfigs[1 - source.Index];
+            if (!target.SupportsOutputShape) return;
+
+            _mirroringStickTuning = true;
+            try
+            {
+                switch (property)
+                {
+                    case nameof(StickConfigItem.OutputShape): target.OutputShape = source.OutputShape; break;
+                    case nameof(StickConfigItem.HybridStrength): target.HybridStrength = source.HybridStrength; break;
+                    case nameof(StickConfigItem.GainX): target.GainX = source.GainX; break;
+                    case nameof(StickConfigItem.GainY): target.GainY = source.GainY; break;
+                    case nameof(StickConfigItem.InvertX): target.InvertX = source.InvertX; break;
+                    case nameof(StickConfigItem.InvertY): target.InvertY = source.InvertY; break;
+                    case nameof(StickConfigItem.HybridSideAngle): target.HybridSideAngle = source.HybridSideAngle; break;
+                    case nameof(StickConfigItem.HybridExpansionStart): target.HybridExpansionStart = source.HybridExpansionStart; break;
+                    case nameof(StickConfigItem.OuterWidthX): target.OuterWidthX = source.OuterWidthX; break;
+                    case nameof(StickConfigItem.OuterWidthY): target.OuterWidthY = source.OuterWidthY; break;
+                    case nameof(StickConfigItem.MaxOutput): target.MaxOutput = source.MaxOutput; break;
+                    case nameof(StickConfigItem.TemporaryEdgesEnabled): target.TemporaryEdgesEnabled = source.TemporaryEdgesEnabled; break;
+                    case nameof(StickConfigItem.TemporaryEdgeButton): target.TemporaryEdgeButton = source.TemporaryEdgeButton; break;
+                    case nameof(StickConfigItem.TemporaryWidthX): target.TemporaryWidthX = source.TemporaryWidthX; break;
+                    case nameof(StickConfigItem.TemporaryWidthY): target.TemporaryWidthY = source.TemporaryWidthY; break;
+                    case nameof(StickConfigItem.TemporaryDurationMs): target.TemporaryDurationMs = source.TemporaryDurationMs; break;
+                    case nameof(StickConfigItem.SmoothingMs): target.SmoothingMs = source.SmoothingMs; break;
+                    case nameof(StickConfigItem.AntiSnapbackStrength): target.AntiSnapbackStrength = source.AntiSnapbackStrength; break;
+                    case nameof(StickConfigItem.AntiSnapbackWindowMs): target.AntiSnapbackWindowMs = source.AntiSnapbackWindowMs; break;
+                    case nameof(StickConfigItem.JitterAmount): target.JitterAmount = source.JitterAmount; break;
+                    case nameof(StickConfigItem.JitterAxis): target.JitterAxis = source.JitterAxis; break;
+                    case nameof(StickConfigItem.CurveMode): target.CurveMode = source.CurveMode; break;
+                    case nameof(StickConfigItem.RadialCurve): target.RadialCurve = source.RadialCurve; break;
+                    case nameof(StickConfigItem.DeadZoneShape): target.DeadZoneShape = source.DeadZoneShape; break;
+                    case nameof(StickConfigItem.DeadZoneX): target.DeadZoneX = source.DeadZoneX; break;
+                    case nameof(StickConfigItem.DeadZoneY): target.DeadZoneY = source.DeadZoneY; break;
+                    case nameof(StickConfigItem.AntiDeadZoneX): target.AntiDeadZoneX = source.AntiDeadZoneX; break;
+                    case nameof(StickConfigItem.AntiDeadZoneY): target.AntiDeadZoneY = source.AntiDeadZoneY; break;
+                    case nameof(StickConfigItem.Linear): target.Linear = source.Linear; break;
+                    case nameof(StickConfigItem.SensitivityCurveX): target.SensitivityCurveX = source.SensitivityCurveX; break;
+                    case nameof(StickConfigItem.SensitivityCurveY): target.SensitivityCurveY = source.SensitivityCurveY; break;
+                }
+            }
+            finally { _mirroringStickTuning = false; }
+        }
+
         private void OnStickConfigPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (_syncingConfigItems) return;
             if (sender is not StickConfigItem item) return;
 
-            bool isConfigProp = e.PropertyName != null && StickConfigPropertyNames.Contains(e.PropertyName);
+            if (e.PropertyName == null || !StickConfigPropertyNames.Contains(e.PropertyName)) return;
 
             // Sync changed property back to VM
             switch (item.Index)
@@ -6217,6 +6840,75 @@ namespace PadForge.ViewModels
                 case 0:
                     switch (e.PropertyName)
                     {
+                        case nameof(StickConfigItem.OutputShape):
+                            if (item.SupportsOutputShape) LeftOutputShape = item.OutputShape;
+                            break;
+                        case nameof(StickConfigItem.HybridStrength):
+                            if (item.SupportsOutputShape) LeftHybridStrength = item.HybridStrength;
+                            break;
+                        case nameof(StickConfigItem.GainX):
+                            if (item.SupportsOutputShape) LeftGainX = item.GainX;
+                            break;
+                        case nameof(StickConfigItem.GainY):
+                            if (item.SupportsOutputShape) LeftGainY = item.GainY;
+                            break;
+                        case nameof(StickConfigItem.InvertX):
+                            if (item.SupportsOutputShape) LeftInvertX = item.InvertX;
+                            break;
+                        case nameof(StickConfigItem.InvertY):
+                            if (item.SupportsOutputShape) LeftInvertY = item.InvertY;
+                            break;
+                        case nameof(StickConfigItem.HybridSideAngle):
+                            if (item.SupportsOutputShape) LeftHybridSideAngle = item.HybridSideAngle;
+                            break;
+                        case nameof(StickConfigItem.HybridExpansionStart):
+                            if (item.SupportsOutputShape) LeftHybridExpansionStart = item.HybridExpansionStart;
+                            break;
+                        case nameof(StickConfigItem.OuterWidthX):
+                            if (item.SupportsOutputShape) LeftOuterWidthX = item.OuterWidthX;
+                            break;
+                        case nameof(StickConfigItem.OuterWidthY):
+                            if (item.SupportsOutputShape) LeftOuterWidthY = item.OuterWidthY;
+                            break;
+                        case nameof(StickConfigItem.MaxOutput):
+                            if (item.SupportsOutputShape) LeftMaxOutput = item.MaxOutput;
+                            break;
+                        case nameof(StickConfigItem.TemporaryEdgesEnabled):
+                            if (item.SupportsOutputShape) LeftTemporaryEdgesEnabled = item.TemporaryEdgesEnabled;
+                            break;
+                        case nameof(StickConfigItem.TemporaryEdgeButton):
+                            if (item.SupportsOutputShape) LeftTemporaryEdgeButton = item.TemporaryEdgeButton;
+                            break;
+                        case nameof(StickConfigItem.TemporaryWidthX):
+                            if (item.SupportsOutputShape) LeftTemporaryWidthX = item.TemporaryWidthX;
+                            break;
+                        case nameof(StickConfigItem.TemporaryWidthY):
+                            if (item.SupportsOutputShape) LeftTemporaryWidthY = item.TemporaryWidthY;
+                            break;
+                        case nameof(StickConfigItem.TemporaryDurationMs):
+                            if (item.SupportsOutputShape) LeftTemporaryDurationMs = item.TemporaryDurationMs;
+                            break;
+                        case nameof(StickConfigItem.SmoothingMs):
+                            if (item.SupportsOutputShape) LeftSmoothingMs = item.SmoothingMs;
+                            break;
+                        case nameof(StickConfigItem.AntiSnapbackStrength):
+                            if (item.SupportsOutputShape) LeftAntiSnapbackStrength = item.AntiSnapbackStrength;
+                            break;
+                        case nameof(StickConfigItem.AntiSnapbackWindowMs):
+                            if (item.SupportsOutputShape) LeftAntiSnapbackWindowMs = item.AntiSnapbackWindowMs;
+                            break;
+                        case nameof(StickConfigItem.JitterAmount):
+                            if (item.SupportsOutputShape) LeftJitterAmount = item.JitterAmount;
+                            break;
+                        case nameof(StickConfigItem.JitterAxis):
+                            if (item.SupportsOutputShape) LeftJitterAxis = item.JitterAxis;
+                            break;
+                        case nameof(StickConfigItem.CurveMode):
+                            if (item.SupportsOutputShape) LeftCurveMode = item.CurveMode;
+                            break;
+                        case nameof(StickConfigItem.RadialCurve):
+                            if (item.SupportsOutputShape) LeftRadialCurve = item.RadialCurve;
+                            break;
                         case nameof(StickConfigItem.DeadZoneShape): LeftDeadZoneShape = (int)item.DeadZoneShape; break;
                         case nameof(StickConfigItem.DeadZoneX): LeftDeadZoneX = item.DeadZoneX; break;
                         case nameof(StickConfigItem.DeadZoneY): LeftDeadZoneY = item.DeadZoneY; break;
@@ -6236,11 +6928,79 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.CenterOffsetY): LeftCenterOffsetY = item.CenterOffsetY; break;
                         case nameof(StickConfigItem.BoundaryMap): LeftThumbBoundaryMap = item.BoundaryMap; break;
                     }
-                    if (isConfigProp) ConfigItemDirtyCallback?.Invoke();
                     break;
                 case 1:
                     switch (e.PropertyName)
                     {
+                        case nameof(StickConfigItem.OutputShape):
+                            if (item.SupportsOutputShape) RightOutputShape = item.OutputShape;
+                            break;
+                        case nameof(StickConfigItem.HybridStrength):
+                            if (item.SupportsOutputShape) RightHybridStrength = item.HybridStrength;
+                            break;
+                        case nameof(StickConfigItem.GainX):
+                            if (item.SupportsOutputShape) RightGainX = item.GainX;
+                            break;
+                        case nameof(StickConfigItem.GainY):
+                            if (item.SupportsOutputShape) RightGainY = item.GainY;
+                            break;
+                        case nameof(StickConfigItem.InvertX):
+                            if (item.SupportsOutputShape) RightInvertX = item.InvertX;
+                            break;
+                        case nameof(StickConfigItem.InvertY):
+                            if (item.SupportsOutputShape) RightInvertY = item.InvertY;
+                            break;
+                        case nameof(StickConfigItem.HybridSideAngle):
+                            if (item.SupportsOutputShape) RightHybridSideAngle = item.HybridSideAngle;
+                            break;
+                        case nameof(StickConfigItem.HybridExpansionStart):
+                            if (item.SupportsOutputShape) RightHybridExpansionStart = item.HybridExpansionStart;
+                            break;
+                        case nameof(StickConfigItem.OuterWidthX):
+                            if (item.SupportsOutputShape) RightOuterWidthX = item.OuterWidthX;
+                            break;
+                        case nameof(StickConfigItem.OuterWidthY):
+                            if (item.SupportsOutputShape) RightOuterWidthY = item.OuterWidthY;
+                            break;
+                        case nameof(StickConfigItem.MaxOutput):
+                            if (item.SupportsOutputShape) RightMaxOutput = item.MaxOutput;
+                            break;
+                        case nameof(StickConfigItem.TemporaryEdgesEnabled):
+                            if (item.SupportsOutputShape) RightTemporaryEdgesEnabled = item.TemporaryEdgesEnabled;
+                            break;
+                        case nameof(StickConfigItem.TemporaryEdgeButton):
+                            if (item.SupportsOutputShape) RightTemporaryEdgeButton = item.TemporaryEdgeButton;
+                            break;
+                        case nameof(StickConfigItem.TemporaryWidthX):
+                            if (item.SupportsOutputShape) RightTemporaryWidthX = item.TemporaryWidthX;
+                            break;
+                        case nameof(StickConfigItem.TemporaryWidthY):
+                            if (item.SupportsOutputShape) RightTemporaryWidthY = item.TemporaryWidthY;
+                            break;
+                        case nameof(StickConfigItem.TemporaryDurationMs):
+                            if (item.SupportsOutputShape) RightTemporaryDurationMs = item.TemporaryDurationMs;
+                            break;
+                        case nameof(StickConfigItem.SmoothingMs):
+                            if (item.SupportsOutputShape) RightSmoothingMs = item.SmoothingMs;
+                            break;
+                        case nameof(StickConfigItem.AntiSnapbackStrength):
+                            if (item.SupportsOutputShape) RightAntiSnapbackStrength = item.AntiSnapbackStrength;
+                            break;
+                        case nameof(StickConfigItem.AntiSnapbackWindowMs):
+                            if (item.SupportsOutputShape) RightAntiSnapbackWindowMs = item.AntiSnapbackWindowMs;
+                            break;
+                        case nameof(StickConfigItem.JitterAmount):
+                            if (item.SupportsOutputShape) RightJitterAmount = item.JitterAmount;
+                            break;
+                        case nameof(StickConfigItem.JitterAxis):
+                            if (item.SupportsOutputShape) RightJitterAxis = item.JitterAxis;
+                            break;
+                        case nameof(StickConfigItem.CurveMode):
+                            if (item.SupportsOutputShape) RightCurveMode = item.CurveMode;
+                            break;
+                        case nameof(StickConfigItem.RadialCurve):
+                            if (item.SupportsOutputShape) RightRadialCurve = item.RadialCurve;
+                            break;
                         case nameof(StickConfigItem.DeadZoneShape): RightDeadZoneShape = (int)item.DeadZoneShape; break;
                         case nameof(StickConfigItem.DeadZoneX): RightDeadZoneX = item.DeadZoneX; break;
                         case nameof(StickConfigItem.DeadZoneY): RightDeadZoneY = item.DeadZoneY; break;
@@ -6258,13 +7018,18 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.CenterOffsetY): RightCenterOffsetY = item.CenterOffsetY; break;
                         case nameof(StickConfigItem.BoundaryMap): RightThumbBoundaryMap = item.BoundaryMap; break;
                     }
-                    if (isConfigProp) ConfigItemDirtyCallback?.Invoke();
                     break;
                 default:
                     // Extended custom sticks 2+: values stored directly on ConfigItem,
                     // persisted via SettingsService.UpdatePadSettingsFromViewModels.
-                    if (isConfigProp) ConfigItemDirtyCallback?.Invoke();
                     break;
+            }
+
+            // Mirror once, then emit one dirty notification after both VM values are current.
+            if (!_mirroringStickTuning)
+            {
+                MirrorStickTuning(item, e.PropertyName);
+                ConfigItemDirtyCallback?.Invoke();
             }
 
             // A steering-mode switch (including Reset all setting it back to Direct) must
@@ -6279,7 +7044,7 @@ namespace PadForge.ViewModels
             if (_syncingConfigItems) return;
             if (sender is not TriggerConfigItem item) return;
 
-            bool isConfigProp = e.PropertyName != null && TriggerConfigPropertyNames.Contains(e.PropertyName);
+            if (e.PropertyName == null || !TriggerConfigPropertyNames.Contains(e.PropertyName)) return;
 
             switch (item.Index)
             {
@@ -6291,7 +7056,7 @@ namespace PadForge.ViewModels
                         case nameof(TriggerConfigItem.AntiDeadZone): LeftTriggerAntiDeadZone = item.AntiDeadZone; break;
                         case nameof(TriggerConfigItem.SensitivityCurve): LeftTriggerSensitivityCurve = item.SensitivityCurve; break;
                     }
-                    if (isConfigProp) ConfigItemDirtyCallback?.Invoke();
+                    ConfigItemDirtyCallback?.Invoke();
                     break;
                 case 1:
                     switch (e.PropertyName)
@@ -6301,12 +7066,12 @@ namespace PadForge.ViewModels
                         case nameof(TriggerConfigItem.AntiDeadZone): RightTriggerAntiDeadZone = item.AntiDeadZone; break;
                         case nameof(TriggerConfigItem.SensitivityCurve): RightTriggerSensitivityCurve = item.SensitivityCurve; break;
                     }
-                    if (isConfigProp) ConfigItemDirtyCallback?.Invoke();
+                    ConfigItemDirtyCallback?.Invoke();
                     break;
                 default:
                     // Extended custom triggers 2+: values stored directly on ConfigItem,
                     // persisted via SettingsService.UpdatePadSettingsFromViewModels.
-                    if (isConfigProp) ConfigItemDirtyCallback?.Invoke();
+                    ConfigItemDirtyCallback?.Invoke();
                     break;
             }
         }
@@ -8599,7 +9364,12 @@ namespace PadForge.ViewModels
         //  Active config tab
         // ═══════════════════════════════════════════════
 
-        private int _selectedConfigTab;
+        // VibeForge's visible surface: controller picture/mapping/output setup,
+        // plus the two analog sticks. Keep the existing tab IDs for the
+        // navigation and binding infrastructure.
+        internal static bool IsVibeForgeConfigTab(int tab) => tab is 0 or 2 or 3 or OutputTabIndex;
+
+        private int _selectedConfigTab = 3;
 
         /// <summary>
         /// 0 Preview, 1 Macros, 2 Mappings, 3 Sticks, 4 Triggers, 5 Force
@@ -8613,7 +9383,7 @@ namespace PadForge.ViewModels
             get => _selectedConfigTab;
             set
             {
-                if (_selectedConfigTab == value) return;
+                if (!IsVibeForgeConfigTab(value) || _selectedConfigTab == value) return;
                 int oldSection = SelectedSection;
                 int oldButtonsView = ButtonsViewIndex;
                 int section = SectionOfTab(value);
@@ -9214,7 +9984,7 @@ namespace PadForge.ViewModels
         /// Shows only the selected device's input, not the combined slot.
         /// Also syncs live values to StickConfigs/TriggerConfigs items.
         /// </summary>
-        public void UpdateDeviceState(Gamepad gp)
+        public void UpdateDeviceState(Gamepad gp, Gamepad? actualOutput = null, int temporaryEdgeMask = 0)
         {
             DeviceRawLeftTrigger = gp.LeftTrigger;
             DeviceRawRightTrigger = gp.RightTrigger;
@@ -9233,70 +10003,151 @@ namespace PadForge.ViewModels
             // Sync live values to dynamic config items (full processing pipeline for preview)
             if (StickConfigs.Count > 0)
             {
-                var (lvx, lox, lvy, loy) = ProcessStickForPreview(
-                    DeviceThumbLX + LeftCenterOffsetX / 200.0,
-                    DeviceThumbLY - LeftCenterOffsetY / 200.0,
-                    LeftDeadZoneX, LeftDeadZoneY,
-                    LeftAntiDeadZoneX, LeftAntiDeadZoneY,
-                    LeftLinear, LeftMaxRangeX, LeftMaxRangeY,
-                    LeftMaxRangeXNeg, LeftMaxRangeYNeg,
-                    LeftSensitivityCurveX, LeftSensitivityCurveY,
-                    (DeadZoneShape)LeftDeadZoneShape,
-                    Common.StickBoundary.GetOrBuild(LeftThumbBoundaryMap));
-                StickConfigs[0].LiveX = lvx;
-                StickConfigs[0].LiveY = lvy;
-                StickConfigs[0].RawX = (short)Math.Clamp((lox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
-                StickConfigs[0].RawY = (short)Math.Clamp((0.5 - loy) * 2.0 * 32767, short.MinValue, short.MaxValue);
+                if (StickConfigs[0].SupportsOutputShape)
+                {
+                    StickConfigs[0].TemporaryEdgesActive = (temporaryEdgeMask & 1) != 0;
+                    UpdateGamepadStickPreview(StickConfigs[0], gp.ThumbLX, gp.ThumbLY,
+                        actualOutput?.ThumbLX, actualOutput?.ThumbLY);
+                }
+                else
+                {
+                    var (lvx, lox, lvy, loy) = ProcessStickForPreview(
+                        DeviceThumbLX + LeftCenterOffsetX / 200.0,
+                        DeviceThumbLY - LeftCenterOffsetY / 200.0,
+                        LeftDeadZoneX, LeftDeadZoneY,
+                        LeftAntiDeadZoneX, LeftAntiDeadZoneY,
+                        LeftLinear, LeftMaxRangeX, LeftMaxRangeY,
+                        LeftMaxRangeXNeg, LeftMaxRangeYNeg,
+                        LeftSensitivityCurveX, LeftSensitivityCurveY,
+                        (DeadZoneShape)LeftDeadZoneShape,
+                        Common.StickBoundary.GetOrBuild(LeftThumbBoundaryMap),
+                        radialPreview: StickConfigs[0]);
+                    SetStickPreviewOutput(StickConfigs[0], lvx, lox, lvy, loy);
+                }
                 // The cold input dot shows the RAW hardware position, pre-pipeline.
                 // The center offset belongs only to the ProcessStickForPreview input
                 // above (offset-before-deadzone, matching Step 3); baking it into
                 // the raw dot too erased the calibration gap the two dots exist to
                 // show, and dragged the input dot around with the offset sliders.
-                StickConfigs[0].RawPosX = DeviceThumbLX;
-                StickConfigs[0].RawPosY = DeviceThumbLY;
                 StickConfigs[0].HardwareRawX = gp.ThumbLX;
                 StickConfigs[0].HardwareRawY = gp.ThumbLY;
-                UpdateStickCurveDots(StickConfigs[0], DeviceThumbLX, DeviceThumbLY);
+                StickConfigs[0].RawPosX = StickConfigs[0].SupportsOutputShape ? StickPlotPosition(gp.ThumbLX) : DeviceThumbLX;
+                StickConfigs[0].RawPosY = StickConfigs[0].SupportsOutputShape ? 1.0 - StickPlotPosition(gp.ThumbLY) : DeviceThumbLY;
+                UpdateStickCurveDots(StickConfigs[0], StickConfigs[0].RawPosX, StickConfigs[0].RawPosY);
             }
             if (StickConfigs.Count > 1)
             {
-                var (rvx, rox, rvy, roy) = ProcessStickForPreview(
-                    DeviceThumbRX + RightCenterOffsetX / 200.0,
-                    DeviceThumbRY - RightCenterOffsetY / 200.0,
-                    RightDeadZoneX, RightDeadZoneY,
-                    RightAntiDeadZoneX, RightAntiDeadZoneY,
-                    RightLinear, RightMaxRangeX, RightMaxRangeY,
-                    RightMaxRangeXNeg, RightMaxRangeYNeg,
-                    RightSensitivityCurveX, RightSensitivityCurveY,
-                    (DeadZoneShape)RightDeadZoneShape,
-                    Common.StickBoundary.GetOrBuild(RightThumbBoundaryMap));
-                StickConfigs[1].LiveX = rvx;
-                StickConfigs[1].LiveY = rvy;
-                StickConfigs[1].RawX = (short)Math.Clamp((rox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
-                StickConfigs[1].RawY = (short)Math.Clamp((0.5 - roy) * 2.0 * 32767, short.MinValue, short.MaxValue);
+                if (StickConfigs[1].SupportsOutputShape)
+                {
+                    StickConfigs[1].TemporaryEdgesActive = (temporaryEdgeMask & 2) != 0;
+                    UpdateGamepadStickPreview(StickConfigs[1], gp.ThumbRX, gp.ThumbRY,
+                        actualOutput?.ThumbRX, actualOutput?.ThumbRY);
+                }
+                else
+                {
+                    var (rvx, rox, rvy, roy) = ProcessStickForPreview(
+                        DeviceThumbRX + RightCenterOffsetX / 200.0,
+                        DeviceThumbRY - RightCenterOffsetY / 200.0,
+                        RightDeadZoneX, RightDeadZoneY,
+                        RightAntiDeadZoneX, RightAntiDeadZoneY,
+                        RightLinear, RightMaxRangeX, RightMaxRangeY,
+                        RightMaxRangeXNeg, RightMaxRangeYNeg,
+                        RightSensitivityCurveX, RightSensitivityCurveY,
+                        (DeadZoneShape)RightDeadZoneShape,
+                        Common.StickBoundary.GetOrBuild(RightThumbBoundaryMap),
+                        radialPreview: StickConfigs[1]);
+                    SetStickPreviewOutput(StickConfigs[1], rvx, rox, rvy, roy);
+                }
                 // Raw dot: no offset, same as the left stick above.
-                StickConfigs[1].RawPosX = DeviceThumbRX;
-                StickConfigs[1].RawPosY = DeviceThumbRY;
                 StickConfigs[1].HardwareRawX = gp.ThumbRX;
                 StickConfigs[1].HardwareRawY = gp.ThumbRY;
-                UpdateStickCurveDots(StickConfigs[1], DeviceThumbRX, DeviceThumbRY);
+                StickConfigs[1].RawPosX = StickConfigs[1].SupportsOutputShape ? StickPlotPosition(gp.ThumbRX) : DeviceThumbRX;
+                StickConfigs[1].RawPosY = StickConfigs[1].SupportsOutputShape ? 1.0 - StickPlotPosition(gp.ThumbRY) : DeviceThumbRY;
+                UpdateStickCurveDots(StickConfigs[1], StickConfigs[1].RawPosX, StickConfigs[1].RawPosY);
             }
             if (TriggerConfigs.Count > 0)
             {
-                var processed = ProcessTriggerForPreview(DeviceLeftTrigger, TriggerConfigs[0]);
-                TriggerConfigs[0].LiveValue = processed;
+                TriggerConfigs[0].LiveValue = actualOutput.HasValue
+                    ? actualOutput.Value.LeftTrigger / 65535.0
+                    : ProcessGamepadTriggerPreview(gp.LeftTrigger, TriggerConfigs[0]);
                 TriggerConfigs[0].RawNorm = DeviceLeftTrigger;
-                TriggerConfigs[0].RawValue = (ushort)Math.Clamp((int)(DeviceLeftTrigger * 65535), 0, 65535);
+                TriggerConfigs[0].RawValue = gp.LeftTrigger;
                 UpdateTriggerCurveDot(TriggerConfigs[0], DeviceLeftTrigger);
             }
             if (TriggerConfigs.Count > 1)
             {
-                var processed = ProcessTriggerForPreview(DeviceRightTrigger, TriggerConfigs[1]);
-                TriggerConfigs[1].LiveValue = processed;
+                TriggerConfigs[1].LiveValue = actualOutput.HasValue
+                    ? actualOutput.Value.RightTrigger / 65535.0
+                    : ProcessGamepadTriggerPreview(gp.RightTrigger, TriggerConfigs[1]);
                 TriggerConfigs[1].RawNorm = DeviceRightTrigger;
-                TriggerConfigs[1].RawValue = (ushort)Math.Clamp((int)(DeviceRightTrigger * 65535), 0, 65535);
+                TriggerConfigs[1].RawValue = gp.RightTrigger;
                 UpdateTriggerCurveDot(TriggerConfigs[1], DeviceRightTrigger);
             }
+        }
+
+        private static double ProcessGamepadTriggerPreview(ushort value, TriggerConfigItem item)
+            => Common.Input.InputManager.ApplyTriggerDeadZone(value, item.DeadZone,
+                item.AntiDeadZone, item.MaxRange, Common.CurveLut.GetOrBuild(item.SensitivityCurve)) / 65535.0;
+
+        // Gamepad readouts use the real, per-assignment output when known.
+        // Do not run a second, approximate deadzone pipeline in the UI.
+        private static void UpdateGamepadStickPreview(StickConfigItem item, short x, short y,
+            short? actualX, short? actualY)
+        {
+            bool hasActual = actualX.HasValue && actualY.HasValue;
+            if (!hasActual || item.IsRadialCurve)
+            {
+                Common.Input.InputManager.CalibrateStickInput(ref x, ref y,
+                    item.CenterOffsetX, item.CenterOffsetY, Common.StickBoundary.GetOrBuild(item.BoundaryMap));
+                if (item.IsRadialCurve)
+                    item.LiveRadialInput = Common.Input.InputManager.GetRadialPreviewInput(x, y,
+                        item.DeadZoneX, item.DeadZoneY, item.MaxRangeX, item.MaxRangeY,
+                        item.MaxRangeXNeg, item.MaxRangeYNeg, item.DeadZoneShape);
+
+                // Disconnected / pre-runtime preview: the same pure math as
+                // the engine. Temporal cleanup requires a real sample stream.
+                if (!hasActual)
+                {
+                    var lutX = item.IsRadialCurve ? null : Common.CurveLut.GetOrBuild(item.SensitivityCurveX);
+                    var lutY = item.IsRadialCurve ? null : Common.CurveLut.GetOrBuild(item.SensitivityCurveY);
+                    var radialLut = item.IsRadialCurve ? Common.RadialResponseCurve.GetLut(item.RadialCurve) : null;
+                    Common.Input.InputManager.ApplyPreviewDeadzone(ref x, ref y,
+                        item.DeadZoneX, item.DeadZoneY, item.AntiDeadZoneX, item.AntiDeadZoneY,
+                        item.Linear, item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
+                        lutX, lutY, item.DeadZoneShape, radialLut);
+                    Engine.StickOutputTransform.ApplyAxisTuning(ref x, ref y,
+                        item.GainX, item.GainY, item.InvertX, item.InvertY);
+                    Engine.StickEdgeTuning.ApplyOuterEdges(ref x, ref y, item.OuterWidthX, item.OuterWidthY);
+                    Engine.StickOutputTransform.Apply(ref x, ref y, item.OutputShape,
+                        item.HybridStrength / 100.0, item.HybridSideAngle, item.HybridExpansionStart / 100.0);
+                    Engine.StickEdgeTuning.ApplyMaxOutput(ref x, ref y, item.MaxOutput);
+                }
+            }
+            if (hasActual)
+            {
+                x = actualX.Value;
+                y = actualY.Value;
+            }
+            // Both the numerical output and dot are in the real output frame.
+            item.LiveX = StickPlotPosition(x);
+            item.LiveY = 1.0 - StickPlotPosition(y);
+            item.RawX = x;
+            item.RawY = y;
+        }
+
+        // The signed 16-bit range has one extra negative value. Map each
+        // half separately so zero and both physical endpoints are exact.
+        internal static double StickPlotPosition(short value)
+            => 0.5 + (value < 0 ? value / 65536.0 : value / 65534.0);
+
+        // Legacy rate-output preview has its existing visual mapping.
+        private static void SetStickPreviewOutput(StickConfigItem item,
+            double visualX, double outputX, double visualY, double outputY)
+        {
+            item.LiveX = visualX;
+            item.LiveY = visualY;
+            item.RawX = (short)Math.Clamp((outputX - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
+            item.RawY = (short)Math.Clamp((0.5 - outputY) * 2.0 * 32767, short.MinValue, short.MaxValue);
         }
 
         /// <summary>
@@ -9313,8 +10164,10 @@ namespace PadForge.ViewModels
                 string curveX, string curveY,
                 DeadZoneShape shape,
                 double[] boundaryLut = null,
-                bool boundaryMapInInputFrame = false)
+                bool boundaryMapInInputFrame = false,
+                StickConfigItem radialPreview = null)
         {
+            bool radialMode = radialPreview?.SupportsOutputShape == true && radialPreview.IsRadialCurve;
             // Convert to signed [-1, 1]
             double sx = (adjNormX - 0.5) * 2.0;
             double sy = (adjNormY - 0.5) * 2.0;
@@ -9368,7 +10221,10 @@ namespace PadForge.ViewModels
 
                 // Center rectangle (both in DZ) → dot at center.
                 if (xInDz && yInDz)
+                {
+                    if (radialMode) radialPreview.LiveRadialInput = 0;
                     return (0.5, 0.5, 0.5, 0.5);
+                }
 
                 // Per-axis DZ gate + rescale (mirrors ApplySingleDeadZone).
                 // Axial keeps the scalar floor by contract (#330): pairMag is
@@ -9376,10 +10232,20 @@ namespace PadForge.ViewModels
                 // past the gate, mirroring the engine's order, so a curve
                 // starting above zero previews zero at rest exactly as the
                 // engine outputs zero.
-                double remAx = xInDz ? 0 : Math.Min((magX - dzXn) / (mrXn - dzXn), 1.0);
-                double remAy = yInDz ? 0 : Math.Min((magY - dzYn) / (mrYn - dzYn), 1.0);
-                double remAxC = remAx > 0 ? StickConfigItem.ApplyCurve(remAx, curveX) : 0;
-                double remAyC = remAy > 0 ? StickConfigItem.ApplyCurve(remAy, curveY) : 0;
+                double remAx = xInDz || mrXn <= dzXn ? 0 : Math.Min((magX - dzXn) / (mrXn - dzXn), 1.0);
+                double remAy = yInDz || mrYn <= dzYn ? 0 : Math.Min((magY - dzYn) / (mrYn - dzYn), 1.0);
+                double remAxC = remAx, remAyC = remAy;
+                if (radialMode)
+                {
+                    radialPreview.LiveRadialInput = Common.RadialResponseCurve.Magnitude(remAx, remAy);
+                    Common.RadialResponseCurve.Apply(ref remAxC, ref remAyC,
+                        Common.RadialResponseCurve.GetLut(radialPreview.RadialCurve));
+                }
+                else
+                {
+                    remAxC = remAx > 0 ? StickConfigItem.ApplyCurve(remAx, curveX) : 0;
+                    remAyC = remAy > 0 ? StickConfigItem.ApplyCurve(remAy, curveY) : 0;
+                }
                 double oAx = PostDzForPreview(remAxC, antiDeadZoneX, linear, remAxC);
                 double oAy = PostDzForPreview(remAyC, antiDeadZoneY, linear, remAyC);
 
@@ -9416,6 +10282,15 @@ namespace PadForge.ViewModels
                 case DeadZoneShape.Hybrid:
                     Common.Input.InputManager.ComputeHybrid(sx, sy, magX, magY, dzXn, dzYn, mrXn, mrYn, out remX, out remY, out signX, out signY);
                     break;
+                case DeadZoneShape.Square:
+                    Engine.StickEdgeTuning.ComputeSquare(sx, sy, dzXn, dzYn, mrXn, mrYn, out remX, out remY);
+                    break;
+                case DeadZoneShape.DiagonalCross:
+                    double engineY = boundaryMapInInputFrame ? sy : -sy;
+                    Engine.StickEdgeTuning.ComputeDiagonalCross(sx, engineY, dzXn, dzYn, mrXn, mrYn,
+                        out remX, out remY, out signX, out signY);
+                    if (!boundaryMapInInputFrame) signY = -signY;
+                    break;
                 default:
                     remX = magX; remY = magY;
                     break;
@@ -9428,8 +10303,18 @@ namespace PadForge.ViewModels
             // its floor RAMP: the floor scales with the raw pair's
             // elliptical distance so the Sloped shapes' center pass-through
             // is attenuated instead of snapped at the ellipse boundary.
-            double remCx = remX > 0 ? StickConfigItem.ApplyCurve(remX, curveX) : 0;
-            double remCy = remY > 0 ? StickConfigItem.ApplyCurve(remY, curveY) : 0;
+            double remCx = remX, remCy = remY;
+            if (radialMode)
+            {
+                radialPreview.LiveRadialInput = Common.RadialResponseCurve.Magnitude(remX, remY);
+                Common.RadialResponseCurve.Apply(ref remCx, ref remCy,
+                    Common.RadialResponseCurve.GetLut(radialPreview.RadialCurve));
+            }
+            else
+            {
+                remCx = remX > 0 ? StickConfigItem.ApplyCurve(remX, curveX) : 0;
+                remCy = remY > 0 ? StickConfigItem.ApplyCurve(remY, curveY) : 0;
+            }
             double pairMag = Math.Sqrt(remCx * remCx + remCy * remCy);
             double rampFactor;
             if (dzXn <= 0 && dzYn <= 0)
@@ -9624,8 +10509,7 @@ namespace PadForge.ViewModels
             // Zero-deflection guard mirrors the engine's ApplySingleDeadZone
             // (#330): with a zero deadzone the strict < below never fired and
             // a resting trigger previewed the anti-deadzone floor.
-            if (t <= 0) return 0;
-            if (t < dz) return 0;
+            if (t <= 0 || t <= dz) return 0;
 
             double remapped = Math.Min((t - dz) / (mr - dz), 1.0);
             double output = StickConfigItem.ApplyCurve(remapped, trig.SensitivityCurve);

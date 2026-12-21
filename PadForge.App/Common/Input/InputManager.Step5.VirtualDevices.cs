@@ -1380,6 +1380,17 @@ namespace PadForge.Common.Input
             return vc != null && vc.IsConnected;
         }
 
+        // The visibility policy must use the live device, not merely the
+        // configured profile type or a non-null controller object.
+        internal bool IsConnectedGameControllerOutput(int padIndex)
+        {
+            if ((uint)padIndex >= MaxPads || !VirtualControllersEnabled) return false;
+            var vc = _virtualControllers[padIndex];
+            return vc != null && vc.IsConnected && vc.Type == SlotControllerTypes[padIndex]
+                && vc.Type is VirtualControllerType.Xbox or VirtualControllerType.PlayStation
+                    or VirtualControllerType.Nintendo or VirtualControllerType.Extended;
+        }
+
         /// <summary>
         /// Returns true if the specified pad slot is currently initializing
         /// (creating a virtual controller or reconfiguring Extended descriptors).
@@ -3048,6 +3059,7 @@ namespace PadForge.Common.Input
             _createNoMidiApi[padIndex] = false;
             _createGateTimeout[padIndex] = false;
 
+            if (!PadForge.Services.ControllerOnlyPolicy.AllowsOutput(controllerType)) return null;
             // MIDI and KeyboardMouse stay on their dedicated implementations.
             // Xbox / PlayStation / Nintendo / Extended route through HIDMaestro.
             bool hmType = controllerType == VirtualControllerType.Xbox
@@ -3081,7 +3093,7 @@ namespace PadForge.Common.Input
                     VirtualControllerType.Extended => CreateHMaestroController(VirtualControllerType.Extended, profileId, padIndex, in build),
                     VirtualControllerType.Nintendo => CreateHMaestroController(VirtualControllerType.Nintendo, profileId, padIndex, in build),
                     VirtualControllerType.Midi => CreateMidiController(padIndex),
-                    VirtualControllerType.KeyboardMouse => CreateKeyboardMouseController(padIndex, in kbm),
+                    VirtualControllerType.KeyboardMouse => null,
                     VirtualControllerType.Vr => new HMaestroVRController(),
                     _ => null
                 };
@@ -3669,6 +3681,14 @@ namespace PadForge.Common.Input
             _extendedAppliedProductId[padIndex] = _extendedPendingProductId[padIndex];
         }
 
+        private int _midiStartupSweepScheduled;
+
+        private void EnsureMidiEndpointCleanupScheduled()
+        {
+            if (Interlocked.Exchange(ref _midiStartupSweepScheduled, 1) == 0)
+                MidiEndpointJanitor.ScheduleSweep(0);
+        }
+
         /// <summary>
         /// Creates a MIDI virtual controller for the given pad slot from the
         /// slot's MidiConfig: channel, CC and note numbers, velocity, and the
@@ -3679,6 +3699,8 @@ namespace PadForge.Common.Input
         {
             var midiConfig = _midiConfigs[padIndex];
             if (midiConfig == null) return null;
+
+            EnsureMidiEndpointCleanupScheduled();
 
             if (!MidiVirtualController.IsAvailable())
             {

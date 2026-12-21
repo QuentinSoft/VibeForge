@@ -772,6 +772,58 @@ namespace PadForge.Tests
         /// subtitle renders PrimarySourceDeviceGuid, so the two having
         /// diverged means the GUID carried across the switch.</para></summary>
         [Fact]
+        public void TuningProfileCopiesAndSwitchesKeepBothSticksIndependent()
+        {
+            var (vm, svc) = ArrangeWithSelectedDevice();
+            var pad = vm.Pads[0];
+            Assert.NotNull(pad.SelectedMappedDevice);
+            Assert.Equal(PasteGuid, pad.SelectedMappedDevice.InstanceGuid);
+
+            void SetTuning(double leftZone, double rightZone, double leftSmooth, double rightSmooth,
+                string leftCurve, string rightCurve)
+            {
+                pad.LinkStickTuning = false;
+                pad.LeftDeadZoneX = leftZone;
+                pad.RightDeadZoneX = rightZone;
+                pad.LeftSmoothingMs = leftSmooth;
+                pad.RightSmoothingMs = rightSmooth;
+                pad.LeftCurveMode = pad.RightCurveMode = 1;
+                pad.LeftRadialCurve = leftCurve;
+                pad.RightRadialCurve = rightCurve;
+            }
+
+            void AssertTuning(double leftZone, double rightZone, double leftSmooth, double rightSmooth,
+                string leftCurve, string rightCurve)
+            {
+                Assert.Equal(leftZone, pad.LeftDeadZoneX);
+                Assert.Equal(rightZone, pad.RightDeadZoneX);
+                Assert.Equal(leftSmooth, pad.LeftSmoothingMs);
+                Assert.Equal(rightSmooth, pad.RightSmoothingMs);
+                Assert.Equal(leftCurve, pad.LeftRadialCurve);
+                Assert.Equal(rightCurve, pad.RightRadialCurve);
+            }
+
+            const string low = "0,0;0.5,0.25;1,1";
+            const string high = "0,0;0.5,0.75;1,1";
+
+            SetTuning(11, 22, 3, 5, low, high);
+            var first = svc.CreateSnapshotProfile("First", "");
+            svc.LoadProfile(first.Id);
+            AssertTuning(11, 22, 3, 5, low, high);
+
+            var second = svc.CreateSnapshotProfile("Second", "");
+            svc.LoadProfile(second.Id);
+            SetTuning(33, 44, 7, 9, high, low);
+
+            svc.LoadProfile(first.Id);
+            AssertTuning(11, 22, 3, 5, low, high);
+            svc.LoadProfile(second.Id);
+            AssertTuning(33, 44, 7, 9, high, low);
+            svc.RevertToDefaultProfile();
+            AssertTuning(11, 22, 3, 5, low, high);
+        }
+
+        [Fact]
         public void SwitchingBetweenSameTypeProfiles_KeepsEachProfilesOwnDevice()
         {
             var (vm, svc, ss) = Arrange();

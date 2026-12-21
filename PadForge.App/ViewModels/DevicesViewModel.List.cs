@@ -234,7 +234,7 @@ namespace PadForge.ViewModels
         internal static readonly DeviceFilter[] Parts =
         {
             DeviceFilter.Gamepad, DeviceFilter.Joystick, DeviceFilter.Wheel,
-            DeviceFilter.Keyboard, DeviceFilter.Mouse, DeviceFilter.Other,
+            DeviceFilter.Other,
         };
 
         /// <summary>The segment a type falls in, as the page's chips sorted
@@ -262,6 +262,8 @@ namespace PadForge.ViewModels
         internal bool Matches(DeviceRowViewModel d)
         {
             if (d == null) return false;
+            if (d.DeviceTypeKey is "Keyboard" or "Mouse" or "AnalogKeyboard" or "ConsumerControl" or "LogitechGKeys"
+                or "KeyboardScreenKeys" or "Touchpad" or "Tablet" or "HandheldButtons") return false;
             if (_filter != DeviceFilter.All && FilterOf(d.DeviceTypeKey) != _filter) return false;
             if (_connection == DeviceConnection.Connected && !d.IsOnline) return false;
             if (_connection == DeviceConnection.NotConnected && d.IsOnline) return false;

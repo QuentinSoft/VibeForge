@@ -104,7 +104,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>miniti (0 = ata mokolo te)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ezali na assignation te</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -157,7 +157,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Moteur etelemi</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Kozela ba appareil</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Manette virtuelle ekutani na erreur</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ezali kotula</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ezali kobanda</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ba manette virtuelle epelisami</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ba manette virtuelle ezimisami</value></data>
@@ -477,10 +477,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Ndenge ya kobanda mpe ya kokitisa lininisa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Kokitisa na zone ya notification</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kokanga na zone ya notification</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tika PadForge ekoba kotambola tango ofini Kanga to Alt+F4. Salela Kobima na menu ya zone ya notification mpo na kobima.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tika PadForge na zone ya notification tango okitisi lininisa, na esika ya barre des tâches.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ebandaka na zone ya notification, to ekitisami na barre ya ba tâche ntango Kokitisa na zone ya notification ezimami. Etambolaka mpe esalaka assignation lokola ntango nyonso.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Banda PadForge yango moko tango okoti na Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tika VibeForge ekoba kotambola tango ofini Kanga to Alt+F4. Salela Kobima na menu ya zone ya notification mpo na kobima.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tika VibeForge na zone ya notification tango okitisi lininisa, na esika ya barre des tâches.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge ebandaka na zone ya notification, to ekitisami na barre ya ba tâche ntango Kokitisa na zone ya notification ezimami. Etambolaka mpe esalaka assignation lokola ntango nyonso.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Banda VibeForge yango moko tango okoti na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ezali kosala uta na {0}.</value></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Kotala sikoyo</value></data>
   <data name="Settings_InstallAndRestart" xml:space="preserve"><value>Kotia mpe kobanda lisusu</value></data>
@@ -4577,7 +4577,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Touche nini masano emonaka ntango ba touche mibale ya paire moko efinami</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Ebatelaka stick ekende moke mpo masano ekoba kolakisa ba indication ya manette</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ezali kotula</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Elembo ntango volant ekómi na nsuka</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Etindi vibration ya ba moteur monene na ba gâchette</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Tinda ba moteur monene ya vibration na canal ya gâchette, gâchette moko na mbala moko. Esalaka na vibration ya XInput mpe na retour de force. Activateur moko ekoki kokanga yango mpo gâchette eningana kaka ntango ozali kosimba bouton moko.</value></data>

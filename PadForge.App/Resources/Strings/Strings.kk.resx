@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>минут (0 = ешқашан)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Гц</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Тағайындалмаған</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылды</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Құрылғылар күтілуде</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Виртуалды контроллер қатесі</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Соғуда</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Дайындалуда</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуалды контроллерлер қосулы</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуалды контроллерлер өшірулі</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Жұптың екі пернесі де басылып тұрғанда ойын қай басуды көреді</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Стикті сәл ауытқытып ұстайды, сондықтан ойындар контроллер нұсқауларын көрсете береді</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Соғуда</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Жұмыста: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Тізімнен макросты таңдаңыз немесе жаңасын жасау үшін «Макростар» жанындағы + түймесін басыңыз.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Шикі</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Іске қосылу және кішірейту әрекеті.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Хабарландыру аймағына кішірейту</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Жабғанда хабарландыру аймағында қалдыру</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«Жабу» түймесін немесе Alt+F4 пернелерін басқанда PadForge жұмысын жалғастырады. Шығу үшін хабарландыру аймағындағы мәзірден «Шығу» пунктін таңдаңыз.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Терезені кішірейткенде PadForge тапсырмалар тақтасында емес, хабарландыру аймағында тұрады.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge хабарландыру аймағында немесе «Хабарландыру аймағына кішірейту» өшірулі болса, тапсырмалар тақтасында кішірейтілген күйде іске қосылады. Бағдарлама әдеттегідей жұмыс істеп, тағайындауларды орындайды.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows жүйесіне кіргенде PadForge автоматты түрде іске қосылады. Бұл қосулы тұрғанда PadForge Windows сұрауынсыз таңбашадан, скриптен немесе басқа бағдарламадан да іске қосылады.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«Жабу» түймесін немесе Alt+F4 пернелерін басқанда VibeForge жұмысын жалғастырады. Шығу үшін хабарландыру аймағындағы мәзірден «Шығу» пунктін таңдаңыз.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Терезені кішірейткенде VibeForge тапсырмалар тақтасында емес, хабарландыру аймағында тұрады.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge хабарландыру аймағында немесе «Хабарландыру аймағына кішірейту» өшірулі болса, тапсырмалар тақтасында кішірейтілген күйде іске қосылады. Бағдарлама әдеттегідей жұмыс істеп, тағайындауларды орындайды.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows жүйесіне кіргенде VibeForge автоматты түрде іске қосылады. Бұл қосулы тұрғанда VibeForge Windows сұрауынсыз таңбашадан, скриптен немесе басқа бағдарламадан да іске қосылады.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge мына жерден жұмыс істейді: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge өзінің тек бір данасы жұмыс істеуін қамтамасыз ететін құлыпты жасай алмады, сондықтан іске қосылмады.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Хабарландыру аймағында әрқашан көрсету</value></data>

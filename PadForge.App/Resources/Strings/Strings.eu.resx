@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minutu (0 = inoiz ez)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Esleitu gabe</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motorra geldituta</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Gailuen zain</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Kontrolagailu birtualak huts egin du</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Forjatzen</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Hasieratzen</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolagailu birtualak gaituta</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolagailu birtualak desgaituta</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Bikote bateko bi teklak sakatuta daudenean jokoak zein sakatze ikusten duen</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Palankaren desbideratze txiki bati eusten dio, jokoek kontrolagailuaren ikonoak erakusten jarrai dezaten</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Forjatzen</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Martxan: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Hautatu makro bat zerrendan, edo sakatu Makroak izenburuaren ondoko + bat sortzeko.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Gordina</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Abiatzeko eta minimizatzeko portaera.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizatu jakinarazpen-areara</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Itxi jakinarazpen-areara</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantendu PadForge exekutatzen Itxi botoian klik egitean edo Alt+F4 sakatzean. Programatik irteteko, erabili jakinarazpen-areako menuko Irten aukera.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantendu PadForge jakinarazpen-arean leihoa minimizatzean, ataza-barran egon beharrean.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge jakinarazpen-arean abiarazten da, edo minimizatuta zereginen barran Minimizatu jakinarazpen-areara desaktibatuta dagoenean. Ohi bezala exekutatzen eta esleitzen du.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Abiarazi PadForge automatikoki Windows-en saioa hastean. Hau aktibatuta dagoen bitartean, PadForge Windows-en gonbitorik gabe ere abiarazten da lasterbide batetik, script batetik edo beste programa batetik.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantendu VibeForge exekutatzen Itxi botoian klik egitean edo Alt+F4 sakatzean. Programatik irteteko, erabili jakinarazpen-areako menuko Irten aukera.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantendu VibeForge jakinarazpen-arean leihoa minimizatzean, ataza-barran egon beharrean.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge jakinarazpen-arean abiarazten da, edo minimizatuta zereginen barran Minimizatu jakinarazpen-areara desaktibatuta dagoenean. Ohi bezala exekutatzen eta esleitzen du.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Abiarazi VibeForge automatikoki Windows-en saioa hastean. Hau aktibatuta dagoen bitartean, VibeForge Windows-en gonbitorik gabe ere abiarazten da lasterbide batetik, script batetik edo beste programa batetik.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge hemendik exekutatzen da: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-k ezin izan du kopia bakar bat exekutatzen uzten duen blokeoa sortu, beraz ez da abiatu.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Erakutsi beti jakinarazpen-arean</value></data>

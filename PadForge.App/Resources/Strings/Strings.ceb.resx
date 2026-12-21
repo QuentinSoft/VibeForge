@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = dili gayud)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Wala gi-assign</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -621,10 +621,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Pamatasan sa pagsugod ug pag-minimize.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>I-minimize ngadto sa system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isira ngadto sa system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nagdagan ang PadForge kon imong i-click ang Close o pislita ang Alt+F4. Gamita ang Exit sa menu sa system tray aron mohawa.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin ang PadForge sa notification area kon imong i-minimize ang bintana, imbes sa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Sugdan ang PadForge sa system tray, o naka-minimize sa taskbar kung naka-off ang “I-minimize ngadto sa system tray”. Modagan ug mo-map kini sama sa naandan.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Sugdi ang PadForge awtomatiko inig sign in nimo sa Windows. Samtang naka-on kini, magsugod usab ang PadForge nga walay pangutana sa Windows gikan sa shortcut, script o laing programa.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nagdagan ang VibeForge kon imong i-click ang Close o pislita ang Alt+F4. Gamita ang Exit sa menu sa system tray aron mohawa.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin ang VibeForge sa notification area kon imong i-minimize ang bintana, imbes sa taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Sugdan ang VibeForge sa system tray, o naka-minimize sa taskbar kung naka-off ang “I-minimize ngadto sa system tray”. Modagan ug mo-map kini sama sa naandan.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Sugdi ang VibeForge awtomatiko inig sign in nimo sa Windows. Samtang naka-on kini, magsugod usab ang VibeForge nga walay pangutana sa Windows gikan sa shortcut, script o laing programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Nagdagan ang PadForge gikan sa {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Dili mahimo sa PadForge ang lock nga magpabilin niini sa usa ra ka nagdagan nga kopya, busa wala kini nagsugod.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Kanunay ipakita sa system tray</value></data>

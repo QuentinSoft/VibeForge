@@ -846,6 +846,7 @@ namespace PadForge.Common.Input
         /// false on the idle path, where no slot's keyboard is fed this poll.</summary>
         internal void TickOnScreenKeyboard(bool step5Runs = true)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.DesktopMappingEnabled) return;
             long now = MenuClock.NowMs;
             _oskStep5Runs = step5Runs;
             RefreshKeyboardMenus(now);

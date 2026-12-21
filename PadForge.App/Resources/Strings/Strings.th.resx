@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>นาที (0 = ไม่ตัดเลย)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>ยังไม่ได้กำหนด</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>เอนจินหยุดแล้ว</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>กำลังรออุปกรณ์</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>คอนโทรลเลอร์เสมือนล้มเหลว</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>กำลังหลอม</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>กำลังเริ่มต้น</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>เปิดใช้งานคอนโทรลเลอร์เสมือนแล้ว</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ปิดใช้งานคอนโทรลเลอร์เสมือนแล้ว</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>การกดที่เกมเห็นเมื่อกดคีย์ทั้งคู่ค้างพร้อมกัน</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ค้างการเอียงก้านเล็กน้อยเพื่อให้เกมแสดงปุ่มของคอนโทรลเลอร์ต่อไป</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>กำลังหลอม</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ทำงาน: {0} จาก {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>เลือกแมโครในรายการ หรือกด + ข้าง “แมโคร” เพื่อสร้างใหม่</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>ดิบ</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ลักษณะการทำงานเมื่อเริ่มต้นและย่อหน้าต่าง</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>ย่อไปที่ถาดระบบ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ปิดไปที่ถาดระบบ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ให้ PadForge ทำงานต่อเมื่อคุณคลิก “ปิด” หรือกด Alt+F4 ใช้ “ออก” ในเมนูถาดระบบเพื่อออกจากโปรแกรม</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>เก็บ PadForge ไว้ในพื้นที่แจ้งเตือนเมื่อคุณย่อหน้าต่าง แทนที่จะอยู่บนแถบงาน</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>เริ่ม PadForge ในถาดระบบ หรือแบบย่อไว้บนแถบงานเมื่อปิด “ย่อไปที่ถาดระบบ” โปรแกรมจะทำงานและแมปตามปกติ</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>เริ่ม PadForge โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้ Windows ขณะที่เปิดตัวเลือกนี้ PadForge จะเริ่มโดยไม่ผ่านการแจ้งเตือนของ Windows เมื่อเรียกจากทางลัด สคริปต์ หรือโปรแกรมอื่นด้วย</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ให้ VibeForge ทำงานต่อเมื่อคุณคลิก “ปิด” หรือกด Alt+F4 ใช้ “ออก” ในเมนูถาดระบบเพื่อออกจากโปรแกรม</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>เก็บ VibeForge ไว้ในพื้นที่แจ้งเตือนเมื่อคุณย่อหน้าต่าง แทนที่จะอยู่บนแถบงาน</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>เริ่ม VibeForge ในถาดระบบ หรือแบบย่อไว้บนแถบงานเมื่อปิด “ย่อไปที่ถาดระบบ” โปรแกรมจะทำงานและแมปตามปกติ</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>เริ่ม VibeForge โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้ Windows ขณะที่เปิดตัวเลือกนี้ VibeForge จะเริ่มโดยไม่ผ่านการแจ้งเตือนของ Windows เมื่อเรียกจากทางลัด สคริปต์ หรือโปรแกรมอื่นด้วย</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ทำงานจาก {0}</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge สร้างตัวล็อกที่จำกัดให้ทำงานได้เพียงสำเนาเดียวไม่ได้ จึงไม่ได้เริ่มทำงาน</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>แสดงในถาดระบบเสมอ</value></data>

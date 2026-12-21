@@ -23,5 +23,11 @@ namespace PadForge.Engine.Data
 
         /// <summary>Scaled Radial followed by Sloped Scaled Axial (best hybrid).</summary>
         Hybrid = 5,
+
+        /// <summary>Rectangular center gate with direction-preserving scaling.</summary>
+        Square = 6,
+
+        /// <summary>Independent deadzone strips in a 45-degree rotated frame.</summary>
+        DiagonalCross = 7,
     }
 }

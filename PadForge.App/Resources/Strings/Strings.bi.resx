@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minit (0 = neva)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>I no asaen</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -625,10 +625,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Fasin blong stat mo blong mekem i smol.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Mekem i smol i go long sistem tre</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Klosem i go long sistem tre</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge i stap ron taem yu klik Klos o presem Alt+F4. Yusum Aot long menu blong sistem tre blong finisim.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kipim PadForge long ples blong notis taem yu mekem windo i smol, i no long taskba.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge i stat long sistem tre, o i stat smol long taskba taem Mekem i smol i go long sistem tre i of. Hem i ron mo i mapem olsem oltaem.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Statem PadForge hem wan taem yu saen long Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge i stap ron taem yu klik Klos o presem Alt+F4. Yusum Aot long menu blong sistem tre blong finisim.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kipim VibeForge long ples blong notis taem yu mekem windo i smol, i no long taskba.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge i stat long sistem tre, o i stat smol long taskba taem Mekem i smol i go long sistem tre i of. Hem i ron mo i mapem olsem oltaem.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Statem VibeForge hem wan taem yu saen long Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge i ran long {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge i no save mekem lok we i kipim wan kopi nomo i ran, ale hem i no stat.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Oltaem soem long sistem tre</value></data>

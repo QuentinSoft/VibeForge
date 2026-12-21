@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>λεπτά (0 = ποτέ)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Χωρίς ανάθεση</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Η μηχανή σταμάτησε</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Αναμονή για συσκευές</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Το εικονικό χειριστήριο απέτυχε</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Σφυρηλάτηση</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Αρχικοποίηση</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Εικονικά χειριστήρια ενεργοποιημένα</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Εικονικά χειριστήρια απενεργοποιημένα</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Ποιο πάτημα βλέπουν τα παιχνίδια όταν κρατιούνται και τα δύο πλήκτρα ενός ζεύγους</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Κρατά μια μικρή απόκλιση του μοχλού ώστε τα παιχνίδια να εμφανίζουν οδηγίες χειριστηρίου</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Σφυρηλάτηση</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Ζωντανά: {0} από {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Επιλέξτε μια μακροεντολή στη λίστα ή πατήστε το + δίπλα στην επικεφαλίδα «Μακροεντολές» για να δημιουργήσετε μία.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Είσοδος</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Συμπεριφορά κατά την εκκίνηση και την ελαχιστοποίηση.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Ελαχιστοποίηση στην περιοχή ειδοποιήσεων</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Κλείσιμο στην περιοχή ειδοποιήσεων</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Το PadForge συνεχίζει να εκτελείται όταν κάνετε κλικ στο «Κλείσιμο» ή πατάτε Alt+F4. Για τερματισμό, χρησιμοποιήστε την «Έξοδο» στο μενού της περιοχής ειδοποιήσεων.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Το PadForge παραμένει στην περιοχή ειδοποιήσεων όταν ελαχιστοποιείτε το παράθυρο, αντί για τη γραμμή εργασιών.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Το PadForge ξεκινά στην περιοχή ειδοποιήσεων ή ελαχιστοποιημένο στη γραμμή εργασιών όταν η «Ελαχιστοποίηση στην περιοχή ειδοποιήσεων» είναι απενεργοποιημένη. Το πρόγραμμα εκτελείται και αντιστοιχίζει κανονικά.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Αυτόματη εκκίνηση του PadForge όταν συνδέεστε στα Windows. Όσο αυτό είναι ενεργό, το PadForge ξεκινά και χωρίς την προτροπή των Windows από συντόμευση, σενάριο ή άλλο πρόγραμμα.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Το VibeForge συνεχίζει να εκτελείται όταν κάνετε κλικ στο «Κλείσιμο» ή πατάτε Alt+F4. Για τερματισμό, χρησιμοποιήστε την «Έξοδο» στο μενού της περιοχής ειδοποιήσεων.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Το VibeForge παραμένει στην περιοχή ειδοποιήσεων όταν ελαχιστοποιείτε το παράθυρο, αντί για τη γραμμή εργασιών.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Το VibeForge ξεκινά στην περιοχή ειδοποιήσεων ή ελαχιστοποιημένο στη γραμμή εργασιών όταν η «Ελαχιστοποίηση στην περιοχή ειδοποιήσεων» είναι απενεργοποιημένη. Το πρόγραμμα εκτελείται και αντιστοιχίζει κανονικά.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Αυτόματη εκκίνηση του VibeForge όταν συνδέεστε στα Windows. Όσο αυτό είναι ενεργό, το VibeForge ξεκινά και χωρίς την προτροπή των Windows από συντόμευση, σενάριο ή άλλο πρόγραμμα.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Το PadForge εκτελείται από {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Το PadForge δεν μπόρεσε να δημιουργήσει το κλείδωμα που επιτρέπει μόνο ένα αντίγραφο σε εκτέλεση, γι αυτό δεν ξεκίνησε.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Εμφάνιση πάντα στην περιοχή ειδοποιήσεων</value></data>

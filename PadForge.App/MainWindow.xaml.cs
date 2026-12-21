@@ -349,9 +349,13 @@ namespace PadForge
             DevicesPageView.DataContext = _viewModel.Devices;
             SettingsPageView.DataContext = _viewModel.Settings;
             ProfilesPageView.DataContext = _viewModel.Settings;
-            // The About page shows the version and the update state the
-            // Settings page holds, and runs the same update commands (#574).
+            // The About page shares the installed build identity with Settings.
             AboutPageView.DataContext = _viewModel.Settings;
+            AboutPageView.SettingsGroupRequested += (s, group) =>
+            {
+                SelectNavItemByTag("Settings");
+                SettingsPageView.OpenGroup(group);
+            };
             // PadPage too: the pages are instantiated eagerly (visibility-
             // toggled, not navigated), so PadPage's whole binding tree
             // evaluates at window realization. Without a pad context it
@@ -368,6 +372,9 @@ namespace PadForge
             // A VR slot's header says SteamVR's state, which the settings
             // view model holds and this window refreshes.
             PadPageView.BindSteamVrState(_viewModel.Settings);
+            PadPageView.BindTuningProfiles(_viewModel.Settings);
+            PadPageView.TuningProfileSwitchRequested += (_, profile) => ActivateTuningProfileChoice(profile);
+            PadPageView.TuningProfileCreateRequested += (_, _) => CreateTuningProfile();
 
             // Create services.
             _settingsService = new SettingsService(_viewModel);
@@ -463,6 +470,7 @@ namespace PadForge
                 SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Vr);
             _viewModel.Settings.HasAnyHidHideDevices = () =>
             {
+                if (HidHideController.HasManagedDevices) return true;
                 var devices = SettingsManager.UserDevices;
                 if (devices == null) return false;
                 lock (devices.SyncRoot)
@@ -618,6 +626,7 @@ namespace PadForge
                      or nameof(SettingsViewModel.PollingRateChosen)
                      or nameof(SettingsViewModel.HmInactivityDestroyTimeoutSeconds)
                      or nameof(SettingsViewModel.EnableInputHiding)
+                     or nameof(SettingsViewModel.AutoHidePhysicalControllers)
                      or nameof(SettingsViewModel.HandheldButtonsEnabled)
                      or nameof(SettingsViewModel.AssignOfferNewDevice)
                      or nameof(SettingsViewModel.AssignOfferEmptySlot)
@@ -2386,16 +2395,9 @@ namespace PadForge
                 pad.CopyMacroFromRequested += (s, e) => OnCopyMacroFrom(capturedPad);
             }
 
-            // MIDI availability is probed before the rail is built. The cached
-            // Settings.IsMidiAvailable starts false, and the rail's seven-tile
-            // type switcher once read it per card, so building first painted a
-            // MIDI Services machine's first rail without the MIDI tile. The
-            // type bar now reads it when it opens (discussion #543), and the
-            // early probe still gives both view-models their first value
-            // before anything shows. Safe this early: the method only writes
-            // the two view-models and null-guards _navHome, which
-            // BuildNavigationItems creates.
-            RefreshMidiServicesStatus();
+            // New slots are Xbox or PlayStation only. Restore legacy driver
+            // status before the rail only if a saved slot needs it.
+            RefreshLegacyDriverStatusIfNeeded(settingsVisible: false);
 
             // Build the sidebar navigation items dynamically.
             BuildNavigationItems();
@@ -2414,7 +2416,6 @@ namespace PadForge
             HomePageView.AddControllerRequested += (s, e) => OpenAddController(Guid.Empty, HomePageView.AddControllerCardElement);
             HomePageView.HomeOfferUseRequested += (s, args) => OpenAddController(args.Device, args.Anchor);
             HomePageView.FirstRunTypeChosen += (s, type) => CreateController(type, _viewModel.Dashboard.FirstRunDeviceGuid);
-            HomePageView.FirstRunMoreTypesRequested += (s, opener) => OpenAddController(_viewModel.Dashboard.FirstRunDeviceGuid, opener);
             HomePageView.FirstRunPairRequested += (s, e) => SelectNavItemByTag("Devices");
             HomePageView.FirstRunProfileRequested += (s, e) => ShowGetProfiles(GetProfilesTab.Starters);
             // Search (#574): the title bar's box, Ctrl+K and the dialog.
@@ -2618,8 +2619,6 @@ namespace PadForge
 
             // Detect drivers early so power icons show correct colors even when
             // starting minimized to tray (where OnLoaded never fires).
-            // RefreshMidiServicesStatus already ran above the rail build, which
-            // is where it has to be: the rail reads its cached result.
             // ARM64 only: upstream's x64 setup ships a watchdog service that
             // takes the HidHide class filter entries back out when the driver
             // behind them is not running, because such an entry can stop
@@ -2739,8 +2738,7 @@ namespace PadForge
 
             // In-app updates (#457). Started here rather than in OnLoaded,
             // which never fires for a launch straight to the tray.
-            _updateController = new Services.UpdateController(_viewModel, ExitForUpdate);
-            _updateController.Start();
+            // VibeForge never installs upstream PadForge updates over the fork.
             // The Controller Database row of the same card (#600).
             _controllerDatabaseController = new Services.ControllerDatabaseController(_viewModel, _settingsService.MarkDirty,
                 () => _inputService?.RefreshDeviceList());
@@ -3420,7 +3418,7 @@ namespace PadForge
             // own BthPS3 install or removal.
             RefreshBthPS3Status();
             Services.UiThreadMeter.Lap(ref lap, "status.bthps3");
-            RefreshMidiServicesStatus();
+            RefreshLegacyDriverStatusIfNeeded(SettingsPageView.IsVisible);
             Services.UiThreadMeter.Lap(ref lap, "status.midi+steamvr");
         }
 
@@ -3742,7 +3740,9 @@ namespace PadForge
                 if (_notifyIcon != null)
                 {
                     _notifyIcon.Visible = false;
+                    var trayIcon = _notifyIcon.Icon;
                     _notifyIcon.Dispose();
+                    trayIcon?.Dispose();
                     _notifyIcon = null;
                 }
                 if (_trayMenuHost != null)
@@ -3796,7 +3796,7 @@ namespace PadForge
         private System.Windows.Controls.TextBlock _navControllersLabel;
 
         /// <summary>Index in NavView.MenuItems where the first controller entry goes (after Home, Devices, Profiles, Extras and the Controllers label).</summary>
-        private const int ControllerInsertIndex = 5;
+        private const int ControllerInsertIndex = 4;
 
         /// <summary>Re-entrancy guard for <see cref="RebuildControllerSection"/>.</summary>
         private bool _rebuildingControllerSection;
@@ -3875,7 +3875,7 @@ namespace PadForge
                 Icon = NavIcon("NavExtrasGeometry")
             };
             SetNavAutomationId(_navExtras, "Extras");
-            NavView.MenuItems.Add(_navExtras);
+            // Extras are not exposed in the controller-only navigation.
 
             // The word Controllers over the slot entries (#574). wpf-ui walks
             // MenuItems for NavigationViewItems alone (NavigationView.Base.cs,
@@ -4118,7 +4118,7 @@ namespace PadForge
         /// Builds the flame glyph for a slot's heat state (#175).
         /// lit: ember fill. cooling: gold fill. cold: outline only.
         /// Geometry comes from the shared FlameOuterGeometry resource
-        /// (MDI "fire", with its own inner-tongue cutout).
+        /// (VibeForge's original V-shaped flame).
         /// </summary>
         private static System.Windows.Controls.Grid BuildFlameGlyph(double size, bool lit, bool cooling)
         {
@@ -4885,15 +4885,10 @@ namespace PadForge
         /// the automap over the slot.</summary>
         private void ChangeSlotType(int padIndex, VirtualControllerType type)
         {
+            if (!ControllerTypeChoice.IsControllerOutput(type)) return;
             if (padIndex < 0 || padIndex >= _viewModel.Pads.Count) return;
             var pad = _viewModel.Pads[padIndex];
             if (pad.OutputType == type) return;
-            // MIDI needs its service and VR needs SteamVR, as the tiles did.
-            // A hidden window's status timer reads no driver, so the reads
-            // it owes come first.
-            EnsureDriverStatusCurrent();
-            if (type == VirtualControllerType.Midi && !_viewModel.Settings.IsMidiAvailable) return;
-            if (type == VirtualControllerType.Vr && !PadForge.Common.Input.HMaestroVRController.IsAvailable()) return;
             // Per-type capacity belongs to the operation, not to each control
             // that can start it (SettingsManager.CanSlotTakeType).
             if (!SettingsManager.CanSlotTakeType(type, pi => _viewModel.Pads[pi].OutputType, padIndex))
@@ -5714,21 +5709,10 @@ namespace PadForge
         /// <summary>Fills the type bar with one slot's choices (discussion
         /// #543). Each button is a SegmentButton, so a screen reader hears the
         /// slot's current type as the checked choice. That one is lit and only
-        /// closes the bar. MIDI and VR say why they cannot be picked, in the
-        /// words the tiles used.</summary>
+        /// closes the bar. All conventional controller outputs are offered.</summary>
         private void AddRetypeButtons(System.Windows.Controls.StackPanel stack, Popup popup, int padIndex)
         {
             var current = _viewModel.Pads[padIndex].OutputType;
-            // The cached MIDI status the tiles read. RefreshMidiServicesStatus()
-            // keeps it current on a 5 s timer while the window is shown, where
-            // the live probe walks the HKLM uninstall key under both registry
-            // views. The reads a hidden window owes come first.
-            EnsureDriverStatusCurrent();
-            bool hasMidi = _viewModel.Settings.IsMidiAvailable;
-            bool hasSteamVr = PadForge.Common.Input.HMaestroVRController.IsAvailable();
-            bool vrRoom = SettingsManager.CanSlotTakeType(VirtualControllerType.Vr,
-                pi => _viewModel.Pads[pi].OutputType, padIndex);
-
             UIElement Logo(string data, bool active)
             {
                 var path = new System.Windows.Shapes.Path
@@ -5741,20 +5725,6 @@ namespace PadForge
                 };
                 path.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, active ? "EmberInkBrush" : "TextFillColorPrimaryBrush");
                 return path;
-            }
-
-            UIElement Glyph(string glyph, bool active)
-            {
-                var icon = new PadForge.Controls.GlyphText
-                {
-                    Text = glyph,
-                    FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets"),
-                    FontSize = 28,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center
-                };
-                icon.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, active ? "EmberInkBrush" : "TextFillColorPrimaryBrush");
-                return icon;
             }
 
             void AddChoice(VirtualControllerType type, Func<bool, UIElement> icon, string name, string tip, bool available, string id)
@@ -5803,24 +5773,17 @@ namespace PadForge
 
             var text = Strings.Instance;
             AddChoice(VirtualControllerType.Xbox, a => Logo(XboxSvgPath, a),
-                text.ControllerType_Xbox, text.ControllerType_Xbox, true, "Xbox");
+                text.ControllerType_Xbox, text.ControllerType_Xbox,
+                SettingsManager.CanSlotTakeType(VirtualControllerType.Xbox, pi => _viewModel.Pads[pi].OutputType, padIndex), "Xbox");
             AddChoice(VirtualControllerType.PlayStation, a => Logo(DS4SvgPath, a),
-                text.ControllerType_PlayStation, text.ControllerType_PlayStation, true, "PlayStation");
+                text.ControllerType_PlayStation, text.ControllerType_PlayStation,
+                SettingsManager.CanSlotTakeType(VirtualControllerType.PlayStation, pi => _viewModel.Pads[pi].OutputType, padIndex), "PlayStation");
             AddChoice(VirtualControllerType.Nintendo, a => Logo(SwitchSvgPath, a),
-                text.ControllerType_Nintendo, text.ControllerType_Nintendo, true, "Nintendo");
+                text.ControllerType_Nintendo, text.ControllerType_Nintendo,
+                SettingsManager.CanSlotTakeType(VirtualControllerType.Nintendo, pi => _viewModel.Pads[pi].OutputType, padIndex), "Nintendo");
             AddChoice(VirtualControllerType.Extended, a => Logo(ExtendedSvgPath, a),
-                text.ControllerType_Extended, text.ControllerType_Extended, true, "Extended");
-            AddChoice(VirtualControllerType.KeyboardMouse, a => Glyph("\uE961", a),
-                text.ControllerType_KeyboardMouse, text.ControllerType_KeyboardMouse, true, "KeyboardMouse");
-            AddChoice(VirtualControllerType.Midi, a => Glyph("\uE8D6", a),
-                text.ControllerType_MIDI, hasMidi ? text.ControllerType_MIDI : text.Main_MIDI_NotRunning,
-                hasMidi, "Midi");
-            AddChoice(VirtualControllerType.Vr, a => Glyph("\uF119", a),
-                text.ControllerType_VR,
-                !hasSteamVr ? text.Main_VR_RequiresSteamVR
-                    : !vrRoom ? string.Format(text.Main_VR_Max_Format, SettingsManager.MaxVrSlots)
-                    : text.ControllerType_VR,
-                hasSteamVr && vrRoom, "Vr");
+                text.ControllerType_Extended, text.ControllerType_Extended,
+                SettingsManager.CanSlotTakeType(VirtualControllerType.Extended, pi => _viewModel.Pads[pi].OutputType, padIndex), "Extended");
         }
 
         /// <summary>
@@ -6263,6 +6226,7 @@ namespace PadForge
         /// control that had the focus, so the page takes the focus.</summary>
         private void CreateController(VirtualControllerType type, Guid device)
         {
+            if (!ControllerTypeChoice.IsControllerOutput(type)) return;
             bool fromKeyboard = PadPage.KeyboardWasLast();
             CloseAddController(returnFocus: false, restoreNav: true);
             int newSlot = _deviceService.CreateSlot(type);
@@ -6304,11 +6268,8 @@ namespace PadForge
                 var type = _viewModel.Pads[i].OutputType;
                 counts[type] = counts.TryGetValue(type, out int n) ? n + 1 : 1;
             }
-            // MIDI's tile gives the Settings card's reason (S1-5): the
-            // service, a driver, or the runtime's uninstaller.
-            return AddControllerViewModel.Build(choices, t => counts.TryGetValue(t, out int c) ? c : 0, total,
-                _viewModel.Settings.IsMidiAvailable, PadForge.Common.Input.HMaestroVRController.IsAvailable(),
-                _viewModel.Settings.IsMidiAvailable ? null : _viewModel.Settings.MidiServicesDetailText);
+            return AddControllerViewModel.Build(choices, t => counts.TryGetValue(t, out int c) ? c : 0,
+                total, midiAvailable: false, steamVrAvailable: false);
         }
 
         /// <summary>Takes the pages out of the Tab order while a dialog stands
@@ -6970,7 +6931,11 @@ namespace PadForge
             if (tag == "Extras" && ExtrasPageView.Visibility != Visibility.Visible) ExtrasPageView.ShowCatalog();
             ExtrasPageView.Visibility = tag == "Extras" ? Visibility.Visible : Visibility.Collapsed;
             ProfilesPageView.Visibility = tag == "Profiles" ? Visibility.Visible : Visibility.Collapsed;
+            bool enteringSettings = tag == "Settings" && SettingsPageView.Visibility != Visibility.Visible;
             SettingsPageView.Visibility = tag == "Settings" ? Visibility.Visible : Visibility.Collapsed;
+            // Driver management remains available on demand, even without
+            // any saved MIDI or VR slots. Do not wait for the status timer.
+            if (enteringSettings) RefreshMidiServicesStatus();
             AboutPageView.Visibility = tag == "About" ? Visibility.Visible : Visibility.Collapsed;
 
             bool isPad = tag.StartsWith("Pad") && tag.Length >= 4 && int.TryParse(tag.Substring(3), out _);
@@ -7056,12 +7021,67 @@ namespace PadForge
         }
 
         private void OnSaveAsProfile(object sender, EventArgs e)
-        {
-            var dialog = new Views.ProfileDialog { Owner = this };
-            dialog.ForSaveAs(_viewModel);
-            if (dialog.ShowDialog() != true) return;
+            => CreateProfileSnapshotFromDialog(false);
 
-            string name = dialog.ProfileName;
+        private void ActivateTuningProfileChoice(ProfileListItem choice)
+        {
+            if (!_viewModel.Settings.IsRocketLeagueTemplate(choice))
+            {
+                // A stale placeholder must not select or create another profile.
+                if (_viewModel.Settings.ProfileItems.Contains(choice))
+                    ActivateProfileFromSwitcher(choice);
+                return;
+            }
+
+            var pad = PadPageView.DataContext as PadViewModel;
+            var definition = RocketLeagueProfileCatalog.Find(choice.Id);
+            var snapshot = pad == null ? null : _inputService.CreateRocketLeagueProfile(
+                definition, pad.PadIndex, pad.SelectedMappedDevice?.InstanceGuid ?? Guid.Empty);
+            if (snapshot == null)
+            {
+                MessageBox.Show(this, Strings.Instance.VibeForge_RocketLeagueNeedsController,
+                    Strings.Instance.Profiles_New, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var item = new ProfileListItem
+            {
+                Id = snapshot.Id,
+                Name = snapshot.Name,
+                Executables = string.Empty,
+                ExecutablePaths = string.Empty,
+            };
+            SettingsService.UpdateTopologyCounts(item, snapshot.SlotCreated, snapshot.SlotControllerTypes,
+                snapshot.SlotProfileIds, snapshot.SlotModel3DAppearances);
+            _viewModel.Settings.ProfileItems.Add(item);
+            _settingsService.MarkDirty();
+            ActivateProfileFromSwitcher(item);
+        }
+
+        private void CreateTuningProfile()
+        {
+            var item = CreateProfileSnapshotFromDialog(true);
+            if (item != null)
+                ActivateProfileFromSwitcher(item);
+        }
+
+        private ViewModels.ProfileListItem CreateProfileSnapshotFromDialog(bool fromTuning)
+        {
+            string originalId = SettingsManager.ActiveProfileId;
+            var dialog = new Views.ProfileDialog { Owner = this };
+            if (fromTuning)
+                dialog.ForTuningCopy(_viewModel, SettingsManager.Profiles.Find(p => p.Id == originalId)?.PollingRateOverrideHz ?? 0);
+            else
+                dialog.ForSaveAs(_viewModel);
+            if (dialog.ShowDialog() != true) return null;
+            if (fromTuning && SettingsManager.ActiveProfileId != originalId)
+            {
+                MessageBox.Show(this, Strings.Instance.VibeForge_ProfileContextChanged,
+                    Strings.Instance.Profiles_New, MessageBoxButton.OK, MessageBoxImage.Information);
+                return null;
+            }
+
+            string name = fromTuning ? SettingsManager.UniqueProfileName(dialog.ProfileName) : dialog.ProfileName;
             string exePaths = string.Join("|", dialog.ExecutablePaths);
             var snapshot = _inputService.CreateSnapshotProfile(name, exePaths, dialog.PollingOverrideHz);
 
@@ -7076,6 +7096,7 @@ namespace PadForge
             _viewModel.Settings.ProfileItems.Add(listItem);
             _settingsService.MarkDirty();
             _viewModel.StatusText = string.Format(Strings.Instance.Status_ProfileCreated_Format, name);
+            return listItem;
         }
 
         private void OnDeleteProfile(object sender, EventArgs e)
@@ -7288,6 +7309,8 @@ namespace PadForge
                 var result = PadForge.Common.ConfigImport.ForeignConfigImporter.Translate(filePath);
                 if (result.Refused)
                     return new Views.ProfileFileResult(null, Strings.Get(result.RefusedKey));
+                if (Services.ControllerOnlyPolicy.IsKeyboardOnly(result.Profile))
+                    return new Views.ProfileFileResult(null, Strings.Instance.Status_ProfileImportFailed);
 
                 var dlg = new Views.ImportConfigDialog(filePath, result) { Owner = owner ?? this };
                 dlg.ImportSink = AddWorkshopProfile;
@@ -7306,6 +7329,10 @@ namespace PadForge
             var profile = PadForge.Common.ProfileTransfer.Import(filePath, out var packages);
             if (profile == null)
                 return new Views.ProfileFileResult(null, Strings.Instance.Status_ProfileImportFailed);
+
+            if (Services.ControllerOnlyPolicy.IsKeyboardOnly(profile))
+                return new Views.ProfileFileResult(null, Strings.Instance.Status_ProfileImportFailed);
+            Services.ControllerOnlyPolicy.CleanImportedProfile(profile);
 
             // Dedup the display name against existing profiles.
             profile.Name = SettingsManager.UniqueProfileName(profile.Name);
@@ -7453,6 +7480,7 @@ namespace PadForge
         /// it as the active profile. Returns the deduped display name.</summary>
         private string AddWorkshopProfile(Services.ProfileData profile, bool applyAfter)
         {
+            Services.ControllerOnlyPolicy.CleanImportedProfile(profile);
             // The preview named this same name (ImportConfigDialog.PreviewName).
             profile.Name = SettingsManager.UniqueProfileName(profile.Name);
 
@@ -8094,10 +8122,31 @@ namespace PadForge
             _notifyIcon = new System.Windows.Forms.NotifyIcon();
             _notifyIcon.Text = Strings.Instance.Common_PadForge;
 
-            // Load icon from the running executable.
-            var exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
-            if (!string.IsNullOrEmpty(exePath))
-                _notifyIcon.Icon = System.Drawing.Icon.ExtractAssociatedIcon(exePath);
+            // Use the packaged V-flame even when launched through a .NET host
+            // rather than the published executable. Clone before closing the
+            // resource stream so the NotifyIcon owns an independent Icon.
+            try
+            {
+                using var stream = Application.GetResourceStream(
+                    new Uri("Resources/VibeForge.ico", UriKind.Relative))?.Stream;
+                if (stream != null)
+                {
+                    using var icon = new System.Drawing.Icon(stream);
+                    _notifyIcon.Icon = (System.Drawing.Icon)icon.Clone();
+                }
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or ArgumentException
+                or System.Runtime.InteropServices.ExternalException)
+            {
+                System.Diagnostics.Debug.WriteLine($"VibeForge tray icon resource unavailable: {ex.Message}");
+            }
+            // Preserve a fallback for unusual deployment configurations.
+            if (_notifyIcon.Icon == null)
+            {
+                var exePath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
+                if (!string.IsNullOrEmpty(exePath))
+                    _notifyIcon.Icon = System.Drawing.Icon.ExtractAssociatedIcon(exePath);
+            }
 
             // Use WPF ContextMenu for themed tray menu (no WinForms ContextMenuStrip).
             _notifyIcon.MouseClick += (s, e) =>
@@ -9478,7 +9527,23 @@ namespace PadForge
                 System.Threading.Tasks.Task.Run(() => _inputService?.SwitchMidiApi());
         }
 
+        private void RefreshLegacyDriverStatusIfNeeded(bool settingsVisible)
+        {
+            if (settingsVisible || SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Midi))
+                RefreshMidiStatus();
+            if (settingsVisible || SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Vr))
+                RefreshSteamVrDriverStatus();
+        }
+
+        // Explicit driver-management callbacks refresh both cards, even when
+        // their operation finishes after the user has left Settings.
         private void RefreshMidiServicesStatus()
+        {
+            RefreshMidiStatus();
+            RefreshSteamVrDriverStatus();
+        }
+
+        private void RefreshMidiStatus()
         {
             try
             {
@@ -9518,8 +9583,12 @@ namespace PadForge
                 SetPadsLegacyMidi(false);
             }
 
-            // SteamVR presence rides the same refresh cadence (VR slot
-            // type gate, issue #49). The probe caches internally.
+        }
+
+        private void RefreshSteamVrDriverStatus()
+        {
+            // The probe caches internally. Only run it for a saved VR slot
+            // or when the driver-management UI actually needs the result.
             bool steamVr = PadForge.Common.Input.HMaestroVRController.IsAvailable();
             _viewModel.Settings.IsSteamVrInstalled = steamVr;
             // Repair an install made before PadForge started containing these

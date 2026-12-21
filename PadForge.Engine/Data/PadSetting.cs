@@ -22,6 +22,21 @@ namespace PadForge.Engine.Data
     /// </summary>
     public partial class PadSetting
     {
+        // Runtime-only stamp: not a serialized field and not part of the
+        // persisted profile checksum. Changes to mapping-only properties do
+        // not invalidate the compiled gamepad tuning.
+        private long _gamepadTuningRevision;
+
+        public long GetGamepadTuningRevision()
+            => System.Threading.Volatile.Read(ref _gamepadTuningRevision);
+
+        private void SetGamepadTuning(ref string storage, string value)
+        {
+            if (string.Equals(storage, value, StringComparison.Ordinal)) return;
+            storage = value;
+            System.Threading.Interlocked.Increment(ref _gamepadTuningRevision);
+        }
+
         // ─────────────────────────────────────────────
         //  Identity
         // ─────────────────────────────────────────────
@@ -98,30 +113,36 @@ namespace PadForge.Engine.Data
         /// Dead zone for the left trigger (0–100). Values below this
         /// percentage of the trigger range are treated as zero.
         /// </summary>
-        [XmlElement] public string LeftTriggerDeadZone { get; set; } = "0";
+        private string _leftTriggerDeadZone = "0";
+        [XmlElement] public string LeftTriggerDeadZone { get => _leftTriggerDeadZone; set => SetGamepadTuning(ref _leftTriggerDeadZone, value); }
 
         /// <summary>
         /// Dead zone for the right trigger (0–100).
         /// </summary>
-        [XmlElement] public string RightTriggerDeadZone { get; set; } = "0";
+        private string _rightTriggerDeadZone = "0";
+        [XmlElement] public string RightTriggerDeadZone { get => _rightTriggerDeadZone; set => SetGamepadTuning(ref _rightTriggerDeadZone, value); }
 
         /// <summary>
         /// Anti-deadzone for the left trigger (0–100%). Offsets the output range minimum
         /// so small physical presses register past the game's built-in trigger deadzone.
         /// </summary>
-        [XmlElement] public string LeftTriggerAntiDeadZone { get; set; } = "0";
+        private string _leftTriggerAntiDeadZone = "0";
+        [XmlElement] public string LeftTriggerAntiDeadZone { get => _leftTriggerAntiDeadZone; set => SetGamepadTuning(ref _leftTriggerAntiDeadZone, value); }
 
         /// <summary>Anti-deadzone for the right trigger (0–100%).</summary>
-        [XmlElement] public string RightTriggerAntiDeadZone { get; set; } = "0";
+        private string _rightTriggerAntiDeadZone = "0";
+        [XmlElement] public string RightTriggerAntiDeadZone { get => _rightTriggerAntiDeadZone; set => SetGamepadTuning(ref _rightTriggerAntiDeadZone, value); }
 
         /// <summary>
         /// Max range for the left trigger (1–100%). Caps the output ceiling so full
         /// physical press maps to this percentage of the output range.
         /// </summary>
-        [XmlElement] public string LeftTriggerMaxRange { get; set; } = "100";
+        private string _leftTriggerMaxRange = "100";
+        [XmlElement] public string LeftTriggerMaxRange { get => _leftTriggerMaxRange; set => SetGamepadTuning(ref _leftTriggerMaxRange, value); }
 
         /// <summary>Max range for the right trigger (1–100%).</summary>
-        [XmlElement] public string RightTriggerMaxRange { get; set; } = "100";
+        private string _rightTriggerMaxRange = "100";
+        [XmlElement] public string RightTriggerMaxRange { get => _rightTriggerMaxRange; set => SetGamepadTuning(ref _rightTriggerMaxRange, value); }
 
         // ─────────────────────────────────────────────
         //  Button pressure mappings
@@ -163,22 +184,129 @@ namespace PadForge.Engine.Data
         // ─────────────────────────────────────────────
 
         /// <summary>Left stick deadzone X (0–100%).</summary>
-        [XmlElement] public string LeftThumbDeadZoneX { get; set; } = "0";
+        private string _leftThumbDeadZoneX = "0";
+        [XmlElement] public string LeftThumbDeadZoneX { get => _leftThumbDeadZoneX; set => SetGamepadTuning(ref _leftThumbDeadZoneX, value); }
 
         /// <summary>Left stick deadzone Y (0–100%).</summary>
-        [XmlElement] public string LeftThumbDeadZoneY { get; set; } = "0";
+        private string _leftThumbDeadZoneY = "0";
+        [XmlElement] public string LeftThumbDeadZoneY { get => _leftThumbDeadZoneY; set => SetGamepadTuning(ref _leftThumbDeadZoneY, value); }
 
         /// <summary>Right stick deadzone X (0–100%).</summary>
-        [XmlElement] public string RightThumbDeadZoneX { get; set; } = "0";
+        private string _rightThumbDeadZoneX = "0";
+        [XmlElement] public string RightThumbDeadZoneX { get => _rightThumbDeadZoneX; set => SetGamepadTuning(ref _rightThumbDeadZoneX, value); }
 
         /// <summary>Right stick deadzone Y (0–100%).</summary>
-        [XmlElement] public string RightThumbDeadZoneY { get; set; } = "0";
+        private string _rightThumbDeadZoneY = "0";
+        [XmlElement] public string RightThumbDeadZoneY { get => _rightThumbDeadZoneY; set => SetGamepadTuning(ref _rightThumbDeadZoneY, value); }
 
         /// <summary>Left stick deadzone shape (DeadZoneShape enum). Default 2 = ScaledRadial.</summary>
-        [XmlElement] public string LeftThumbDeadZoneShape { get; set; } = "2";
+        private string _leftThumbDeadZoneShape = "2";
+        [XmlElement] public string LeftThumbDeadZoneShape { get => _leftThumbDeadZoneShape; set => SetGamepadTuning(ref _leftThumbDeadZoneShape, value); }
 
         /// <summary>Right stick deadzone shape (DeadZoneShape enum). Default 2 = ScaledRadial.</summary>
-        [XmlElement] public string RightThumbDeadZoneShape { get; set; } = "2";
+        private string _rightThumbDeadZoneShape = "2";
+        [XmlElement] public string RightThumbDeadZoneShape { get => _rightThumbDeadZoneShape; set => SetGamepadTuning(ref _rightThumbDeadZoneShape, value); }
+
+        // Output boundary is independent of the inner deadzone shape.
+        private string _leftThumbOutputShape = "0";
+        [XmlElement] public string LeftThumbOutputShape { get => _leftThumbOutputShape; set => SetGamepadTuning(ref _leftThumbOutputShape, value); }
+        private string _rightThumbOutputShape = "0";
+        [XmlElement] public string RightThumbOutputShape { get => _rightThumbOutputShape; set => SetGamepadTuning(ref _rightThumbOutputShape, value); }
+        private string _leftThumbHybridStrength = "100";
+        [XmlElement] public string LeftThumbHybridStrength { get => _leftThumbHybridStrength; set => SetGamepadTuning(ref _leftThumbHybridStrength, value); }
+        private string _rightThumbHybridStrength = "100";
+        [XmlElement] public string RightThumbHybridStrength { get => _rightThumbHybridStrength; set => SetGamepadTuning(ref _rightThumbHybridStrength, value); }
+
+        // Independent, post-deadzone analog tuning. Defaults preserve existing profiles.
+        private string _leftThumbAxisGainX = "100";
+        [XmlElement] public string LeftThumbAxisGainX { get => _leftThumbAxisGainX; set => SetGamepadTuning(ref _leftThumbAxisGainX, value); }
+        private string _leftThumbAxisGainY = "100";
+        [XmlElement] public string LeftThumbAxisGainY { get => _leftThumbAxisGainY; set => SetGamepadTuning(ref _leftThumbAxisGainY, value); }
+        private string _leftThumbOutputInvertX = "0";
+        [XmlElement] public string LeftThumbOutputInvertX { get => _leftThumbOutputInvertX; set => SetGamepadTuning(ref _leftThumbOutputInvertX, value); }
+        private string _leftThumbOutputInvertY = "0";
+        [XmlElement] public string LeftThumbOutputInvertY { get => _leftThumbOutputInvertY; set => SetGamepadTuning(ref _leftThumbOutputInvertY, value); }
+        private string _leftThumbHybridSideAngle = "30";
+        [XmlElement] public string LeftThumbHybridSideAngle { get => _leftThumbHybridSideAngle; set => SetGamepadTuning(ref _leftThumbHybridSideAngle, value); }
+        private string _leftThumbHybridExpansionStart = "65";
+        [XmlElement] public string LeftThumbHybridExpansionStart { get => _leftThumbHybridExpansionStart; set => SetGamepadTuning(ref _leftThumbHybridExpansionStart, value); }
+        private string _leftThumbMaxOutput = "100";
+        [XmlElement] public string LeftThumbMaxOutput { get => _leftThumbMaxOutput; set => SetGamepadTuning(ref _leftThumbMaxOutput, value); }
+        private string _leftThumbTemporaryEdgesEnabled = "0";
+        [XmlElement] public string LeftThumbTemporaryEdgesEnabled { get => _leftThumbTemporaryEdgesEnabled; set => SetGamepadTuning(ref _leftThumbTemporaryEdgesEnabled, value); }
+        private string _leftThumbTemporaryEdgeButton = "0";
+        [XmlElement] public string LeftThumbTemporaryEdgeButton { get => _leftThumbTemporaryEdgeButton; set => SetGamepadTuning(ref _leftThumbTemporaryEdgeButton, value); }
+        private string _leftThumbTemporaryWidthX = "0";
+        [XmlElement] public string LeftThumbTemporaryWidthX { get => _leftThumbTemporaryWidthX; set => SetGamepadTuning(ref _leftThumbTemporaryWidthX, value); }
+        private string _leftThumbTemporaryWidthY = "0";
+        [XmlElement] public string LeftThumbTemporaryWidthY { get => _leftThumbTemporaryWidthY; set => SetGamepadTuning(ref _leftThumbTemporaryWidthY, value); }
+        private string _leftThumbTemporaryDurationMs = "150";
+        [XmlElement] public string LeftThumbTemporaryDurationMs { get => _leftThumbTemporaryDurationMs; set => SetGamepadTuning(ref _leftThumbTemporaryDurationMs, value); }
+        private string _leftThumbOuterWidthY = "0";
+        [XmlElement] public string LeftThumbOuterWidthY { get => _leftThumbOuterWidthY; set => SetGamepadTuning(ref _leftThumbOuterWidthY, value); }
+        private string _leftThumbOuterWidthX = "0";
+        [XmlElement] public string LeftThumbOuterWidthX { get => _leftThumbOuterWidthX; set => SetGamepadTuning(ref _leftThumbOuterWidthX, value); }
+        private string _rightThumbAxisGainX = "100";
+        [XmlElement] public string RightThumbAxisGainX { get => _rightThumbAxisGainX; set => SetGamepadTuning(ref _rightThumbAxisGainX, value); }
+        private string _rightThumbAxisGainY = "100";
+        [XmlElement] public string RightThumbAxisGainY { get => _rightThumbAxisGainY; set => SetGamepadTuning(ref _rightThumbAxisGainY, value); }
+        private string _rightThumbOutputInvertX = "0";
+        [XmlElement] public string RightThumbOutputInvertX { get => _rightThumbOutputInvertX; set => SetGamepadTuning(ref _rightThumbOutputInvertX, value); }
+        private string _rightThumbOutputInvertY = "0";
+        [XmlElement] public string RightThumbOutputInvertY { get => _rightThumbOutputInvertY; set => SetGamepadTuning(ref _rightThumbOutputInvertY, value); }
+        private string _rightThumbHybridSideAngle = "30";
+        [XmlElement] public string RightThumbHybridSideAngle { get => _rightThumbHybridSideAngle; set => SetGamepadTuning(ref _rightThumbHybridSideAngle, value); }
+        private string _rightThumbHybridExpansionStart = "65";
+        [XmlElement] public string RightThumbHybridExpansionStart { get => _rightThumbHybridExpansionStart; set => SetGamepadTuning(ref _rightThumbHybridExpansionStart, value); }
+        private string _rightThumbMaxOutput = "100";
+        [XmlElement] public string RightThumbMaxOutput { get => _rightThumbMaxOutput; set => SetGamepadTuning(ref _rightThumbMaxOutput, value); }
+        private string _rightThumbTemporaryEdgesEnabled = "0";
+        [XmlElement] public string RightThumbTemporaryEdgesEnabled { get => _rightThumbTemporaryEdgesEnabled; set => SetGamepadTuning(ref _rightThumbTemporaryEdgesEnabled, value); }
+        private string _rightThumbTemporaryEdgeButton = "0";
+        [XmlElement] public string RightThumbTemporaryEdgeButton { get => _rightThumbTemporaryEdgeButton; set => SetGamepadTuning(ref _rightThumbTemporaryEdgeButton, value); }
+        private string _rightThumbTemporaryWidthX = "0";
+        [XmlElement] public string RightThumbTemporaryWidthX { get => _rightThumbTemporaryWidthX; set => SetGamepadTuning(ref _rightThumbTemporaryWidthX, value); }
+        private string _rightThumbTemporaryWidthY = "0";
+        [XmlElement] public string RightThumbTemporaryWidthY { get => _rightThumbTemporaryWidthY; set => SetGamepadTuning(ref _rightThumbTemporaryWidthY, value); }
+        private string _rightThumbTemporaryDurationMs = "150";
+        [XmlElement] public string RightThumbTemporaryDurationMs { get => _rightThumbTemporaryDurationMs; set => SetGamepadTuning(ref _rightThumbTemporaryDurationMs, value); }
+        private string _rightThumbOuterWidthY = "0";
+        [XmlElement] public string RightThumbOuterWidthY { get => _rightThumbOuterWidthY; set => SetGamepadTuning(ref _rightThumbOuterWidthY, value); }
+        private string _rightThumbOuterWidthX = "0";
+        [XmlElement] public string RightThumbOuterWidthX { get => _rightThumbOuterWidthX; set => SetGamepadTuning(ref _rightThumbOuterWidthX, value); }
+        [XmlElement] public string LinkStickTuning { get; set; } = "0";
+
+        // Time-based stick cleanup (off by default).
+        private string _leftThumbSmoothingMs = "0";
+        [XmlElement] public string LeftThumbSmoothingMs { get => _leftThumbSmoothingMs; set => SetGamepadTuning(ref _leftThumbSmoothingMs, value); }
+        private string _leftThumbAntiSnapbackStrength = "0";
+        [XmlElement] public string LeftThumbAntiSnapbackStrength { get => _leftThumbAntiSnapbackStrength; set => SetGamepadTuning(ref _leftThumbAntiSnapbackStrength, value); }
+        private string _leftThumbAntiSnapbackWindowMs = "25";
+        [XmlElement] public string LeftThumbAntiSnapbackWindowMs { get => _leftThumbAntiSnapbackWindowMs; set => SetGamepadTuning(ref _leftThumbAntiSnapbackWindowMs, value); }
+        private string _leftThumbJitterAmount = "0";
+        [XmlElement] public string LeftThumbJitterAmount { get => _leftThumbJitterAmount; set => SetGamepadTuning(ref _leftThumbJitterAmount, value); }
+        private string _leftThumbJitterAxis = "2";
+        [XmlElement] public string LeftThumbJitterAxis { get => _leftThumbJitterAxis; set => SetGamepadTuning(ref _leftThumbJitterAxis, value); }
+        private string _rightThumbSmoothingMs = "0";
+        [XmlElement] public string RightThumbSmoothingMs { get => _rightThumbSmoothingMs; set => SetGamepadTuning(ref _rightThumbSmoothingMs, value); }
+        private string _rightThumbAntiSnapbackStrength = "0";
+        [XmlElement] public string RightThumbAntiSnapbackStrength { get => _rightThumbAntiSnapbackStrength; set => SetGamepadTuning(ref _rightThumbAntiSnapbackStrength, value); }
+        private string _rightThumbAntiSnapbackWindowMs = "25";
+        [XmlElement] public string RightThumbAntiSnapbackWindowMs { get => _rightThumbAntiSnapbackWindowMs; set => SetGamepadTuning(ref _rightThumbAntiSnapbackWindowMs, value); }
+        private string _rightThumbJitterAmount = "0";
+        [XmlElement] public string RightThumbJitterAmount { get => _rightThumbJitterAmount; set => SetGamepadTuning(ref _rightThumbJitterAmount, value); }
+        private string _rightThumbJitterAxis = "2";
+        [XmlElement] public string RightThumbJitterAxis { get => _rightThumbJitterAxis; set => SetGamepadTuning(ref _rightThumbJitterAxis, value); }
+
+        // 0 = existing independent axes; 1 = one magnitude response curve.
+        private string _leftThumbCurveMode = "0";
+        [XmlElement] public string LeftThumbCurveMode { get => _leftThumbCurveMode; set => SetGamepadTuning(ref _leftThumbCurveMode, value); }
+        private string _rightThumbCurveMode = "0";
+        [XmlElement] public string RightThumbCurveMode { get => _rightThumbCurveMode; set => SetGamepadTuning(ref _rightThumbCurveMode, value); }
+        private string _leftThumbRadialCurve = "0,0;1,1";
+        [XmlElement] public string LeftThumbRadialCurve { get => _leftThumbRadialCurve; set => SetGamepadTuning(ref _leftThumbRadialCurve, value); }
+        private string _rightThumbRadialCurve = "0,0;1,1";
+        [XmlElement] public string RightThumbRadialCurve { get => _rightThumbRadialCurve; set => SetGamepadTuning(ref _rightThumbRadialCurve, value); }
 
         /// <summary>
         /// Legacy unified left stick anti-deadzone (0-100%). Consumed during
@@ -190,21 +318,26 @@ namespace PadForge.Engine.Data
         [XmlElement] public string RightThumbAntiDeadZone { get; set; } = "0";
 
         /// <summary>Left stick anti-deadzone X axis (0–100%).</summary>
-        [XmlElement] public string LeftThumbAntiDeadZoneX { get; set; } = "0";
+        private string _leftThumbAntiDeadZoneX = "0";
+        [XmlElement] public string LeftThumbAntiDeadZoneX { get => _leftThumbAntiDeadZoneX; set => SetGamepadTuning(ref _leftThumbAntiDeadZoneX, value); }
 
         /// <summary>Left stick anti-deadzone Y axis (0–100%).</summary>
-        [XmlElement] public string LeftThumbAntiDeadZoneY { get; set; } = "0";
+        private string _leftThumbAntiDeadZoneY = "0";
+        [XmlElement] public string LeftThumbAntiDeadZoneY { get => _leftThumbAntiDeadZoneY; set => SetGamepadTuning(ref _leftThumbAntiDeadZoneY, value); }
 
         /// <summary>Right stick anti-deadzone X axis (0–100%).</summary>
-        [XmlElement] public string RightThumbAntiDeadZoneX { get; set; } = "0";
+        private string _rightThumbAntiDeadZoneX = "0";
+        [XmlElement] public string RightThumbAntiDeadZoneX { get => _rightThumbAntiDeadZoneX; set => SetGamepadTuning(ref _rightThumbAntiDeadZoneX, value); }
 
         /// <summary>Right stick anti-deadzone Y axis (0–100%).</summary>
-        [XmlElement] public string RightThumbAntiDeadZoneY { get; set; } = "0";
+        private string _rightThumbAntiDeadZoneY = "0";
+        [XmlElement] public string RightThumbAntiDeadZoneY { get => _rightThumbAntiDeadZoneY; set => SetGamepadTuning(ref _rightThumbAntiDeadZoneY, value); }
 
         /// <summary>
         /// Left stick linear response curve (0–100%). 0 = default, 100 = fully linear.
         /// </summary>
-        [XmlElement] public string LeftThumbLinear { get; set; } = "0";
+        private string _leftThumbLinear = "0";
+        [XmlElement] public string LeftThumbLinear { get => _leftThumbLinear; set => SetGamepadTuning(ref _leftThumbLinear, value); }
         /// <summary>Per-stick output sensitivity multiplier (1 = unchanged).
         /// Applied AFTER the deadzone / range / curve stage, so the Sticks
         /// group scales what the mapping table already produced. This is the
@@ -213,7 +346,8 @@ namespace PadForge.Engine.Data
         [XmlElement] public string LeftThumbSensitivity { get; set; } = "1";
 
         /// <summary>Right stick linear response curve (0–100%).</summary>
-        [XmlElement] public string RightThumbLinear { get; set; } = "0";
+        private string _rightThumbLinear = "0";
+        [XmlElement] public string RightThumbLinear { get => _rightThumbLinear; set => SetGamepadTuning(ref _rightThumbLinear, value); }
         /// <summary>Per-stick output sensitivity multiplier (1 = unchanged).
         /// Applied AFTER the deadzone / range / curve stage, so the Sticks
         /// group scales what the mapping table already produced. This is the
@@ -222,61 +356,79 @@ namespace PadForge.Engine.Data
         [XmlElement] public string RightThumbSensitivity { get; set; } = "1";
 
         /// <summary>Left stick X-axis sensitivity curve (-100 to 100). 0 = linear, +100 = exponential, -100 = logarithmic.</summary>
-        [XmlElement] public string LeftThumbSensitivityCurveX { get; set; } = "0";
+        private string _leftThumbSensitivityCurveX = "0";
+        [XmlElement] public string LeftThumbSensitivityCurveX { get => _leftThumbSensitivityCurveX; set => SetGamepadTuning(ref _leftThumbSensitivityCurveX, value); }
         /// <summary>Left stick Y-axis sensitivity curve (-100 to 100).</summary>
-        [XmlElement] public string LeftThumbSensitivityCurveY { get; set; } = "0";
+        private string _leftThumbSensitivityCurveY = "0";
+        [XmlElement] public string LeftThumbSensitivityCurveY { get => _leftThumbSensitivityCurveY; set => SetGamepadTuning(ref _leftThumbSensitivityCurveY, value); }
 
         /// <summary>Right stick X-axis sensitivity curve (-100 to 100).</summary>
-        [XmlElement] public string RightThumbSensitivityCurveX { get; set; } = "0";
+        private string _rightThumbSensitivityCurveX = "0";
+        [XmlElement] public string RightThumbSensitivityCurveX { get => _rightThumbSensitivityCurveX; set => SetGamepadTuning(ref _rightThumbSensitivityCurveX, value); }
         /// <summary>Right stick Y-axis sensitivity curve (-100 to 100).</summary>
-        [XmlElement] public string RightThumbSensitivityCurveY { get; set; } = "0";
+        private string _rightThumbSensitivityCurveY = "0";
+        [XmlElement] public string RightThumbSensitivityCurveY { get => _rightThumbSensitivityCurveY; set => SetGamepadTuning(ref _rightThumbSensitivityCurveY, value); }
 
         /// <summary>Left trigger sensitivity curve (-100 to 100).</summary>
-        [XmlElement] public string LeftTriggerSensitivityCurve { get; set; } = "0";
+        private string _leftTriggerSensitivityCurve = "0";
+        [XmlElement] public string LeftTriggerSensitivityCurve { get => _leftTriggerSensitivityCurve; set => SetGamepadTuning(ref _leftTriggerSensitivityCurve, value); }
 
         /// <summary>Right trigger sensitivity curve (-100 to 100).</summary>
-        [XmlElement] public string RightTriggerSensitivityCurve { get; set; } = "0";
+        private string _rightTriggerSensitivityCurve = "0";
+        [XmlElement] public string RightTriggerSensitivityCurve { get => _rightTriggerSensitivityCurve; set => SetGamepadTuning(ref _rightTriggerSensitivityCurve, value); }
 
         /// <summary>Left stick X max range (1–100%). Full physical deflection maps to this ceiling.</summary>
-        [XmlElement] public string LeftThumbMaxRangeX { get; set; } = "100";
+        private string _leftThumbMaxRangeX = "100";
+        [XmlElement] public string LeftThumbMaxRangeX { get => _leftThumbMaxRangeX; set => SetGamepadTuning(ref _leftThumbMaxRangeX, value); }
 
         /// <summary>Left stick Y max range (1–100%).</summary>
-        [XmlElement] public string LeftThumbMaxRangeY { get; set; } = "100";
+        private string _leftThumbMaxRangeY = "100";
+        [XmlElement] public string LeftThumbMaxRangeY { get => _leftThumbMaxRangeY; set => SetGamepadTuning(ref _leftThumbMaxRangeY, value); }
 
         /// <summary>Right stick X max range (1–100%).</summary>
-        [XmlElement] public string RightThumbMaxRangeX { get; set; } = "100";
+        private string _rightThumbMaxRangeX = "100";
+        [XmlElement] public string RightThumbMaxRangeX { get => _rightThumbMaxRangeX; set => SetGamepadTuning(ref _rightThumbMaxRangeX, value); }
 
         /// <summary>Right stick Y max range (1–100%).</summary>
-        [XmlElement] public string RightThumbMaxRangeY { get; set; } = "100";
+        private string _rightThumbMaxRangeY = "100";
+        [XmlElement] public string RightThumbMaxRangeY { get => _rightThumbMaxRangeY; set => SetGamepadTuning(ref _rightThumbMaxRangeY, value); }
 
         // Per-direction (negative) max range. Null = inherit from symmetric property above.
         /// <summary>Left stick X negative direction (left) max range (1–100%).</summary>
-        [XmlElement] public string LeftThumbMaxRangeXNeg { get; set; }
+        private string _leftThumbMaxRangeXNeg;
+        [XmlElement] public string LeftThumbMaxRangeXNeg { get => _leftThumbMaxRangeXNeg; set => SetGamepadTuning(ref _leftThumbMaxRangeXNeg, value); }
 
         /// <summary>Left stick Y negative direction (down) max range (1–100%).</summary>
-        [XmlElement] public string LeftThumbMaxRangeYNeg { get; set; }
+        private string _leftThumbMaxRangeYNeg;
+        [XmlElement] public string LeftThumbMaxRangeYNeg { get => _leftThumbMaxRangeYNeg; set => SetGamepadTuning(ref _leftThumbMaxRangeYNeg, value); }
 
         /// <summary>Right stick X negative direction (left) max range (1–100%).</summary>
-        [XmlElement] public string RightThumbMaxRangeXNeg { get; set; }
+        private string _rightThumbMaxRangeXNeg;
+        [XmlElement] public string RightThumbMaxRangeXNeg { get => _rightThumbMaxRangeXNeg; set => SetGamepadTuning(ref _rightThumbMaxRangeXNeg, value); }
 
         /// <summary>Right stick Y negative direction (down) max range (1–100%).</summary>
-        [XmlElement] public string RightThumbMaxRangeYNeg { get; set; }
+        private string _rightThumbMaxRangeYNeg;
+        [XmlElement] public string RightThumbMaxRangeYNeg { get => _rightThumbMaxRangeYNeg; set => SetGamepadTuning(ref _rightThumbMaxRangeYNeg, value); }
 
         // ─────────────────────────────────────────────
         //  Stick center offset calibration
         // ─────────────────────────────────────────────
 
         /// <summary>Left stick X center offset (-100 to 100%). Corrects stick drift before deadzone.</summary>
-        [XmlElement] public string LeftThumbCenterOffsetX { get; set; } = "0";
+        private string _leftThumbCenterOffsetX = "0";
+        [XmlElement] public string LeftThumbCenterOffsetX { get => _leftThumbCenterOffsetX; set => SetGamepadTuning(ref _leftThumbCenterOffsetX, value); }
 
         /// <summary>Left stick Y center offset (-100 to 100%).</summary>
-        [XmlElement] public string LeftThumbCenterOffsetY { get; set; } = "0";
+        private string _leftThumbCenterOffsetY = "0";
+        [XmlElement] public string LeftThumbCenterOffsetY { get => _leftThumbCenterOffsetY; set => SetGamepadTuning(ref _leftThumbCenterOffsetY, value); }
 
         /// <summary>Right stick X center offset (-100 to 100%).</summary>
-        [XmlElement] public string RightThumbCenterOffsetX { get; set; } = "0";
+        private string _rightThumbCenterOffsetX = "0";
+        [XmlElement] public string RightThumbCenterOffsetX { get => _rightThumbCenterOffsetX; set => SetGamepadTuning(ref _rightThumbCenterOffsetX, value); }
 
         /// <summary>Right stick Y center offset (-100 to 100%).</summary>
-        [XmlElement] public string RightThumbCenterOffsetY { get; set; } = "0";
+        private string _rightThumbCenterOffsetY = "0";
+        [XmlElement] public string RightThumbCenterOffsetY { get => _rightThumbCenterOffsetY; set => SetGamepadTuning(ref _rightThumbCenterOffsetY, value); }
 
         // ─────────────────────────────────────────────
         //  Stick boundary calibration (#174)
@@ -284,10 +436,12 @@ namespace PadForge.Engine.Data
 
         /// <summary>Left stick measured boundary map: space-separated radii
         /// (per angle) scaled by 100. Empty = uncalibrated, no reshaping.</summary>
-        [XmlElement] public string LeftThumbBoundaryMap { get; set; } = "";
+        private string _leftThumbBoundaryMap = "";
+        [XmlElement] public string LeftThumbBoundaryMap { get => _leftThumbBoundaryMap; set => SetGamepadTuning(ref _leftThumbBoundaryMap, value); }
 
         /// <summary>Right stick measured boundary map. Empty = uncalibrated.</summary>
-        [XmlElement] public string RightThumbBoundaryMap { get; set; } = "";
+        private string _rightThumbBoundaryMap = "";
+        [XmlElement] public string RightThumbBoundaryMap { get => _rightThumbBoundaryMap; set => SetGamepadTuning(ref _rightThumbBoundaryMap, value); }
 
         // ─────────────────────────────────────────────
         //  Force feedback settings
@@ -1649,6 +1803,127 @@ namespace PadForge.Engine.Data
             sb.Append(RightThumbDeadZoneY); sb.Append('|');
             sb.Append(LeftThumbDeadZoneShape); sb.Append('|');
             sb.Append(RightThumbDeadZoneShape); sb.Append('|');
+
+            // Keep the legacy checksum byte-for-byte identical for default settings.
+            // Include the complete new setting set when any value is non-default.
+            if (!IsEmptyOrZero(LeftThumbOutputShape) || !IsEmptyOrZero(RightThumbOutputShape)
+                || (!string.IsNullOrEmpty(LeftThumbHybridStrength) && LeftThumbHybridStrength != "100")
+                || (!string.IsNullOrEmpty(RightThumbHybridStrength) && RightThumbHybridStrength != "100"))
+            {
+                sb.Append("STICK_OUTPUT_V1|");
+                sb.Append(IsEmptyOrZero(LeftThumbOutputShape) ? "0" : LeftThumbOutputShape).Append('|');
+                sb.Append(IsEmptyOrZero(RightThumbOutputShape) ? "0" : RightThumbOutputShape).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbHybridStrength) ? "100" : LeftThumbHybridStrength).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbHybridStrength) ? "100" : RightThumbHybridStrength).Append('|');
+            }
+            // The new tuning settings must not change checksums of older/default profiles.
+            if ((!string.IsNullOrEmpty(LeftThumbAxisGainX) && LeftThumbAxisGainX != "100")
+                || (!string.IsNullOrEmpty(LeftThumbAxisGainY) && LeftThumbAxisGainY != "100")
+                || (!string.IsNullOrEmpty(LeftThumbOutputInvertX) && LeftThumbOutputInvertX != "0")
+                || (!string.IsNullOrEmpty(LeftThumbOutputInvertY) && LeftThumbOutputInvertY != "0")
+                || (!string.IsNullOrEmpty(LeftThumbHybridSideAngle) && LeftThumbHybridSideAngle != "30")
+                || (!string.IsNullOrEmpty(LeftThumbHybridExpansionStart) && LeftThumbHybridExpansionStart != "65")
+                || (!string.IsNullOrEmpty(RightThumbAxisGainX) && RightThumbAxisGainX != "100")
+                || (!string.IsNullOrEmpty(RightThumbAxisGainY) && RightThumbAxisGainY != "100")
+                || (!string.IsNullOrEmpty(RightThumbOutputInvertX) && RightThumbOutputInvertX != "0")
+                || (!string.IsNullOrEmpty(RightThumbOutputInvertY) && RightThumbOutputInvertY != "0")
+                || (!string.IsNullOrEmpty(RightThumbHybridSideAngle) && RightThumbHybridSideAngle != "30")
+                || (!string.IsNullOrEmpty(RightThumbHybridExpansionStart) && RightThumbHybridExpansionStart != "65")
+                || (!string.IsNullOrEmpty(LinkStickTuning) && LinkStickTuning != "0"))
+            {
+                sb.Append("STICK_PRECISION_V1|");
+                sb.Append(string.IsNullOrEmpty(LeftThumbAxisGainX) ? "100" : LeftThumbAxisGainX).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbAxisGainY) ? "100" : LeftThumbAxisGainY).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbOutputInvertX) ? "0" : LeftThumbOutputInvertX).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbOutputInvertY) ? "0" : LeftThumbOutputInvertY).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbHybridSideAngle) ? "30" : LeftThumbHybridSideAngle).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbHybridExpansionStart) ? "65" : LeftThumbHybridExpansionStart).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbAxisGainX) ? "100" : RightThumbAxisGainX).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbAxisGainY) ? "100" : RightThumbAxisGainY).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbOutputInvertX) ? "0" : RightThumbOutputInvertX).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbOutputInvertY) ? "0" : RightThumbOutputInvertY).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbHybridSideAngle) ? "30" : RightThumbHybridSideAngle).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbHybridExpansionStart) ? "65" : RightThumbHybridExpansionStart).Append('|');
+                sb.Append(string.IsNullOrEmpty(LinkStickTuning) ? "0" : LinkStickTuning).Append('|');
+            }
+            // DEV024: retain legacy checksums when the new settings are neutral.
+            if ((!string.IsNullOrEmpty(LeftThumbOuterWidthX) && LeftThumbOuterWidthX != "0")
+                || (!string.IsNullOrEmpty(LeftThumbOuterWidthY) && LeftThumbOuterWidthY != "0")
+                || (!string.IsNullOrEmpty(LeftThumbMaxOutput) && LeftThumbMaxOutput != "100")
+                || (!string.IsNullOrEmpty(RightThumbOuterWidthX) && RightThumbOuterWidthX != "0")
+                || (!string.IsNullOrEmpty(RightThumbOuterWidthY) && RightThumbOuterWidthY != "0")
+                || (!string.IsNullOrEmpty(RightThumbMaxOutput) && RightThumbMaxOutput != "100"))
+            {
+                sb.Append("STICK_EDGES_V1|");
+                sb.Append(string.IsNullOrEmpty(LeftThumbOuterWidthX) ? "0" : LeftThumbOuterWidthX).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbOuterWidthY) ? "0" : LeftThumbOuterWidthY).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbMaxOutput) ? "100" : LeftThumbMaxOutput).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbOuterWidthX) ? "0" : RightThumbOuterWidthX).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbOuterWidthY) ? "0" : RightThumbOuterWidthY).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbMaxOutput) ? "100" : RightThumbMaxOutput).Append('|');
+            }
+            // DEV025: old profile checksums are unchanged at neutral defaults.
+            if ((!string.IsNullOrEmpty(LeftThumbTemporaryEdgesEnabled) && LeftThumbTemporaryEdgesEnabled != "0")
+                || (!string.IsNullOrEmpty(LeftThumbTemporaryEdgeButton) && LeftThumbTemporaryEdgeButton != "0")
+                || (!string.IsNullOrEmpty(LeftThumbTemporaryWidthX) && LeftThumbTemporaryWidthX != "0")
+                || (!string.IsNullOrEmpty(LeftThumbTemporaryWidthY) && LeftThumbTemporaryWidthY != "0")
+                || (!string.IsNullOrEmpty(LeftThumbTemporaryDurationMs) && LeftThumbTemporaryDurationMs != "150")
+                || (!string.IsNullOrEmpty(RightThumbTemporaryEdgesEnabled) && RightThumbTemporaryEdgesEnabled != "0")
+                || (!string.IsNullOrEmpty(RightThumbTemporaryEdgeButton) && RightThumbTemporaryEdgeButton != "0")
+                || (!string.IsNullOrEmpty(RightThumbTemporaryWidthX) && RightThumbTemporaryWidthX != "0")
+                || (!string.IsNullOrEmpty(RightThumbTemporaryWidthY) && RightThumbTemporaryWidthY != "0")
+                || (!string.IsNullOrEmpty(RightThumbTemporaryDurationMs) && RightThumbTemporaryDurationMs != "150"))
+            {
+                sb.Append("STICK_TEMP_EDGES_V1|");
+                sb.Append(string.IsNullOrEmpty(LeftThumbTemporaryEdgesEnabled) ? "0" : LeftThumbTemporaryEdgesEnabled).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbTemporaryEdgeButton) ? "0" : LeftThumbTemporaryEdgeButton).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbTemporaryWidthX) ? "0" : LeftThumbTemporaryWidthX).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbTemporaryWidthY) ? "0" : LeftThumbTemporaryWidthY).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbTemporaryDurationMs) ? "150" : LeftThumbTemporaryDurationMs).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbTemporaryEdgesEnabled) ? "0" : RightThumbTemporaryEdgesEnabled).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbTemporaryEdgeButton) ? "0" : RightThumbTemporaryEdgeButton).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbTemporaryWidthX) ? "0" : RightThumbTemporaryWidthX).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbTemporaryWidthY) ? "0" : RightThumbTemporaryWidthY).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbTemporaryDurationMs) ? "150" : RightThumbTemporaryDurationMs).Append('|');
+            }
+            // Keep the previous checksum when all cleanup settings are at defaults.
+            if ((!string.IsNullOrEmpty(LeftThumbSmoothingMs) && LeftThumbSmoothingMs != "0")
+                || (!string.IsNullOrEmpty(LeftThumbAntiSnapbackStrength) && LeftThumbAntiSnapbackStrength != "0")
+                || (!string.IsNullOrEmpty(LeftThumbAntiSnapbackWindowMs) && LeftThumbAntiSnapbackWindowMs != "25")
+                || (!string.IsNullOrEmpty(LeftThumbJitterAmount) && LeftThumbJitterAmount != "0")
+                || (!string.IsNullOrEmpty(LeftThumbJitterAxis) && LeftThumbJitterAxis != "2")
+                || (!string.IsNullOrEmpty(RightThumbSmoothingMs) && RightThumbSmoothingMs != "0")
+                || (!string.IsNullOrEmpty(RightThumbAntiSnapbackStrength) && RightThumbAntiSnapbackStrength != "0")
+                || (!string.IsNullOrEmpty(RightThumbAntiSnapbackWindowMs) && RightThumbAntiSnapbackWindowMs != "25")
+                || (!string.IsNullOrEmpty(RightThumbJitterAmount) && RightThumbJitterAmount != "0")
+                || (!string.IsNullOrEmpty(RightThumbJitterAxis) && RightThumbJitterAxis != "2"))
+            {
+                sb.Append("STICK_CLEANUP_V1|");
+                sb.Append(string.IsNullOrEmpty(LeftThumbSmoothingMs) ? "0" : LeftThumbSmoothingMs).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbAntiSnapbackStrength) ? "0" : LeftThumbAntiSnapbackStrength).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbAntiSnapbackWindowMs) ? "25" : LeftThumbAntiSnapbackWindowMs).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbJitterAmount) ? "0" : LeftThumbJitterAmount).Append('|');
+                sb.Append(string.IsNullOrEmpty(LeftThumbJitterAxis) ? "2" : LeftThumbJitterAxis).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbSmoothingMs) ? "0" : RightThumbSmoothingMs).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbAntiSnapbackStrength) ? "0" : RightThumbAntiSnapbackStrength).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbAntiSnapbackWindowMs) ? "25" : RightThumbAntiSnapbackWindowMs).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbJitterAmount) ? "0" : RightThumbJitterAmount).Append('|');
+                sb.Append(string.IsNullOrEmpty(RightThumbJitterAxis) ? "2" : RightThumbJitterAxis).Append('|');
+            }
+            // Keep historical profile hashes for the default response mode.
+            string radialLeft = string.IsNullOrEmpty(LeftThumbRadialCurve) || LeftThumbRadialCurve == "0"
+                || LeftThumbRadialCurve == "0.000,0.000;1.000,1.000" ? "0,0;1,1" : LeftThumbRadialCurve;
+            string radialRight = string.IsNullOrEmpty(RightThumbRadialCurve) || RightThumbRadialCurve == "0"
+                || RightThumbRadialCurve == "0.000,0.000;1.000,1.000" ? "0,0;1,1" : RightThumbRadialCurve;
+            if (LeftThumbCurveMode == "1" || RightThumbCurveMode == "1"
+                || radialLeft != "0,0;1,1" || radialRight != "0,0;1,1")
+            {
+                sb.Append("STICK_RADIAL_CURVE_V1|");
+                sb.Append(LeftThumbCurveMode == "1" ? "1" : "0").Append('|');
+                sb.Append(RightThumbCurveMode == "1" ? "1" : "0").Append('|');
+                sb.Append(radialLeft).Append('|');
+                sb.Append(radialRight).Append('|');
+            }
             sb.Append(LeftThumbAntiDeadZone); sb.Append('|');
             sb.Append(RightThumbAntiDeadZone); sb.Append('|');
             sb.Append(LeftThumbAntiDeadZoneX); sb.Append('|');
@@ -2433,6 +2708,30 @@ namespace PadForge.Engine.Data
             nameof(LeftThumbDeadZoneX), nameof(LeftThumbDeadZoneY),
             nameof(RightThumbDeadZoneX), nameof(RightThumbDeadZoneY),
             nameof(LeftThumbDeadZoneShape), nameof(RightThumbDeadZoneShape),
+            nameof(LeftThumbOutputShape), nameof(RightThumbOutputShape),
+            nameof(LeftThumbHybridStrength), nameof(RightThumbHybridStrength),
+            nameof(LeftThumbAxisGainX), nameof(RightThumbAxisGainX),
+            nameof(LeftThumbAxisGainY), nameof(RightThumbAxisGainY),
+            nameof(LeftThumbOutputInvertX), nameof(RightThumbOutputInvertX),
+            nameof(LeftThumbOutputInvertY), nameof(RightThumbOutputInvertY),
+            nameof(LeftThumbHybridSideAngle), nameof(RightThumbHybridSideAngle),
+            nameof(LeftThumbHybridExpansionStart), nameof(RightThumbHybridExpansionStart),
+            nameof(LeftThumbOuterWidthX), nameof(RightThumbOuterWidthX),
+            nameof(LeftThumbOuterWidthY), nameof(RightThumbOuterWidthY),
+            nameof(LeftThumbMaxOutput), nameof(RightThumbMaxOutput),
+            nameof(LeftThumbTemporaryEdgesEnabled), nameof(RightThumbTemporaryEdgesEnabled),
+            nameof(LeftThumbTemporaryEdgeButton), nameof(RightThumbTemporaryEdgeButton),
+            nameof(LeftThumbTemporaryWidthX), nameof(RightThumbTemporaryWidthX),
+            nameof(LeftThumbTemporaryWidthY), nameof(RightThumbTemporaryWidthY),
+            nameof(LeftThumbTemporaryDurationMs), nameof(RightThumbTemporaryDurationMs),
+            nameof(LinkStickTuning),
+            nameof(LeftThumbSmoothingMs), nameof(RightThumbSmoothingMs),
+            nameof(LeftThumbAntiSnapbackStrength), nameof(RightThumbAntiSnapbackStrength),
+            nameof(LeftThumbAntiSnapbackWindowMs), nameof(RightThumbAntiSnapbackWindowMs),
+            nameof(LeftThumbJitterAmount), nameof(RightThumbJitterAmount),
+            nameof(LeftThumbJitterAxis), nameof(RightThumbJitterAxis),
+            nameof(LeftThumbCurveMode), nameof(RightThumbCurveMode),
+            nameof(LeftThumbRadialCurve), nameof(RightThumbRadialCurve),
             nameof(LeftThumbAntiDeadZone), nameof(RightThumbAntiDeadZone),
             nameof(LeftThumbAntiDeadZoneX), nameof(LeftThumbAntiDeadZoneY),
             nameof(RightThumbAntiDeadZoneX), nameof(RightThumbAntiDeadZoneY),

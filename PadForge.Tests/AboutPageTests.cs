@@ -17,9 +17,8 @@ using Strings = PadForge.Resources.Strings.Strings;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The About page as its board draws it (#574): PadForge with its version,
-    /// its update state and four buttons, then the invitation, the overview,
-    /// the credits and the license. The credits show their first five rows
+    /// The VibeForge About page: installed version, tuning overview, local
+    /// help, preserved credits and license. The credits show their first five rows
     /// until Show All Credits opens the list, and the field over them finds a
     /// credit by its name, its description or its license. PublishedFactsTests
     /// holds each credit's row and chip.
@@ -48,8 +47,8 @@ namespace PadForge.Tests
             "About_License_CgTrader", "About_License_WyvrnEula", "About_License_Psf2",
         };
 
-        /// <summary>Title, PadForge, An Invitation, Overview, Built With,
-        /// License. No heading has a glyph before it or reads in
+        /// <summary>Title, VibeForge, Overview, Help, Built With, License.
+        /// No heading has a glyph before it or reads in
         /// capitals.</summary>
         [Fact]
         public void ThePageReadsTopToBottomAsItsBoard()
@@ -81,16 +80,18 @@ namespace PadForge.Tests
                 Assert.Equal("{StaticResource CardBorder}", Attr(card, "Style"));
             });
             Assert.Equal("PadForgeCard", (string)cards[0].Attribute(Xaml + "Name"));
-            // Each of the other four is headed by its own first line.
+            // Each remaining card is headed by its own first line.
             string Heading(XElement card) => Attr(card.Descendants().First(e => e.Name.LocalName == "TextBlock"), "BidiText.Text");
             Assert.Equal(new[]
             {
-                "{Binding About_Testimony" + S, "{Binding About_Overview" + S, "{Binding About_BuiltWith" + S, "{Binding About_License" + S,
+                "{Binding About_Overview" + S, "{Binding About_VibeForgeHelp" + S,
+                "{Binding About_BuiltWith" + S, "{Binding About_License" + S,
             }, cards.Skip(1).Select(Heading));
             Assert.All(cards.Skip(1), card => Assert.Equal("{StaticResource SectionTitle}",
                 Attr(card.Descendants().First(e => e.Name.LocalName == "TextBlock"), "Style")));
-            // The tagline credits x360ce and stays, under the overview.
-            Assert.Contains(cards[2].Descendants(), e => Attr(e, "BidiText.Text") == "{Binding About_Tagline" + S);
+            // Upstream modification and license attribution remain visible.
+            Assert.Contains(cards[1].Descendants(), e => Attr(e, "BidiText.Text") == "{Binding About_VibeForgeDescription" + S);
+            Assert.Contains(cards[1].Descendants(), e => Attr(e, "BidiText.Text") == "{Binding About_VibeForgeAttribution" + S);
             Assert.Contains(cards[4].Descendants(), e => Attr(e, "BidiText.Text") == "{Binding About_LicenseText" + S);
 
             string text = PageText();
@@ -98,12 +99,8 @@ namespace PadForge.Tests
             Assert.DoesNotContain("UpperConverter", text);
         }
 
-        /// <summary>The name with the version beside it in the code face and
-        /// the cold color, the line under it that says the update state, and
-        /// Documentation, GitHub, Release Notes and Check for Updates in that
-        /// order.</summary>
         [Fact]
-        public void ThePadForgeCardShowsTheVersionTheUpdateStateAndFourButtons()
+        public void VibeForgeCardShowsVersionAndUpstreamSourceWithoutUpdateControls()
         {
             var card = Page().Descendants().Single(e => (string)e.Attribute(Xaml + "Name") == "PadForgeCard");
 
@@ -119,33 +116,12 @@ namespace PadForge.Tests
             Assert.Equal("{DynamicResource ColdBrush}", Attr(version, "Foreground"));
             Assert.Equal("14", Attr(version, "FontSize"));
 
-            // The line is read out when it changes, and stands in ember while
-            // an update waits: the ember words take, which the light theme
-            // deepens.
-            var line = card.Descendants().Single(e => (string)e.Attribute(Xaml + "Name") == "AboutSubLine");
-            Assert.Equal("{Binding AboutSubLine}", Attr(line, "BidiText.Text"));
-            Assert.Equal("True", Attr(line, "LiveText.Polite"));
-            var waiting = line.Descendants().Single(e => e.Name.LocalName == "DataTrigger");
-            Assert.Equal("{Binding IsUpdateAvailable}", Attr(waiting, "Binding"));
-            Assert.Equal("{DynamicResource EmberTextBrush}", Attr(waiting.Elements().Single(), "Value"));
-
-            var buttons = card.Descendants().Where(e => e.Name.LocalName == "Button").ToList();
-            Assert.Equal(new[] { "About_Documentation", "About_GitHub", "About_ReleaseNotes", "About_CheckForUpdates" },
-                buttons.Select(b => Attr(b, "AutomationProperties.AutomationId")));
-            Assert.Equal(new[]
-            {
-                "{Binding About_Documentation" + S, "{Binding About_GitHub" + S, "{Binding Settings_ReleaseNotes" + S, "{Binding About_CheckForUpdates" + S,
-            }, buttons.Select(b => Attr(b, "Content")));
-            Assert.All(buttons, b =>
-            {
-                Assert.Equal("36", Attr(b, "MinHeight"));
-                Assert.Equal("14,0", Attr(b, "Padding"));
-            });
-            Assert.Equal("Documentation_Click", Attr(buttons[0], "Click"));
-            Assert.Equal("GitHub_Click", Attr(buttons[1], "Click"));
-            Assert.Equal("{Binding OpenReleaseNotesCommand}", Attr(buttons[2], "Command"));
-            Assert.Equal("{Binding CheckForUpdatesNowCommand}", Attr(buttons[3], "Command"));
-            Assert.Equal("https://padforge.org/docs/", AboutPage.DocumentationUrl);
+            Assert.DoesNotContain(card.Descendants(), e => Attr(e, "AutomationProperties.AutomationId") == "About_UpdateStatus");
+            var button = Assert.Single(card.Descendants().Where(e => e.Name.LocalName == "Button"));
+            Assert.Equal("About_GitHub", Attr(button, "AutomationProperties.AutomationId"));
+            Assert.Equal("{Binding About_VibeForgeUpstream" + S, Attr(button, "Content"));
+            Assert.Equal("GitHub_Click", Attr(button, "Click"));
+            Assert.Contains(card.Descendants(), e => Attr(e, "Source") == "/Resources/VibeForge-icon.png");
         }
 
         /// <summary>Every chip names a license key the string table holds,

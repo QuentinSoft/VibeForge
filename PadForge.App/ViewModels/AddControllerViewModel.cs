@@ -4,14 +4,18 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 
 namespace PadForge.ViewModels
 {
-    /// <summary>A type of virtual controller offered on a tile (#574): Add a
-    /// Controller's seven and Home's three on its first page. Its values are
-    /// fixed when it is made.</summary>
+    /// <summary>A virtual controller choice. Conventional controller outputs
+    /// are offered; other type descriptions remain for saved profiles.</summary>
     public sealed class ControllerTypeChoice : ObservableObject
     {
+        // Creation capability is distinct from full stick-pipeline support.
+        internal static bool IsControllerOutput(VirtualControllerType type)
+            => ControllerOnlyPolicy.AllowsNewController(type);
+
         public VirtualControllerType Type { get; init; }
 
         /// <summary>The tile's AutomationId: the popup button's for Add a
@@ -112,9 +116,7 @@ namespace PadForge.ViewModels
             };
         }
 
-        /// <summary>Home's three on its first page, in the board's order:
-        /// Xbox, PlayStation, Keyboard + Mouse. Each can be made, since no
-        /// controller exists yet.</summary>
+        /// <summary>Supported conventional controller outputs for first-run setup.</summary>
         internal static IReadOnlyList<ControllerTypeChoice> FirstRunSet()
         {
             ControllerTypeChoice Tile(VirtualControllerType type, string id, string line)
@@ -126,7 +128,8 @@ namespace PadForge.ViewModels
             {
                 Tile(VirtualControllerType.Xbox, "Home_FirstRun_Xbox", Strings.Instance.AddController_Xbox_Line),
                 Tile(VirtualControllerType.PlayStation, "Home_FirstRun_PlayStation", Strings.Instance.AddController_PlayStation_Line),
-                Tile(VirtualControllerType.KeyboardMouse, "Home_FirstRun_KeyboardMouse", Strings.Instance.Home_FirstRun_Kbm_Line),
+                Tile(VirtualControllerType.Nintendo, "Home_FirstRun_Nintendo", Strings.Instance.AddController_Nintendo_Line),
+                Tile(VirtualControllerType.Extended, "Home_FirstRun_Extended", Strings.Instance.AddController_Extended_Line),
             };
         }
     }
@@ -243,10 +246,10 @@ namespace PadForge.ViewModels
         /// Empty for Choose Later or no device.</summary>
         public Guid SelectedDevice { get; set; }
 
-        /// <summary>Xbox, PlayStation and Nintendo.</summary>
+        /// <summary>Conventional virtual controllers.</summary>
         public IReadOnlyList<ControllerTypeChoice> Common { get; init; } = Array.Empty<ControllerTypeChoice>();
 
-        /// <summary>Keyboard + Mouse, Extended, MIDI and VR.</summary>
+        /// <summary>Legacy binding retained; not offered in VibeForge.</summary>
         public IReadOnlyList<ControllerTypeChoice> More { get; init; } = Array.Empty<ControllerTypeChoice>();
 
         /// <summary>Why no tile can be used while every slot is taken, or
@@ -274,12 +277,9 @@ namespace PadForge.ViewModels
             {
                 Devices = choices,
                 SelectedDevice = selected,
-                Common = new[] { Tile(VirtualControllerType.Xbox), Tile(VirtualControllerType.PlayStation), Tile(VirtualControllerType.Nintendo) },
-                More = new[]
-                {
-                    Tile(VirtualControllerType.KeyboardMouse), Tile(VirtualControllerType.Extended),
-                    Tile(VirtualControllerType.Midi), Tile(VirtualControllerType.Vr),
-                },
+                Common = new[] { Tile(VirtualControllerType.Xbox), Tile(VirtualControllerType.PlayStation),
+                    Tile(VirtualControllerType.Nintendo), Tile(VirtualControllerType.Extended) },
+                More = Array.Empty<ControllerTypeChoice>(),
                 FullNotice = total >= InputManager.MaxPads
                     ? string.Format(Strings.Instance.AddController_Full_Format, InputManager.MaxPads)
                     : string.Empty,

@@ -34,7 +34,7 @@
                  rim, not a wash. -->
             <ModelVisual3D>
                 <ModelVisual3D.Content>
-                    <DirectionalLight Color="#5A321C" Direction="0,-0.7,0.7"/>
+                    <DirectionalLight Color="#263F66" Direction="0,-0.7,0.7"/>
                 </ModelVisual3D.Content>
             </ModelVisual3D>
 

@@ -43,33 +43,7 @@ namespace PadForge.Services
         /// on and the engine runs, the motion server's rule.</summary>
         private void StartGameModServerIfEnabled()
         {
-            if (!_mainVm.Dashboard.EnableGameModServer || _inputManager == null) return;
-            if (_gameModServer != null) return;
-
-            var server = new GameModServer();
-            server.StatusChanged += (_, _) => _dispatcher.BeginInvoke(RefreshGameModStatus);
-            _gameModServer = server;
-
-            int port = _mainVm.Dashboard.GameModServerPort;
-            if (port < 1024 || port > 65535) port = GameModServer.DefaultPort;
-            if (!server.Start(port, _mainVm.Dashboard.GameModDsxStandIn))
-            {
-                // The status the failed start raised stays on the card: the
-                // port in use or the bind that failed.
-                _gameModServer = null;
-                _gameModFailure = server.State;
-                _gameModFailurePort = port;
-                _gameModFailedMs = Environment.TickCount64;
-                string failed = server.FormatStatus();
-                server.Dispose();
-                _dispatcher.BeginInvoke(() =>
-                {
-                    _mainVm.Dashboard.GameModServerStatus = failed;
-                    _mainVm.Dashboard.IsGameModServerRunning = false;
-                });
-                return;
-            }
-            _gameModFailure = GameModServer.ServerState.Stopped;
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         private void StopGameModServer()

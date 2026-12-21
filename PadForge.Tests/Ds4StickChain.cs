@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Xml.Serialization;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -175,9 +174,6 @@ namespace PadForge.Tests
             _ => r,
         };
 
-        private static readonly MethodInfo Tuning = typeof(InputManager)
-            .GetMethod("ApplyPadSettingTuning", BindingFlags.NonPublic | BindingFlags.Static);
-
         /// <summary>PadForge's output for the imported left or right stick,
         /// as a function of the push. The profile itself is left
         /// untouched.</summary>
@@ -224,9 +220,7 @@ namespace PadForge.Tests
                 var gp = new Gamepad();
                 if (left) { gp.ThumbLX = sx; gp.ThumbLY = sy; }
                 else { gp.ThumbRX = sx; gp.ThumbRY = sy; }
-                object[] args = { gp, ps, -1 };
-                Tuning.Invoke(null, args);
-                gp = (Gamepad)args[0];
+                InputManager.ApplyPadSettingTuningForTest(ref gp, ps);
                 return left ? (gp.ThumbLX / 32767.0, -gp.ThumbLY / 32767.0)
                             : (gp.ThumbRX / 32767.0, -gp.ThumbRY / 32767.0);
             };

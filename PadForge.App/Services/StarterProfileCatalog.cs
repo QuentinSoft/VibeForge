@@ -1539,50 +1539,9 @@ namespace PadForge.Services
         /// <summary>The shipped starter profiles, in display order.</summary>
         public static IReadOnlyList<StarterProfileInfo> All => _all ??= new List<StarterProfileInfo>
         {
-            new("desktop", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_Desktop_Name,
-                    VirtualControllerType.KeyboardMouse, BuildDesktop(), DesktopMacros()),
-                s => s.Starter_Desktop_Name, s => s.Starter_Desktop_Description),
-
-            new("wasd", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_Wasd_Name,
-                    VirtualControllerType.KeyboardMouse, BuildWasdAndMouse()),
-                s => s.Starter_Wasd_Name, s => s.Starter_Wasd_Description),
-
-            new("hotbar", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_Hotbar_Name,
-                    VirtualControllerType.KeyboardMouse, BuildHotbar()),
-                s => s.Starter_Hotbar_Name, s => s.Starter_Hotbar_Description),
-
-            new("pointclick", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_PointClick_Name,
-                    VirtualControllerType.KeyboardMouse, BuildPointAndClick(), PointAndClickMacros()),
-                s => s.Starter_PointClick_Name, s => s.Starter_PointClick_Description),
-
-            new("strategy", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_Strategy_Name,
-                    VirtualControllerType.KeyboardMouse, BuildStrategy(), StrategyMacros()),
-                s => s.Starter_Strategy_Name, s => s.Starter_Strategy_Description),
-
-            new("isometric", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_Isometric_Name,
-                    VirtualControllerType.KeyboardMouse, BuildIsometricRpg()),
-                s => s.Starter_Isometric_Name, s => s.Starter_Isometric_Description),
-
-            new("twinstick", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_TwinStick_Name,
-                    VirtualControllerType.KeyboardMouse, BuildTwinStick()),
-                s => s.Starter_TwinStick_Name, s => s.Starter_TwinStick_Description),
-
-            new("media", VirtualControllerType.KeyboardMouse,
-                () => Wrap(Strings.Instance.Starter_Media_Name,
-                    VirtualControllerType.KeyboardMouse, BuildMediaRemote(), MediaRemoteMacros()),
-                s => s.Starter_Media_Name, s => s.Starter_Media_Description),
-
             new("emulation", VirtualControllerType.Xbox,
                 () => Wrap(Strings.Instance.Starter_Emulation_Name, null,
-                    (VirtualControllerType.Xbox, BuildEmulation()),
-                    (VirtualControllerType.KeyboardMouse, BuildEmulationHotkeys())),
+                    (VirtualControllerType.Xbox, BuildEmulation())),
                 s => s.Starter_Emulation_Name, s => s.Starter_Emulation_Description),
 
             new("fighting", VirtualControllerType.Xbox,

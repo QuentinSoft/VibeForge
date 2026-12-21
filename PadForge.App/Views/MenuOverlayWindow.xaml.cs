@@ -182,11 +182,11 @@ namespace PadForge.Views
         {
             bool isDark = PadForge.Common.EmberTheme.DarkGround;
 
-            // Hover uses the app accent when resolvable, ember orange
+            // Hover uses the app accent when resolvable, the stock blue
             // otherwise (EmberTheme pins the accent, so this resolves in
             // practice; the fallback keeps the overlay correct standalone).
             var accent = Application.Current?.TryFindResource("SystemAccentColorPrimaryBrush") as Brush
-                ?? new SolidColorBrush(Color.FromRgb(0xF2, 0x5C, 0x1F));
+                ?? new SolidColorBrush(PadForge.Common.Themes.ThemeLook.Accent);
 
             if (isDark)
             {

@@ -408,7 +408,7 @@ namespace PadForge.Tests
             var find = new Dictionary<string, object>
             {
                 ["EmberBrush"] = new SolidColorBrush(Color.FromRgb(0x20, 0x60, 0xFF)),
-                ["ColdBrush"] = new SolidColorBrush(Color.FromRgb(0xFF, 0xD2, 0x3F)),
+                ["ColdInputBrush"] = new SolidColorBrush(Color.FromRgb(0xFF, 0xD2, 0x3F)),
                 ["SteelGroundBrush"] = new SolidColorBrush(Color.FromRgb(0x06, 0x0B, 0x26)),
             };
             var dressing = WebThemeSheet.Build(sheet, key => find.TryGetValue(key, out var v) ? v : null, dark: true);
@@ -424,7 +424,7 @@ namespace PadForge.Tests
                 string ext = System.IO.Path.GetExtension(path);
                 if (ext is not (".css" or ".html" or ".js")) continue;
                 string text = File.ReadAllText(path);
-                foreach (string tone in new[] { "rgba(255, 107, 44", "rgba(124, 199, 234" })
+                foreach (string tone in new[] { "rgba(255, 107, 44", "rgba(88, 156, 255", "rgba(124, 199, 234", "rgba(67, 214, 198" })
                     if (text.Contains(tone, StringComparison.Ordinal)) found.Add(System.IO.Path.GetFileName(path) + " " + tone);
             }
             Assert.Empty(found);
@@ -598,7 +598,7 @@ namespace PadForge.Tests
                     ThemeManager.Apply(2, null);
                     unread.AddRange(UnreadInk(app, "Dark", true));
                     // The pressed fill is as designed: the words change, the fill stays.
-                    Assert.Equal(Color.FromRgb(0xC4, 0x3D, 0x0C), Resolved(app, "AccentButtonBackgroundPressed"));
+                    Assert.Equal(Color.FromRgb(0x2A, 0x63, 0xB5), Resolved(app, "AccentButtonBackgroundPressed"));
                     ThemeManager.Apply(1, null);
                     unread.AddRange(UnreadInk(app, "Light", false));
                 }
@@ -742,7 +742,7 @@ namespace PadForge.Tests
                         key => ThemeEngine.IsOwn(app.Resources, key));
                     Assert.Equal(Hex("#0B1018"), Resolved(app, "ApplicationBackgroundBrush"));
                     Assert.Equal(Hex("#EEF2F7"), Resolved(app, "TextFillColorPrimaryBrush"));
-                    Assert.Equal(Hex("#FF6B2C"), Resolved(app, "EmberBrush"));
+                    Assert.Equal(Hex("#589CFF"), Resolved(app, "EmberBrush"));
                     Assert.Equal(Color.FromArgb(0x1A, 0x7C, 0xC7, 0xEA), Resolved(app, "ColdTintBrush"));
                     ThemeManager.Apply(1, null);
                     Assert.Equal(Hex("#1A2433"), Resolved(app, "TextFillColorPrimaryBrush"));

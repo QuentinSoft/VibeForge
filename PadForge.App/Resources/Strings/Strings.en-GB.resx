@@ -88,7 +88,7 @@
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Configure polling behaviour and background processing.</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Startup and minimise behaviour.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimise to System Tray</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Keep PadForge in the notification area when you minimise the window, instead of on the taskbar.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Keep VibeForge in the notification area when you minimise the window, instead of on the taskbar.</value></data>
   <data name="Update_ReadyNextStart_Format" xml:space="preserve"><value>PadForge {0} is downloaded and will be installed the next time PadForge starts.</value></data>
   <data name="Update_WaitingForClose_Format" xml:space="preserve"><value>PadForge has not closed after two minutes. The update will be installed as soon as it closes. Select {0} to keep waiting, or {1} to skip this update. Either way, PadForge starts again once it has closed.</value></data>
   <data name="Settings_StartMinimized" xml:space="preserve"><value>Start Minimised</value></data>
@@ -669,7 +669,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
 {1}</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Programs can switch profiles and release them, start and stop the engine, turn virtual controllers on and off, show and hide the window, close PadForge, ask what is running, save a diagnostics snapshot and start, stop and mark a problem recording.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>The input whose four directions fill this bar’s empty controls, read from the slot’s assigned physical controllers. Down shows or hides the bar, left and right step along it and up fires the selected cell. A stick or a touchpad finger counts once past the Engage Deadzone, the touchpad only while clicked. Custom Axes fill none.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Start PadForge in the system tray, or minimised on the taskbar when Minimise to System Tray is off. It runs and maps as usual.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Start VibeForge in the system tray, or minimised on the taskbar when Minimise to System Tray is off. It runs and maps as usual.</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>When a game drives this slot as a virtual DualSense, a game mod sends trigger effects or a macro plays an Adaptive Trigger Effect, the vibration-style adaptive trigger effects play on this controller’s impulse trigger motors. Resistance-style effects have no vibration equivalent and are ignored.</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport by Vadym Hrynchyshyn for the HIDMaestro controllers that are USB devices: every virtual controller on Windows on ARM, and on x64 the composite controllers, the Steam Controller (2026), the Xbox One S: Full profile and the Joy-Con Charging Grip forms. HIDMaestro carries its host controller driver and root hub filter driver, runs the filter on its own host controller’s root hub alone and installs both the first time one of these controllers is created.</value></data>
 </root>

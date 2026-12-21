@@ -322,7 +322,8 @@ namespace PadForge.Tests
                 var located = index.Where(e => e.Page == SearchPage.Settings && e.Kind == SearchKind.Setting && e.ItemsPath == null)
                     .Select(e => (Entry: e, Label: service.Locator.Find(e, index)))
                     .Where(x => x.Label != null && page.GroupOf(x.Label) != null).ToList();
-                foreach (SettingsGroup group in Enum.GetValues(typeof(SettingsGroup)))
+                // The guide contains searchable prose and cards, not editable settings.
+                foreach (SettingsGroup group in Enum.GetValues(typeof(SettingsGroup)).Cast<SettingsGroup>().Where(g => g != SettingsGroup.Guide))
                     Assert.Contains(located, x => page.GroupOf(x.Label) == group);
 
                 SearchResult Found(SearchEntry entry)

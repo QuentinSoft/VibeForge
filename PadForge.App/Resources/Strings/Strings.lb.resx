@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>Minutten (0 = ni)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Net zougewisen</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Engine gestoppt</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Waart op Apparater</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuelle Controller feelgeschloen</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Gëtt initialiséiert</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuell Controller aktivéiert</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuell Controller desaktivéiert</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Wéien Drock d'Spiller gesinn, wann déi zwou Tasten vun engem Pair gehale ginn</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Hält e klengen Ausschlag vum Stick, sou datt Spiller weider Controllerunzeigen weisen</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} vun {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Wielt e Makro an der Lëscht aus, oder dréckt op + nieft Makroen, fir een unzeleeën.</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Ausgab</value></data>
@@ -1059,10 +1059,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Verhale beim Starten a Minimiséieren.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>An den Infoberäich minimiséieren</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Beim Zoumaachen an den Infoberäich</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge leeft weider, wann Dir op Zoumaachen klickt oder Alt+F4 dréckt. Fir d'Programm zouzemaachen, benotzt de Menü am Infoberäich.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge bleift beim Minimiséieren am Infoberäich amplaz an der Taskleescht.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge start am Infoberäich, oder minimiséiert an der Taskleescht, wann „An den Infoberäich minimiséieren“ aus ass. Et leeft a schafft wéi gewinnt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge automatesch starten, wann Dir Iech bei Windows umellt. Soulaang dëst un ass, start PadForge och ouni d'Fro vu Windows, wann et vun enger Verknüpfung, engem Skript oder engem anere Programm gestart gëtt.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge leeft weider, wann Dir op Zoumaachen klickt oder Alt+F4 dréckt. Fir d'Programm zouzemaachen, benotzt de Menü am Infoberäich.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>VibeForge bleift beim Minimiséieren am Infoberäich amplaz an der Taskleescht.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge start am Infoberäich, oder minimiséiert an der Taskleescht, wann „An den Infoberäich minimiséieren“ aus ass. Et leeft a schafft wéi gewinnt.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge automatesch starten, wann Dir Iech bei Windows umellt. Soulaang dëst un ass, start VibeForge och ouni d'Fro vu Windows, wann et vun enger Verknüpfung, engem Skript oder engem anere Programm gestart gëtt.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge leeft vun {0} aus.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge konnt d'Spär net uleeën, déi et op eng eenzeg lafend Kopie begrenzt, dofir ass et net gestart.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Ëmmer am Infoberäich weisen</value></data>

@@ -258,8 +258,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the DSU (cemuhook) motion server is enabled.</summary>
         public bool EnableDsuMotionServer
         {
-            get => _enableDsuMotionServer;
-            set => SetProperty(ref _enableDsuMotionServer, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private int _dsuMotionServerPort = 26760;
@@ -307,8 +307,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the server for DSX game mods listens.</summary>
         public bool EnableGameModServer
         {
-            get => _enableGameModServer;
-            set => SetProperty(ref _enableGameModServer, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private int _gameModServerPort = Services.GameModServer.DefaultPort;
@@ -330,8 +330,8 @@ namespace PadForge.ViewModels
         /// listens, for the mods that turn themselves off without one.</summary>
         public bool GameModDsxStandIn
         {
-            get => _gameModDsxStandIn;
-            set => SetProperty(ref _gameModDsxStandIn, value);
+            get => false;
+            set { } // Game-mod stand-in is not packaged in VibeForge.
         }
 
         private string _gameModServerStatus = Strings.Instance.Common_Stopped;
@@ -369,16 +369,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the Game Telemetry row listens.</summary>
         public bool EnableGameTelemetry
         {
-            get => _enableGameTelemetry;
-            set
-            {
-                if (_enableGameTelemetry == value) return;
-                // The engine's flag first, then the change: a listener reads
-                // the flag, as a "Mouse Travel" source's Lock at Speed does
-                // to show or hide itself (#600).
-                PadForge.Common.Input.Telemetry.GameTelemetryRuntime.Enabled = value;
-                SetProperty(ref _enableGameTelemetry, value);
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private int _gameTelemetryPort = PadForge.Common.Input.Telemetry.GameTelemetryRuntime.DefaultPort;
@@ -638,14 +630,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the Twitch Chat row reads the channel.</summary>
         public bool EnableTwitchChat
         {
-            get => _enableTwitchChat;
-            set
-            {
-                if (!SetProperty(ref _enableTwitchChat, value)) return;
-                PadForge.Common.Input.Twitch.TwitchChatRuntime.Enabled = value;
-                // Turned off and on again, chat control starts unpaused.
-                if (!value) TwitchChatPaused = false;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private string _twitchChatChannel = string.Empty;
@@ -779,12 +765,8 @@ namespace PadForge.ViewModels
         /// <summary>Enables OpenTrack UDP input independently of FreeTrack.</summary>
         public bool HeadTrackingEnabled
         {
-            get => _headTrackingEnabled;
-            set
-            {
-                if (SetProperty(ref _headTrackingEnabled, value))
-                    PadForge.Common.Input.HeadTrackingRuntime.Enabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private int _headTrackingUdpPort = PadForge.Common.Input.HeadTrackingRuntime.DefaultUdpPort;
@@ -1230,8 +1212,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the web controller server is enabled.</summary>
         public bool EnableWebController
         {
-            get => _enableWebController;
-            set => SetProperty(ref _enableWebController, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private int _webControllerPort = 8080;
@@ -1339,8 +1321,8 @@ namespace PadForge.ViewModels
         /// port, behind the access code.</summary>
         public bool EnableWebControllerPlainHttp
         {
-            get => _enableWebControllerPlainHttp;
-            set => SetProperty(ref _enableWebControllerPlainHttp, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private int _webControllerPlainHttpPort = Services.WebControllerServer.DefaultPlainPort;
@@ -1477,8 +1459,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the Remote Link server is listening for paired peers.</summary>
         public bool EnableRemoteLink
         {
-            get => _enableRemoteLink;
-            set => SetProperty(ref _enableRemoteLink, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _autoReconnect = true;
@@ -1605,8 +1587,8 @@ namespace PadForge.ViewModels
         /// <summary>Whether the touchpad overlay is enabled (visible).</summary>
         public bool EnableTouchpadOverlay
         {
-            get => _enableTouchpadOverlay;
-            set => SetProperty(ref _enableTouchpadOverlay, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _enableMenuOverlay = true;
@@ -1617,8 +1599,8 @@ namespace PadForge.ViewModels
         /// window).</summary>
         public bool EnableMenuOverlay
         {
-            get => _enableMenuOverlay;
-            set => SetProperty(ref _enableMenuOverlay, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _enableShiftLayerFlyout = true;
@@ -1629,8 +1611,8 @@ namespace PadForge.ViewModels
         /// about which layer is active or how rows resolve.</summary>
         public bool EnableShiftLayerFlyout
         {
-            get => _enableShiftLayerFlyout;
-            set => SetProperty(ref _enableShiftLayerFlyout, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _enableProfileOverlay = true;

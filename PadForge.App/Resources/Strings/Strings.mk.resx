@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>минути (0 = никогаш)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Недоделено</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Моторот е запрен</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Се чекаат уреди</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Виртуелниот контролер не успеа</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ковање</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Иницијализација</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуелните контролери се овозможени</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуелните контролери се оневозможени</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Кој притисок го гледа играта кога се држат двата тастера од пар</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Држи мал отклон на палката за играта да ги прикажува ознаките на контролерот</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ковање</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Во живо: {0} од {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Изберете макро од списокот или притиснете + покрај „Макроа“ за да создадете ново.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Сурово</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Однесување при стартување и минимизирање.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Минимизирај во областа за известувања</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Затвори во областа за известувања</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продолжува да работи кога ќе кликнете „Затвори“ или ќе притиснете Alt+F4. За да излезете, користете „Излез“ во менито во областа за известувања.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge останува во областа за известувања кога ќе го минимизирате прозорецот, наместо на лентата со задачи.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge се стартува во областа за известувања, или минимизиран на лентата со задачи кога „Минимизирај во областа за известувања“ е исклучено. Програмата работи и мапира како и обично.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартува автоматски кога ќе се најавите на Windows. Додека ова е вклучено, PadForge се стартува и без прашањето на Windows од кратенка, скрипта или друга програма.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge продолжува да работи кога ќе кликнете „Затвори“ или ќе притиснете Alt+F4. За да излезете, користете „Излез“ во менито во областа за известувања.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>VibeForge останува во областа за известувања кога ќе го минимизирате прозорецот, наместо на лентата со задачи.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge се стартува во областа за известувања, или минимизиран на лентата со задачи кога „Минимизирај во областа за известувања“ е исклучено. Програмата работи и мапира како и обично.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge се стартува автоматски кога ќе се најавите на Windows. Додека ова е вклучено, VibeForge се стартува и без прашањето на Windows од кратенка, скрипта или друга програма.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge работи од {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не можеше да ја создаде бравата што спречува работа на повеќе од една копија, па не се стартуваше.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Секогаш прикажувај во областа за известувања</value></data>

@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>mín (0 = aldrei)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Óúthlutað</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Vélin stöðvuð</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Bíður eftir tækjum</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Sýndarstýringin brást</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Smíðar</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Frumstillir</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Sýndarstýringar virkar</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Sýndarstýringar óvirkar</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Hvaða ýtingu leikir sjá þegar báðum lyklum pars er haldið inni</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Heldur litlu útslagi á pinna svo leikir sýni áfram ábendingar fyrir leikjastýringu</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Smíðar</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Virkar: {0} af {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Veldu fjölva á listanum eða ýttu á + við hliðina á „Fjölvar“ til að búa til nýjan.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Hrátt</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Hegðun við ræsingu og lágmörkun.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Lágmarka í kerfisbakka</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Loka í kerfisbakka</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Halda PadForge gangandi þegar þú smellir á „Loka“ eða ýtir á Alt+F4. Notaðu „Hætta“ í valmynd kerfisbakkans til að hætta.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Halda PadForge á tilkynningasvæðinu þegar þú lágmarkar gluggann, í stað verkstikunnar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ræsa PadForge í kerfisbakkanum eða lágmarkað á verkefnastikunni þegar slökkt er á Lágmarka í kerfisbakka. Forritið keyrir og varpar eins og venjulega.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ræsa PadForge sjálfkrafa þegar þú skráir þig inn í Windows. Meðan þetta er í gangi ræsist PadForge líka án fyrirspurnar Windows frá flýtileið, skriftu eða öðru forriti.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Halda VibeForge gangandi þegar þú smellir á „Loka“ eða ýtir á Alt+F4. Notaðu „Hætta“ í valmynd kerfisbakkans til að hætta.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Halda VibeForge á tilkynningasvæðinu þegar þú lágmarkar gluggann, í stað verkstikunnar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ræsa VibeForge í kerfisbakkanum eða lágmarkað á verkefnastikunni þegar slökkt er á Lágmarka í kerfisbakka. Forritið keyrir og varpar eins og venjulega.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ræsa VibeForge sjálfkrafa þegar þú skráir þig inn í Windows. Meðan þetta er í gangi ræsist VibeForge líka án fyrirspurnar Windows frá flýtileið, skriftu eða öðru forriti.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge keyrir úr {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge gat ekki búið til læsinguna sem heldur því í einu keyrandi eintaki, svo það ræstist ekki.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Sýna alltaf í kerfisbakka</value></data>

@@ -1627,7 +1627,7 @@ namespace PadForge.Tests
             string root = Regex.Match(sheet, @":root\s*\{(.*?)\n\}", RegexOptions.Singleline).Groups[1].Value;
             var named = Regex.Matches(root, @"(--[a-z0-9-]+)\s*:").Select(m => m.Groups[1].Value).Where(n => n != "--font").ToList();
             var rows = WebThemeSheet.Rows(sheet);
-            Assert.Equal(29, named.Count);
+            Assert.Equal(30, named.Count);
             Assert.Equal(named, rows.Select(r => r.Name));
             Assert.Equal(new[] { "--ember-glow", "--ember-dot", "--cold-dot", "--veil" }, rows.Where(r => r.Brush == null).Select(r => r.Name));
         }
@@ -1695,7 +1695,7 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         // The accent's, the secondary's and the attention color's own tones, as PadForge's stock looks write them.
-        private const string ThemedTones = "FF6B2C|C43D0C|FFA24D|FFD2B8|FFA500|FF8A57|FF8450|E85F25|FF8C3C|F2652A|FF9D5D|FF8228|E87A2E"
+        private const string ThemedTones = "589CFF|2A63B5|78ACFF|C6DDFF|9CCBFF|83B5FF|3C80DE|639FFF|4F94F4|8BBCFF|70AEFF|528BE3|FF6B2C|43D6C6|C43D0C|FFA24D|FFD2B8|FFA500|FF8A57|FF8450|E85F25|FF8C3C|F2652A|FF9D5D|FF8228|E87A2E"
                                            + "|F2B84B|7CC7EA|2E6A8F|58B6E4";
 
         [Fact]

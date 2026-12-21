@@ -816,10 +816,6 @@ namespace PadForge.Tests
                         }
                         if (group == SettingsGroup.Data)
                         {
-                            // What Is Sent open: the full account under it.
-                            var sent = (System.Windows.Controls.Primitives.ToggleButton)page.FindName("WhatIsSentToggle");
-                            drawing.Picture(ground, "settings-data-sent.png", width, height, () => sent.IsChecked = true);
-                            sent.IsChecked = false;
                             // The Diagnostics card whole (#597): Record a Problem
                             // while it runs, and its More row open with Keep the
                             // Last 60 Seconds on, which shows Save beside it.

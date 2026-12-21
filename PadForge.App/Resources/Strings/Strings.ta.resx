@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>நிமிடம் (0 = ஒருபோதும் இல்லை)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>ஒதுக்கப்படாதது</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>இன்ஜின் நிறுத்தப்பட்டது</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>சாதனங்களுக்காகக் காத்திருக்கிறது</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>மெய்நிகர் கட்டுப்படுத்தி தோல்வியடைந்தது</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>செயலில்</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>துவக்குகிறது</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>மெய்நிகர் கட்டுப்படுத்திகள் இயக்கப்பட்டன</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>மெய்நிகர் கட்டுப்படுத்திகள் முடக்கப்பட்டன</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>ஒரு ஜோடியின் இரு விசைகளும் பிடிக்கப்படும்போது கேம் எந்த அழுத்தத்தைப் பார்க்கும்</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>சிறிய ஸ்டிக் விலகலைப் பிடித்து, கேம்கள் கட்டுப்படுத்தி குறிப்புகளையே காட்டச் செய்யும்</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>செயலில்</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>செயலில்: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>பட்டியலில் ஒரு மேக்ரோவைத் தேர்ந்தெடுக்கவும், அல்லது புதிதாக உருவாக்க மேக்ரோக்கள் என்பதன் அருகிலுள்ள + பொத்தானை அழுத்தவும்.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>மூலம்</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>தொடக்க மற்றும் சிறிதாக்கல் நடத்தை.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>சிஸ்டம் டிரேக்குச் சிறிதாக்கு</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>சிஸ்டம் டிரேக்கு மூடு</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>மூடு என்பதைக் கிளிக் செய்தாலும் Alt+F4 அழுத்தினாலும் PadForge இயங்கிக்கொண்டே இருக்கும். வெளியேற, சிஸ்டம் டிரே மெனுவில் உள்ள வெளியேறு என்பதைப் பயன்படுத்தவும்.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>சாளரத்தைச் சிறிதாக்கும்போது PadForge-ஐப் பணிப்பட்டியில் அல்லாமல் அறிவிப்புப் பகுதியில் வைத்திருக்கும்.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge தொடங்கும்போது சாளரம் சிஸ்டம் டிரேயில் இருக்கும், சிஸ்டம் டிரேக்குச் சிறிதாக்கு அணைந்திருந்தால் டாஸ்க்பாரில் சிறிதாக்கப்பட்டிருக்கும். அது வழக்கம்போல் இயங்கி மேப் செய்யும்.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>நீங்கள் Windows-இல் உள்நுழையும்போது PadForge-ஐத் தானாகத் தொடங்கும். இது இயக்கத்தில் இருக்கும்போது, ஒரு குறுக்குவழி, ஸ்கிரிப்ட் அல்லது வேறொரு நிரலிலிருந்தும் Windows-இன் கேள்வி இல்லாமல் PadForge தொடங்கும்.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>மூடு என்பதைக் கிளிக் செய்தாலும் Alt+F4 அழுத்தினாலும் VibeForge இயங்கிக்கொண்டே இருக்கும். வெளியேற, சிஸ்டம் டிரே மெனுவில் உள்ள வெளியேறு என்பதைப் பயன்படுத்தவும்.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>சாளரத்தைச் சிறிதாக்கும்போது VibeForge-ஐப் பணிப்பட்டியில் அல்லாமல் அறிவிப்புப் பகுதியில் வைத்திருக்கும்.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge தொடங்கும்போது சாளரம் சிஸ்டம் டிரேயில் இருக்கும், சிஸ்டம் டிரேக்குச் சிறிதாக்கு அணைந்திருந்தால் டாஸ்க்பாரில் சிறிதாக்கப்பட்டிருக்கும். அது வழக்கம்போல் இயங்கி மேப் செய்யும்.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>நீங்கள் Windows-இல் உள்நுழையும்போது VibeForge-ஐத் தானாகத் தொடங்கும். இது இயக்கத்தில் இருக்கும்போது, ஒரு குறுக்குவழி, ஸ்கிரிப்ட் அல்லது வேறொரு நிரலிலிருந்தும் Windows-இன் கேள்வி இல்லாமல் VibeForge தொடங்கும்.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} இலிருந்து இயங்குகிறது.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-ஆல் ஒரு நேரத்தில் ஒரு நகலை மட்டும் இயங்க வைக்கும் பூட்டை உருவாக்க முடியவில்லை, எனவே அது தொடங்கவில்லை.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>சிஸ்டம் டிரேயில் எப்போதும் காட்டு</value></data>

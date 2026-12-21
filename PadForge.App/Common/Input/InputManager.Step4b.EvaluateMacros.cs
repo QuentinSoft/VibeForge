@@ -3093,6 +3093,7 @@ namespace PadForge.Common.Input
         /// <summary>Executes a single continuous action (no advance logic).</summary>
         private void ExecuteSingleAction(ref Gamepad gp, MacroItem macro, MacroAction action)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.AllowsAction(action.Type)) return;
             bool useDevice = action.AxisSource == MacroAxisSource.InputDevice;
             var runCause = _currentMacroCause;
             if (useDevice || action.PressureScaledRate) _currentMacroCause = runCause.And(DeviceAxisCause(action));
@@ -3522,6 +3523,7 @@ namespace PadForge.Common.Input
         /// <summary>Executes a sequential (non-continuous) action with advance logic.</summary>
         private void ExecuteSequentialAction(ref Gamepad gp, MacroItem macro, MacroAction action)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.AllowsAction(action.Type)) { AdvanceAction(macro); return; }
             double actionElapsed = (DateTime.UtcNow - macro.ActionStartTime).TotalMilliseconds;
 
             switch (action.Type)
@@ -6181,6 +6183,7 @@ namespace PadForge.Common.Input
         /// <summary>Executes a single continuous action for Extended raw state.</summary>
         private void ExecuteSingleActionRaw(ref RawHidState raw, MacroItem macro, MacroAction action)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.AllowsAction(action.Type)) return;
             bool useDevice = action.AxisSource == MacroAxisSource.InputDevice;
             var runCause = _currentMacroCause;
             if (useDevice || action.PressureScaledRate) _currentMacroCause = runCause.And(DeviceAxisCause(action));
@@ -6288,6 +6291,7 @@ namespace PadForge.Common.Input
         /// <summary>Executes a sequential action for Extended raw state.</summary>
         private void ExecuteSequentialActionRaw(ref RawHidState raw, MacroItem macro, MacroAction action)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.AllowsAction(action.Type)) { AdvanceAction(macro); return; }
             double actionElapsed = (DateTime.UtcNow - macro.ActionStartTime).TotalMilliseconds;
 
             switch (action.Type)
@@ -7611,6 +7615,7 @@ namespace PadForge.Common.Input
         /// apply here (it holds whatever the LAST macro slot set).</summary>
         internal static void AccumulateMouseMoveInput(int dx, int dy, OutputCause cause)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.DesktopMappingEnabled) return;
             if (dx == 0 && dy == 0) return;
             if (cause.IsOwn)
             {
@@ -7685,6 +7690,7 @@ namespace PadForge.Common.Input
         /// only past <see cref="MaxEventsPerEntry"/>.</summary>
         private static void QueueInputs(ReadOnlySpan<INPUT> events, OutputCause cause)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.DesktopMappingEnabled) return;
             if (events.Length == 0) return;
             bool wake;
             lock (_injectQueueLock)
@@ -7942,6 +7948,7 @@ namespace PadForge.Common.Input
         /// upstream at the Step 5 submit.</summary>
         internal static void AccumulateMouseScrollInput(int amount, OutputCause cause)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.DesktopMappingEnabled) return;
             if (amount == 0) return;
             if (cause.IsOwn) Interlocked.Add(ref _pendingScroll, amount);
             else
@@ -7957,6 +7964,7 @@ namespace PadForge.Common.Input
         /// Flushed as MOUSEEVENTF_HWHEEL, positive = scroll right.</summary>
         internal static void AccumulateMouseScrollHInput(int amount, OutputCause cause)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.DesktopMappingEnabled) return;
             if (amount == 0) return;
             if (cause.IsOwn) Interlocked.Add(ref _pendingScrollH, amount);
             else
@@ -8144,7 +8152,7 @@ namespace PadForge.Common.Input
         /// (InputHookManager.DesktopInputOffLimits) and is answered no event
         /// sent, as when the input is blocked.</summary>
         private static uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize)
-            => PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits ? 0 : SendInputNative(nInputs, pInputs, cbSize);
+            => 0; // VibeForge never emits desktop keyboard or mouse input.
 
         /// <summary>The drain's send (<see cref="FlushPendingInput"/>), never
         /// the poll thread's: the first <paramref name="count"/> events of

@@ -205,11 +205,7 @@ namespace PadForge.Common.Input.Twitch
         /// so mappings can be made before the channel is entered.</summary>
         public bool Open()
         {
-            if (_disposed) return false;
-            _attached = true;
-            TwitchChatRuntime.SetLive(this);
-            _client?.Start();
-            return true;
+            return false;
         }
 
         private void OnMessage(string login, string user, bool moderator, bool broadcaster, string text)

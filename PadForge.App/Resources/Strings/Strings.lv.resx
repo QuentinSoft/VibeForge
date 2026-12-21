@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>min (0 = nekad)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nepiešķirts</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Dzinējs apturēts</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Gaida ierīces</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuālā kontrollera kļūme</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Kalšana</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inicializēšana</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuālie kontrolleri iespējoti</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuālie kontrolleri atspējoti</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Kuru nospiešanu spēles redz, kad abi pāra taustiņi ir turēti</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Uztur nelielu sviras novirzi, lai spēles turpina rādīt kontrollera norādes</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Kalšana</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Darbojas: {0} no {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Atlasiet makrosu sarakstā vai nospiediet + blakus virsrakstam „Makrosi”, lai to izveidotu.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Neapstrādāts</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Palaišanas un minimizēšanas darbība.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizēt uz paziņojumu apgabalu</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Aizvērt uz paziņojumu apgabalu</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge turpina darboties, kad noklikšķināt uz „Aizvērt” vai nospiežat Alt+F4. Lai izietu, paziņojumu apgabala izvēlnē izmantojiet „Iziet”.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Minimizējot logu, PadForge paliek paziņojumu apgabalā, nevis uzdevumjoslā.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Palaists PadForge atrodas paziņojumu apgabalā vai, ja iestatījums „Minimizēt uz paziņojumu apgabalu” ir izslēgts, ir minimizēts uzdevumjoslā. Programma darbojas un piesaista ievadi kā parasti.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automātiski startēt PadForge, kad pierakstāties sistēmā Windows. Kamēr tas ir ieslēgts, PadForge startē arī bez Windows uzaicinājuma no saīsnes, skripta vai citas programmas.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge turpina darboties, kad noklikšķināt uz „Aizvērt” vai nospiežat Alt+F4. Lai izietu, paziņojumu apgabala izvēlnē izmantojiet „Iziet”.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Minimizējot logu, VibeForge paliek paziņojumu apgabalā, nevis uzdevumjoslā.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Palaists VibeForge atrodas paziņojumu apgabalā vai, ja iestatījums „Minimizēt uz paziņojumu apgabalu” ir izslēgts, ir minimizēts uzdevumjoslā. Programma darbojas un piesaista ievadi kā parasti.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automātiski startēt VibeForge, kad pierakstāties sistēmā Windows. Kamēr tas ir ieslēgts, VibeForge startē arī bez Windows uzaicinājuma no saīsnes, skripta vai citas programmas.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge darbojas no {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nevarēja izveidot bloķētāju, kas ļauj darboties tikai vienai kopijai, tāpēc tas netika startēts.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vienmēr rādīt paziņojumu apgabalā</value></data>

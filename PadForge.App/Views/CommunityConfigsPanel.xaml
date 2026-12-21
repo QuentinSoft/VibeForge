@@ -583,10 +583,6 @@
                                              GroupName="Becomes" Tag="PlayStation" Checked="Becomes_Checked"
                                              AutomationProperties.AutomationId="Becomes_PlayStation"
                                              Content="{Binding ControllerType_PlayStation, Source={x:Static strings:Strings.Instance}}"/>
-                                <RadioButton x:Name="Becomes_KeyboardMouse" Style="{StaticResource SegmentRadio}" MinHeight="30" Padding="14,0"
-                                             GroupName="Becomes" Tag="KeyboardMouse" Checked="Becomes_Checked"
-                                             AutomationProperties.AutomationId="Becomes_KeyboardMouse"
-                                             Content="{Binding ControllerType_KeyboardMouse, Source={x:Static strings:Strings.Instance}}"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>

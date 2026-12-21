@@ -51,29 +51,12 @@ namespace PadForge.Tests
         [InlineData("program://test-controller")]
         [InlineData("program://replay/1")]
         [InlineData("web://client-1")]
-        public void AnAssign_TurnsNoHidingOn_ForARowWithNoHideFromGamesSwitch(string path)
+        [InlineData(RealPad)]
+        public void GamepadRowsUseTheAutomaticPolicyNotAPersistentManualSwitch(string path)
         {
-            var ud = new UserDevice { InstanceGuid = Guid.NewGuid(), DevicePath = path, CapType = InputDeviceType.Gamepad };
-            var row = new DeviceRowViewModel { DevicePath = path };
+            var row = new DeviceRowViewModel { DevicePath = path, DeviceTypeKey = "Gamepad" };
             Assert.False(row.ShowHidHideToggle);
-
-            DeviceService.AutoEnableHidingDefaults(ud, row, () => true);
-
-            Assert.False(ud.HidHideEnabled);
             Assert.False(row.HidHideEnabled);
-        }
-
-        [Fact]
-        public void AnAssign_StillTurnsHidingOn_ForAGamepadWithTheSwitch()
-        {
-            var ud = new UserDevice { InstanceGuid = Guid.NewGuid(), DevicePath = RealPad, CapType = InputDeviceType.Gamepad };
-            var row = new DeviceRowViewModel { DevicePath = RealPad };
-            Assert.True(row.ShowHidHideToggle);
-
-            DeviceService.AutoEnableHidingDefaults(ud, row, () => true);
-
-            Assert.True(ud.HidHideEnabled);
-            Assert.True(row.HidHideEnabled);
         }
 
         [Fact]
@@ -104,7 +87,7 @@ namespace PadForge.Tests
             lock (SettingsManager.UserDevices.SyncRoot) loaded = SettingsManager.UserDevices.Items.ToArray();
             Assert.False(loaded.Single(d => d.InstanceGuid == program.InstanceGuid).HidHideEnabled);
             Assert.False(loaded.Single(d => d.InstanceGuid == web.InstanceGuid).HidHideEnabled);
-            Assert.True(loaded.Single(d => d.InstanceGuid == real.InstanceGuid).HidHideEnabled);
+            Assert.False(loaded.Single(d => d.InstanceGuid == real.InstanceGuid).HidHideEnabled);
         }
 
         private static (MainViewModel Vm, SettingsService Settings) Arrange()

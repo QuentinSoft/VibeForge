@@ -112,7 +112,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = araka'eve)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Noñemoĩri</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -300,7 +300,7 @@
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Iñypytũ</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Tema pyahu…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Ovetã</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Emoñepyrũ PadForge ijehegui reike vove Windows-pe.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Emoñepyrũ VibeForge ijehegui reike vove Windows-pe.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge omba'apo {0} guive.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Ñembopyahu</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Oheka ñembopyahu ijehegui</value></data>

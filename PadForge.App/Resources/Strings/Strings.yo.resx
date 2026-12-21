@@ -123,7 +123,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>ìṣẹ́jú (0 = rárá)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>A kò yàn án</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -143,7 +143,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Ẹ́ńjìnnì ti dúró</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>A ń dúró de àwọn ẹ̀rọ</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Ẹ̀rọ ìdarí àfarawé kùnà</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ń rọ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ó ń bẹ̀rẹ̀</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Àwọn ẹ̀rọ ìdarí àfarawé ń ṣiṣẹ́</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>A ti dá àwọn ẹ̀rọ ìdarí àfarawé dúró</value></data>
@@ -275,7 +275,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Títẹ̀ tí àwọn eré ń rí nígbà tí a bá di kọ́kọ́rọ́ méjèèjì nínú àwọn méjì kan mú</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Ó ń di ìtẹ̀sí ọ̀pá kékeré kan mú kí àwọn eré máa fi àmì ẹ̀rọ ìdarí hàn</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ń rọ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Dashboard_Port" xml:space="preserve"><value>Pọ́ọ̀tì</value></data>
   <data name="Dashboard_WebControllerPort" xml:space="preserve"><value>Pọ́ọ̀tì ẹ̀rọ ìdarí wẹ́ẹ̀bù</value></data>
   <data name="Dashboard_MotionServerPort" xml:space="preserve"><value>Pọ́ọ̀tì olupin ìṣípòpadà</value></data>
@@ -504,8 +504,8 @@
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Fi àwòṣe kún…</value></data>
   <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Fi fáìlì àwòṣe kan sínú àkójọ. PadForge máa ń kà á níbi tí ó wà, kò sì da nǹkan kan kọ.</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Fèrèsé</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Bẹ̀rẹ̀ PadForge nínú system tray, tàbí ní kékeré lórí taskbar nígbà tí Minimize to System Tray bá wà ní pípa. Ó ń ṣiṣẹ́, ó sì ń so pọ̀ bí ó ti máa ń ṣe.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Bẹ̀rẹ̀ PadForge láìfọwọ́yí nígbà tí o bá wọlé sí Windows.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Bẹ̀rẹ̀ VibeForge nínú system tray, tàbí ní kékeré lórí taskbar nígbà tí Minimize to System Tray bá wà ní pípa. Ó ń ṣiṣẹ́, ó sì ń so pọ̀ bí ó ti máa ń ṣe.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Bẹ̀rẹ̀ VibeForge láìfọwọ́yí nígbà tí o bá wọlé sí Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ń ṣiṣẹ́ láti {0}.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Yọ HIDMaestro kúrò lórí ẹ̀rọ</value></data>
   <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Èyí ni ohun tí a ó yọ kúrò lórí PC yìí. PadForge yóò tún fi HIDMaestro sórí ẹ̀rọ pẹ̀lú ẹ̀rọ ìdarí àfarawé rẹ̀ tó kàn.</value></data>

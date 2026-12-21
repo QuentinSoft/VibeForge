@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>分鐘（0 = 永不）</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>未指派</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>引擎已停止</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>等待裝置</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>虛擬控制器失敗</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>鍛造中</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>正在初始化</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>虛擬控制器已啟用</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>虛擬控制器已停用</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>一對按鍵同時按住時，遊戲看到哪一個按壓</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>維持搖桿的小幅偏轉，讓遊戲持續顯示控制器提示</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>鍛造中</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>運作中：{0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>在清單中選取巨集，或按「巨集」旁的 + 建立一個。</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>原始</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>啟動和最小化行為。</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>最小化到系統匣</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>關閉時收到系統匣</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>按一下「關閉」或按 Alt+F4 時，讓 PadForge 繼續執行。若要結束程式，請使用系統匣選單中的「結束」。</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化視窗時，將 PadForge 留在通知區域，而不是工作列上。</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge 會啟動到系統匣，「最小化到系統匣」關閉時則最小化到工作列。它會照常執行並進行對應。</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登入 Windows 時自動啟動 PadForge。開啟時，從捷徑、指令碼或其他程式啟動 PadForge，也不會出現 Windows 的提示。</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>按一下「關閉」或按 Alt+F4 時，讓 VibeForge 繼續執行。若要結束程式，請使用系統匣選單中的「結束」。</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化視窗時，將 VibeForge 留在通知區域，而不是工作列上。</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge 會啟動到系統匣，「最小化到系統匣」關閉時則最小化到工作列。它會照常執行並進行對應。</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登入 Windows 時自動啟動 VibeForge。開啟時，從捷徑、指令碼或其他程式啟動 VibeForge，也不會出現 Windows 的提示。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge 從 {0} 執行。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge 無法建立讓它只能執行一份的鎖定，因此未啟動。</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>一律顯示在系統匣</value></data>

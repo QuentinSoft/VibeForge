@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minutes (0 = never)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Unassigned</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Engine stopped</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Awaiting devices</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtual controller failed</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Forging</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Initializing</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual Controllers Enabled</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual Controllers Disabled</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Which press games see when both keys of a pair are held</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Holds a small stick deflection so games keep showing controller prompts</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Forging</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} of {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Pick a macro in the list, or press + beside Macros to make one.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Raw</value></data>
@@ -1159,16 +1159,18 @@
   <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>The engine reads every device and updates the virtual controllers this many times a second, from 60 to 10000. A higher rate uses more processor time. On this PC, Windows wakes the engine at most {0} times a second, so a higher rate runs several passes at each wake. While a profile with its own polling rate is active, that rate applies instead. This value returns when the profile deactivates.</value></data>
   <data name="Settings_HideDevices" xml:space="preserve"><value>Hide Devices from Games</value></data>
   <data name="Settings_HideDevicesTooltip" xml:space="preserve"><value>Master switch for HidHide device hiding and low-level input hooks. When off, no devices are hidden regardless of per-device settings.</value></data>
+  <data name="Settings_AutoHidePhysicalControllers" xml:space="preserve"><value>Automatically hide physical controllers</value></data>
+  <data name="Settings_AutoHidePhysicalControllersTooltip" xml:space="preserve"><value>Hide a physical controller only while its assigned virtual game controller is connected. Turn off to show physical controllers again. Also requires the Hide Devices master switch.</value></data>
   <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Keep Devices Cloaked Between Launches</value></data>
   <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>Persist HidHide cloaks across PadForge sessions. Useful when another app (for example, Steam) scans for controllers while PadForge is closed and you want it to still see the physicals as cloaked. Off by default. Flipping the master switch above off mid-session always decloaks immediately.</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Window</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Startup and minimize behavior.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimize to System Tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Close to System Tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Keep PadForge running when you click Close or press Alt+F4. Use Exit in the system tray menu to quit.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Keep PadForge in the notification area when you minimize the window, instead of on the taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Start PadForge in the system tray, or minimized on the taskbar when Minimize to System Tray is off. It runs and maps as usual.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatically when you sign in to Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Keep VibeForge running when you click Close or press Alt+F4. Use Exit in the system tray menu to quit.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Keep VibeForge in the notification area when you minimize the window, instead of on the taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Start VibeForge in the system tray, or minimized on the taskbar when Minimize to System Tray is off. It runs and maps as usual.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start VibeForge automatically when you sign in to Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge runs from {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge could not make the lock that keeps it to one running copy, so it did not start.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Always Show in System Tray</value></data>
@@ -1434,6 +1436,9 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Check for Updates</value></data>
   <data name="About_Tagline" xml:space="preserve"><value>Modern fork of x360ce, rebuilt with SDL3, WPF, and .NET 10</value></data>
+  <data name="About_VibeForgeDescription" xml:space="preserve"><value>VibeForge is a controller-focused tuning utility. Adjust Xbox and PlayStation virtual controller output with inner and outer deadzones, hybrid geometry, response curves, sensitivity, smoothing, calibration, noise cleanup and button-triggered temporary outer edges.</value></data>
+  <data name="About_VibeForgeAttribution" xml:space="preserve"><value>An independent, non-commercial fork of PadForge (originally based on x360ce), modified for precision controller tuning. Original contributors and third-party credits are retained. VibeForge is not affiliated with or endorsed by Rocket League, its developers or controller manufacturers.</value></data>
+  <data name="About_VibeForgeUpstream" xml:space="preserve"><value>PadForge source (upstream)</value></data>
   <data name="About_Description" xml:space="preserve"><value>PadForge makes any input look like any controller. Gamepads, joysticks, wheels, keyboards, mice, touch screens, MIDI devices and phones drive virtual controllers that games treat as real hardware: Xbox, PlayStation, Nintendo and Steam pads, SInput pads, VR hand controllers, MIDI output, a keyboard and mouse, or a custom device such as a flight stick or a wheel. HIDMaestro creates the virtual gamepads, SDL3 reads controllers, Windows Raw Input reads keyboards and mice, HidHide hides a device from games, and Windows MIDI Services carries MIDI in and out.</value></data>
   <data name="About_Overview" xml:space="preserve"><value>Overview</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Built With</value></data>
@@ -7275,4 +7280,133 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Hidden</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Remove Devices</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} devices will be removed from the device list and their saved settings forgotten.</value></data>
+  <data name="Pad_OutputShape" xml:space="preserve"><value>Output shape</value></data>
+  <data name="Pad_OutputShapeDefault" xml:space="preserve"><value>Default</value></data>
+  <data name="Pad_OutputShapeCircle" xml:space="preserve"><value>Circle</value></data>
+  <data name="Pad_OutputShapeSquare" xml:space="preserve"><value>Square</value></data>
+  <data name="Pad_OutputShapeVerticalHybrid" xml:space="preserve"><value>Vertical hybrid</value></data>
+  <data name="Pad_OutputHybridStrength" xml:space="preserve"><value>Hybrid strength</value></data>
+  <data name="VibeForge_StickTuningHint" xml:space="preserve"><value>Tune the left and right sticks of your virtual gamepad.</value></data>
+  <data name="VibeForge_ControllerSetup" xml:space="preserve"><value>Controller setup</value></data>
+  <data name="VibeForge_StickTuning" xml:space="preserve"><value>Stick tuning</value></data>
+  <data name="VibeForge_InnerDeadzone" xml:space="preserve"><value>Inner deadzone</value></data>
+  <data name="VibeForge_InnerDeadzoneShape" xml:space="preserve"><value>Inner shape</value></data>
+  <data name="VibeForge_AntiDeadzone" xml:space="preserve"><value>Anti-deadzone</value></data>
+  <data name="VibeForge_AdvancedTuning" xml:space="preserve"><value>Advanced tuning</value></data>
+  <data name="VibeForge_AdvancedTuningHint" xml:space="preserve"><value>Center calibration, anti-deadzone, range and response curves</value></data>
+  <data name="VibeForge_LinkSticks" xml:space="preserve"><value>Link left and right stick tuning</value></data>
+  <data name="VibeForge_LinkSticksHint" xml:space="preserve"><value>Enabling copies the left tuning to the right. Later edits update both sticks. Physical calibration stays independent.</value></data>
+  <data name="VibeForge_HybridSideAngle" xml:space="preserve"><value>Side transition start</value></data>
+  <data name="VibeForge_HybridExpansionStart" xml:space="preserve"><value>Expansion start</value></data>
+  <data name="VibeForge_AxisSensitivity" xml:space="preserve"><value>Axis sensitivity</value></data>
+  <data name="VibeForge_GainX" xml:space="preserve"><value>X-axis sensitivity</value></data>
+  <data name="VibeForge_GainY" xml:space="preserve"><value>Y-axis sensitivity</value></data>
+  <data name="VibeForge_InvertX" xml:space="preserve"><value>Invert output X</value></data>
+  <data name="VibeForge_InvertY" xml:space="preserve"><value>Invert output Y</value></data>
+  <data name="VibeForge_StickCleanup" xml:space="preserve"><value>Stick cleanup</value></data>
+  <data name="VibeForge_StickCleanupHint" xml:space="preserve"><value>Smoothing, snapback suppression and jitter filtering</value></data>
+  <data name="VibeForge_SmoothingMs" xml:space="preserve"><value>Axis smoothing</value></data>
+  <data name="VibeForge_SmoothingMsHint" xml:space="preserve"><value>Time constant in milliseconds. 0 bypasses the filter; higher values introduce more lag.</value></data>
+  <data name="VibeForge_SnapbackStrength" xml:space="preserve"><value>Anti-snapback strength</value></data>
+  <data name="VibeForge_SnapbackStrengthHint" xml:space="preserve"><value>Reduces small opposite-direction rebounds after a quick release to center. 0 disables it.</value></data>
+  <data name="VibeForge_SnapbackWindow" xml:space="preserve"><value>Snapback window</value></data>
+  <data name="VibeForge_SnapbackWindowHint" xml:space="preserve"><value>Maximum time after reaching the center in which a small rebound can be suppressed.</value></data>
+  <data name="VibeForge_JitterAmount" xml:space="preserve"><value>Jitter threshold</value></data>
+  <data name="VibeForge_JitterAmountHint" xml:space="preserve"><value>Hold small axis changes below this percentage of full travel. Exact neutral and endpoints always pass.</value></data>
+  <data name="VibeForge_JitterAxis" xml:space="preserve"><value>Jitter axes</value></data>
+  <data name="VibeForge_ResponseCurves" xml:space="preserve"><value>Response curves</value></data>
+  <data name="VibeForge_ResponseCurvesHint" xml:space="preserve"><value>Independent axis curves or one direction-preserving magnitude curve</value></data>
+  <data name="VibeForge_CurveMode" xml:space="preserve"><value>Response mode</value></data>
+  <data name="VibeForge_AxisCurves" xml:space="preserve"><value>Independent axes</value></data>
+  <data name="VibeForge_RadialCurve" xml:space="preserve"><value>Radial magnitude</value></data>
+  <data name="VibeForge_ResponsePreset" xml:space="preserve"><value>Curve preset</value></data>
+  <data name="VibeForge_CurveFineControl" xml:space="preserve"><value>Fine control</value></data>
+  <data name="VibeForge_CurvePrecisionBoost" xml:space="preserve"><value>Precision boost</value></data>
+  <data name="VibeForge_CurveFastEdge" xml:space="preserve"><value>Fast edge</value></data>
+  <data name="VibeForge_CurveQuickResponse" xml:space="preserve"><value>Quick response</value></data>
+  <data name="VibeForge_RadialCurveMarkerHint" xml:space="preserve"><value>Input marker is estimated from calibrated physical travel, after the inner deadzone. The stick output dot shows the mapped output.</value></data>
+  <data name="VibeForge_SaveStickPreset" xml:space="preserve"><value>Save stick preset</value></data>
+  <data name="VibeForge_LoadStickPreset" xml:space="preserve"><value>Load stick preset</value></data>
+  <data name="VibeForge_StickPresetHint" xml:space="preserve"><value>Portable tuning preset. Physical center, boundary and range calibration remain independent. Linked sticks are updated together on load.</value></data>
+  <data name="VibeForge_PresetFileFilter" xml:space="preserve"><value>VibeForge stick presets (*.vibe-stick.json)|*.vibe-stick.json</value></data>
+  <data name="VibeForge_ProfileContextChanged" xml:space="preserve"><value>The active profile or selected stick changed. No settings were changed. Please try again.</value></data>
+  <data name="VibeForge_PresetError" xml:space="preserve"><value>Could not read or write the stick preset: {0}</value></data>
+  <data name="VibeForge_DzSquare" xml:space="preserve"><value>Square</value></data>
+  <data name="VibeForge_DzDiagonalCross" xml:space="preserve"><value>X-shaped</value></data>
+  <data name="VibeForge_OuterEdges" xml:space="preserve"><value>Outer edge tuning</value></data>
+  <data name="VibeForge_OuterWidthX" xml:space="preserve"><value>X-axis outer width</value></data>
+  <data name="VibeForge_OuterWidthY" xml:space="preserve"><value>Y-axis outer width</value></data>
+  <data name="VibeForge_MaxOutput" xml:space="preserve"><value>Max output</value></data>
+  <data name="VibeForge_OuterWidthXHelp" xml:space="preserve"><value>Near full travel, gradually align the stick to the horizontal axis. Zero disables this effect.</value></data>
+  <data name="VibeForge_OuterWidthYHelp" xml:space="preserve"><value>Near full travel, gradually align the stick to the vertical axis. Zero disables this effect.</value></data>
+  <data name="VibeForge_MaxOutputHelp" xml:space="preserve"><value>Scales the final output envelope after shaping, independently of physical input calibration.</value></data>
+  <data name="VibeForge_TemporaryEdges" xml:space="preserve"><value>Temporary outer edges</value></data>
+  <data name="VibeForge_TemporaryEdgesEnable" xml:space="preserve"><value>Enable temporary edges</value></data>
+  <data name="VibeForge_TemporaryEdgesHelp" xml:space="preserve"><value>Press the mapped controller button to replace both outer widths for the chosen duration. A held button does not repeat the effect.</value></data>
+  <data name="VibeForge_TemporaryEdgesActive" xml:space="preserve"><value>Active</value></data>
+  <data name="VibeForge_TemporaryEdgesReady" xml:space="preserve"><value>Ready</value></data>
+  <data name="VibeForge_TemporaryEdgeButton" xml:space="preserve"><value>Trigger button</value></data>
+  <data name="VibeForge_TemporaryWidthX" xml:space="preserve"><value>Temporary X width</value></data>
+  <data name="VibeForge_TemporaryWidthY" xml:space="preserve"><value>Temporary Y width</value></data>
+  <data name="VibeForge_TemporaryDurationMs" xml:space="preserve"><value>Duration</value></data>
+  <data name="VibeForge_StickMonitor" xml:space="preserve"><value>Live stick monitor</value></data>
+  <data name="VibeForge_MonitorNormalized" xml:space="preserve"><value>Signed coordinates (−1 to +1). Hover for hardware units.</value></data>
+  <data name="VibeForge_MonitorCenter" xml:space="preserve"><value>Center deadzone</value></data>
+  <data name="VibeForge_MonitorDirectional" xml:space="preserve"><value>Directional / outer zones</value></data>
+  <data name="VibeForge_MonitorTrail" xml:space="preserve"><value>Motion trail</value></data>
+  <data name="VibeForge_RocketLeagueBalanced" xml:space="preserve"><value>Rocket League — Balanced</value></data>
+  <data name="VibeForge_RocketLeagueHybrid" xml:space="preserve"><value>Rocket League — Hybrid</value></data>
+  <data name="VibeForge_RocketLeagueDriftResistant" xml:space="preserve"><value>Rocket League — Drift-resistant</value></data>
+  <data name="VibeForge_RocketLeagueProfileHint" xml:space="preserve"><value>Built-in Rocket League profiles are saved for your current controller when first selected. Existing settings are kept in your previous profile.</value></data>
+  <data name="VibeForge_RocketLeagueNeedsController" xml:space="preserve"><value>Assign and select a physical controller on an Xbox or PlayStation virtual controller first. No profile was created.</value></data>
+  <data name="Settings_Group_Guide" xml:space="preserve"><value>Rocket League guide</value></data>
+  <data name="VibeForge_GuideSetup" xml:space="preserve"><value>Set up your controller</value></data>
+  <data name="VibeForge_GuideBaseline" xml:space="preserve"><value>Keep your existing controls</value></data>
+  <data name="VibeForge_GuideBaselineBody" xml:space="preserve"><value>Before starting, note your current Rocket League button bindings, Controller Deadzone, Dodge Deadzone, Steering Sensitivity and Aerial Sensitivity. Keep those values, camera settings and other game options unchanged for the first comparison.</value></data>
+  <data name="VibeForge_GuideConnection" xml:space="preserve"><value>Connect and start Vibing</value></data>
+  <data name="VibeForge_GuideConnectionBody" xml:space="preserve"><value>Connect your physical controller, for example a DualSense over USB. In VibeForge, add an Xbox or PlayStation virtual controller, assign your physical controller to it and enable the output. Start the engine and check that the virtual controller is active. Open its Stick tuning page and confirm that moving the real stick moves both the input and output markers. Full VibeForge tuning and the built-in Rocket League profiles are available for Xbox and PlayStation outputs.</value></data>
+  <data name="VibeForge_GuideHiding" xml:space="preserve"><value>Prevent double input with HidHide</value></data>
+  <data name="VibeForge_GuideHidingBody" xml:space="preserve"><value>In Settings → Drivers, install HidHide if needed. Open HidHide Options and enable Hide Devices from Games and Automatically hide physical controllers. Automatic hiding applies while the assigned virtual controller is active. Before opening the game, use Win+R → joy.cpl to check that the intended virtual controller responds and the physical duplicate is not exposed to ordinary applications. Avoid a second remapper or Steam Input configuration processing the same device.</value></data>
+  <data name="VibeForge_GuideGameSettings" xml:space="preserve"><value>Rocket League control settings</value></data>
+  <data name="VibeForge_GuideControllerDeadzone" xml:space="preserve"><value>Controller Deadzone</value></data>
+  <data name="VibeForge_GuideControllerDeadzoneBody" xml:space="preserve"><value>In Rocket League, open Settings → Controls. Controller Deadzone determines how much stick movement the game ignores near neutral. Rocket League receives VibeForge’s processed output, so a deadzone in each program can make the effective deadzone larger. Start with your existing game value and a small or zero VibeForge inner deadzone. Reduce the in-game value only if the output is stable and you need less dead travel.</value></data>
+  <data name="VibeForge_GuideDeadzoneExample" xml:space="preserve"><value>Example: combining the two layers</value></data>
+  <data name="VibeForge_GuideDeadzoneExampleBody" xml:space="preserve"><value>A VibeForge value of 5% is 0.05 of full stick travel, but 5% in VibeForge and 0.05 in Rocket League do not mean a single 5% deadzone. If you have 0.05 in the game and add the Balanced profile, compare the response in Free Play. If it feels too slow near center, try a small reduction of the game deadzone, such as 0.05 to 0.04, and retest for drift. Shapes and curves change the result, so there is no universal one-to-one conversion.</value></data>
+  <data name="VibeForge_GuideDodgeDeadzone" xml:space="preserve"><value>Dodge Deadzone</value></data>
+  <data name="VibeForge_GuideDodgeDeadzoneBody" xml:space="preserve"><value>This is a separate threshold used when you press jump again in the air: insufficient stick deflection gives a double jump rather than a directional dodge. A higher threshold requires more deflection. Keep your familiar Dodge Deadzone initially. If dodges or double jumps feel wrong after tuning, test the output reach and direction first; only then adjust this setting in small steps.</value></data>
+  <data name="VibeForge_GuideSensitivity" xml:space="preserve"><value>Steering and aerial sensitivity</value></data>
+  <data name="VibeForge_GuideSensitivityBody" xml:space="preserve"><value>Steering Sensitivity affects ground steering; Aerial Sensitivity affects control in the air. Leave your existing values in the game when comparing VibeForge profiles. For a neutral starting point in VibeForge, use 100% X/Y sensitivity, a linear response curve and 100% Max output. Nonlinear curves or higher gain can change the feel and reach even if the game values stay the same.</value></data>
+  <data name="VibeForge_GuideProfiles" xml:space="preserve"><value>Choose a built-in profile</value></data>
+  <data name="VibeForge_GuideBalancedBody" xml:space="preserve"><value>An everyday starting point: 3% left and 4% right scaled radial inner deadzones, default outer shape and linear response. Try this first if you want minimal changes to the natural stick movement.</value></data>
+  <data name="VibeForge_GuideHybridBody" xml:space="preserve"><value>For testing more axis-focused left-stick movement: a 5% axial inner deadzone and Vertical hybrid outer shape on the left, with a 4% scaled radial deadzone and default outer shape on the right. Try vertical movement, diagonals and flip cancels in Free Play; this setting does not perform those actions for you.</value></data>
+  <data name="VibeForge_GuideDriftBody" xml:space="preserve"><value>Both sticks use 8% scaled radial inner deadzones and the default outer shape. Useful as a starting point for a noisier controller, at the cost of more dead travel. Reduce the values if measured drift allows it. A large deadzone is not a hardware repair.</value></data>
+  <data name="VibeForge_GuideSave" xml:space="preserve"><value>Save and switch profiles</value></data>
+  <data name="VibeForge_GuideSaveBody" xml:space="preserve"><value>In the tuning page’s profile selector, choose a Rocket League entry. On first selection an assigned Xbox or PlayStation virtual controller is required. VibeForge saves an independent profile using your current mappings and physical calibration, then activates it. Later edits belong to that profile; switch back to your previous profile to restore its setup. The supplied profiles are starting recipes, not verified pro-player configurations, and add no macros or game auto-switch rules.</value></data>
+  <data name="VibeForge_GuideTune" xml:space="preserve"><value>Tune and test in Free Play</value></data>
+  <data name="VibeForge_GuideMonitor" xml:space="preserve"><value>Read the live stick monitor</value></data>
+  <data name="VibeForge_GuideMonitorBody" xml:space="preserve"><value>Select Left Stick or Right Stick. With your hands off the controller, check whether raw input wanders and output stays centered. Move the stick slowly along both axes and diagonals, then around the full boundary. Compare raw input with shaped output as you adjust Inner shape and the X/Y deadzone. Change only one setting at a time; keep left/right linking off unless you intentionally want both sticks tuned alike.</value></data>
+  <data name="VibeForge_GuideGeometry" xml:space="preserve"><value>Outer shape and flip control</value></data>
+  <data name="VibeForge_GuideGeometryBody" xml:space="preserve"><value>Default retains the unforced outer shape; Circle and Square reshape the output envelope; Vertical hybrid extends the vertical-edge response while keeping curved side regions. X-axis and Y-axis outer widths affect alignment near full travel. Adjust the widths and hybrid transition gently, keep Max output at 100% to start, and test steering, aerials, flip cancels, stalls and double jumps manually. Inspect the monitor rather than assuming a shape guarantees a particular mechanic.</value></data>
+  <data name="VibeForge_GuideCleanup" xml:space="preserve"><value>Cleanup and responsiveness</value></data>
+  <data name="VibeForge_GuideCleanupBody" xml:space="preserve"><value>Start with axis smoothing, anti-snapback, jitter filtering and anti-deadzone off. Add only the smallest amount needed for measured noise or return-to-center rebound. Smoothing and filtering can change responsiveness; anti-deadzone can make tiny movements jump suddenly. Calibration should be performed for the physical device, not used to compensate for a game setting.</value></data>
+  <data name="VibeForge_GuideTemporary" xml:space="preserve"><value>Temporary outer edges</value></data>
+  <data name="VibeForge_GuideTemporaryBody" xml:space="preserve"><value>Optional: set the mapped trigger button, temporary X/Y widths and duration. One press briefly substitutes the configured widths; holding the button does not repeat the effect. The preview shows the inactive temporary regions in a faded style and shows the active output when triggered. This changes stick shaping only; it does not press jump, execute a flip or change the game’s controls. Leave it disabled until the base profile feels correct.</value></data>
+  <data name="VibeForge_GuideTroubleshoot" xml:space="preserve"><value>Troubleshooting and compatibility</value></data>
+  <data name="VibeForge_GuideDoubleInput" xml:space="preserve"><value>Two controllers or incorrect buttons</value></data>
+  <data name="VibeForge_GuideDoubleInputBody" xml:space="preserve"><value>Close Rocket League, check the selected physical assignment, the virtual output, HidHide’s active state and any other controller remapper. Ensure only the intended controller is delivered to the game. If using Steam, check whether Steam Input is applying an additional mapping or deadzone; use just one intended processing path. Reopen the game after changing the setup.</value></data>
+  <data name="VibeForge_GuideNoInput" xml:space="preserve"><value>No input, drift or slow movement</value></data>
+  <data name="VibeForge_GuideNoInputBody" xml:space="preserve"><value>If raw input does not move, confirm the physical connection and assignment. If it moves but output does not, confirm that Vibing and the virtual controller are active. For unwanted movement, measure neutral drift and increase the smallest needed inner deadzone. If movement feels sluggish, check both deadzones, smoothing, response curves, axis gain and Max output. Return to your saved baseline before stacking more corrections.</value></data>
+  <data name="VibeForge_GuideRestore" xml:space="preserve"><value>Restore normal controller use</value></data>
+  <data name="VibeForge_GuideRestoreBody" xml:space="preserve"><value>Stop Vibing or deactivate the virtual controller, then close VibeForge if desired. Automatic HidHide cloaks should be removed when the virtual controller is no longer active. If the physical controller is still hidden, review HidHide for manual or persistent cloaks; remove only hiding settings for the intended physical device. Reconnect if needed and check joy.cpl before playing.</value></data>
+  <data name="VibeForge_GuideCompatibility" xml:space="preserve"><value>Game compatibility</value></data>
+  <data name="VibeForge_GuideCompatibilityBody" xml:space="preserve"><value>VibeForge is independent of Rocket League and is not endorsed by its developer. Virtual controller compatibility may change. If the game rejects the controller or its anti-cheat reports a problem, stop using the remapper and return to a supported physical-controller setup. Rocket League Support recommends updates and resetting custom controller settings when controller issues occur with Easy Anti-Cheat. Do not bypass game protections. The guide works offline.</value></data>
+  <data name="About_VibeForgeTagline" xml:space="preserve"><value>Precision controller tuning for Windows</value></data>
+  <data name="About_VibeForgeLocalProfiles" xml:space="preserve"><value>Use the live stick monitor to compare raw and processed input. Save independent local profiles for your controllers, including the built-in Rocket League starting profiles. Automatic HidHide can prevent double input while virtual output is active. No account or subscription is required for tuning.</value></data>
+  <data name="About_VibeForgeHelp" xml:space="preserve"><value>Help and troubleshooting</value></data>
+  <data name="About_VibeForgeGuideHint" xml:space="preserve"><value>Read the offline guide to controller setup, game settings, deadzones and profiles.</value></data>
+  <data name="About_VibeForgeOpenGuide" xml:space="preserve"><value>Open guide</value></data>
+  <data name="About_VibeForgeDiagnosticsHint" xml:space="preserve"><value>For troubleshooting, go to Data &amp; Privacy → Diagnostics to review version information, save a snapshot or inspect logs. Review any information before sharing it.</value></data>
+  <data name="About_VibeForgeOpenData" xml:space="preserve"><value>Open Data &amp; Privacy</value></data>
+  <data name="About_VibeForgeCreditScope" xml:space="preserve"><value>Includes components and reference material inherited from PadForge. The full list is retained for attribution; it is not a list of enabled VibeForge features.</value></data>
+  <data name="About_VibeForgeLicenseHint" xml:space="preserve"><value>See the bundled LICENSE.txt file for the original copyright notices and full terms. License: https://creativecommons.org/licenses/by-nc-sa/4.0/</value></data>
 </root>

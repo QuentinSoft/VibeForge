@@ -109,7 +109,11 @@ namespace PadForge.Search
         /// done).</summary>
         internal void SetIndex(IReadOnlyList<SearchEntry> index)
         {
-            _index = index ?? Array.Empty<SearchEntry>();
+            _index = (index ?? Array.Empty<SearchEntry>())
+                .Where(e => e.Page != SearchPage.Extras
+                    && !(e.Page == SearchPage.Pad && e.Section == PadViewModel.MacrosSection)
+                    && e.CardTitle?.Key != "Settings_CommunityConfigs")
+                .ToArray();
             _ids = SearchIds.Assign(_index);
         }
 
@@ -640,7 +644,7 @@ namespace PadForge.Search
             foreach (var (title, tag) in new[]
                      {
                          (s.Home_Title, "Home"), (s.Devices_Title, "Devices"), (s.Profiles_Title, "Profiles"),
-                         (s.Extras_Title, "Extras"), (s.Settings_Title, "Settings"), (s.About_Title, "About"),
+                         (s.Settings_Title, "Settings"), (s.About_Title, "About"),
                      })
                 Add(title, SearchGroup.Pages, SearchTarget.Page, tag, 8, order++);
 
@@ -660,16 +664,6 @@ namespace PadForge.Search
             if (_vm.Settings?.ProfileItems != null)
                 foreach (var profile in _vm.Settings.ProfileItems)
                     Add(profile.Name, SearchGroup.Profiles, SearchTarget.Profile, profile, 0, order++);
-
-            // The catalog's other live objects (#600): each controller's
-            // macros and each plugin.
-            foreach (var live in PadForge.Services.Catalog.LiveCatalog.Entries(_vm))
-            {
-                if (live.Kind == PadForge.Services.Catalog.LiveKind.Macro)
-                    Add(live.Name, SearchGroup.Macros, SearchTarget.Macro, live.Payload, 0, order++, live.Where);
-                else if (live.Kind == PadForge.Services.Catalog.LiveKind.Plugin)
-                    Add(live.Name, SearchGroup.Plugins, SearchTarget.Plugin, live.Payload, 0, order++, live.Where);
-            }
 
             scored.Add(new SearchResult
             {

@@ -53,6 +53,11 @@ namespace PadForge.Common.Recording
 
         /// <summary>The program whose records are copied.</summary>
         internal const string Program = "PadForge.exe";
+        internal const string ReleaseProgram = "VibeForge.exe";
+
+        internal static bool IsOwnProgramName(string name) =>
+            string.Equals(name, Program, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(name, ReleaseProgram, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>The exception code the .NET runtime ends a process with
         /// when an exception goes unhandled (e0434352 in this PC's log). That
@@ -103,7 +108,11 @@ namespace PadForge.Common.Recording
             var data = record.Properties;
             if (data == null || data.Count < 8) return null;
             string Text(int i) => data[i]?.Value?.ToString() ?? string.Empty;
-            if (!string.Equals(Path.GetFileName(Text(0)), Program, StringComparison.OrdinalIgnoreCase)) return null;
+            // Only read native errors for the actual launcher name, not
+            // another installation of the upstream application.
+            string launcher = Path.GetFileName(Environment.ProcessPath);
+            if (!IsOwnProgramName(launcher) || !string.Equals(Path.GetFileName(Text(0)), launcher, StringComparison.OrdinalIgnoreCase))
+                return null;
             return new NativeCrash(record.RecordId ?? 0, record.TimeCreated ?? DateTime.MinValue, Path.GetFileName(Text(0)), Text(1),
                 Path.GetFileName(Text(3)), Text(4), Hex(Text(6)), Hex(Text(7)));
         }
@@ -130,7 +139,7 @@ namespace PadForge.Common.Recording
         /// </summary>
         internal static bool Copies(NativeCrash crash)
             => crash != null
-               && string.Equals(crash.Program, Program, StringComparison.OrdinalIgnoreCase)
+               && IsOwnProgramName(crash.Program)
                && IsFileName(crash.Module)
                && IsVersion(crash.ProgramVersion) && IsVersion(crash.ModuleVersion)
                && HexValue(crash.ExceptionCode) is ulong code && code != ManagedCode

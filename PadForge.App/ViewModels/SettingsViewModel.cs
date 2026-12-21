@@ -152,6 +152,10 @@ namespace PadForge.ViewModels
             // A failed SDL read is worded from the string table on every read.
             OnPropertyChanged(nameof(SdlVersion));
 
+            foreach (var template in _rocketLeagueTemplates)
+                template.Name = Services.RocketLeagueProfileCatalog.Find(template.Id).Name;
+            OnPropertyChanged(nameof(TuningProfileChoices));
+
             // Refresh the default profile's display name in the list.
             var defaultItem = ProfileItems.FirstOrDefault(p => p.IsDefault);
             if (defaultItem != null)
@@ -1128,8 +1132,8 @@ namespace PadForge.ViewModels
         /// <summary>Check GitHub at launch and every 12 hours.</summary>
         public bool CheckForUpdatesAutomatically
         {
-            get => _checkForUpdatesAutomatically;
-            set => SetProperty(ref _checkForUpdatesAutomatically, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _installUpdatesAutomatically;
@@ -1137,16 +1141,16 @@ namespace PadForge.ViewModels
         /// at the next launch.</summary>
         public bool InstallUpdatesAutomatically
         {
-            get => _installUpdatesAutomatically;
-            set => SetProperty(ref _installUpdatesAutomatically, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _includePreReleaseUpdates;
         /// <summary>Offer the rolling dev build instead of releases.</summary>
         public bool IncludePreReleaseUpdates
         {
-            get => _includePreReleaseUpdates;
-            set => SetProperty(ref _includePreReleaseUpdates, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private Func<string> _updateStatus;
@@ -1523,12 +1527,8 @@ namespace PadForge.ViewModels
         /// the engine sweep reads the registry flag this setter mirrors.</summary>
         public bool HandheldButtonsEnabled
         {
-            get => _handheldButtonsEnabled;
-            set
-            {
-                if (SetProperty(ref _handheldButtonsEnabled, value))
-                    PadForge.Common.Input.HandheldButtonRegistry.FeatureEnabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _startMinimized;
@@ -1781,6 +1781,15 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _enableInputHiding, value);
         }
 
+        private bool _autoHidePhysicalControllers = true;
+
+        // Only active physical-to-virtual controller routes are hidden automatically.
+        public bool AutoHidePhysicalControllers
+        {
+            get => _autoHidePhysicalControllers;
+            set => SetProperty(ref _autoHidePhysicalControllers, value);
+        }
+
         private bool _keepHidHideCloaksBetweenLaunches = false;
 
         /// <summary>
@@ -1825,12 +1834,8 @@ namespace PadForge.ViewModels
         /// software.</summary>
         public bool GKeysEnabled
         {
-            get => _gKeysEnabled;
-            set
-            {
-                if (SetProperty(ref _gKeysEnabled, value))
-                    PadForge.Common.Input.LogitechGKeysRuntime.Enabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private string _gKeysStatus = string.Empty;
@@ -1862,12 +1867,8 @@ namespace PadForge.ViewModels
         /// polled families share their configurator's channel.</summary>
         public bool AnalogKeyboardsEnabled
         {
-            get => _analogKeyboardsEnabled;
-            set
-            {
-                if (SetProperty(ref _analogKeyboardsEnabled, value))
-                    PadForge.Common.Input.AnalogKeyboardRuntime.Enabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private string _analogKeyboardsStatus = string.Empty;
@@ -1888,12 +1889,8 @@ namespace PadForge.ViewModels
         /// API Tool and DeviceBuddy use.</summary>
         public bool BlissBoxEnabled
         {
-            get => _blissBoxEnabled;
-            set
-            {
-                if (SetProperty(ref _blissBoxEnabled, value))
-                    PadForge.Common.Input.BlissBoxRuntime.Enabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private string _blissBoxStatus = string.Empty;
@@ -1925,12 +1922,8 @@ namespace PadForge.ViewModels
         /// interface.</summary>
         public bool KeyboardScreensEnabled
         {
-            get => _keyboardScreensEnabled;
-            set
-            {
-                if (SetProperty(ref _keyboardScreensEnabled, value))
-                    PadForge.Common.Input.KeyboardScreensRuntime.Enabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private string _keyboardScreensStatus = string.Empty;
@@ -2005,12 +1998,8 @@ namespace PadForge.ViewModels
         /// FalconJoyForce included.</summary>
         public bool NovintFalconEnabled
         {
-            get => _novintFalconEnabled;
-            set
-            {
-                if (SetProperty(ref _novintFalconEnabled, value))
-                    PadForge.Common.Input.Falcon.FalconRuntime.Enabled = value;
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private string _falconStatus = string.Empty;
@@ -2097,8 +2086,8 @@ namespace PadForge.ViewModels
         /// </summary>
         public bool EnableCommunityConfigLookup
         {
-            get => _enableCommunityConfigLookup;
-            set => SetProperty(ref _enableCommunityConfigLookup, value);
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private bool _showLegacyWorkshopConfigs;
@@ -2402,6 +2391,24 @@ namespace PadForge.ViewModels
         /// <summary>Observable list of profile names for the UI.</summary>
         public ObservableCollection<ProfileListItem> ProfileItems { get; } = new();
 
+        // Templates are only tuning-selector choices, never fake saved
+        // profiles in ProfileItems (which also drives deletion and macros).
+        private readonly ProfileListItem[] _rocketLeagueTemplates =
+            Services.RocketLeagueProfileCatalog.All.Select(p => new ProfileListItem
+                { Id = p.Id, Name = p.Name }).ToArray();
+
+        public IReadOnlyList<ProfileListItem> TuningProfileChoices => ProfileItems
+            .Concat(_rocketLeagueTemplates.Where(t => !ProfileItems.Any(p => p.Id == t.Id)))
+            .ToArray();
+
+        internal bool IsRocketLeagueTemplate(ProfileListItem item)
+            => item != null && _rocketLeagueTemplates.Contains(item)
+                && !ProfileItems.Any(p => p.Id == item.Id);
+
+        // The tuning header follows the actual active profile, not the last
+        // profile card a command happened to target.
+        public ProfileListItem ActiveTuningProfile => ProfileItems.FirstOrDefault(p => p.IsActive);
+
         private ProfileListItem _selectedProfile;
 
         /// <summary>The profile the last card command acted on (#574). A card's
@@ -2446,6 +2453,7 @@ namespace PadForge.ViewModels
                     ? item.IsDefault
                     : item.Id == activeId;
             }
+            OnPropertyChanged(nameof(ActiveTuningProfile));
             _loadProfileCommand?.NotifyCanExecuteChanged();
             _saveAsProfileCommand?.NotifyCanExecuteChanged();
             _saveSetupHereCommand?.NotifyCanExecuteChanged();
@@ -2464,6 +2472,7 @@ namespace PadForge.ViewModels
         /// </summary>
         private void OnProfileItemsChanged()
         {
+            OnPropertyChanged(nameof(TuningProfileChoices));
             UpdateActiveProfileFlags();
             foreach (var item in _hookedProfileItems)
                 item.PropertyChanged -= ProfileItem_PropertyChanged;
@@ -2619,7 +2628,7 @@ namespace PadForge.ViewModels
     }
 
     /// <summary>The Settings page's groups (#574), in their order.</summary>
-    public enum SettingsGroup { General, Input, Hardware, Drivers, Data }
+    public enum SettingsGroup { General, Input, Hardware, Drivers, Data, Guide }
 
     /// <summary>The tabs of Get Profiles (#574), in their order.</summary>
     public enum GetProfilesTab { Starters, Community, File }

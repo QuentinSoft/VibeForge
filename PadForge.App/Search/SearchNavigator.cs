@@ -441,7 +441,7 @@ namespace PadForge.Search
         {
             var layer = AdornerLayer.GetAdornerLayer(target);
             if (layer == null) return null;
-            var ring = new SearchLandingAdorner(target, target.TryFindResource("EmberBrush") as Brush ?? Brushes.OrangeRed);
+            var ring = new SearchLandingAdorner(target, target.TryFindResource("EmberBrush") as Brush ?? PadForge.Common.Themes.ThemeLook.AccentBrush);
             layer.Add(ring);
             return ring;
         }
@@ -453,7 +453,7 @@ namespace PadForge.Search
         {
             var layer = AdornerLayer.GetAdornerLayer(target);
             if (layer == null) return;
-            var brush = target.TryFindResource("EmberBrush") as Brush ?? Brushes.OrangeRed;
+            var brush = target.TryFindResource("EmberBrush") as Brush ?? PadForge.Common.Themes.ThemeLook.AccentBrush;
             var ring = new SearchLandingAdorner(target, brush);
             layer.Add(ring);
             void Remove() => layer.Remove(ring);

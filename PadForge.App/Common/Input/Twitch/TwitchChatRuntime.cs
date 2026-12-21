@@ -43,13 +43,8 @@ namespace PadForge.Common.Input.Twitch
 
         public static bool Enabled
         {
-            get => _enabled;
-            set
-            {
-                if (_enabled == value) return;
-                _enabled = value;
-                _version++;
-            }
+            get => false;
+            set { }
         }
 
         /// <summary>The channel the row reads, as Twitch names it, or empty.

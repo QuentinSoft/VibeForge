@@ -961,6 +961,11 @@ namespace PadForge.Common
             TryIo(IOCTL_SET_ACTIVE, inBuffer, null, out _);
         }
 
+        internal static bool HasManagedDevices
+        {
+            get { lock (_lock) return _managedDeviceIds.Count != 0; }
+        }
+
         /// <summary>
         /// Removes all device IDs that PadForge previously added to the blacklist.
         /// Leaves entries added by other tools untouched.
@@ -1115,10 +1120,9 @@ namespace PadForge.Common
                     if (!SetBlacklist(list)) return false;
                 }
 
-                _managedDeviceIds.Clear();
-                foreach (var id in desiredIds)
-                    if (allowAdditions || present.Contains(id))
-                        _managedDeviceIds.Add(id);
+                _managedDeviceIds.RemoveWhere(id => !desiredIds.Contains(id) || !present.Contains(id));
+                foreach (var id in added)
+                    _managedDeviceIds.Add(id);
                 return true;
             }
         }

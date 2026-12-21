@@ -70,7 +70,7 @@ namespace PadForge.Tests
                 lastDrop = drop;
             }
 
-            var ember = Color.FromRgb(0xFF, 0x6B, 0x2C);
+            var ember = Color.FromRgb(0x58, 0x9C, 0xFF);
             var side = Halo.Stops(ember, 0.4, 0);
             Assert.True(side.IsFrozen);
             Assert.Equal(Halo.Steps + 1, side.Count);
@@ -579,10 +579,10 @@ namespace PadForge.Tests
             At(app, "<SolidColorBrush x:Key=\"SteelPaneBrush\" Color=\"#0A0E16\"/>");
             At(theme, "SetBrush(\"SteelPaneLineBrush\", dark ? Color.FromRgb(0x16, 0x1E, 0x2B) : Color.FromRgb(0xD6, 0xD8, 0xDE));");
             At(app, "<SolidColorBrush x:Key=\"SteelPaneLineBrush\" Color=\"#161E2B\"/>");
-            At(theme, "SetBrush(\"EmberRingSoftBrush\", dark ? Color.FromArgb(0x73, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0x99, 0xC2, 0x4A, 0x12));");
-            At(app, "<SolidColorBrush x:Key=\"EmberRingSoftBrush\" Color=\"#73FF6B2C\"/>");
-            At(theme, "SetBrush(\"EmberWashBrush\", dark ? Color.FromArgb(0x0D, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0x14, 0xFF, 0x6B, 0x2C));");
-            At(app, "<SolidColorBrush x:Key=\"EmberWashBrush\" Color=\"#0DFF6B2C\"/>");
+            At(theme, "SetBrush(\"EmberRingSoftBrush\", dark ? Color.FromArgb(0x73, 0x58, 0x9C, 0xFF) : Color.FromArgb(0x99, 0x1A, 0x5E, 0xBD));");
+            At(app, "<SolidColorBrush x:Key=\"EmberRingSoftBrush\" Color=\"#73589CFF\"/>");
+            At(theme, "SetBrush(\"EmberWashBrush\", dark ? Color.FromArgb(0x0D, 0x58, 0x9C, 0xFF) : Color.FromArgb(0x14, 0x58, 0x9C, 0xFF));");
+            At(app, "<SolidColorBrush x:Key=\"EmberWashBrush\" Color=\"#0D589CFF\"/>");
             At(theme, "SetBrush(\"WaitRingBrush\", dark ? Color.FromArgb(0x66, 0xF2, 0xB8, 0x4B) : Color.FromArgb(0x99, 0xB0, 0x7C, 0x10));");
             At(app, "<SolidColorBrush x:Key=\"WaitRingBrush\" Color=\"#66F2B84B\"/>");
 
@@ -591,7 +591,7 @@ namespace PadForge.Tests
             At(theme, "SetTitleWarmth(dark ? (byte)0x66 : (byte)0x38);");
             At(theme, "Application.Current.Resources[\"TitleWarmthBrush\"] = warmth;");
             At(app, "<RadialGradientBrush x:Key=\"TitleWarmthBrush\" Center=\"0.8,-1.5\" GradientOrigin=\"0.8,-1.5\" RadiusX=\"0.6\" RadiusY=\"3.2\">");
-            Assert.Contains("<GradientStop Color=\"#66FF6B2C\" Offset=\"0\"/>", app);
+            Assert.Contains("<GradientStop Color=\"#66589CFF\" Offset=\"0\"/>", app);
             Assert.Contains("Center = new Point(0.8, -1.5),", theme);
             Assert.Contains("RadiusX = 0.6,", theme);
             Assert.Contains("RadiusY = 3.2,", theme);

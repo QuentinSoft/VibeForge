@@ -525,6 +525,7 @@ namespace PadForge.Engine
         /// Windows refused is tried again. Any thread.</summary>
         public static void SetMouseListening(bool listening)
         {
+            listening = false; // VibeForge never registers mouse collections.
             if (_mouseListening == listening && _mouseRegistered == listening) return;
             _mouseListening = listening;
             var post = MouseListenPostSeam;
@@ -1651,34 +1652,6 @@ namespace PadForge.Engine
 
                 var devices = new RAWINPUTDEVICE[]
                 {
-                    new RAWINPUTDEVICE
-                    {
-                        usUsagePage = HID_USAGE_PAGE_GENERIC,
-                        usUsage = HID_USAGE_GENERIC_KEYBOARD,
-                        dwFlags = RIDEV_INPUTSINK,
-                        hwndTarget = _hwnd
-                    },
-                    new RAWINPUTDEVICE
-                    {
-                        usUsagePage = HID_USAGE_PAGE_GENERIC,
-                        usUsage = HID_USAGE_GENERIC_MOUSE,
-                        dwFlags = RIDEV_INPUTSINK,
-                        hwndTarget = _hwnd
-                    },
-                    // Consumer Control (issue #168): same hidden window, same
-                    // pump thread. RIDEV_NOLEGACY is a keyboard/mouse-only
-                    // flag and is deliberately absent here.
-                    // RIDEV_DEVNOTIFY on the HID collections: their removal
-                    // drops what a handle holds (OnDeviceChange), as SDL's raw
-                    // input reader registers its controllers
-                    // (SDL_rawinputjoystick.c, RAWINPUT_RegisterNotifications).
-                    new RAWINPUTDEVICE
-                    {
-                        usUsagePage = HID_USAGE_PAGE_CONSUMER,
-                        usUsage = HID_USAGE_CONSUMER_CONTROL,
-                        dwFlags = RIDEV_INPUTSINK | RIDEV_DEVNOTIFY,
-                        hwndTarget = _hwnd
-                    },
                     // Joysticks, game pads and multi-axis controllers (#600):
                     // a trackball's or a spinner's relative values, which
                     // RelativeHidAxes adds up from the reports themselves.
@@ -1710,7 +1683,7 @@ namespace PadForge.Engine
 
                 if (!RegisterRawInputDevices(devices, (uint)devices.Length, (uint)Marshal.SizeOf<RAWINPUTDEVICE>()))
                 {
-                    _startFailure = "Windows refused its Raw Input registration of keyboards, mice, consumer controls, joysticks, game pads and multi-axis controllers";
+                    _startFailure = "Windows refused its Raw Input registration of game controllers";
                     DestroyWindow(_hwnd);
                     _hwnd = IntPtr.Zero;
                     _running = false;
@@ -1720,8 +1693,8 @@ namespace PadForge.Engine
                 // The mice were registered with the rest. A pause asked for
                 // before the window existed posted nothing, so it is applied
                 // here, and a later one arrives as WM_APP_MOUSE_LISTEN.
-                _mouseRegistered = true;
-                ApplyMouseListening(_hwnd);
+                _mouseRegistered = false;
+                _mouseListening = false;
 
                 // The game controllers present now, read here on the pump so
                 // the polling thread that opens one never lists a device
@@ -1846,18 +1819,7 @@ namespace PadForge.Engine
                 IntPtr dataPtr = IntPtr.Add(pBuffer, (int)headerSize);
                 IntPtr hDevice = header.hDevice;
 
-                if (header.dwType == RIM_TYPEKEYBOARD)
-                {
-                    var kb = Marshal.PtrToStructure<RAWKEYBOARD>(dataPtr);
-                    ApplyKeyboardRecord(hDevice, kb.MakeCode, kb.Flags, kb.VKey, kb.ExtraInformation);
-                }
-                else if (header.dwType == RIM_TYPEMOUSE)
-                {
-                    var mouse = Marshal.PtrToStructure<RAWMOUSE>(dataPtr);
-                    ApplyMouseRecord(hDevice, mouse.usFlags, mouse.usButtonFlags, mouse.usButtonData,
-                        mouse.lLastX, mouse.lLastY, mouse.ulExtraInformation);
-                }
-                else if (header.dwType == RIM_TYPEHID)
+if (header.dwType == RIM_TYPEHID)
                 {
                     // A game controller's relative values (#600), then a
                     // Consumer Control's keys. Each passes over a handle

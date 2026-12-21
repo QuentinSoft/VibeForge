@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>دقیقه (0 = هرگز)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>اختصاص‌نیافته</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>موتور متوقف است</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>در انتظار دستگاه‌ها</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>کنترلر مجازی با خطا روبه‌رو شد</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>در حال آهنگری</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>در حال آماده‌سازی</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>کنترلرهای مجازی فعال‌اند</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>کنترلرهای مجازی غیرفعال‌اند</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>بازی‌ها هنگام نگه داشتن هر دو کلید یک جفت کدام فشار را می‌بینند</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>انحراف کوچک چوب آنالوگ را نگه می‌دارد تا بازی‌ها راهنمای کنترلر را نشان دهند</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>در حال آهنگری</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>زنده: {0} از {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>یک ماکرو را از فهرست انتخاب کنید یا برای ساختن ماکرو، + کنار «ماکروها» را فشار دهید.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>خام</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>رفتار هنگام شروع و کوچک‌سازی.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>کوچک‌سازی به ناحیه اعلان</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>بستن به ناحیه اعلان</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>وقتی روی «بستن» کلیک می‌کنید یا Alt+F4 را فشار می‌دهید، PadForge در حال اجرا می‌ماند. برای خروج، از «خروج» در منوی ناحیه اعلان استفاده کنید.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>وقتی پنجره را کوچک می‌کنید، PadForge به‌جای نوار وظیفه در ناحیه اعلان می‌ماند.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge را در ناحیه اعلان شروع می‌کند، یا وقتی «کوچک‌سازی به ناحیه اعلان» خاموش است، کوچک‌شده در نوار وظیفه. برنامه مثل همیشه اجرا می‌شود و نگاشت می‌کند.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>وقتی وارد Windows می‌شوید، PadForge به‌طور خودکار اجرا می‌شود. تا وقتی این گزینه روشن است، PadForge از یک میان‌بر، یک اسکریپت یا برنامه‌ای دیگر هم بدون پرسش Windows شروع می‌شود.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>وقتی روی «بستن» کلیک می‌کنید یا Alt+F4 را فشار می‌دهید، VibeForge در حال اجرا می‌ماند. برای خروج، از «خروج» در منوی ناحیه اعلان استفاده کنید.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>وقتی پنجره را کوچک می‌کنید، VibeForge به‌جای نوار وظیفه در ناحیه اعلان می‌ماند.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge را در ناحیه اعلان شروع می‌کند، یا وقتی «کوچک‌سازی به ناحیه اعلان» خاموش است، کوچک‌شده در نوار وظیفه. برنامه مثل همیشه اجرا می‌شود و نگاشت می‌کند.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>وقتی وارد Windows می‌شوید، VibeForge به‌طور خودکار اجرا می‌شود. تا وقتی این گزینه روشن است، VibeForge از یک میان‌بر، یک اسکریپت یا برنامه‌ای دیگر هم بدون پرسش Windows شروع می‌شود.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge از {0} اجرا می‌شود.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge نتوانست قفلی را بسازد که اجرا را به یک نسخه محدود می‌کند، پس شروع نشد.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>نمایش همیشگی در ناحیه اعلان</value></data>

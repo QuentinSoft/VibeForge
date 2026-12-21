@@ -155,43 +155,34 @@ namespace PadForge.Tests
             }
         }
 
-        // ── The rail reads a cached MIDI probe, so the probe must run first ──
-
-        /// <summary>BuildNavigationItems reads the cached
-        /// Settings.IsMidiServicesInstalled rather than probing the registry per
-        /// card. That property starts false, and the constructor called
-        /// RefreshMidiServicesStatus 200 lines AFTER the rail build, so a machine
-        /// with Windows MIDI Services installed painted its first rail without
-        /// the MIDI segment. The 5 s driver timer then updates the property but
-        /// deliberately skips a rebuild on its baseline sweep, so the segment
-        /// stayed missing until an unrelated rebuild.
-        ///
-        /// <para>Two separate comments asserted the correct ordering while the
-        /// code did the opposite.</para></summary>
+        // A saved legacy slot still needs its status before the rail,
+        // but the focused tuning build no longer offers new MIDI/VR slots.
         [Fact]
-        public void MidiServicesProbe_RunsBeforeTheRailIsBuilt()
+        public void LegacyDriverStatus_IsDemandGatedBeforeTheRailIsBuilt()
         {
             string src = Src("PadForge.App/MainWindow.xaml.cs");
-
             int build = src.IndexOf("BuildNavigationItems();", StringComparison.Ordinal);
-
-            // Positive control: the rail build must exist.
-            Assert.True(build > 0, "BuildNavigationItems() call not found.");
-            Assert.Contains("RefreshMidiServicesStatus();", src);
-
-            // A plain "first probe precedes first build" comparison is NOT
-            // enough, and this test shipped that way for one mutation round:
-            // an unrelated RefreshMidiServicesStatus() call sits far earlier in
-            // the file, so deleting the constructor's pre-rail call left the
-            // comparison satisfied and the test green. Require the probe
-            // IMMEDIATELY before the rail build instead.
+            Assert.True(build > 0);
             int windowStart = Math.Max(0, build - 1200);
             string justBefore = src.Substring(windowStart, build - windowStart);
+            Assert.Contains("RefreshLegacyDriverStatusIfNeeded(settingsVisible: false);", justBefore);
+            Assert.Contains("if (settingsVisible || SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Midi))", src);
+            Assert.Contains("if (settingsVisible || SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Vr))", src);
+            Assert.Contains("RefreshLegacyDriverStatusIfNeeded(SettingsPageView.IsVisible);", src);
+            Assert.Contains("if (enteringSettings) RefreshMidiServicesStatus();", src);
+        }
 
-            Assert.True(justBefore.Contains("RefreshMidiServicesStatus();"),
-                "RefreshMidiServicesStatus() must be called immediately before "
-                + "BuildNavigationItems(): the rail reads the cached probe result, and "
-                + "that cache starts false.");
+        [Fact]
+        public void MidiEndpointJanitor_SchedulesOnlyForLegacyMidiOutput()
+        {
+            string start = Src("PadForge.App/Common/Input/InputManager.cs");
+            string output = Src("PadForge.App/Common/Input/InputManager.Step5.VirtualDevices.cs");
+            Assert.DoesNotContain("MidiEndpointJanitor.ScheduleSweep(0);", start);
+            Assert.Contains("if (SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Midi))", start);
+            Assert.Contains("EnsureMidiEndpointCleanupScheduled();", start);
+            Assert.Contains("if (Interlocked.Exchange(ref _midiStartupSweepScheduled, 1) == 0)", output);
+            Assert.Contains("EnsureMidiEndpointCleanupScheduled();", output);
+            Assert.Contains("MidiEndpointJanitor.ScheduleSweep(0);", output);
         }
 
         // ── The descriptor clear must not blank what it is about to rewrite ──

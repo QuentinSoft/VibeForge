@@ -137,7 +137,7 @@ namespace PadForge.Views
             }
             bool dark = PadForge.Common.EmberTheme.DarkGround;
             var accent = Application.Current?.TryFindResource("SystemAccentColorPrimaryBrush") as Brush
-                ?? new SolidColorBrush(Color.FromRgb(0xF2, 0x5C, 0x1F));
+                ?? new SolidColorBrush(PadForge.Common.Themes.ThemeLook.Accent);
             var theme = (dark, accent);
             string shape = view.Shape + "|" + view.Family + "|" + dark;
             if (shape != _shape || !Equals(theme, _theme))
@@ -409,7 +409,7 @@ namespace PadForge.Views
 
         private static Brush WithAlpha(Brush b, byte a)
         {
-            var c = (b as SolidColorBrush)?.Color ?? Color.FromRgb(0xF2, 0x5C, 0x1F);
+            var c = (b as SolidColorBrush)?.Color ?? PadForge.Common.Themes.ThemeLook.Accent;
             return Frozen(Color.FromArgb(a, c.R, c.G, c.B));
         }
 

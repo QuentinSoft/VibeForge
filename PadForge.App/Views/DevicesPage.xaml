@@ -692,16 +692,6 @@
                                  AutomationProperties.AutomationId="Devices_Filter_Wheel">
                         <TextBlock Text="{Binding DeviceType_Wheel, Source={x:Static strings:Strings.Instance}}"/>
                     </RadioButton>
-                    <RadioButton GroupName="DeviceFilter" Style="{StaticResource SegmentRadio}" Tag="Keyboard" Checked="Filter_Checked"
-                                 IsChecked="{Binding Filter, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=Keyboard}"
-                                 AutomationProperties.AutomationId="Devices_Filter_Keyboard">
-                        <TextBlock Text="{Binding DeviceType_Keyboard, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
-                    <RadioButton GroupName="DeviceFilter" Style="{StaticResource SegmentRadio}" Tag="Mouse" Checked="Filter_Checked"
-                                 IsChecked="{Binding Filter, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=Mouse}"
-                                 AutomationProperties.AutomationId="Devices_Filter_Mouse">
-                        <TextBlock Text="{Binding DeviceType_Mouse, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
                     <RadioButton GroupName="DeviceFilter" Style="{StaticResource SegmentRadio}" Tag="Other" Checked="Filter_Checked"
                                  IsChecked="{Binding Filter, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=Other}"
                                  AutomationProperties.AutomationId="Devices_Filter_Other">
@@ -1464,7 +1454,7 @@
                                                         Width="100" Height="100" HorizontalAlignment="Left" ClipToBounds="True"
                                                         SizeChanged="FalconPreviewBorder_SizeChanged">
                                                     <Canvas FlowDirection="LeftToRight">
-                                                        <Ellipse x:Name="FalconDot" Width="14" Height="14" Fill="#CCFF6600"/>
+                                                        <Ellipse x:Name="FalconDot" Width="14" Height="14" Fill="{DynamicResource EmberCCBrush}"/>
                                                     </Canvas>
                                                 </Border>
                                             </StackPanel>
@@ -2172,9 +2162,9 @@
                                                          5. Each dot's visibility binds to its
                                                          own TouchpadDownN flag, so the slots a
                                                          device does not report stay hidden. -->
-                                                    <Ellipse x:Name="TouchpadDot0" Width="14" Height="14" Fill="#CCFF6600"
+                                                    <Ellipse x:Name="TouchpadDot0" Width="14" Height="14" Fill="{DynamicResource EmberCCBrush}"
                                                              Visibility="{Binding TouchpadDown0, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                                    <Ellipse x:Name="TouchpadDot1" Width="14" Height="14" Fill="#CC0066FF"
+                                                    <Ellipse x:Name="TouchpadDot1" Width="14" Height="14" Fill="{DynamicResource ColdInputCCBrush}"
                                                              Visibility="{Binding TouchpadDown1, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                     <Ellipse x:Name="TouchpadDot2" Width="14" Height="14" Fill="#CC4CAF50"
                                                              Visibility="{Binding TouchpadDown2, Converter={StaticResource BoolToVisibilityConverter}}"/>
@@ -2198,9 +2188,9 @@
                                                     CornerRadius="6" Margin="0,0,0,8"
                                                     Height="100" ClipToBounds="True">
                                                 <Canvas FlowDirection="LeftToRight">
-                                                    <Ellipse x:Name="Pad2Dot0" Width="14" Height="14" Fill="#CCFF6600"
+                                                    <Ellipse x:Name="Pad2Dot0" Width="14" Height="14" Fill="{DynamicResource EmberCCBrush}"
                                                              Visibility="{Binding Pad2Down0, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                                    <Ellipse x:Name="Pad2Dot1" Width="14" Height="14" Fill="#CC0066FF"
+                                                    <Ellipse x:Name="Pad2Dot1" Width="14" Height="14" Fill="{DynamicResource ColdInputCCBrush}"
                                                              Visibility="{Binding Pad2Down1, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                     <Ellipse x:Name="Pad2Dot2" Width="14" Height="14" Fill="#CC4CAF50"
                                                              Visibility="{Binding Pad2Down2, Converter={StaticResource BoolToVisibilityConverter}}"/>

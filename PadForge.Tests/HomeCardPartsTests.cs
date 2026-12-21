@@ -747,10 +747,10 @@ namespace PadForge.Tests
             // The page's own two other lights.
             string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "ControllerModelView.xaml");
             At(page, "<helix:DirectionalHeadLight Brightness=\"0.35\" />");
-            At(page, "<DirectionalLight Color=\"#5A321C\" Direction=\"0,-0.7,0.7\"/>");
+            At(page, "<DirectionalLight Color=\"#263F66\" Direction=\"0,-0.7,0.7\"/>");
             Assert.Equal(Color.FromRgb(89, 89, 89), ControllerStill.HeadLight);
             Assert.Equal((byte)Math.Round(0.35 * 255), ControllerStill.HeadLight.R);
-            Assert.Equal(Color.FromRgb(0x5A, 0x32, 0x1C), ControllerStill.RimLight);
+            Assert.Equal(Color.FromRgb(0x26, 0x3F, 0x66), ControllerStill.RimLight);
         });
 
         /// <summary>A mesh can carry controls some of the presets drawn with
@@ -1185,10 +1185,10 @@ namespace PadForge.Tests
         {
             string theme = ExtrasPageTests.RepoText("PadForge.App", "Common", "EmberTheme.cs");
             string app = ExtrasPageTests.RepoText("PadForge.App", "App.xaml");
-            At(theme, "SetBrush(\"EmberRingBrush\", dark ? Color.FromArgb(0x8C, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0xB3, 0xC2, 0x4A, 0x12));");
-            At(app, "<SolidColorBrush x:Key=\"EmberRingBrush\" Color=\"#8CFF6B2C\"/>");
-            At(theme, "SetBrush(\"EmberRingFaintBrush\", dark ? Color.FromArgb(0x4D, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0x66, 0xC2, 0x4A, 0x12));");
-            At(app, "<SolidColorBrush x:Key=\"EmberRingFaintBrush\" Color=\"#4DFF6B2C\"/>");
+            At(theme, "SetBrush(\"EmberRingBrush\", dark ? Color.FromArgb(0x8C, 0x58, 0x9C, 0xFF) : Color.FromArgb(0xB3, 0x1A, 0x5E, 0xBD));");
+            At(app, "<SolidColorBrush x:Key=\"EmberRingBrush\" Color=\"#8C589CFF\"/>");
+            At(theme, "SetBrush(\"EmberRingFaintBrush\", dark ? Color.FromArgb(0x4D, 0x58, 0x9C, 0xFF) : Color.FromArgb(0x66, 0x1A, 0x5E, 0xBD));");
+            At(app, "<SolidColorBrush x:Key=\"EmberRingFaintBrush\" Color=\"#4D589CFF\"/>");
             At(theme, "SetBrush(\"WaitTintBrush\", dark ? Color.FromArgb(0x1A, 0xF2, 0xB8, 0x4B) : Color.FromArgb(0x24, 0xB0, 0x7C, 0x10));");
             At(app, "<SolidColorBrush x:Key=\"WaitTintBrush\" Color=\"#1AF2B84B\"/>");
             At(theme, "SetBrush(\"SteelMarkBrush\", dark ? Color.FromRgb(0x3A, 0x47, 0x5A) : Color.FromRgb(0xAE, 0xB6, 0xC4));");

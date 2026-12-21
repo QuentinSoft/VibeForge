@@ -35,7 +35,7 @@ namespace PadForge.Common.Themes
         private enum Family { None, Accent, Secondary, Attention, Steel }
 
         // The stock look's own seeds on each base: what every stock brush is measured against.
-        internal static readonly Color StockAccent = Color.FromRgb(0xFF, 0x6B, 0x2C);
+        internal static readonly Color StockAccent = EmberTheme.Accent;
         internal static Color StockSecondary(bool dark) => dark ? Color.FromRgb(0x7C, 0xC7, 0xEA) : Color.FromRgb(0x1E, 0x6E, 0x9F);
         internal static Color StockAttention(bool dark) => dark ? Color.FromRgb(0xF2, 0xB8, 0x4B) : Color.FromRgb(0x8F, 0x62, 0x00);
         internal static Color StockGround(bool dark) => dark ? Color.FromRgb(0x0B, 0x10, 0x18) : Color.FromRgb(0xFA, 0xFA, 0xFA);
@@ -109,7 +109,7 @@ namespace PadForge.Common.Themes
         }
 
         /// <summary>The stock dark ink: the words on an ember fill.</summary>
-        internal static readonly Color StockInk = Color.FromRgb(0x16, 0x0A, 0x03);
+        internal static readonly Color StockInk = Color.FromRgb(0x07, 0x15, 0x2B);
 
         /// <summary>The dark ink at the theme's accent: the stock ink's
         /// lightness, with a little of the accent's hue.</summary>
@@ -348,7 +348,7 @@ namespace PadForge.Common.Themes
         }
 
         // A key that starts with one of these belongs to the accent, whatever its color.
-        private static readonly string[] AccentKeys = { "Ember", "Danger", "LinkHover", "Accent", "SystemAccent", "SliderThumb", "SystemFillColorAttention", "TitleWarmth" };
+        private static readonly string[] AccentKeys = { "Ember", "LinkHover", "Accent", "SystemAccent", "SliderThumb", "SystemFillColorAttention", "TitleWarmth" };
 
         // Colored text and marks: each reads on a card at the text contrast.
         private static readonly HashSet<string> TextKeys = new(StringComparer.Ordinal)
@@ -376,6 +376,7 @@ namespace PadForge.Common.Themes
         {
             if (key != null)
             {
+                if (key.StartsWith("Danger", StringComparison.Ordinal)) return Family.None;
                 if (AccentKeys.Any(p => key.StartsWith(p, StringComparison.Ordinal))) return Family.Accent;
                 if (key.StartsWith("Cold", StringComparison.Ordinal) || key.StartsWith("InputChip", StringComparison.Ordinal)) return Family.Secondary;
                 if (key.StartsWith("Wait", StringComparison.Ordinal) || key.StartsWith("SystemFillColorCaution", StringComparison.Ordinal)) return Family.Attention;
@@ -386,6 +387,7 @@ namespace PadForge.Common.Themes
             if (c.H >= 15 && c.H < 68 && c.C >= 0.03) return Family.Accent;
             if (c.H >= 68 && c.H < 115 && c.C >= 0.03) return Family.Attention;
             if (c.H >= 215 && c.H < 250 && c.C >= 0.055) return Family.Secondary;
+            if (c.H >= 250 && c.H < 300 && c.C >= 0.075) return Family.Accent;
             if (c.H >= 215 && c.H < 300) return Family.Steel;
             return Family.None;
         }

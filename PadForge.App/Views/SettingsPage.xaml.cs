@@ -51,7 +51,7 @@ namespace PadForge.Views
             Strings.CultureChanged += OnCultureChanged;
         }
 
-        /// <summary>The five groups in their order: each group's panel, its
+        /// <summary>The settings groups in their order: each group's panel, its
         /// heading for the search and its button.</summary>
         private (SettingsGroup Group, StackPanel Panel, TextBlock Heading, RadioButton Button)[] Groups => new[]
         {
@@ -60,6 +60,7 @@ namespace PadForge.Views
             (SettingsGroup.Hardware, HardwareGroup, HardwareHeading, GroupHardware),
             (SettingsGroup.Drivers, DriversGroup, DriversHeading, GroupDrivers),
             (SettingsGroup.Data, DataGroup, DataHeading, GroupData),
+            (SettingsGroup.Guide, GuideGroup, GuideHeading, GroupGuide),
         };
 
         private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -242,6 +243,17 @@ namespace PadForge.Views
             if (_vm == null || GroupOf(part) is not { } group) return;
             _vm.SettingsSearchText = string.Empty;
             _vm.SelectedSettingsGroup = group;
+        }
+
+        /// <summary>Opens a group from a local help shortcut, even when it
+        /// was already selected. Never changes the underlying settings.</summary>
+        internal void OpenGroup(SettingsGroup group)
+        {
+            if (_vm == null) return;
+            _vm.SettingsSearchText = string.Empty;
+            _vm.SelectedSettingsGroup = group;
+            ApplyView();
+            SettingsScroll.ScrollToTop();
         }
 
         /// <summary>Ctrl+F puts the caret in the search box.</summary>

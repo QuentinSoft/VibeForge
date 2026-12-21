@@ -138,8 +138,6 @@ namespace PadForge.Services
         {
             // The touchpad overlay is fed every tick while it shows.
             if (_touchpadOverlay?.IsVisible == true) return true;
-            // Crosshairs and the magnifier: the hold, and staying on top.
-            if (_crosshairs.Count > 0 || _magnifier?.IsShowing == true || _magnifierHeld) return true;
             // Touch Controller While Held's hold, which lapses a moment
             // after its last beat (#599). The touch windows themselves need
             // no pass: their own thread draws them and writes the device.

@@ -120,7 +120,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuten (0 = nooit)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Niet toegewezen</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -182,7 +182,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Engine gestopt</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Wachten op apparaten</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuele controller mislukt</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Actief</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Initialiseren</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuele controllers ingeschakeld</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuele controllers uitgeschakeld</value></data>
@@ -709,10 +709,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Opstart- en minimaliseergedrag.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimaliseren naar systeemvak</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Bij sluiten naar systeemvak</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge blijft actief als u op Sluiten klikt of Alt+F4 indrukt. Kies Afsluiten in het systeemvakmenu om het programma af te sluiten.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Houd PadForge in het systeemvak wanneer je het venster minimaliseert, in plaats van op de taakbalk.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge start in het systeemvak, of geminimaliseerd op de taakbalk als Minimaliseren naar systeemvak uit staat. Het draait en wijst toe zoals altijd.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatisch wanneer je je aanmeldt bij Windows. Zolang dit aan staat, start PadForge ook zonder de prompt van Windows vanuit een snelkoppeling, een script of een ander programma.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge blijft actief als u op Sluiten klikt of Alt+F4 indrukt. Kies Afsluiten in het systeemvakmenu om het programma af te sluiten.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Houd VibeForge in het systeemvak wanneer je het venster minimaliseert, in plaats van op de taakbalk.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge start in het systeemvak, of geminimaliseerd op de taakbalk als Minimaliseren naar systeemvak uit staat. Het draait en wijst toe zoals altijd.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start VibeForge automatisch wanneer je je aanmeldt bij Windows. Zolang dit aan staat, start VibeForge ook zonder de prompt van Windows vanuit een snelkoppeling, een script of een ander programma.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge draait vanuit {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kon de vergrendeling niet maken die het tot één draaiende kopie beperkt, dus het is niet gestart.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Altijd in systeemvak tonen</value></data>
@@ -978,6 +978,9 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Op updates controleren</value></data>
   <data name="About_Tagline" xml:space="preserve"><value>Moderne fork van x360ce, opnieuw gebouwd met SDL3, WPF en .NET 10</value></data>
+  <data name="About_VibeForgeDescription" xml:space="preserve"><value>VibeForge is een programma voor controllerafstelling. Pas de virtuele Xbox- en PlayStation-controlleruitvoer aan met binnen- en buitendeadzones, hybride vormen, responscurves, gevoeligheid, smoothing, kalibratie, ruisonderdrukking en tijdelijke buitenranden bij een knopdruk.</value></data>
+  <data name="About_VibeForgeAttribution" xml:space="preserve"><value>Een onafhankelijke, niet-commerciële fork van PadForge (oorspronkelijk gebaseerd op x360ce), aangepast voor nauwkeurige controllerafstelling. Oorspronkelijke bijdragers en credits van derden blijven behouden. VibeForge is niet verbonden aan of goedgekeurd door Rocket League, de ontwikkelaars ervan of controllerfabrikanten.</value></data>
+  <data name="About_VibeForgeUpstream" xml:space="preserve"><value>PadForge-broncode (upstream)</value></data>
   <data name="About_Description" xml:space="preserve"><value>PadForge laat elke invoer zich gedragen als elke controller. Gamepads, joysticks, stuurwielen, toetsenborden, muizen, touchscreens, MIDI-apparaten en telefoons sturen virtuele controllers aan die games als echte hardware behandelen: Xbox-, PlayStation-, Nintendo- en Steam-pads, SInput-pads, VR-handcontrollers, MIDI-uitvoer, een toetsenbord en muis, of een eigen apparaat zoals een flightstick of een stuurwiel. HIDMaestro maakt de virtuele gamepads, SDL3 leest controllers, Windows Raw Input leest toetsenborden en muizen, HidHide verbergt een apparaat voor games en Windows MIDI Services verzorgt MIDI-invoer en -uitvoer.</value></data>
   <data name="About_Overview" xml:space="preserve"><value>Overzicht</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Gebouwd met</value></data>
@@ -2829,7 +2832,9 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>Middenband blauw herstellen</value></data>
   <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Luide band rood herstellen</value></data>
   <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Luide band groen herstellen</value></data>
-  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Luide band blauw herstellen</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>Invoerreactief</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Uit</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>Willekeurige kleur per druk</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>Door palet bladeren</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>Eén kleur per druk</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>Invoerreactief herstellen</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>Knipperkleur per druk</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>HidHide-cloaks behouden tussen PadForge-sessies. Handig wanneer een andere app (bijv. Steam) controllers scant terwijl PadForge gesloten is en je wilt dat de fysieke apparaten verborgen blijven. Standaard uit. De hoofdschakelaar hierboven middenin een sessie uitzetten maakt de apparaten direct weer zichtbaar.</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Apparaten verborgen houden tussen sessies</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>Stelt Bereik en Kracht in op waarden die het fysieke klikgevoel van een echte GameCube-trigger nabootsen (begin ~56 %, einde ~63 %, max. kracht). Pas de schuifregelaars daarna aan als je een ander gevoel wilt.</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Luide band blauw herstellen</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>Invoerreactief</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Uit</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>Willekeurige kleur per druk</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>Door palet bladeren</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>Eén kleur per druk</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>Invoerreactief herstellen</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>Knipperkleur per druk</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>HidHide-cloaks behouden tussen PadForge-sessies. Handig wanneer een andere app (bijv. Steam) controllers scant terwijl PadForge gesloten is en je wilt dat de fysieke apparaten verborgen blijven. Standaard uit. De hoofdschakelaar hierboven middenin een sessie uitzetten maakt de apparaten direct weer zichtbaar.</value></data>  <data name="Settings_AutoHidePhysicalControllers" xml:space="preserve"><value>Fysieke controllers automatisch verbergen</value></data>
+  <data name="Settings_AutoHidePhysicalControllersTooltip" xml:space="preserve"><value>Verberg een fysieke controller alleen zolang de toegewezen virtuele gamecontroller verbonden is. Schakel dit uit om fysieke controllers weer zichtbaar te maken. Vereist ook de hoofdschakelaar voor het verbergen van apparaten.</value></data>
+  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Apparaten verborgen houden tussen sessies</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>Stelt Bereik en Kracht in op waarden die het fysieke klikgevoel van een echte GameCube-trigger nabootsen (begin ~56 %, einde ~63 %, max. kracht). Pas de schuifregelaars daarna aan als je een ander gevoel wilt.</value></data>
 
 
 
@@ -4089,7 +4094,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows heeft het USB-stuurprogramma van PadForge op deze pc geweigerd, en ook het eigen WinUSB-stuurprogramma van Windows heeft de controller niet overgenomen.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Klaar. Koppel de controller los en druk op de PS-knop. Hij verschijnt dan in je apparatenlijst.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>De controller wordt ingesteld. Houd hem via USB aangesloten.</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Smeden</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} van {1}</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Uitvoer</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Curve</value></data>
@@ -7208,4 +7213,133 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX publiceert niet welke kant zijn bewegingsassen op draaien. PadForge leest X als stampen, Y als gieren en Z als rollen, de eigen assen van de DualSense.</value></data>
   <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge speelt de DualSense-haptiek van een game af op de eigen actuatoren van de controller als dat kan, en als trilling als dat niet kan.</value></data>
   <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge bewaart {0} in zijn app-instellingen, buiten elk profiel.</value></data>
+  <data name="Pad_OutputShape" xml:space="preserve"><value>Uitvoervorm</value></data>
+  <data name="Pad_OutputShapeDefault" xml:space="preserve"><value>Standaard</value></data>
+  <data name="Pad_OutputShapeCircle" xml:space="preserve"><value>Cirkel</value></data>
+  <data name="Pad_OutputShapeSquare" xml:space="preserve"><value>Vierkant</value></data>
+  <data name="Pad_OutputShapeVerticalHybrid" xml:space="preserve"><value>Verticale hybride</value></data>
+  <data name="Pad_OutputHybridStrength" xml:space="preserve"><value>Hybride-sterkte</value></data>
+  <data name="VibeForge_StickTuningHint" xml:space="preserve"><value>Stel de linker- en rechterstick van je virtuele gamepad af.</value></data>
+  <data name="VibeForge_ControllerSetup" xml:space="preserve"><value>Controller instellen</value></data>
+  <data name="VibeForge_StickTuning" xml:space="preserve"><value>Stickafstelling</value></data>
+  <data name="VibeForge_InnerDeadzone" xml:space="preserve"><value>Binnenste deadzone</value></data>
+  <data name="VibeForge_InnerDeadzoneShape" xml:space="preserve"><value>Binnenste vorm</value></data>
+  <data name="VibeForge_AntiDeadzone" xml:space="preserve"><value>Anti-deadzone</value></data>
+  <data name="VibeForge_AdvancedTuning" xml:space="preserve"><value>Geavanceerde afstelling</value></data>
+  <data name="VibeForge_AdvancedTuningHint" xml:space="preserve"><value>Middenkalibratie, anti-deadzone, bereik en responscurves</value></data>
+  <data name="VibeForge_LinkSticks" xml:space="preserve"><value>Linker- en rechterstick koppelen</value></data>
+  <data name="VibeForge_LinkSticksHint" xml:space="preserve"><value>Bij inschakelen worden de linkerinstellingen naar rechts gekopieerd. Daarna worden beide sticks bijgewerkt. Fysieke kalibratie blijft onafhankelijk.</value></data>
+  <data name="VibeForge_HybridSideAngle" xml:space="preserve"><value>Begin zijovergang</value></data>
+  <data name="VibeForge_HybridExpansionStart" xml:space="preserve"><value>Begin uitbreiding</value></data>
+  <data name="VibeForge_AxisSensitivity" xml:space="preserve"><value>Asgevoeligheid</value></data>
+  <data name="VibeForge_GainX" xml:space="preserve"><value>Gevoeligheid X-as</value></data>
+  <data name="VibeForge_GainY" xml:space="preserve"><value>Gevoeligheid Y-as</value></data>
+  <data name="VibeForge_InvertX" xml:space="preserve"><value>Uitvoer X omkeren</value></data>
+  <data name="VibeForge_InvertY" xml:space="preserve"><value>Uitvoer Y omkeren</value></data>
+  <data name="VibeForge_StickCleanup" xml:space="preserve"><value>Stickcorrectie</value></data>
+  <data name="VibeForge_StickCleanupHint" xml:space="preserve"><value>Vloeiend maken, terugveercorrectie en trillingsfilter</value></data>
+  <data name="VibeForge_SmoothingMs" xml:space="preserve"><value>Asvereffening</value></data>
+  <data name="VibeForge_SmoothingMsHint" xml:space="preserve"><value>Tijdconstante in milliseconden. 0 schakelt het filter uit; hogere waarden geven meer vertraging.</value></data>
+  <data name="VibeForge_SnapbackStrength" xml:space="preserve"><value>Terugveercorrectie</value></data>
+  <data name="VibeForge_SnapbackStrengthHint" xml:space="preserve"><value>Vermindert kleine uitslagen in tegengestelde richting na snel loslaten naar het midden. 0 schakelt dit uit.</value></data>
+  <data name="VibeForge_SnapbackWindow" xml:space="preserve"><value>Terugveervenster</value></data>
+  <data name="VibeForge_SnapbackWindowHint" xml:space="preserve"><value>Maximale tijd na het bereiken van het midden waarin een kleine terugveerbeweging wordt onderdrukt.</value></data>
+  <data name="VibeForge_JitterAmount" xml:space="preserve"><value>Trillingsdrempel</value></data>
+  <data name="VibeForge_JitterAmountHint" xml:space="preserve"><value>Houd kleine asveranderingen onder dit percentage van het volledige bereik tegen. Neutrale stand en eindstanden worden altijd doorgegeven.</value></data>
+  <data name="VibeForge_JitterAxis" xml:space="preserve"><value>Trillingsfilter assen</value></data>
+  <data name="VibeForge_ResponseCurves" xml:space="preserve"><value>Responscurves</value></data>
+  <data name="VibeForge_ResponseCurvesHint" xml:space="preserve"><value>Onafhankelijke ascurves of één curve voor de stickuitslag</value></data>
+  <data name="VibeForge_CurveMode" xml:space="preserve"><value>Responsmodus</value></data>
+  <data name="VibeForge_AxisCurves" xml:space="preserve"><value>Onafhankelijke assen</value></data>
+  <data name="VibeForge_RadialCurve" xml:space="preserve"><value>Radiale uitslag</value></data>
+  <data name="VibeForge_ResponsePreset" xml:space="preserve"><value>Curvevoorinstelling</value></data>
+  <data name="VibeForge_CurveFineControl" xml:space="preserve"><value>Fijne controle</value></data>
+  <data name="VibeForge_CurvePrecisionBoost" xml:space="preserve"><value>Precisieboost</value></data>
+  <data name="VibeForge_CurveFastEdge" xml:space="preserve"><value>Snelle rand</value></data>
+  <data name="VibeForge_CurveQuickResponse" xml:space="preserve"><value>Snelle respons</value></data>
+  <data name="VibeForge_RadialCurveMarkerHint" xml:space="preserve"><value>De invoermarkering is gebaseerd op de gekalibreerde fysieke uitslag na de binnenste deadzone. De uitvoerstip toont de toegewezen uitvoer.</value></data>
+  <data name="VibeForge_SaveStickPreset" xml:space="preserve"><value>Stickpreset opslaan</value></data>
+  <data name="VibeForge_LoadStickPreset" xml:space="preserve"><value>Stickpreset laden</value></data>
+  <data name="VibeForge_StickPresetHint" xml:space="preserve"><value>Overdraagbare afstelling. Fysieke midden-, grens- en bereikskalibratie blijven onafhankelijk. Gekoppelde sticks worden bij laden samen bijgewerkt.</value></data>
+  <data name="VibeForge_PresetFileFilter" xml:space="preserve"><value>VibeForge-stickpresets (*.vibe-stick.json)|*.vibe-stick.json</value></data>
+  <data name="VibeForge_ProfileContextChanged" xml:space="preserve"><value>Het actieve profiel of de geselecteerde stick is gewijzigd. Er zijn geen instellingen aangepast. Probeer het opnieuw.</value></data>
+  <data name="VibeForge_PresetError" xml:space="preserve"><value>Kon de stickpreset niet lezen of schrijven: {0}</value></data>
+  <data name="VibeForge_DzSquare" xml:space="preserve"><value>Vierkant</value></data>
+  <data name="VibeForge_DzDiagonalCross" xml:space="preserve"><value>X-vorm</value></data>
+  <data name="VibeForge_OuterEdges" xml:space="preserve"><value>Buitenrand afstellen</value></data>
+  <data name="VibeForge_OuterWidthX" xml:space="preserve"><value>Buitenbreedte X-as</value></data>
+  <data name="VibeForge_OuterWidthY" xml:space="preserve"><value>Buitenbreedte Y-as</value></data>
+  <data name="VibeForge_MaxOutput" xml:space="preserve"><value>Max. uitvoer</value></data>
+  <data name="VibeForge_OuterWidthXHelp" xml:space="preserve"><value>Lijnt de stick bij volle uitslag geleidelijk uit op de horizontale as. Nul schakelt dit uit.</value></data>
+  <data name="VibeForge_OuterWidthYHelp" xml:space="preserve"><value>Lijnt de stick bij volle uitslag geleidelijk uit op de verticale as. Nul schakelt dit uit.</value></data>
+  <data name="VibeForge_MaxOutputHelp" xml:space="preserve"><value>Schaalt de uiteindelijke uitvoer na vormgeving, onafhankelijk van fysieke invoerkalibratie.</value></data>
+  <data name="VibeForge_TemporaryEdges" xml:space="preserve"><value>Tijdelijke buitenranden</value></data>
+  <data name="VibeForge_TemporaryEdgesEnable" xml:space="preserve"><value>Tijdelijke randen inschakelen</value></data>
+  <data name="VibeForge_TemporaryEdgesHelp" xml:space="preserve"><value>Druk op de toegewezen controllerknop om beide buitenbreedtes tijdelijk te vervangen. Vasthouden herhaalt het effect niet.</value></data>
+  <data name="VibeForge_TemporaryEdgesActive" xml:space="preserve"><value>Actief</value></data>
+  <data name="VibeForge_TemporaryEdgesReady" xml:space="preserve"><value>Gereed</value></data>
+  <data name="VibeForge_TemporaryEdgeButton" xml:space="preserve"><value>Activeringsknop</value></data>
+  <data name="VibeForge_TemporaryWidthX" xml:space="preserve"><value>Tijdelijke X-breedte</value></data>
+  <data name="VibeForge_TemporaryWidthY" xml:space="preserve"><value>Tijdelijke Y-breedte</value></data>
+  <data name="VibeForge_TemporaryDurationMs" xml:space="preserve"><value>Duur</value></data>
+  <data name="VibeForge_StickMonitor" xml:space="preserve"><value>Live stickmonitor</value></data>
+  <data name="VibeForge_MonitorNormalized" xml:space="preserve"><value>Getekende coördinaten (−1 tot +1). Beweeg de muis voor hardwarewaarden.</value></data>
+  <data name="VibeForge_MonitorCenter" xml:space="preserve"><value>Centrumdeadzone</value></data>
+  <data name="VibeForge_MonitorDirectional" xml:space="preserve"><value>Richtings- / buitenzones</value></data>
+  <data name="VibeForge_MonitorTrail" xml:space="preserve"><value>Bewegingsspoor</value></data>
+  <data name="VibeForge_RocketLeagueBalanced" xml:space="preserve"><value>Rocket League — Gebalanceerd</value></data>
+  <data name="VibeForge_RocketLeagueHybrid" xml:space="preserve"><value>Rocket League — Hybride</value></data>
+  <data name="VibeForge_RocketLeagueDriftResistant" xml:space="preserve"><value>Rocket League — Tegen stickdrift</value></data>
+  <data name="VibeForge_RocketLeagueProfileHint" xml:space="preserve"><value>Ingebouwde Rocket League-profielen worden bij de eerste selectie opgeslagen voor je huidige controller. Je vorige profiel behoudt zijn instellingen.</value></data>
+  <data name="VibeForge_RocketLeagueNeedsController" xml:space="preserve"><value>Wijs eerst een fysieke controller toe aan een virtuele Xbox- of PlayStation-controller en selecteer deze. Er is geen profiel gemaakt.</value></data>
+  <data name="Settings_Group_Guide" xml:space="preserve"><value>Rocket League-handleiding</value></data>
+  <data name="VibeForge_GuideSetup" xml:space="preserve"><value>Je controller instellen</value></data>
+  <data name="VibeForge_GuideBaseline" xml:space="preserve"><value>Behoud je huidige besturing</value></data>
+  <data name="VibeForge_GuideBaselineBody" xml:space="preserve"><value>Noteer vooraf je huidige knopindeling, Controller Deadzone, Dodge Deadzone, Steering Sensitivity en Aerial Sensitivity in Rocket League. Laat die waarden, camera-instellingen en andere spelopties bij de eerste vergelijking ongewijzigd.</value></data>
+  <data name="VibeForge_GuideConnection" xml:space="preserve"><value>Verbinden en starten met Vibing</value></data>
+  <data name="VibeForge_GuideConnectionBody" xml:space="preserve"><value>Sluit je fysieke controller aan, bijvoorbeeld een DualSense via USB. Voeg in VibeForge een virtuele Xbox- of PlayStation-controller toe, wijs de fysieke controller eraan toe en schakel de uitvoer in. Start de engine en controleer of de virtuele controller actief is. Open Stick tuning en controleer of bij het bewegen van de echte stick zowel de invoer- als uitvoermarkering beweegt. Volledige VibeForge-tuning en de ingebouwde Rocket League-profielen zijn beschikbaar voor Xbox- en PlayStation-uitvoer.</value></data>
+  <data name="VibeForge_GuideHiding" xml:space="preserve"><value>Dubbele invoer voorkomen met HidHide</value></data>
+  <data name="VibeForge_GuideHidingBody" xml:space="preserve"><value>Installeer zo nodig HidHide via Instellingen → Stuurprogramma’s. Open HidHide-opties en schakel het verbergen van apparaten voor games en het automatisch verbergen van fysieke controllers in. Automatisch verbergen geldt zolang de toegewezen virtuele controller actief is. Controleer vóór het starten van de game via Win+R → joy.cpl of de virtuele controller reageert en de fysieke dubbelganger niet zichtbaar is voor gewone applicaties. Voorkom dat een tweede remapper of Steam Input-configuratie dezelfde controller verwerkt.</value></data>
+  <data name="VibeForge_GuideGameSettings" xml:space="preserve"><value>Besturingsinstellingen van Rocket League</value></data>
+  <data name="VibeForge_GuideControllerDeadzone" xml:space="preserve"><value>Controller Deadzone</value></data>
+  <data name="VibeForge_GuideControllerDeadzoneBody" xml:space="preserve"><value>Open in Rocket League Settings → Controls. Controller Deadzone bepaalt hoeveel stickbeweging rond het midden het spel negeert. Rocket League ontvangt de bewerkte uitvoer van VibeForge, waardoor deadzones in beide programma’s de effectieve deadzone kunnen vergroten. Begin met je bestaande spelwaarde en een kleine of nulwaarde voor de binnenste deadzone in VibeForge. Verlaag de spelwaarde alleen als de uitvoer stabiel is en je minder dode slag nodig hebt.</value></data>
+  <data name="VibeForge_GuideDeadzoneExample" xml:space="preserve"><value>Voorbeeld: beide lagen combineren</value></data>
+  <data name="VibeForge_GuideDeadzoneExampleBody" xml:space="preserve"><value>Een VibeForge-waarde van 5% is 0,05 van de volledige stickslag, maar 5% in VibeForge en 0,05 in Rocket League vormen niet samen één deadzone van 5%. Heb je 0,05 in de game en kies je het Balanced-profiel, vergelijk dan de reactie in Free Play. Voelt de reactie rond het midden te traag, probeer dan een kleine verlaging van de game-deadzone, bijvoorbeeld 0,05 naar 0,04, en test opnieuw op drift. Vorm en curve beïnvloeden de uitkomst; er bestaat dus geen universele één-op-één-omrekening.</value></data>
+  <data name="VibeForge_GuideDodgeDeadzone" xml:space="preserve"><value>Dodge Deadzone</value></data>
+  <data name="VibeForge_GuideDodgeDeadzoneBody" xml:space="preserve"><value>Dit is een aparte drempel wanneer je in de lucht opnieuw op springen drukt: bij onvoldoende stickuitslag krijg je een dubbele sprong in plaats van een richtingsgebonden dodge. Een hogere drempel vereist meer uitslag. Behoud eerst je vertrouwde Dodge Deadzone. Voelen dodges of dubbele sprongen na het tunen verkeerd, test dan eerst de uitvoeruitslag en richting; pas daarna deze instelling in kleine stappen aan.</value></data>
+  <data name="VibeForge_GuideSensitivity" xml:space="preserve"><value>Steering en aerial sensitivity</value></data>
+  <data name="VibeForge_GuideSensitivityBody" xml:space="preserve"><value>Steering Sensitivity beïnvloedt besturen op de grond; Aerial Sensitivity beïnvloedt besturen in de lucht. Laat je bestaande spelwaarden staan wanneer je VibeForge-profielen vergelijkt. Gebruik voor een neutraal startpunt in VibeForge 100% X/Y-gevoeligheid, een lineaire responscurve en 100% maximale uitvoer. Niet-lineaire curves of hogere versterking kunnen het gevoel en de uitslag veranderen, ook als de spelwaarden gelijk blijven.</value></data>
+  <data name="VibeForge_GuideProfiles" xml:space="preserve"><value>Een ingebouwd profiel kiezen</value></data>
+  <data name="VibeForge_GuideBalancedBody" xml:space="preserve"><value>Een algemeen startpunt: 3% links en 4% rechts geschaalde radiale binnenste deadzones, standaard buitenvorm en lineaire respons. Probeer dit eerst als je de natuurlijke stickbeweging zo min mogelijk wilt veranderen.</value></data>
+  <data name="VibeForge_GuideHybridBody" xml:space="preserve"><value>Voor het testen van meer asgerichte beweging links: een axiale binnenste deadzone van 5% en de verticale hybride buitenvorm links, met een geschaalde radiale deadzone van 4% en standaard buitenvorm rechts. Test verticale bewegingen, diagonalen en flip cancels in Free Play; deze instelling voert die acties niet automatisch uit.</value></data>
+  <data name="VibeForge_GuideDriftBody" xml:space="preserve"><value>Beide sticks gebruiken geschaalde radiale deadzones van 8% en de standaard buitenvorm. Een startpunt voor een controller met meer ruis, ten koste van meer dode slag. Verlaag de waarden als de gemeten drift dat toelaat. Een grote deadzone is geen reparatie van de hardware.</value></data>
+  <data name="VibeForge_GuideSave" xml:space="preserve"><value>Profielen opslaan en wisselen</value></data>
+  <data name="VibeForge_GuideSaveBody" xml:space="preserve"><value>Kies een Rocket League-profiel in de profielselector op de tuningpagina. Bij de eerste selectie moet een fysieke controller aan een virtuele Xbox- of PlayStation-controller zijn toegewezen. VibeForge slaat een zelfstandig profiel op met je huidige mappings en fysieke kalibratie en activeert het vervolgens. Latere wijzigingen behoren tot dat profiel; wissel terug naar je vorige profiel om de eerdere configuratie te herstellen. De meegeleverde profielen zijn startpunten, geen geverifieerde pro-spelerinstellingen, en voegen geen macro’s of automatische spelwisselregels toe.</value></data>
+  <data name="VibeForge_GuideTune" xml:space="preserve"><value>Afstellen en testen in Free Play</value></data>
+  <data name="VibeForge_GuideMonitor" xml:space="preserve"><value>De live stickmonitor aflezen</value></data>
+  <data name="VibeForge_GuideMonitorBody" xml:space="preserve"><value>Selecteer Left Stick of Right Stick. Laat de controller los en controleer of de ruwe invoer schommelt terwijl de uitvoer in het midden blijft. Beweeg de stick langzaam langs beide assen en diagonalen en daarna rond de volledige buitenrand. Vergelijk ruwe invoer met de gevormde uitvoer wanneer je de binnenvorm en X/Y-deadzone wijzigt. Wijzig één instelling tegelijk; laat het koppelen van links en rechts uit tenzij je beide sticks bewust gelijk wilt afstellen.</value></data>
+  <data name="VibeForge_GuideGeometry" xml:space="preserve"><value>Buitenvorm en flipbesturing</value></data>
+  <data name="VibeForge_GuideGeometryBody" xml:space="preserve"><value>Default behoudt de ongedwongen buitenvorm; Circle en Square vormen de uitvoergrens om; Vertical hybrid vergroot de reactie aan de verticale randen en behoudt gebogen zijgebieden. De buitenbreedtes van de X- en Y-as beïnvloeden uitlijning dicht bij volledige uitslag. Pas de breedtes en hybride overgang voorzichtig aan, begin met 100% maximale uitvoer en test besturing, aerials, flip cancels, stalls en dubbele sprongen handmatig. Bekijk de monitor in plaats van aan te nemen dat een vorm een techniek garandeert.</value></data>
+  <data name="VibeForge_GuideCleanup" xml:space="preserve"><value>Opschoning en reactiesnelheid</value></data>
+  <data name="VibeForge_GuideCleanupBody" xml:space="preserve"><value>Begin met axis smoothing, anti-snapback, jitterfilter en anti-deadzone uit. Voeg alleen de kleinste benodigde hoeveelheid toe bij gemeten ruis of terugveren naar het midden. Smoothing en filtering kunnen de reactiesnelheid wijzigen; anti-deadzone kan kleine bewegingen plotseling vergroten. Kalibreer de fysieke controller en gebruik kalibratie niet om een spelinstelling te compenseren.</value></data>
+  <data name="VibeForge_GuideTemporary" xml:space="preserve"><value>Tijdelijke buitenranden</value></data>
+  <data name="VibeForge_GuideTemporaryBody" xml:space="preserve"><value>Optioneel: stel de toegewezen triggerknop, tijdelijke X/Y-breedtes en duur in. Eén druk vervangt de ingestelde breedtes kort; vasthouden herhaalt het effect niet. De preview toont de inactieve tijdelijke gebieden vervaagd en de actieve uitvoer bij activering. Dit verandert alleen de stickvorm; het drukt niet op springen, voert geen flip uit en wijzigt de spelbesturing niet. Laat het uit totdat het basisprofiel goed aanvoelt.</value></data>
+  <data name="VibeForge_GuideTroubleshoot" xml:space="preserve"><value>Problemen oplossen en compatibiliteit</value></data>
+  <data name="VibeForge_GuideDoubleInput" xml:space="preserve"><value>Twee controllers of verkeerde knoppen</value></data>
+  <data name="VibeForge_GuideDoubleInputBody" xml:space="preserve"><value>Sluit Rocket League en controleer de geselecteerde fysieke toewijzing, de virtuele uitvoer, de status van HidHide en andere controller-remappers. Zorg dat alleen de bedoelde controller bij het spel terechtkomt. Gebruik je Steam, controleer dan of Steam Input extra mappings of deadzones toepast; gebruik één bedoelde verwerkingsroute. Open het spel opnieuw na wijzigingen.</value></data>
+  <data name="VibeForge_GuideNoInput" xml:space="preserve"><value>Geen invoer, drift of trage beweging</value></data>
+  <data name="VibeForge_GuideNoInputBody" xml:space="preserve"><value>Beweegt de ruwe invoer niet, controleer dan de fysieke verbinding en toewijzing. Beweegt deze wel maar de uitvoer niet, controleer of Vibing en de virtuele controller actief zijn. Meet bij ongewenste beweging de drift rond het midden en verhoog de binnenste deadzone zo weinig mogelijk. Controleer bij trage beweging beide deadzones, smoothing, responscurves, asgevoeligheid en maximale uitvoer. Keer terug naar je opgeslagen basisinstellingen voordat je meer correcties stapelt.</value></data>
+  <data name="VibeForge_GuideRestore" xml:space="preserve"><value>Normaal controllergebruik herstellen</value></data>
+  <data name="VibeForge_GuideRestoreBody" xml:space="preserve"><value>Stop Vibing of deactiveer de virtuele controller en sluit VibeForge zo nodig af. Automatische HidHide-verberging hoort te verdwijnen wanneer de virtuele controller niet meer actief is. Is de fysieke controller nog verborgen, controleer dan HidHide op handmatige of blijvende verberging; verwijder alleen verberging voor de bedoelde fysieke controller. Verbind zo nodig opnieuw en controleer joy.cpl voordat je speelt.</value></data>
+  <data name="VibeForge_GuideCompatibility" xml:space="preserve"><value>Compatibiliteit met de game</value></data>
+  <data name="VibeForge_GuideCompatibilityBody" xml:space="preserve"><value>VibeForge is onafhankelijk van Rocket League en wordt niet ondersteund door de ontwikkelaar van het spel. Compatibiliteit met virtuele controllers kan veranderen. Weigert het spel de controller of meldt anti-cheat een probleem, stop dan met de remapper en gebruik een ondersteunde fysieke controllerconfiguratie. Rocket League Support raadt updates en het resetten van aangepaste controllerinstellingen aan bij controllerproblemen met Easy Anti-Cheat. Omzeil geen spelbeveiliging. De handleiding werkt offline.</value></data>
+  <data name="About_VibeForgeTagline" xml:space="preserve"><value>Nauwkeurige controllerafstelling voor Windows</value></data>
+  <data name="About_VibeForgeLocalProfiles" xml:space="preserve"><value>Vergelijk ruwe en verwerkte invoer met de live stickmonitor. Bewaar onafhankelijke lokale profielen voor je controllers, waaronder de ingebouwde startprofielen voor Rocket League. Automatische HidHide kan dubbele invoer voorkomen wanneer virtuele uitvoer actief is. Voor afstelling is geen account of abonnement nodig.</value></data>
+  <data name="About_VibeForgeHelp" xml:space="preserve"><value>Hulp en probleemoplossing</value></data>
+  <data name="About_VibeForgeGuideHint" xml:space="preserve"><value>Lees de offline handleiding over controllerconfiguratie, game-instellingen, deadzones en profielen.</value></data>
+  <data name="About_VibeForgeOpenGuide" xml:space="preserve"><value>Open handleiding</value></data>
+  <data name="About_VibeForgeDiagnosticsHint" xml:space="preserve"><value>Ga bij problemen naar Gegevens en privacy → Diagnostiek om versie-informatie te bekijken, een momentopname op te slaan of logboeken te inspecteren. Controleer informatie voordat je deze deelt.</value></data>
+  <data name="About_VibeForgeOpenData" xml:space="preserve"><value>Open Gegevens en privacy</value></data>
+  <data name="About_VibeForgeCreditScope" xml:space="preserve"><value>Bevat componenten en referentiemateriaal uit PadForge. De volledige lijst blijft behouden voor bronvermelding; het is geen lijst van ingeschakelde VibeForge-functies.</value></data>
+  <data name="About_VibeForgeLicenseHint" xml:space="preserve"><value>Zie het meegeleverde LICENSE.txt-bestand voor de oorspronkelijke copyrightvermeldingen en volledige voorwaarden. Licentie: https://creativecommons.org/licenses/by-nc-sa/4.0/</value></data>
 </root>

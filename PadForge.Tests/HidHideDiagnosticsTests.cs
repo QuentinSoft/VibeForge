@@ -488,6 +488,25 @@ namespace PadForge.Tests
             }
         }
 
+        [Fact]
+        public void AutomaticHidHide_DoesNotClaimExistingMatchingBlacklistEntry()
+        {
+            const string existing = @"HID\VID_054C&PID_0CE6&MI_03\8&1";
+            const string addedByUs = @"HID\VID_045E&PID_0B13\7&1";
+            var fake = new FakeDriver();
+            fake.List.Add(existing);
+            using (Install(fake))
+            {
+                Assert.True(HidHideController.SyncManagedDevices(
+                    new HashSet<string> { existing, addedByUs }));
+                Assert.False(HidHideController.IsManagedDevice(existing));
+                Assert.True(HidHideController.IsManagedDevice(addedByUs));
+                HidHideController.RemoveManagedDevices();
+                Assert.Equal(new[] { existing }, fake.List);
+                Assert.False(HidHideController.HasManagedDevices);
+            }
+        }
+
         /// <summary>A refused SET returns false and leaves the managed set
         /// as it was, so the next apply retries the same diff.</summary>
         [Fact]

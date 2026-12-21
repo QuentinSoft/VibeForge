@@ -69,7 +69,19 @@ namespace PadForge.ViewModels
         public double DeadZoneX
         {
             get => _deadZoneX;
-            set { if (SetProperty(ref _deadZoneX, Math.Clamp(value, 0, 100))) { OnPropertyChanged(nameof(DeadZoneXDigit)); OnPropertyChanged(nameof(DeadZoneSteelGeometry)); RaiseDeadZoneBoth(); RebuildCurvePoints(); } }
+            set
+            {
+                if (SetProperty(ref _deadZoneX, Math.Clamp(value, 0, 100)))
+                {
+                    OnPropertyChanged(nameof(DeadZoneXDigit));
+                    InvalidateMonitorRegions();
+                    OnPropertyChanged(nameof(DeadZoneSteelGeometry));
+                    OnPropertyChanged(nameof(NewInnerShapeGeometry));
+                    OnPropertyChanged(nameof(DiagonalDeadCenterGeometry));
+                    RaiseDeadZoneBoth();
+                    RebuildCurvePoints();
+                }
+            }
         }
         public int DeadZoneXDigit
         {
@@ -81,7 +93,19 @@ namespace PadForge.ViewModels
         public double DeadZoneY
         {
             get => _deadZoneY;
-            set { if (SetProperty(ref _deadZoneY, Math.Clamp(value, 0, 100))) { OnPropertyChanged(nameof(DeadZoneYDigit)); OnPropertyChanged(nameof(DeadZoneSteelGeometry)); RaiseDeadZoneBoth(); RebuildCurvePoints(); } }
+            set
+            {
+                if (SetProperty(ref _deadZoneY, Math.Clamp(value, 0, 100)))
+                {
+                    OnPropertyChanged(nameof(DeadZoneYDigit));
+                    InvalidateMonitorRegions();
+                    OnPropertyChanged(nameof(DeadZoneSteelGeometry));
+                    OnPropertyChanged(nameof(NewInnerShapeGeometry));
+                    OnPropertyChanged(nameof(DiagonalDeadCenterGeometry));
+                    RaiseDeadZoneBoth();
+                    RebuildCurvePoints();
+                }
+            }
         }
 
         // ── The card's two up-front controls (#574) ──
@@ -215,6 +239,58 @@ namespace PadForge.ViewModels
             set { if (SetProperty(ref _sensitivityCurveY, value ?? "0,0;1,1")) { RebuildCurvePoints(); OnPropertyChanged(nameof(PresetNameY)); RaiseSensitivityBoth(); } }
         }
 
+        public string CurveStateKey => MoreStateKey + ".ResponseCurve";
+
+        private int _curveMode;
+        public int CurveMode
+        {
+            get => _curveMode;
+            set
+            {
+                if (value is < 0 or > 1) return;
+                if (SetProperty(ref _curveMode, value))
+                {
+                    OnPropertyChanged(nameof(IsRadialCurve));
+                    OnPropertyChanged(nameof(IsAxisCurve));
+                }
+            }
+        }
+
+        public bool IsRadialCurve => SupportsOutputShape && CurveMode == 1;
+        public bool IsAxisCurve => !IsRadialCurve;
+
+        private string _radialCurve = RadialResponseCurve.Linear;
+        public string RadialCurve
+        {
+            get => _radialCurve;
+            set
+            {
+                if (SetProperty(ref _radialCurve, string.IsNullOrEmpty(value) ? RadialResponseCurve.Linear : value))
+                    OnPropertyChanged(nameof(RadialPresetIndex));
+            }
+        }
+
+        public int RadialPresetIndex
+        {
+            get => RadialResponseCurve.Match(RadialCurve);
+            set
+            {
+                if (value >= 0 && value < RadialResponseCurve.Presets.Length && value != RadialPresetIndex)
+                    RadialCurve = RadialResponseCurve.Presets[value];
+            }
+        }
+
+        private double _liveRadialInput;
+        public double LiveRadialInput
+        {
+            get => _liveRadialInput;
+            set => SetProperty(ref _liveRadialInput, double.IsFinite(value) ? Math.Clamp(value, 0, 1) : 0);
+        }
+
+        private ICommand _resetRadialCurveCommand;
+        public ICommand ResetRadialCurveCommand => _resetRadialCurveCommand ??=
+            new RelayCommand(() => RadialCurve = RadialResponseCurve.Linear);
+
         private double _maxRangeX = 100;
         public double MaxRangeX
         {
@@ -295,6 +371,366 @@ namespace PadForge.ViewModels
             set => CenterOffsetY = DigitToPct(value);
         }
 
+        // Outer output geometry is independent of the inner deadzone shape.
+        public bool SupportsOutputShape { get; init; }
+
+        // Raw-HID (Nintendo/Extended) has its own existing deadzone/axis
+        // curve pipeline, not the full VibeForge outer geometry pipeline.
+        public bool SupportsRawStickTuning { get; init; }
+        public bool SupportsInnerDeadzone => SupportsOutputShape || SupportsRawStickTuning;
+
+        private StickOutputShape _outputShape;
+        public StickOutputShape OutputShape
+        {
+            get => _outputShape;
+            set
+            {
+                if (SetProperty(ref _outputShape, value))
+                {
+                    OnPropertyChanged(nameof(OutputShapeIndex));
+                    OnPropertyChanged(nameof(IsHybridOutputShape));
+                    RebuildOutputBoundary();
+                }
+            }
+        }
+
+        public int OutputShapeIndex
+        {
+            get => (int)_outputShape;
+            set
+            {
+                if (value >= (int)StickOutputShape.Default && value <= (int)StickOutputShape.VerticalHybrid)
+                    OutputShape = (StickOutputShape)value;
+            }
+        }
+
+        public bool IsHybridOutputShape => SupportsOutputShape
+            && OutputShape == StickOutputShape.VerticalHybrid;
+
+        private double _hybridStrength = 100;
+        public double HybridStrength
+        {
+            get => _hybridStrength;
+            set
+            {
+                if (SetProperty(ref _hybridStrength, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 100))
+                    RebuildOutputBoundary();
+            }
+        }
+
+        private double _gainX = 100;
+        public double GainX
+        {
+            get => _gainX;
+            set => SetProperty(ref _gainX, double.IsFinite(value) ? Math.Clamp(value, 0, 200) : 100);
+        }
+
+        private ICommand _resetGainXCommand;
+        public ICommand ResetGainXCommand => _resetGainXCommand ??=
+            new RelayCommand(() => GainX = 100);
+
+        private double _gainY = 100;
+        public double GainY
+        {
+            get => _gainY;
+            set => SetProperty(ref _gainY, double.IsFinite(value) ? Math.Clamp(value, 0, 200) : 100);
+        }
+
+        private ICommand _resetGainYCommand;
+        public ICommand ResetGainYCommand => _resetGainYCommand ??=
+            new RelayCommand(() => GainY = 100);
+
+        private bool _invertX = false;
+        public bool InvertX
+        {
+            get => _invertX;
+            set => SetProperty(ref _invertX, value);
+        }
+
+        private bool _invertY = false;
+        public bool InvertY
+        {
+            get => _invertY;
+            set => SetProperty(ref _invertY, value);
+        }
+
+        private double _hybridSideAngle = 30;
+        public double HybridSideAngle
+        {
+            get => _hybridSideAngle;
+            set
+            {
+                if (SetProperty(ref _hybridSideAngle, double.IsFinite(value) ? Math.Clamp(value, 0, 44) : 30))
+                    RebuildOutputBoundary();
+            }
+        }
+
+        private ICommand _resetHybridSideAngleCommand;
+        public ICommand ResetHybridSideAngleCommand => _resetHybridSideAngleCommand ??=
+            new RelayCommand(() => HybridSideAngle = 30);
+
+        private double _hybridExpansionStart = 65;
+        public double HybridExpansionStart
+        {
+            get => _hybridExpansionStart;
+            set
+            {
+                if (SetProperty(ref _hybridExpansionStart, double.IsFinite(value) ? Math.Clamp(value, 0, 95) : 65))
+                    RebuildOutputBoundary();
+            }
+        }
+
+        private ICommand _resetHybridExpansionStartCommand;
+        public ICommand ResetHybridExpansionStartCommand => _resetHybridExpansionStartCommand ??=
+            new RelayCommand(() => HybridExpansionStart = 65);
+
+        private double _outerWidthX = 0;
+        public double OuterWidthX
+        {
+            get => _outerWidthX;
+            set
+            {
+                if (SetProperty(ref _outerWidthX, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0))
+                {
+                    RebuildOutputBoundary();
+                    OnPropertyChanged(nameof(OuterEdgeRegionGeometry));
+                }
+            }
+        }
+
+        private ICommand _resetOuterWidthXCommand;
+        public ICommand ResetOuterWidthXCommand => _resetOuterWidthXCommand ??= new RelayCommand(() => OuterWidthX = 0);
+
+        private double _outerWidthY = 0;
+        public double OuterWidthY
+        {
+            get => _outerWidthY;
+            set
+            {
+                if (SetProperty(ref _outerWidthY, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0))
+                {
+                    RebuildOutputBoundary();
+                    OnPropertyChanged(nameof(OuterEdgeRegionGeometry));
+                }
+            }
+        }
+
+        private ICommand _resetOuterWidthYCommand;
+        public ICommand ResetOuterWidthYCommand => _resetOuterWidthYCommand ??= new RelayCommand(() => OuterWidthY = 0);
+
+        private double _maxOutput = 100;
+        public double MaxOutput
+        {
+            get => _maxOutput;
+            set
+            {
+                if (SetProperty(ref _maxOutput, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 100))
+                    RebuildOutputBoundary();
+            }
+        }
+
+        private ICommand _resetMaxOutputCommand;
+        public ICommand ResetMaxOutputCommand => _resetMaxOutputCommand ??= new RelayCommand(() => MaxOutput = 100);
+
+        private bool _temporaryEdgesEnabled;
+        public bool TemporaryEdgesEnabled
+        {
+            get => _temporaryEdgesEnabled;
+            set
+            {
+                if (SetProperty(ref _temporaryEdgesEnabled, value))
+                {
+                    TemporaryEdgesActive = false;
+                    OnPropertyChanged(nameof(TemporaryEdgeRegionGeometry));
+                    OnPropertyChanged(nameof(TemporaryEdgesStatus));
+                }
+            }
+        }
+
+        private int _temporaryEdgeButton;
+        public int TemporaryEdgeButton
+        {
+            get => _temporaryEdgeButton;
+            set
+            {
+                if (SetProperty(ref _temporaryEdgeButton, Engine.TemporaryEdgeOptions.ClampButton(value)))
+                    TemporaryEdgesActive = false;
+            }
+        }
+
+        private double _temporaryWidthX;
+        public double TemporaryWidthX
+        {
+            get => _temporaryWidthX;
+            set
+            {
+                if (SetProperty(ref _temporaryWidthX, Engine.TemporaryEdgeOptions.ClampWidth(value)))
+                {
+                    TemporaryEdgesActive = false;
+                    OnPropertyChanged(nameof(TemporaryEdgeRegionGeometry));
+                }
+            }
+        }
+
+        private double _temporaryWidthY;
+        public double TemporaryWidthY
+        {
+            get => _temporaryWidthY;
+            set
+            {
+                if (SetProperty(ref _temporaryWidthY, Engine.TemporaryEdgeOptions.ClampWidth(value)))
+                {
+                    TemporaryEdgesActive = false;
+                    OnPropertyChanged(nameof(TemporaryEdgeRegionGeometry));
+                }
+            }
+        }
+
+        private int _temporaryDurationMs = Engine.TemporaryEdgeOptions.DefaultDurationMs;
+        public int TemporaryDurationMs
+        {
+            get => _temporaryDurationMs;
+            set
+            {
+                if (SetProperty(ref _temporaryDurationMs, Engine.TemporaryEdgeOptions.ClampDuration(value)))
+                    TemporaryEdgesActive = false;
+            }
+        }
+
+        private bool _temporaryEdgesActive;
+        // Set only from the actual per-assignment polling snapshot.
+        public bool TemporaryEdgesActive
+        {
+            get => _temporaryEdgesActive;
+            set
+            {
+                if (SetProperty(ref _temporaryEdgesActive, value && TemporaryEdgesEnabled && SupportsOutputShape))
+                {
+                    OnPropertyChanged(nameof(TemporaryEdgesStatus));
+                    RebuildOutputBoundary();
+                }
+            }
+        }
+
+        public string TemporaryEdgesStatus => !TemporaryEdgesEnabled
+            ? Resources.Strings.Strings.Instance.Common_Off
+            : TemporaryEdgesActive
+                ? Resources.Strings.Strings.Instance.VibeForge_TemporaryEdgesActive
+                : Resources.Strings.Strings.Instance.VibeForge_TemporaryEdgesReady;
+
+        private ICommand _resetTemporaryWidthXCommand, _resetTemporaryWidthYCommand, _resetTemporaryDurationMsCommand;
+        public ICommand ResetTemporaryWidthXCommand => _resetTemporaryWidthXCommand ??= new RelayCommand(() => TemporaryWidthX = 0);
+        public ICommand ResetTemporaryWidthYCommand => _resetTemporaryWidthYCommand ??= new RelayCommand(() => TemporaryWidthY = 0);
+        public ICommand ResetTemporaryDurationMsCommand => _resetTemporaryDurationMsCommand ??= new RelayCommand(() => TemporaryDurationMs = Engine.TemporaryEdgeOptions.DefaultDurationMs);
+
+        public string CleanupStateKey => MoreStateKey + ".Cleanup";
+
+        private double _smoothingMs = 0;
+        public double SmoothingMs
+        {
+            get => _smoothingMs;
+            set => SetProperty(ref _smoothingMs, double.IsFinite(value) ? Math.Clamp(value, 0, 50) : 0);
+        }
+
+        private ICommand _resetSmoothingMsCommand;
+        public ICommand ResetSmoothingMsCommand => _resetSmoothingMsCommand ??=
+            new RelayCommand(() => SmoothingMs = 0);
+
+        private double _antiSnapbackStrength = 0;
+        public double AntiSnapbackStrength
+        {
+            get => _antiSnapbackStrength;
+            set => SetProperty(ref _antiSnapbackStrength, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0);
+        }
+
+        private ICommand _resetAntiSnapbackStrengthCommand;
+        public ICommand ResetAntiSnapbackStrengthCommand => _resetAntiSnapbackStrengthCommand ??=
+            new RelayCommand(() => AntiSnapbackStrength = 0);
+
+        private double _antiSnapbackWindowMs = 25;
+        public double AntiSnapbackWindowMs
+        {
+            get => _antiSnapbackWindowMs;
+            set => SetProperty(ref _antiSnapbackWindowMs, double.IsFinite(value) ? Math.Clamp(value, 5, 50) : 25);
+        }
+
+        private ICommand _resetAntiSnapbackWindowMsCommand;
+        public ICommand ResetAntiSnapbackWindowMsCommand => _resetAntiSnapbackWindowMsCommand ??=
+            new RelayCommand(() => AntiSnapbackWindowMs = 25);
+
+        private double _jitterAmount = 0;
+        public double JitterAmount
+        {
+            get => _jitterAmount;
+            set => SetProperty(ref _jitterAmount, double.IsFinite(value) ? Math.Clamp(value, 0, 5) : 0);
+        }
+
+        private ICommand _resetJitterAmountCommand;
+        public ICommand ResetJitterAmountCommand => _resetJitterAmountCommand ??=
+            new RelayCommand(() => JitterAmount = 0);
+
+        private int _jitterAxis = 2;
+        public int JitterAxis
+        {
+            get => _jitterAxis;
+            set => SetProperty(ref _jitterAxis, value is >= 0 and <= 2 ? value : 2);
+        }
+
+        private ICommand _resetJitterAxisCommand;
+        public ICommand ResetJitterAxisCommand => _resetJitterAxisCommand ??=
+            new RelayCommand(() => JitterAxis = 2);
+
+        private PointCollection _outputBoundaryPoints = new();
+        public PointCollection OutputBoundaryPoints
+        {
+            get => _outputBoundaryPoints;
+            private set => SetProperty(ref _outputBoundaryPoints, value);
+        }
+
+        private const int BoundarySamples = 360;
+        private static readonly (double X, double Y)[] BoundaryDirections = CreateBoundaryDirections();
+
+        private static (double X, double Y)[] CreateBoundaryDirections()
+        {
+            var directions = new (double X, double Y)[BoundarySamples];
+            for (int i = 0; i < directions.Length; i++)
+            {
+                double angle = i * (2 * Math.PI / BoundarySamples);
+                directions[i] = (Math.Cos(angle), Math.Sin(angle));
+            }
+            return directions;
+        }
+
+        // Rebuild only when a tuning setting changes, never in the per-frame preview.
+        private void RebuildOutputBoundary()
+        {
+            double widthX = TemporaryEdgesActive ? TemporaryWidthX : OuterWidthX;
+            double widthY = TemporaryEdgesActive ? TemporaryWidthY : OuterWidthY;
+            bool show = SupportsOutputShape && (OutputShape != StickOutputShape.Default || MaxOutput != 100 || widthX != 0 || widthY != 0);
+            var points = new PointCollection(show ? BoundarySamples : 0);
+            if (show)
+            {
+                var geometry = Engine.StickOutputTransform.Prepare(OutputShape,
+                    HybridStrength / 100.0, HybridSideAngle, HybridExpansionStart / 100.0);
+                foreach (var direction in BoundaryDirections)
+                {
+                    double x = direction.X, y = direction.Y;
+                    Engine.StickEdgeTuning.ApplyOuterEdgesNormalized(ref x, ref y, widthX, widthY);
+                    Engine.StickOutputTransform.ApplyNormalized(ref x, ref y, in geometry);
+                    Engine.StickEdgeTuning.ApplyMaxOutputNormalized(ref x, ref y, MaxOutput);
+                    points.Add(new Point(100 + x * 100, 100 - y * 100));
+                }
+            }
+            points.Freeze();
+            OutputBoundaryPoints = points;
+        }
+
+        private ICommand _resetOutputShapeCommand, _resetHybridStrengthCommand;
+        public ICommand ResetOutputShapeCommand => _resetOutputShapeCommand ??=
+            new RelayCommand(() => OutputShape = StickOutputShape.Default);
+        public ICommand ResetHybridStrengthCommand => _resetHybridStrengthCommand ??=
+            new RelayCommand(() => HybridStrength = 100);
+
         private DeadZoneShape _deadZoneShape = DeadZoneShape.ScaledRadial;
         public DeadZoneShape DeadZoneShape
         {
@@ -305,11 +741,16 @@ namespace PadForge.ViewModels
                 {
                     OnPropertyChanged(nameof(DeadZoneShapeIndex));
                     OnPropertyChanged(nameof(IsAxialShape));
+                    OnPropertyChanged(nameof(IsSquareInnerShape));
+                    OnPropertyChanged(nameof(IsDiagonalCrossShape));
                     OnPropertyChanged(nameof(IsRadialShape));
                     OnPropertyChanged(nameof(IsSlopedShape));
                     OnPropertyChanged(nameof(IsHybridShape));
                     OnPropertyChanged(nameof(HasSlopedWedges));
+                    InvalidateMonitorRegions();
                     OnPropertyChanged(nameof(DeadZoneSteelGeometry));
+                    OnPropertyChanged(nameof(NewInnerShapeGeometry));
+                    OnPropertyChanged(nameof(DiagonalDeadCenterGeometry));
                 }
             }
         }
@@ -323,6 +764,8 @@ namespace PadForge.ViewModels
             DeadZoneShape.Hybrid,            // 3
             DeadZoneShape.SlopedScaledAxial, // 4
             DeadZoneShape.SlopedAxial,       // 5
+            DeadZoneShape.Square,            // 6
+            DeadZoneShape.DiagonalCross,     // 7
         };
 
         /// <summary>Int wrapper for ComboBox SelectedIndex binding (maps display order ↔ enum).</summary>
@@ -338,6 +781,8 @@ namespace PadForge.ViewModels
 
         /// <summary>True for Axial (independent per-axis, cross-shaped DZ region).</summary>
         public bool IsAxialShape => _deadZoneShape == DeadZoneShape.Axial;
+        public bool IsSquareInnerShape => _deadZoneShape == DeadZoneShape.Square;
+        public bool IsDiagonalCrossShape => _deadZoneShape == DeadZoneShape.DiagonalCross;
 
         /// <summary>True for Radial / Scaled Radial (circle/ellipse DZ gate only).</summary>
         public bool IsRadialShape => _deadZoneShape == DeadZoneShape.Radial
@@ -377,6 +822,22 @@ namespace PadForge.ViewModels
                 {
                     g = new EllipseGeometry(new Point(100, 100), rx, ry);
                 }
+                else if (_deadZoneShape == DeadZoneShape.Square)
+                {
+                    g = new RectangleGeometry(new Rect(100 - rx, 100 - ry, rx * 2, ry * 2));
+                }
+                else if (_deadZoneShape == DeadZoneShape.DiagonalCross)
+                {
+                    // Rotated axes use half-sum/half-difference, so a full
+                    // diagonal has unit length in that coordinate frame.
+                    double dx = rx * Math.Sqrt(2), dy = ry * Math.Sqrt(2);
+                    var group = new GeometryGroup { FillRule = FillRule.Nonzero };
+                    group.Children.Add(new RectangleGeometry(new Rect(100 - dx, -100, dx * 2, 400)));
+                    group.Children.Add(new RectangleGeometry(new Rect(-100, 100 - dy, 400, dy * 2)));
+                    group.Transform = new RotateTransform(-45, 100, 100);
+                    g = new CombinedGeometry(GeometryCombineMode.Intersect, group,
+                        new RectangleGeometry(new Rect(0, 0, 200, 200)));
+                }
                 else if (HasSlopedWedges)
                 {
                     // Sloped variants (user report 2026-07-04: the axial
@@ -403,6 +864,70 @@ namespace PadForge.ViewModels
                 g.Freeze();
                 return g;
             }
+        }
+
+        private StickMonitorRegions _monitorRegions;
+        private StickMonitorRegions MonitorRegions =>
+            _monitorRegions ??= StickMonitorRegions.Create(DeadZoneShape, DeadZoneX, DeadZoneY);
+
+        public Geometry MonitorCenterGate => MonitorRegions.CenterGate;
+        public Geometry MonitorDirectionalGate => MonitorRegions.DirectionalGate;
+
+        private void InvalidateMonitorRegions()
+        {
+            _monitorRegions = null;
+            OnPropertyChanged(nameof(MonitorCenterGate));
+            OnPropertyChanged(nameof(MonitorDirectionalGate));
+        }
+
+        public Geometry NewInnerShapeGeometry =>
+            IsSquareInnerShape || IsDiagonalCrossShape ? DeadZoneSteelGeometry : Geometry.Empty;
+
+        // The intersecting diagonal strips are completely dead; the
+        // arms outside that center only constrain the direction.
+        public Geometry DiagonalDeadCenterGeometry
+        {
+            get
+            {
+                if (!IsDiagonalCrossShape) return Geometry.Empty;
+                double rx = _deadZoneX * Math.Sqrt(2), ry = _deadZoneY * Math.Sqrt(2);
+                var center = new RectangleGeometry(new Rect(100 - rx, 100 - ry, rx * 2, ry * 2));
+                center.Transform = new RotateTransform(-45, 100, 100);
+                var clipped = new CombinedGeometry(GeometryCombineMode.Intersect, center,
+                    new RectangleGeometry(new Rect(0, 0, 200, 200)));
+                clipped.Freeze();
+                return clipped;
+            }
+        }
+
+        // Faint overlay for the pre-output-shape cardinal tuning region.
+        public Geometry OuterEdgeRegionGeometry =>
+            SupportsOutputShape ? BuildEdgeRegion(OuterWidthX, OuterWidthY) : Geometry.Empty;
+
+        // A separate ghost outline is visible before activation, without
+        // altering the live output or the normal edge geometry.
+        public Geometry TemporaryEdgeRegionGeometry =>
+            SupportsOutputShape && TemporaryEdgesEnabled
+                ? BuildEdgeRegion(TemporaryWidthX, TemporaryWidthY) : Geometry.Empty;
+
+        private static Geometry BuildEdgeRegion(double wx, double wy)
+        {
+            if (wx == 0 && wy == 0) return Geometry.Empty;
+            var wedges = new PathGeometry { FillRule = FillRule.Nonzero };
+            if (wx > 0)
+            {
+                AddDzWedge(wedges, 100, 100, 200, 100 - wx, 200, 100 + wx);
+                AddDzWedge(wedges, 100, 100, 0, 100 + wx, 0, 100 - wx);
+            }
+            if (wy > 0)
+            {
+                AddDzWedge(wedges, 100, 100, 100 - wy, 0, 100 + wy, 0);
+                AddDzWedge(wedges, 100, 100, 100 + wy, 200, 100 - wy, 200);
+            }
+            var region = new CombinedGeometry(GeometryCombineMode.Exclude, wedges,
+                new EllipseGeometry(new Point(100, 100), 65, 65));
+            region.Freeze();
+            return region;
         }
 
         private static void AddDzWedge(PathGeometry geo,
@@ -440,27 +965,47 @@ namespace PadForge.ViewModels
         public short RawX
         {
             get => _rawX;
-            set { if (SetProperty(ref _rawX, value)) OnPropertyChanged(nameof(OutDisplayX)); }
+            set { if (SetProperty(ref _rawX, value)) { OnPropertyChanged(nameof(OutDisplayX)); OnPropertyChanged(nameof(MonitorOutputX)); } }
         }
 
         private short _rawY;
         public short RawY
         {
             get => _rawY;
-            set { if (SetProperty(ref _rawY, value)) OnPropertyChanged(nameof(OutDisplayY)); }
+            set { if (SetProperty(ref _rawY, value)) { OnPropertyChanged(nameof(OutDisplayY)); OnPropertyChanged(nameof(MonitorOutputY)); } }
         }
 
         /// <summary>The stick's reading before PadForge's pipeline, one axis
         /// each (#175): the axis's own units and its share of the range,
         /// "-644 (49.0%)". Derived from RawPosX and RawPosY. The live view's
         /// table has a column for each axis, so each has its own text.</summary>
-        public string InDisplayX => AxisText(_rawPosX * 65535.0 - 32768.0, _rawPosX * 100.0);
-        public string InDisplayY => AxisText(_rawPosY * 65535.0 - 32768.0, _rawPosY * 100.0);
+        public string InDisplayX => SupportsOutputShape
+            ? AxisText(HardwareRawX, (HardwareRawX + 32768.0) / 655.35)
+            : AxisText(_rawPosX * 65535.0 - 32768.0, _rawPosX * 100.0);
+        public string InDisplayY => SupportsOutputShape
+            ? AxisText(HardwareRawY, (HardwareRawY + 32768.0) / 655.35)
+            : AxisText(_rawPosY * 65535.0 - 32768.0, _rawPosY * 100.0);
 
         /// <summary>The stick's output, one axis each, in the same form:
         /// "5678 (58.7%)".</summary>
         public string OutDisplayX => AxisText(_rawX, (_rawX + 32768.0) / 655.35);
         public string OutDisplayY => AxisText(_rawY, (_rawY + 32768.0) / 655.35);
+
+        public string MonitorInputX => SupportsOutputShape
+            ? FormatMonitorAxis(HardwareRawX) : FormatMonitorCoordinate((_rawPosX - 0.5) * 2);
+        public string MonitorInputY => SupportsOutputShape
+            ? FormatMonitorAxis(HardwareRawY) : FormatMonitorCoordinate((0.5 - _rawPosY) * 2);
+        public string MonitorOutputX => FormatMonitorAxis(_rawX);
+        public string MonitorOutputY => FormatMonitorAxis(_rawY);
+
+        internal static string FormatMonitorAxis(short value)
+            => FormatMonitorCoordinate(value < 0 ? value / 32768.0 : value / 32767.0);
+
+        private static string FormatMonitorCoordinate(double value)
+        {
+            value = double.IsFinite(value) ? Math.Clamp(value, -1, 1) : 0;
+            return value.ToString("F5", System.Globalization.CultureInfo.CurrentCulture);
+        }
 
         internal static string AxisText(double units, double percent)
             => $"{(int)Math.Round(units)} ({percent:F1}%)";
@@ -471,13 +1016,13 @@ namespace PadForge.ViewModels
         public double RawPosX
         {
             get => _rawPosX;
-            set { if (SetProperty(ref _rawPosX, value)) OnPropertyChanged(nameof(InDisplayX)); }
+            set { if (SetProperty(ref _rawPosX, value)) { OnPropertyChanged(nameof(InDisplayX)); OnPropertyChanged(nameof(MonitorInputX)); } }
         }
         private double _rawPosX = 0.5;
         public double RawPosY
         {
             get => _rawPosY;
-            set { if (SetProperty(ref _rawPosY, value)) OnPropertyChanged(nameof(InDisplayY)); }
+            set { if (SetProperty(ref _rawPosY, value)) { OnPropertyChanged(nameof(InDisplayY)); OnPropertyChanged(nameof(MonitorInputY)); } }
         }
         private double _rawPosY = 0.5;
 
@@ -572,6 +1117,7 @@ namespace PadForge.ViewModels
 
         private void OnCultureChanged()
         {
+            OnPropertyChanged(nameof(TemporaryEdgesStatus));
             EnsurePresetsCultureCurrent();
             OnPropertyChanged(nameof(CurvePresetChoices));
             OnPropertyChanged(nameof(PresetNameX));
@@ -664,6 +1210,31 @@ namespace PadForge.ViewModels
         public ICommand ResetAllCommand => _resetAllCommand ??= new RelayCommand(() =>
         {
             DeadZoneShape = DeadZoneShape.ScaledRadial;
+            if (SupportsOutputShape)
+            {
+                OutputShape = StickOutputShape.Default;
+                HybridStrength = 100;
+                GainX = 100;
+                GainY = 100;
+                InvertX = false;
+                InvertY = false;
+                HybridSideAngle = 30;
+                HybridExpansionStart = 65;
+                OuterWidthX = 0;
+                OuterWidthY = 0;
+                MaxOutput = 100;
+                TemporaryEdgesEnabled = false;
+                TemporaryEdgeButton = 0;
+                TemporaryWidthX = TemporaryWidthY = 0;
+                TemporaryDurationMs = Engine.TemporaryEdgeOptions.DefaultDurationMs;
+                SmoothingMs = 0;
+                AntiSnapbackStrength = 0;
+                AntiSnapbackWindowMs = 25;
+                JitterAmount = 0;
+                JitterAxis = 2;
+                CurveMode = 0;
+                RadialCurve = RadialResponseCurve.Linear;
+            }
             CenterOffsetX = 0; CenterOffsetY = 0;
             if (IsCalibratingBoundary) StopBoundaryCalibration(commit: false);
             // Center calibration is the other in-flight run this reset has to

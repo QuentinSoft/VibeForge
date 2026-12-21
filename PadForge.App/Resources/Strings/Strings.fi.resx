@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuuttia (0 = ei koskaan)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ei määritetty</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Moottori pysäytetty</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Odotetaan laitteita</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuaaliohjaimen virhe</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Taotaan</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Alustetaan</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuaaliohjaimet käytössä</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuaaliohjaimet pois käytöstä</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Minkä painalluksen peli näkee, kun parin molemmat näppäimet ovat alhaalla</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Pitää pienen sauvan poikkeaman, jotta pelit näyttävät ohjainkehotteita</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Taotaan</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Käynnissä: {0}/{1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Valitse makro luettelosta tai luo uusi painamalla Makrot-otsikon vieressä olevaa +-painiketta.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Raaka</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Käynnistyksen ja pienentämisen toiminta.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Pienennä ilmaisinalueelle</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sulje ilmaisinalueelle</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pidä PadForge käynnissä, kun valitset Sulje tai painat Alt+F4. Lopeta ohjelma ilmaisinalueen valikon Lopeta-komennolla.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pidä PadForge ilmaisinalueella tehtäväpalkin sijaan, kun pienennät ikkunan.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Käynnistä PadForge ilmaisinalueelle tai pienennettynä tehtäväpalkkiin, kun Pienennä ilmaisinalueelle ei ole käytössä. Ohjelma toimii ja tekee määritykset tavalliseen tapaan.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käynnistä PadForge automaattisesti, kun kirjaudut Windowsiin. Kun tämä on päällä, PadForge käynnistyy myös ilman Windowsin kehotetta pikakuvakkeesta, komentosarjasta tai toisesta ohjelmasta.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pidä VibeForge käynnissä, kun valitset Sulje tai painat Alt+F4. Lopeta ohjelma ilmaisinalueen valikon Lopeta-komennolla.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pidä VibeForge ilmaisinalueella tehtäväpalkin sijaan, kun pienennät ikkunan.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Käynnistä VibeForge ilmaisinalueelle tai pienennettynä tehtäväpalkkiin, kun Pienennä ilmaisinalueelle ei ole käytössä. Ohjelma toimii ja tekee määritykset tavalliseen tapaan.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käynnistä VibeForge automaattisesti, kun kirjaudut Windowsiin. Kun tämä on päällä, VibeForge käynnistyy myös ilman Windowsin kehotetta pikakuvakkeesta, komentosarjasta tai toisesta ohjelmasta.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge suoritetaan sijainnista {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ei voinut luoda lukkoa, joka sallii vain yhden käynnissä olevan kopion, joten se ei käynnistynyt.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Näytä aina ilmaisinalueella</value></data>

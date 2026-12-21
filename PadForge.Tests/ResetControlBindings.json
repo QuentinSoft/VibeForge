@@ -1441,24 +1441,6 @@
   },
   {
     "File": "PadForge.App/Views/SettingsPage.xaml",
-    "Id": "Reset_SettingsViewModel_CheckForUpdatesAutomatically_4571",
-    "Owner": "PadForge.ViewModels.SettingsViewModel",
-    "Property": "CheckForUpdatesAutomatically"
-  },
-  {
-    "File": "PadForge.App/Views/SettingsPage.xaml",
-    "Id": "Reset_SettingsViewModel_InstallUpdatesAutomatically_4572",
-    "Owner": "PadForge.ViewModels.SettingsViewModel",
-    "Property": "InstallUpdatesAutomatically"
-  },
-  {
-    "File": "PadForge.App/Views/SettingsPage.xaml",
-    "Id": "Reset_SettingsViewModel_IncludePreReleaseUpdates_4573",
-    "Owner": "PadForge.ViewModels.SettingsViewModel",
-    "Property": "IncludePreReleaseUpdates"
-  },
-  {
-    "File": "PadForge.App/Views/SettingsPage.xaml",
     "Id": "Reset_SettingsViewModel_ControllerDatabaseStatus_5971",
     "Owner": "PadForge.ViewModels.SettingsViewModel",
     "Property": "ControllerDatabaseStatus"
@@ -1585,27 +1567,15 @@
   },
   {
     "File": "PadForge.App/Views/SettingsPage.xaml",
-    "Id": "Reset_SettingsViewModel_KeepHidHideCloaksBetweenLaunches_355",
+    "Id": "Reset_SettingsViewModel_AutoHidePhysicalControllers_355",
     "Owner": "PadForge.ViewModels.SettingsViewModel",
-    "Property": "KeepHidHideCloaksBetweenLaunches"
+    "Property": "AutoHidePhysicalControllers"
   },
   {
     "File": "PadForge.App/Views/SettingsPage.xaml",
     "Id": "Reset_SettingsViewModel_SteamVrInstallDir_535",
     "Owner": "PadForge.ViewModels.SettingsViewModel",
     "Property": "SteamVrInstallDir"
-  },
-  {
-    "File": "PadForge.App/Views/SettingsPage.xaml",
-    "Id": "Reset_SettingsViewModel_EnableCommunityConfigLookup_573",
-    "Owner": "PadForge.ViewModels.SettingsViewModel",
-    "Property": "EnableCommunityConfigLookup"
-  },
-  {
-    "File": "PadForge.App/Views/SettingsPage.xaml",
-    "Id": "Reset_SettingsViewModel_ShowLegacyWorkshopConfigs_581",
-    "Owner": "PadForge.ViewModels.SettingsViewModel",
-    "Property": "ShowLegacyWorkshopConfigs"
   },
   {
     "File": "PadForge.App/Views/SettingsPage.xaml",

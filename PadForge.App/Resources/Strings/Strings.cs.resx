@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>min (0 = nikdy)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nepřiřazeno</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Jádro zastaveno</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Čeká se na zařízení</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuální ovladač selhal</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Kuje se</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inicializace</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuální ovladače povoleny</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuální ovladače zakázány</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Který stisk hra uvidí, když jsou drženy obě klávesy páru</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Drží malou výchylku páčky, aby hry dál zobrazovaly nápovědu ovladače</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Kuje se</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Živě: {0} z {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Vyberte makro v seznamu, nebo ho vytvořte stisknutím + vedle nadpisu Makra.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Vstup</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Chování při spuštění a minimalizaci.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimalizovat do oznamovací oblasti</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Zavírat do oznamovací oblasti</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge poběží dál, i když kliknete na Zavřít nebo stisknete Alt+F4. Ukončíte ho příkazem Ukončit v nabídce v oznamovací oblasti.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Při minimalizaci okna zůstane PadForge v oznamovací oblasti místo na hlavním panelu.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Spustí PadForge v oznamovací oblasti, nebo minimalizovaný na hlavním panelu, když je Minimalizovat do oznamovací oblasti vypnuto. Program běží a mapuje jako obvykle.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Spustí PadForge automaticky po přihlášení do Windows. Dokud je to zapnuté, PadForge se spustí i bez výzvy Windows ze zástupce, skriptu nebo jiného programu.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge poběží dál, i když kliknete na Zavřít nebo stisknete Alt+F4. Ukončíte ho příkazem Ukončit v nabídce v oznamovací oblasti.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Při minimalizaci okna zůstane VibeForge v oznamovací oblasti místo na hlavním panelu.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Spustí VibeForge v oznamovací oblasti, nebo minimalizovaný na hlavním panelu, když je Minimalizovat do oznamovací oblasti vypnuto. Program běží a mapuje jako obvykle.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Spustí VibeForge automaticky po přihlášení do Windows. Dokud je to zapnuté, VibeForge se spustí i bez výzvy Windows ze zástupce, skriptu nebo jiného programu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge běží z {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nemohl vytvořit zámek, který brání spuštění více kopií, proto se nespustil.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vždy zobrazovat v oznamovací oblasti</value></data>

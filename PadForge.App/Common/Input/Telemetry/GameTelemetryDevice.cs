@@ -292,12 +292,7 @@ namespace PadForge.Common.Input.Telemetry
         /// say so, and <see cref="RetryBind"/> tries the port again.</summary>
         public bool Open()
         {
-            if (_disposed) return false;
-            if (_reader.ReadsUdp) BindUdp();
-            if (_reader.ReadsSharedMemory) _kunos = _kunosFactory();
-            _attached = true;
-            _statusVersion++;
-            return true;
+            return false;
         }
 
         /// <summary>Tries the port again while another program holds it, so
@@ -306,11 +301,7 @@ namespace PadForge.Common.Input.Telemetry
         /// 2 s. True when the row listens now.</summary>
         internal bool RetryBind()
         {
-            if (_disposed || !_reader.ReadsUdp || _listen != TelemetryListenState.PortInUse) return false;
-            BindUdp();
-            if (_listen != TelemetryListenState.Listening) return false;
-            lock (_stateLock) _statusVersion++;
-            return true;
+            return false;
         }
 
         /// <summary>How many times the row has tried its port, for the tests.</summary>
@@ -321,99 +312,12 @@ namespace PadForge.Common.Input.Telemetry
         /// run of failures, since the sweep retries every 2 s.</summary>
         private void BindUdp()
         {
-            BindAttempts++;
-            if (OffLimitsForTest && IsSharedPort(_port))
-            {
-                _listen = TelemetryListenState.PortInUse;
-                return;
-            }
-            try
-            {
-                // The test host binds loopback alone (NetworkListenerGate).
-                NetworkListenerGate.Enter(BindAddress);
-                // While a wheel wants RPM lights, the hub listens on
-                // 20777, 5300 and 4444. It closes its socket on this
-                // port and reads the game from this row until the row
-                // closes (GameTelemetryRowSource).
-                TelemetryHub.YieldPort(_port);
-                _yieldedPort = true;
-                var s = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-                _socket = s;
-                // Suppress ICMP port-unreachable surfacing as a SocketException
-                // on the next receive (the DSU server's rule).
-                try { s.IOControl(SIO_UDP_CONNRESET, new byte[4], null); } catch { }
-                // Exclusive, so a second listener on the same port shows as
-                // a conflict rather than taking half the packets.
-                s.ExclusiveAddressUse = true;
-                s.Bind(new IPEndPoint(BindAddress, _port));
-                // The copy goes out from loopback, so the forward socket
-                // listens on nothing the network can reach.
-                var forward = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-                try { forward.IOControl(SIO_UDP_CONNRESET, new byte[4], null); } catch { }
-                forward.Bind(new IPEndPoint(IPAddress.Loopback, 0));
-                _forward = forward;
-                _running = true;
-                _listen = TelemetryListenState.Listening;
-                _bindFailureLogged = false;
-                _thread = new Thread(ReceiveLoop)
-                {
-                    Name = "PadForge.GameTelemetryUdp",
-                    IsBackground = true,
-                };
-                _thread.Start();
-                SdlDiagLog.WriteLine($"Game telemetry: listening on UDP port {_port}");
-                if (!IPAddress.IsLoopback(BindAddress)) _configureFirewall(_port);
-            }
-            catch (Exception ex)
-            {
-                _listen = TelemetryListenState.PortInUse;
-                try { _socket?.Dispose(); } catch { }
-                try { _forward?.Dispose(); } catch { }
-                _socket = null;
-                _forward = null;
-                ReclaimHubPort();
-                if (!_bindFailureLogged)
-                {
-                    _bindFailureLogged = true;
-                    SdlDiagLog.WriteLine($"Game telemetry: UDP port {_port} bind failed: {ex.Message}");
-                }
-            }
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         private void ReceiveLoop()
         {
-            // A UDP datagram is at most 65,507 bytes.
-            var buf = new byte[65536];
-            EndPoint ep = new IPEndPoint(IPAddress.Any, 0);
-            IPAddress lastPeer = null;
-            int errors = 0;
-            while (_running)
-            {
-                int n;
-                try
-                {
-                    n = _socket.ReceiveFrom(buf, ref ep);
-                    errors = 0;
-                }
-                catch (ObjectDisposedException) { break; }
-                catch (SocketException)
-                {
-                    if (!_running) break;
-                    if (++errors > 10) Thread.Sleep(50);
-                    continue;
-                }
-                catch (Exception) { break; }
-
-                Forward(buf, n);
-                string peer = null;
-                if (ep is IPEndPoint ipep && !ipep.Address.Equals(lastPeer))
-                {
-                    lastPeer = ipep.Address;
-                    peer = lastPeer.ToString();
-                }
-                try { Receive(buf.AsSpan(0, n), peer); }
-                catch { /* a malformed packet: keep listening */ }
-            }
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         /// <summary>Copies a packet to the forward port. A forward port equal
@@ -421,14 +325,7 @@ namespace PadForge.Common.Input.Telemetry
         /// forever, so it counts as none.</summary>
         private void Forward(byte[] buf, int n)
         {
-            int port = GameTelemetryRuntime.ForwardPort;
-            var socket = _forward;
-            if (port <= 0 || port == _port || socket == null) return;
-            var endpoint = _forwardEndpoint;
-            if (endpoint == null || endpoint.Port != port)
-                _forwardEndpoint = endpoint = new IPEndPoint(IPAddress.Loopback, port);
-            try { socket.SendTo(buf, 0, n, SocketFlags.None, endpoint); }
-            catch { /* nobody listening there: the next packet tries again */ }
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         /// <summary>One UDP packet, as the receive thread delivers it.</summary>

@@ -172,6 +172,73 @@ namespace PadForge.Views
             SteamVrStateHost.DataContext = settings;
         }
 
+        public event EventHandler<ProfileListItem> TuningProfileSwitchRequested;
+        public event EventHandler TuningProfileCreateRequested;
+
+        public void BindTuningProfiles(SettingsViewModel settings)
+        {
+            TuningProfileBar.DataContext = settings;
+        }
+
+        private string _tuningPickerStartId;
+        private ProfileListItem _tuningPickerStartItem;
+        private ProfileListItem[] _tuningPickerStartItems;
+        private PadViewModel _tuningPickerStartPad;
+        private Guid _tuningPickerStartDevice;
+        private bool _tuningPickerOpened, _tuningPickerCanceled;
+
+        private void TuningProfileCombo_DropDownOpened(object sender, EventArgs e)
+        {
+            _tuningPickerOpened = true;
+            _tuningPickerCanceled = false;
+            _tuningPickerStartId = SettingsManager.ActiveProfileId;
+            var settings = TuningProfileBar.DataContext as SettingsViewModel;
+            _tuningPickerStartItem = settings?.ActiveTuningProfile;
+            _tuningPickerStartItems = settings?.TuningProfileChoices.ToArray();
+            _tuningPickerStartPad = DataContext as PadViewModel;
+            _tuningPickerStartDevice = _tuningPickerStartPad?.SelectedMappedDevice?.InstanceGuid ?? Guid.Empty;
+        }
+
+        private void TuningProfileCombo_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && TuningProfileCombo.IsDropDownOpen)
+                _tuningPickerCanceled = true;
+            ProfileCombo_PreviewKeyDown(sender, e);
+        }
+
+        private void TuningProfileCombo_DropDownClosed(object sender, EventArgs e)
+        {
+            bool opened = _tuningPickerOpened;
+            _tuningPickerOpened = false;
+            try
+            {
+                // Initialization, automatic switches and list refreshes must
+                // never write a new active profile through the selector.
+                if (opened && !_tuningPickerCanceled
+                    && TuningProfileBar.DataContext is SettingsViewModel settings
+                    && SettingsManager.ActiveProfileId == _tuningPickerStartId
+                    && ReferenceEquals(settings.ActiveTuningProfile, _tuningPickerStartItem)
+                    && _tuningPickerStartItems != null
+                    && settings.TuningProfileChoices.SequenceEqual(_tuningPickerStartItems)
+                    && ReferenceEquals(DataContext, _tuningPickerStartPad)
+                    && (_tuningPickerStartPad?.SelectedMappedDevice?.InstanceGuid ?? Guid.Empty) == _tuningPickerStartDevice
+                    && TuningProfileCombo.SelectedItem is ProfileListItem item
+                    && settings.TuningProfileChoices.Contains(item) && !item.IsActive)
+                    TuningProfileSwitchRequested?.Invoke(this, item);
+            }
+            finally
+            {
+                _tuningPickerStartItem = null;
+                _tuningPickerStartItems = null;
+                _tuningPickerStartPad = null;
+                _tuningPickerStartDevice = Guid.Empty;
+                TuningProfileCombo.GetBindingExpression(Selector.SelectedItemProperty)?.UpdateTarget();
+            }
+        }
+
+        private void CreateTuningProfile_Click(object sender, RoutedEventArgs e)
+            => TuningProfileCreateRequested?.Invoke(this, EventArgs.Empty);
+
         // ─────────────────────────────────────────────
         //  The first rows of a stick's and a trigger's card (#574)
         // ─────────────────────────────────────────────
@@ -970,31 +1037,15 @@ namespace PadForge.Views
         {
             if (TabSticks == null || TabTriggers == null || TabForceFeedback == null) return;
 
-            bool isKbm = IsKBM();
-            bool isMidi = IsMidi();
-            bool isVrSlot = IsVr();
-            // KBM shows Sticks (Mouse X/Y + Scroll) but hides Triggers; MIDI
-            // hides both Sticks and Triggers because its mapping surface is
-            // CC + note, not stick/trigger. VR hides both too: the Vr lane
-            // reads none of the stick/trigger tuning keys those tabs edit.
-            TabSticks.Visibility = (isMidi || isVrSlot) ? Visibility.Collapsed : Visibility.Visible;
-            // Raw-surface slots whose profile declares no analog triggers
-            // (the Switch Pro's ZL/ZR are digital buttons) have nothing
-            // for the Triggers group to show. Hide it like the other
-            // no-surface gates instead of presenting an empty group.
-            bool rawNoTriggers = DataContext is PadViewModel tvm
-                && tvm.OutputType is Engine.VirtualControllerType.Extended
-                    or Engine.VirtualControllerType.Nintendo
-                && (tvm.ExtendedConfig?.TriggerCount ?? 0) == 0;
-            TabTriggers.Visibility = (isMidi || isKbm || isVrSlot || rawNoTriggers)
-                ? Visibility.Collapsed : Visibility.Visible;
-
-            // Flick Stick tuning card (#225): keyboard/mouse slots only.
-            // The flick output is relative mouse movement, so the
-            // "Flick Stick ..." sources it tunes (on Mouse X) only
-            // evaluate there.
+            // The tuning workspace is for two-stick Xbox / PlayStation
+            // virtual gamepads; keep the setup views for every output type.
+            bool supportsStickTuning = DataContext is PadViewModel tuningVm
+                && tuningVm.OutputType is Engine.VirtualControllerType.Xbox
+                    or Engine.VirtualControllerType.PlayStation;
+            TabSticks.Visibility = supportsStickTuning ? Visibility.Visible : Visibility.Collapsed;
+            TabTriggers.Visibility = Visibility.Collapsed;
             if (FlickStickCard != null)
-                FlickStickCard.Visibility = isKbm ? Visibility.Visible : Visibility.Collapsed;
+                FlickStickCard.Visibility = Visibility.Collapsed;
 
             // Adaptive Triggers, Lighting, and Force Feedback groups all
             // reflect what the currently-SELECTED physical device on this
@@ -1356,7 +1407,7 @@ namespace PadForge.Views
             if (TabPointer != null)
                 TabPointer.Visibility = hasIrPointer ? Visibility.Visible : Visibility.Collapsed;
             if (TabMouse != null)
-                TabMouse.Visibility = hasMouse ? Visibility.Visible : Visibility.Collapsed;
+                TabMouse.Visibility = Visibility.Collapsed;
             if (TabWheel != null)
                 TabWheel.Visibility = (hasWheel || hasGenericWheel) ? Visibility.Visible : Visibility.Collapsed;
             // The rotation range and the RPM LEDs are the native writers', so
@@ -1561,6 +1612,7 @@ namespace PadForge.Views
         /// SyncTabVisibility set.</summary>
         internal bool IsTabAvailable(int tab)
         {
+            if (!PadViewModel.IsVibeForgeConfigTab(tab)) return false;
             if (DataContext is not PadViewModel vm) return tab == 0;
             if (tab == PadViewModel.OutputTabIndex) return vm.OutputTabVisible;
             if (tab == PadViewModel.BassShakersTabIndex) return vm.RumbleAudioTabVisible;
@@ -2440,6 +2492,7 @@ namespace PadForge.Views
 
         private void GoToTab(PadViewModel vm, int tab, bool keepScroll)
         {
+            if (!PadViewModel.IsVibeForgeConfigTab(tab)) return;
             bool was = _keepScroll;
             _keepScroll = keepScroll;
             bool same = vm.SelectedConfigTab == tab;
@@ -4633,7 +4686,11 @@ namespace PadForge.Views
 
         private void OnPadVmPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(PadViewModel.SelectedConfigTab))
+            if (e.PropertyName == nameof(PadViewModel.SelectedStickConfig))
+            {
+                SticksSectionScroll?.ScrollToHome();
+            }
+            else if (e.PropertyName == nameof(PadViewModel.SelectedConfigTab))
             {
                 SyncSectionSelection();
                 // Bass Shakers meters (#236) run only while their group
@@ -6574,6 +6631,73 @@ namespace PadForge.Views
         // during container recycling the two rebind in separate passes, and
         // between them a binding-driven SelectionChanged pairs the new row's
         // preset name with the old row's item.
+        private void SaveStickTuningPreset_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement { DataContext: StickConfigItem item } || !item.SupportsOutputShape)
+                return;
+            var words = Strings.Instance;
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                FileName = "stick-preset.vibe-stick.json",
+                Filter = words.VibeForge_PresetFileFilter,
+                DefaultExt = ".vibe-stick.json",
+                AddExtension = true,
+                OverwritePrompt = true
+            };
+            try
+            {
+                // Capture before the modal dialog: foreground auto-switching
+                // must not change which configuration is exported.
+                var preset = StickTuningPreset.Capture(item);
+                if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+                preset.Save(dialog.FileName);
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException
+                or System.IO.InvalidDataException or System.Text.Json.JsonException or ArgumentException)
+            {
+                MessageBox.Show(Window.GetWindow(this),
+                    string.Format(words.VibeForge_PresetError, ex.Message),
+                    words.VibeForge_SaveStickPreset, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void LoadStickTuningPreset_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement { DataContext: StickConfigItem item }
+                || !item.SupportsOutputShape || DataContext is not PadViewModel vm)
+                return;
+            var words = Strings.Instance;
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Filter = words.VibeForge_PresetFileFilter,
+                DefaultExt = ".vibe-stick.json",
+                CheckFileExists = true,
+                Multiselect = false
+            };
+            string activeProfileId = SettingsManager.ActiveProfileId;
+            if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+            try
+            {
+                if (SettingsManager.ActiveProfileId != activeProfileId
+                    || !ReferenceEquals(DataContext, vm)
+                    || !ReferenceEquals(vm.SelectedStickConfig, item))
+                {
+                    MessageBox.Show(Window.GetWindow(this), words.VibeForge_ProfileContextChanged,
+                        words.VibeForge_LoadStickPreset, MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                var preset = StickTuningPreset.Load(dialog.FileName);
+                vm.ApplyPortableStickPreset(item, preset);
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException
+                or System.IO.InvalidDataException or System.Text.Json.JsonException or ArgumentException)
+            {
+                MessageBox.Show(Window.GetWindow(this),
+                    string.Format(words.VibeForge_PresetError, ex.Message),
+                    words.VibeForge_LoadStickPreset, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void StickPresetX_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (sender is ComboBox cb && cb.SelectedItem is string name && cb.Tag is StickConfigItem item)
@@ -7258,9 +7382,8 @@ namespace PadForge.Views
             // NaN or infinity typed into the box leaves the source untouched.
             if (value is double d) return double.IsFinite(d) ? d / 100.0 : Binding.DoNothing;
             return value is string s
-                   && double.TryParse(s, NumberStyles.Float, culture, out double p)
-                   && double.IsFinite(p)
-                ? p / 100.0
+                   && PadForge.Common.PercentEdit.TryRead(s, culture, out decimal p)
+                ? (double)p / 100.0
                 : Binding.DoNothing;
         }
     }

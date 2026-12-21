@@ -96,7 +96,7 @@
   <data name="Common_None" xml:space="preserve"><value>Ga go na</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>metsotswana</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ga e a abelwa</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -3984,7 +3984,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya go kgaogana ga sedirišwa</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya go kgokagana ga sedirišwa</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows e ganne draebara ya USB ya PadForge go PC ye, gomme draebara ya WinUSB ya Windows ka boyona le yona ga se ya amogela khontroulara.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge e thoma go system tray, goba e fokoditšwe go taskbar ge Minimize to System Tray e timilwe. E šoma le go mapa bjalo ka mehleng.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge e thoma go system tray, goba e fokoditšwe go taskbar ge Minimize to System Tray e timilwe. E šoma le go mapa bjalo ka mehleng.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ga e kgone go bala sekirini go PC ye bjale gomme e tšwela pele go leka. Save a Snapshot go Dipeakanyo e ngwala lebaka.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Sedirišwa sa go bapala modumo seo se amogelago medumo ya rumble. Tlwaelo ya sistimi e latela sedirišwa sa go bapala modumo sa tlwaelo sa Windows. Ge sedirišwa seo se kgethilwego se nyamelela, modumo o dula o timilwe go fihlela se boa.</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge e šomiša HIDMaestro gomme ga e sa hloka didraebara tša kgale: {0}.

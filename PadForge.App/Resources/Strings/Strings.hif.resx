@@ -120,7 +120,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minute (0 = kabhi nahi)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Assign nahi hai</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -151,7 +151,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Engine ruk gais</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Device ke intezaar</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtual controller fail hoe gais</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Forge hoe rahaa</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Shuru hoe rahaa</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controller chalu</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controller band</value></data>
@@ -4263,7 +4263,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Jab ek jori ke dono key pakda rahe, tab game kon press dekhe hai</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Stick ke thoda sa hila ke rakhe hai, jisse game controller ke prompt dikhaate rahe</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Forge hoe rahaa</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Lean deadzone, controller orientation</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Motion Lean input ke setting: controller ke wheel jaise jhukao. Mapping me “Motion Lean” ke ek stick axis pe map karo.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Motion steering reset karo</value></data>
@@ -5084,10 +5084,10 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Startup aur minimize ke behavior.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>System tray me minimize karo</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>System tray me band karo</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Close click kare pe ya Alt+F4 dabae pe PadForge chalu rakho. Band kare ke liye system tray menu me Exit use karo.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Window minimize kare pe PadForge ke taskbar ke jagah notification area me rakho.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge system tray me shuru hoe hai, ya jab System tray me minimize karo off hai tab taskbar pe minimize hoe ke. Uu hamesha jaisan chale aur map kare hai.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows me sign in kare pe PadForge apne aap shuru karo.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Close click kare pe ya Alt+F4 dabae pe VibeForge chalu rakho. Band kare ke liye system tray menu me Exit use karo.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Window minimize kare pe VibeForge ke taskbar ke jagah notification area me rakho.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge system tray me shuru hoe hai, ya jab System tray me minimize karo off hai tab taskbar pe minimize hoe ke. Uu hamesha jaisan chale aur map kare hai.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows me sign in kare pe VibeForge apne aap shuru karo.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} se chale hai.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge uu lock nai banaa sakis jon ise ek chalta copy tak rakhe hai, isliye ii shuru nai bhais.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Hamesha system tray me dekhao</value></data>

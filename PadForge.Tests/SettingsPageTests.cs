@@ -161,7 +161,7 @@ namespace PadForge.Tests
             Assert.False(vm.AlwaysShowTrayIcon);
             Assert.False(vm.StartMinimized);
             Assert.False(vm.StartAtLogin);
-            Assert.True(vm.CheckForUpdatesAutomatically);
+            Assert.False(vm.CheckForUpdatesAutomatically);
             Assert.False(vm.InstallUpdatesAutomatically);
             Assert.False(vm.IncludePreReleaseUpdates);
             Assert.True(vm.AutoStartEngine);
@@ -215,7 +215,7 @@ namespace PadForge.Tests
                 Assert.Equal(SettingsViewModel.CardSettings(key).OrderBy(s => s, StringComparer.Ordinal),
                              shown.OrderBy(s => s, StringComparer.Ordinal));
             }
-            Assert.Equal(new[] { "Window", "Updates", "InputEngine", "AssignmentPrompts", "BatteryAlerts", "Hardware" }, keys);
+            Assert.Equal(new[] { "Window", "InputEngine", "AssignmentPrompts", "BatteryAlerts", "Hardware" }, keys);
         }
 
         /// <summary>The Settings page holds the app's own settings. Nothing a
@@ -235,7 +235,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>Everything the search shows or hides is an item, every card
-        /// and the Drivers card name themselves, the five groups name
+        /// and the Drivers card name themselves, the six groups name
         /// themselves, and the box is reachable by Ctrl+F.</summary>
         [Fact]
         public void EverySearchableRowIsAnItem()
@@ -248,9 +248,9 @@ namespace PadForge.Tests
 
             var cards = page.Descendants().Where(e => (e.Name.LocalName == "Border" && (string)e.Attribute("Style") == "{StaticResource CardBorder}")
                                                       || e.Name.LocalName == "FoldList").ToList();
-            Assert.Equal(12, cards.Count);
+            Assert.Equal(16, cards.Count); // 11 existing cards + 5 guide cards.
             Assert.All(cards, c => Assert.Contains(c.Attributes(), a => a.Name.LocalName == "SettingSearch.Card"));
-            foreach (string group in new[] { "General", "Input", "Hardware", "Drivers", "Data" })
+            foreach (string group in new[] { "General", "Input", "Hardware", "Drivers", "Data", "Guide" })
             {
                 var panel = Assert.Single(page.Descendants(), e => (string)e.Attribute(X + "Name") == group + "Group");
                 Assert.Contains(panel.Attributes(), a => a.Name.LocalName == "SettingSearch.Group");
@@ -311,44 +311,12 @@ namespace PadForge.Tests
         /// and the card's two buttons follow. Beside the buttons and with
         /// no chevron it read as their name.</summary>
         [Fact]
-        public void WhatIsSent_IsADisclosureUnderItsLine_AndTheButtonsFollow()
+        public void RetiredCommunitySettingsAreAbsent()
         {
-            var page = System.Xml.Linq.XDocument.Parse(PageText());
-            var toggle = Assert.Single(page.Descendants(), e => (string)e.Attribute(X + "Name") == "WhatIsSentToggle");
-            Assert.Equal("ToggleButton", toggle.Name.LocalName);
-            Assert.Equal("{StaticResource QuietToggle}", (string)toggle.Attribute("Style"));
-            Assert.Equal("Left", (string)toggle.Attribute("HorizontalAlignment"));
-            // Its words start where the line's do: 10 and 10 are the 20.
-            Assert.Equal("10,0", (string)toggle.Attribute("Padding"));
-            Assert.Equal("10,0,10,0", (string)toggle.Attribute("Margin"));
-            Assert.Contains("Settings_WhatIsSent,", Attached(toggle, "AutomationProperties.Name"));
-            Assert.Null(toggle.Attribute("Content"));
-
-            var face = Assert.Single(toggle.Elements());
-            Assert.Equal("StackPanel", face.Name.LocalName);
-            var parts = face.Elements().ToList();
-            // The chevron leads, as every fold on the page has it, pointing
-            // at the words while closed and down while open.
-            Assert.Equal(new[] { "Path", "TextBlock" }, parts.Select(p => p.Name.LocalName));
-            Assert.Equal("WhatIsSentChevron", (string)parts[0].Attribute(X + "Name"));
-            Assert.Equal("M 3,1 L 7,5 L 3,9", (string)parts[0].Attribute("Data"));
-            Assert.Contains("Settings_WhatIsSent,", (string)parts[1].Attribute("Text"));
-            var turn = Assert.Single(parts[0].Descendants(), e => e.Name.LocalName == "DataTrigger");
-            Assert.Equal("{Binding IsChecked, ElementName=WhatIsSentToggle}", (string)turn.Attribute("Binding"));
-            Assert.Equal("True", (string)turn.Attribute("Value"));
-            Assert.Equal("90", (string)Assert.Single(turn.Descendants(), e => e.Name.LocalName == "RotateTransform").Attribute("Angle"));
-
-            // The line, the disclosure, what it opens, the buttons.
-            var item = toggle.Parent;
-            Assert.Equal("SettingItem", item.Name.LocalName);
-            var order = item.Elements().ToList();
-            Assert.Equal(new[] { "TextBlock", "ToggleButton", "TextBlock", "FlexLinePanel" }, order.Select(p => p.Name.LocalName));
-            Assert.Contains("Settings_CommunityConfigs_Line,", (string)order[0].Attribute("Text"));
-            Assert.Contains("Settings_CommunityConfigsDesc,", (string)order[2].Attribute("Text"));
-            Assert.Contains("IsChecked, ElementName=WhatIsSentToggle", (string)order[2].Attribute("Visibility"));
-            var buttons = order[3].Elements().ToList();
-            Assert.Equal(2, buttons.Count);
-            Assert.All(buttons, b => Assert.Equal("Button", b.Name.LocalName));
+            string text = PageText();
+            Assert.DoesNotContain("WhatIsSentToggle", text);
+            Assert.DoesNotContain("{Binding EnableCommunityConfigLookup}", text);
+            Assert.DoesNotContain("{Binding CheckWorkshopUpdatesCommand}", text);
         }
 
         /// <summary>Every version the page shows reads bare. Two of the
@@ -468,6 +436,7 @@ namespace PadForge.Tests
                      {
                          ("GroupGeneral", "NavSettingsGeometry"), ("GroupInput", "NavDevicesGeometry"), ("GroupHardware", "ChipLineGeometry"),
                          ("GroupDrivers", "DownloadLineGeometry"), ("GroupData", "ShieldLineGeometry"),
+                         ("GroupGuide", "NavAboutGeometry"),
                      })
             {
                 var element = Assert.Single(page.Descendants(), e => (string)e.Attribute(X + "Name") == button);
@@ -503,60 +472,14 @@ namespace PadForge.Tests
         /// this build is the newest and the ember arrow while an update
         /// waits.</summary>
         [Fact]
-        public void TheUpdatesCard_OpensOnItsStatus()
+        public void RetiredAppUpdaterIsAbsentButControllerDatabaseRemains()
         {
             string text = PageText();
-            var page = System.Xml.Linq.XDocument.Parse(text);
-            var item = Assert.Single(page.Descendants(), e => (string)e.Attribute(X + "Name") == "UpdateStatusItem");
-            Assert.Equal("SettingItem", item.Name.LocalName);
-            Assert.Equal("{DynamicResource SteelBandBrush}", (string)item.Attribute("Background"));
-            // First under the card's head, over the three switches and the
-            // Controller Database row (#597).
-            var parts = item.Parent.Elements().ToList();
-            Assert.Equal("DockPanel", parts[0].Name.LocalName);
-            Assert.Same(item, parts[1]);
-            Assert.Equal(6, parts.Count);
-
-            var row = Assert.Single(item.Elements(), e => e.Name.LocalName == "SettingRow");
-            Assert.Equal("56", (string)row.Attribute("MinHeight"));
-            Assert.Equal("20,2,20,2", (string)row.Attribute("Margin"));
-            var kids = row.Elements().ToList();
-            Assert.Equal(new[] { "DockPanel", "FlexLinePanel" }, kids.Select(k => k.Name.LocalName));
-            // The buttons keep to the row's end, on a line that wraps too.
-            Assert.Equal("True", (string)kids[1].Attribute("EndsApart"));
-            Assert.All(kids[1].Elements(), b => Assert.Equal("True", Attached(b, "FlexLinePanel.AtEnd")));
-
-            var triggers = kids[0].Descendants().Where(e => e.Name.LocalName == "DataTrigger"
-                && e.Ancestors().Any(a => a.Name.LocalName == "DecorativeStrokeIcon.Style")).ToList();
-            Assert.Equal(new[] { "{Binding IsUpToDate}", "{Binding IsUpdateAvailable}" }, triggers.Select(t => (string)t.Attribute("Binding")));
-            Assert.Contains(triggers[0].Elements(), s => (string)s.Attribute("Value") == "{StaticResource CheckCircleGeometry}");
-            Assert.Contains(triggers[0].Elements(), s => (string)s.Attribute("Value") == "{DynamicResource ColdBrush}");
-            Assert.Contains(triggers[1].Elements(), s => (string)s.Attribute("Value") == "{StaticResource DownloadLineGeometry}");
-            Assert.Contains(triggers[1].Elements(), s => (string)s.Attribute("Value") == "{DynamicResource EmberBrush}");
-            Assert.Contains("<Geometry x:Key=\"CheckCircleGeometry\">", ExtrasPageTests.RepoText("PadForge.App", "Resources", "Shell.xaml"), StringComparison.Ordinal);
-
-            // The status, read out as it changes, and the version line that
-            // stands in its place while it is empty.
-            var status = Assert.Single(kids[0].Descendants(), e => (string)e.Attribute(X + "Name") == "UpdateStatusLineText");
-            Assert.Equal("{Binding UpdateStatusText}", (string)status.Attribute("Text"));
-            Assert.Equal("True", Attached(status, "LiveText.Polite"));
-            Assert.Equal("{Binding UpdateStatusText, Converter={StaticResource StringToVisibility}}", (string)status.Attribute("Visibility"));
-            var version = Assert.Single(kids[0].Descendants(), e => (string)e.Attribute(X + "Name") == "UpdateVersionLine");
-            Assert.Contains(version.Elements(), r => (string)r.Attribute("Text") == "{Binding VersionNumber, Mode=OneWay}");
-            var shows = Assert.Single(version.Descendants(), e => e.Name.LocalName == "DataTrigger");
-            Assert.Equal(("{Binding UpdateStatusText}", ""), ((string)shows.Attribute("Binding"), (string)shows.Attribute("Value")));
-
-            var buttons = kids[1].Elements().ToList();
-            Assert.Equal("True", Attached(kids[1], "SettingRow.Fills"));
-            Assert.Equal(new[] { "Settings_CheckNow", "Settings_ReleaseNotes", "Settings_InstallAndRestart" },
-                buttons.Select(b => System.Text.RegularExpressions.Regex.Match((string)b.Attribute("Content"), @"\{Binding (\w+),").Groups[1].Value));
-            Assert.Equal(new[] { "{Binding CheckForUpdatesNowCommand}", "{Binding OpenReleaseNotesCommand}", "{Binding InstallUpdateCommand}" },
-                buttons.Select(b => (string)b.Attribute("Command")));
-            const string waits = "{Binding IsUpdateAvailable, Converter={StaticResource BoolToVisibilityConverter}}";
-            Assert.Equal(new[] { null, waits, waits }, buttons.Select(b => (string)b.Attribute("Visibility")));
-
-            var bar = Assert.Single(item.Elements(), e => e.Name.LocalName == "ProgressBar");
-            Assert.Equal("{Binding IsUpdateDownloading, Converter={StaticResource BoolToVisibilityConverter}}", (string)bar.Attribute("Visibility"));
+            Assert.DoesNotContain("UpdateStatusItem", text);
+            Assert.DoesNotContain("{Binding CheckForUpdatesNowCommand}", text);
+            Assert.DoesNotContain("{Binding InstallUpdateCommand}", text);
+            Assert.Contains("{Binding UpdateControllerDatabaseCommand}", text);
+            Assert.Contains("ControllerDatabaseMore", text);
         }
 
         /// <summary>A part that holds rows inside a padding of its own hands

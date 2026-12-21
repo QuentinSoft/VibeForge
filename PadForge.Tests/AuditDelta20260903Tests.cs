@@ -276,14 +276,13 @@ namespace PadForge.Tests
             Assert.Contains("var pick = pinned ?? anyDevice;", src);
         }
 
-        /// <summary>Adoption belongs to ApplyDeviceHiding, which has eleven
-        /// call sites, not to Start, which was one of them.</summary>
+        /// <summary>Automatic hiding cannot claim the driver's shared list.</summary>
         [Fact]
-        public void CloakAdoption_RunsFromTheApplyPathNotOnlyFromStart()
+        public void AutomaticHiding_DoesNotAdoptOrClearTheSharedList()
         {
             string svc = Src(Path.Combine("PadForge.App", "Services", "InputService.cs"));
-            Assert.Contains("EnsureHidHideCloaksAdopted();", svc);
-            Assert.Contains("private void EnsureHidHideCloaksAdopted()", svc);
+            Assert.DoesNotContain("HidHideController.AdoptExistingAsManaged()", svc);
+            Assert.DoesNotContain("HidHideController.ClearAll()", svc);
         }
 
         /// <summary>The whitelist lane honors its write result and only then

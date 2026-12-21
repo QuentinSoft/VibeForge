@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minutos (0 = nunca)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Não atribuído</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor parado</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>A aguardar dispositivos</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Falha no comando virtual</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>A forjar</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>A inicializar</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Comandos virtuais ativados</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Comandos virtuais desativados</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Que pressão o jogo vê quando as duas teclas de um par estão premidas</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Mantém uma pequena deflexão do manípulo para os jogos continuarem a mostrar os ícones do comando</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>A forjar</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Ativos: {0} de {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Escolha uma macro na lista ou prima + ao lado de Macros para criar uma.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Bruto</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Comportamento de arranque e de minimização.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizar para a área de notificação</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Fechar para a área de notificação</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantém o PadForge em execução quando clica em Fechar ou prime Alt+F4. Para sair, use Sair no menu da área de notificação.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantém o PadForge na área de notificação quando minimiza a janela, em vez de na barra de tarefas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>O PadForge inicia na área de notificação, ou minimizado na barra de tarefas quando Minimizar para a área de notificação está desativado. Continua a funcionar e a mapear como habitualmente.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Inicia o PadForge automaticamente quando inicia sessão no Windows. Enquanto esta opção estiver ligada, o PadForge também inicia sem o pedido do Windows a partir de um atalho, de um script ou de outro programa.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantém o VibeForge em execução quando clica em Fechar ou prime Alt+F4. Para sair, use Sair no menu da área de notificação.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantém o VibeForge na área de notificação quando minimiza a janela, em vez de na barra de tarefas.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>O VibeForge inicia na área de notificação, ou minimizado na barra de tarefas quando Minimizar para a área de notificação está desativado. Continua a funcionar e a mapear como habitualmente.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Inicia o VibeForge automaticamente quando inicia sessão no Windows. Enquanto esta opção estiver ligada, o VibeForge também inicia sem o pedido do Windows a partir de um atalho, de um script ou de outro programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>O PadForge é executado a partir de {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>O PadForge não conseguiu criar o bloqueio que o limita a uma só cópia em execução, por isso não iniciou.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Mostrar sempre na área de notificação</value></data>

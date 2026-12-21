@@ -517,7 +517,7 @@ namespace PadForge.Tests
         private static string Key(string name) => "{Binding " + name + ", Source={x:Static strings:Strings.Instance}}";
 
         private static XElement Card(XDocument page) => page.Descendants().Single(e =>
-            e.Attributes().Any(a => a.Name.LocalName == "SettingSearch.Card" && a.Value == Key("Settings_Updates")));
+            e.Attributes().Any(a => a.Name.LocalName == "SettingSearch.Card" && a.Value == Key("Settings_ControllerDatabase")));
 
         private static XElement RowOf(XDocument page) => Card(page).Descendants().Single(e => e.Name.LocalName == "SettingRow"
             && e.Elements().Any(c => c.Name.LocalName == "TextBlock" && (string)c.Attribute("Text") == Key("Settings_ControllerDatabase")));
@@ -526,7 +526,7 @@ namespace PadForge.Tests
         /// column, inside an item as every row the page's search can hide
         /// is.</summary>
         [Fact]
-        public void TheRow_SitsInTheUpdatesCard_WithTheCardsLabelStyle()
+        public void TheRow_SitsInTheDatabaseCard_WithTheCardsLabelStyle()
         {
             var page = Page();
             var row = RowOf(page);
@@ -539,7 +539,7 @@ namespace PadForge.Tests
             // Every other row of the card uses the same label style.
             var labels = Card(page).Descendants().Where(e => e.Name.LocalName == "SettingRow").Select(r => r.Elements().First())
                 .Where(e => e.Name.LocalName == "TextBlock").ToList();
-            Assert.True(labels.Count >= 4);
+            Assert.NotEmpty(labels);
             Assert.All(labels, l => Assert.Equal("{StaticResource DzLabel}", (string)l.Attribute("Style")));
         }
 
@@ -614,14 +614,14 @@ namespace PadForge.Tests
 
             var setting = Assert.Single(index.Entries, e => e.Kind == SearchKind.Setting && e.Label.Key == "Settings_ControllerDatabase");
             Assert.Equal(SearchPage.Settings, setting.Page);
-            Assert.Equal("Settings_Updates", setting.CardTitle?.Key);
+            Assert.Equal("Settings_ControllerDatabase", setting.CardTitle?.Key);
             Assert.Equal(SearchLabelSource.Text, setting.LabelSource);
             Assert.False(setting.UnderMore);
 
             var action = Assert.Single(index.Entries, e => e.Kind == SearchKind.Action && e.Label.Key == "Settings_ControllerDatabaseUpdateNow");
             Assert.Equal(SearchPage.Settings, action.Page);
             Assert.Equal("Settings_ControllerDatabase", action.Qualifier?.Key);
-            Assert.Equal("Settings_Updates", action.CardTitle?.Key);
+            Assert.Equal("Settings_ControllerDatabase", action.CardTitle?.Key);
 
             // The reset is read as an entry, not left out and not unnamed.
             int line = ExtrasPageTests.RepoText("PadForge.App", "Views", "SettingsPage.xaml").Split('\n')

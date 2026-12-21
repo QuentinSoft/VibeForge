@@ -205,6 +205,17 @@ namespace PadForge.Engine.Data
         [XmlIgnore]
         public Gamepad RawMappedState { get; set; }
 
+        // Poll-owned status for the tuning page. Not a saved setting.
+        private int _temporaryEdgeActiveMask;
+        [XmlIgnore]
+        [System.Text.Json.Serialization.JsonIgnore]
+        public int TemporaryEdgeActiveMask
+        {
+            get => System.Threading.Volatile.Read(ref _temporaryEdgeActiveMask);
+            set => System.Threading.Volatile.Write(ref _temporaryEdgeActiveMask, value);
+        }
+
+
         /// <summary>
         /// The mapped Extended raw output state computed in Step 3 for custom Extended slots.
         /// Only populated when the slot uses Extended with Custom preset.

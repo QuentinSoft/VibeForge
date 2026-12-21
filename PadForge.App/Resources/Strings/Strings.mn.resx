@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>минут (0 = хэзээ ч үгүй)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Гц</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Оноогоогүй</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Хөдөлгүүр зогссон</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Төхөөрөмж хүлээж байна</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Виртуал контроллерт алдаа гарлаа</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Урлаж байна</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Бэлтгэж байна</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуал контроллерүүд идэвхтэй</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуал контроллерүүд идэвхгүй</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Хосын хоёр товчлуур хоёулаа дарагдсан үед тоглоом аль даралтыг харах</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Тоглоом контроллерийн товчны зааврыг харуулсаар байхаар стикийг бага зэрэг хазайлгасан байлгана</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Урлаж байна</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Идэвхтэй: {0}/{1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Жагсаалтаас макро сонгох, эсвэл шинээр үүсгэхийн тулд Макро гарчгийн хажууд байгаа + товчийг дарна уу.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Түүхий</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Эхлэх болон багасгах үйлдэл.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Мэдэгдлийн хэсэг рүү багасгах</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Хаахад мэдэгдлийн хэсэгт үлдэх</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Хаах дээр дарах эсвэл Alt+F4 дарахад PadForge ажилласаар байна. Гарахын тулд мэдэгдлийн хэсгийн цэс дэх “Гарах”-ыг ашиглана уу.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Цонхыг багасгахад PadForge-ийг ажлын мөрөнд биш, мэдэгдлийн хэсэгт байлгана.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge мэдэгдлийн хэсэгт эхэлнэ, эсвэл “Мэдэгдлийн хэсэг рүү багасгах” унтраалттай үед даалгаврын мөрөнд багассан байдлаар эхэлнэ. Програм ердийнхөөрөө ажиллаж, оноолтоо хийнэ.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-д нэвтрэхэд PadForge-ийг автоматаар эхлүүлнэ. Энэ асаалттай үед PadForge нь товчлол, скрипт эсвэл өөр програмаас Windows-ийн асуулгагүйгээр эхэлнэ.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Хаах дээр дарах эсвэл Alt+F4 дарахад VibeForge ажилласаар байна. Гарахын тулд мэдэгдлийн хэсгийн цэс дэх “Гарах”-ыг ашиглана уу.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Цонхыг багасгахад VibeForge-ийг ажлын мөрөнд биш, мэдэгдлийн хэсэгт байлгана.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge мэдэгдлийн хэсэгт эхэлнэ, эсвэл “Мэдэгдлийн хэсэг рүү багасгах” унтраалттай үед даалгаврын мөрөнд багассан байдлаар эхэлнэ. Програм ердийнхөөрөө ажиллаж, оноолтоо хийнэ.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-д нэвтрэхэд VibeForge-ийг автоматаар эхлүүлнэ. Энэ асаалттай үед VibeForge нь товчлол, скрипт эсвэл өөр програмаас Windows-ийн асуулгагүйгээр эхэлнэ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge дараах байршлаас ажиллаж байна: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge зөвхөн нэг хуулбараар ажиллуулах түгжээг үүсгэж чадаагүй тул эхэлсэнгүй.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Мэдэгдлийн хэсэгт үргэлж харуулах</value></data>

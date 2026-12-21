@@ -156,6 +156,8 @@ namespace PadForge.Views
             {
                 _currentModel?.RetintAccentHighlights();
                 RetintTouchpadHighlight();
+                RetintFinger(_touchpadFinger0Visual, PadForge.Common.Themes.ThemeLook.Accent);
+                RetintFinger(_touchpadFinger1Visual, PadForge.Common.Themes.ThemeLook.Input);
             });
 
             // Order matters: scale first so it applies in the model's local
@@ -449,9 +451,9 @@ namespace PadForge.Views
             _touchpadHighlightMaterial = MakeTouchpadHighlight();
 
             (_touchpadFinger0Visual, _touchpadFinger0Transform) = CreateFingerSphere(
-                Color.FromArgb(0xE6, 0xFF, 0x66, 0x00));   // orange — matches the 2D dot
+                FingerColor(PadForge.Common.Themes.ThemeLook.Accent));
             (_touchpadFinger1Visual, _touchpadFinger1Transform) = CreateFingerSphere(
-                Color.FromArgb(0xE6, 0x00, 0x66, 0xFF));   // blue — matches the 2D dot
+                FingerColor(PadForge.Common.Themes.ThemeLook.Input));
 
             ModelVisual3D.Children.Add(_touchpadFinger0Visual);
             ModelVisual3D.Children.Add(_touchpadFinger1Visual);
@@ -479,6 +481,18 @@ namespace PadForge.Views
             {
                 geo.Material = _touchpadHighlightMaterial;
                 geo.BackMaterial = _touchpadHighlightMaterial;
+            }
+        }
+
+        private static Color FingerColor(Color color) => Color.FromArgb(0xE6, color.R, color.G, color.B);
+
+        private static void RetintFinger(ModelVisual3D visual, Color color)
+        {
+            if (visual?.Content is GeometryModel3D geo)
+            {
+                var material = new DiffuseMaterial(new SolidColorBrush(FingerColor(color)));
+                geo.Material = material;
+                geo.BackMaterial = material;
             }
         }
 

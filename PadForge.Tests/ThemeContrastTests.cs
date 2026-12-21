@@ -57,7 +57,7 @@ namespace PadForge.Tests
             // The gold both themes had and the raw ember, on white: under
             // what text needs.
             Assert.True(Contrast(Color.FromRgb(0xF2, 0xB8, 0x4B), Colors.White) < 2);
-            Assert.True(Contrast(Color.FromRgb(0xFF, 0x6B, 0x2C), Colors.White) < 3);
+            Assert.True(Contrast(Color.FromRgb(0x58, 0x9C, 0xFF), Colors.White) < 3);
         }
 
         [Fact]
@@ -71,7 +71,7 @@ namespace PadForge.Tests
                 {
                     // Dark: the boards' colors, on a card.
                     Assert.Equal(Color.FromRgb(0xF2, 0xB8, 0x4B), Of("WaitBrush"));
-                    Assert.Equal(Color.FromRgb(0xFF, 0x6B, 0x2C), Of("EmberTextBrush"));
+                    Assert.Equal(Color.FromRgb(0x58, 0x9C, 0xFF), Of("EmberTextBrush"));
                     Color card = Of("CardBackgroundFillColorDefaultBrush");
                     foreach (string key in words)
                         Assert.True(Contrast(Of(key), card) >= TextNeeds, key + " on a dark card reads " + Contrast(Of(key), card));

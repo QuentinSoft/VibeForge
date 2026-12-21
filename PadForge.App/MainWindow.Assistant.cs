@@ -658,11 +658,8 @@ namespace PadForge
 
             private void CheckTypeAvailable(VirtualControllerType type)
             {
-                _w.EnsureDriverStatusCurrent();
-                if (type == VirtualControllerType.Midi && !Vm.Settings.IsMidiAvailable)
-                    throw new AssistantRefusal("not-available", "MIDI controllers need Windows MIDI Services, which this PC does not have. status says so at Read.");
-                if (type == VirtualControllerType.Vr && !HMaestroVRController.IsAvailable())
-                    throw new AssistantRefusal("not-available", "VR controllers need SteamVR, which this PC does not have.");
+                if (!ControllerTypeChoice.IsControllerOutput(type))
+                    throw new AssistantRefusal("not-available", "VibeForge supports Xbox, PlayStation, Nintendo and Extended virtual controllers.");
             }
 
             public int AddController(string type, string preset)
@@ -671,7 +668,7 @@ namespace PadForge
                 CheckTypeAvailable(t);
                 CheckPreset(t, preset);
                 int slot = _w._deviceService.CreateSlot(t);
-                if (slot < 0) throw new AssistantRefusal("too-many", "PadForge makes up to 16 virtual controllers, and one VR controller. Remove one first.");
+                if (slot < 0) throw new AssistantRefusal("too-many", "VibeForge makes up to 16 virtual controllers. Remove one first.");
                 if (!string.IsNullOrWhiteSpace(preset))
                     Vm.Pads[slot].ProfileId = Presets(type).First(p => string.Equals(p.Id, preset, StringComparison.OrdinalIgnoreCase)).Id;
                 return NumberOf(slot);
@@ -688,7 +685,7 @@ namespace PadForge
                 var pad = Vm.Pads[slot];
                 if (pad.OutputType != t) _w.ChangeSlotType(slot, t);
                 if (pad.OutputType != t)
-                    throw new AssistantRefusal("too-many", "PadForge cannot make another controller of that type. One VR controller at most.");
+                    throw new AssistantRefusal("too-many", "VibeForge cannot make another controller of that type.");
                 if (!string.IsNullOrWhiteSpace(preset))
                     pad.ProfileId = Presets(type).First(p => string.Equals(p.Id, preset, StringComparison.OrdinalIgnoreCase)).Id;
             }

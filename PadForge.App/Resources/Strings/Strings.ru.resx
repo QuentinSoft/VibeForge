@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>мин (0 = никогда)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Гц</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Не назначено</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Движок остановлен</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Ожидание устройств</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Сбой виртуального контроллера</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ковка</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Инициализация</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуальные контроллеры включены</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуальные контроллеры отключены</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Какое нажатие увидит игра, когда обе клавиши пары зажаты</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Удерживает небольшое отклонение стика, чтобы игры показывали подсказки контроллера</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ковка</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>В работе: {0} из {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Выберите макрос в списке или нажмите + рядом с заголовком «Макросы», чтобы создать новый.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Вход</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Поведение при запуске и сворачивании.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Сворачивать в системный трей</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Закрывать в системный трей</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продолжает работать, когда вы нажимаете кнопку закрытия окна или Alt+F4. Чтобы выйти, выберите «Выход» в меню значка в системном трее.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>При сворачивании окна PadForge остается в области уведомлений, а не на панели задач.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge запускается в системном трее или, если параметр «Сворачивать в системный трей» выключен, свернутым на панель задач. Программа работает и выполняет назначения как обычно.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Запускать PadForge автоматически при входе в Windows. Пока это включено, PadForge также запускается без запроса Windows из ярлыка, скрипта или другой программы.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge продолжает работать, когда вы нажимаете кнопку закрытия окна или Alt+F4. Чтобы выйти, выберите «Выход» в меню значка в системном трее.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>При сворачивании окна VibeForge остается в области уведомлений, а не на панели задач.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge запускается в системном трее или, если параметр «Сворачивать в системный трей» выключен, свернутым на панель задач. Программа работает и выполняет назначения как обычно.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Запускать VibeForge автоматически при входе в Windows. Пока это включено, VibeForge также запускается без запроса Windows из ярлыка, скрипта или другой программы.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge запускается из {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не смог создать блокировку, которая допускает только одну работающую копию, поэтому не запустился.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Всегда показывать в системном трее</value></data>

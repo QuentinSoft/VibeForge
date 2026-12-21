@@ -1,4 +1,10 @@
-﻿Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+﻿VibeForge - modified, non-commercial fork of PadForge
+Original project: https://github.com/hifihedgehog/PadForge
+Modifications focus on precision controller tuning, stick processing,
+interface simplification, and portable Windows packaging.
+Original copyright, CC BY-NC-SA 4.0 terms and third-party notices follow.
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 
 "And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ,
 and we write according to our prophecies, that our children may know to what source they

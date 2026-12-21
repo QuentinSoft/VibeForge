@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>ನಿಮಿಷ (0 = ಎಂದಿಗೂ ಇಲ್ಲ)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>ನಿಯೋಜಿಸಿಲ್ಲ</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>ಎಂಜಿನ್ ನಿಂತಿದೆ</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>ಸಾಧನಗಳಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ವಿಫಲವಾಗಿದೆ</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>ರೂಪಿಸುತ್ತಿದೆ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>ಜೋಡಿಯ ಎರಡೂ ಕೀಗಳನ್ನು ಹಿಡಿದಾಗ ಆಟಕ್ಕೆ ಯಾವ ಒತ್ತುವಿಕೆ ಕಾಣುತ್ತದೆ</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ಸಣ್ಣ ಸ್ಟಿಕ್ ವಿಚಲನೆಯನ್ನು ಹಿಡಿದಿಟ್ಟು ಆಟಗಳು ಕಂಟ್ರೋಲರ್ ಸೂಚನೆಗಳನ್ನು ತೋರಿಸುವಂತೆ ಮಾಡುತ್ತದೆ</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>ರೂಪಿಸುತ್ತಿದೆ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ಲೈವ್: {1} ರಲ್ಲಿ {0}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ಪಟ್ಟಿಯಲ್ಲಿ ಮ್ಯಾಕ್ರೋ ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸದನ್ನು ರಚಿಸಲು "ಮ್ಯಾಕ್ರೋಗಳು" ಪಕ್ಕದ + ಒತ್ತಿ.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>ಕಚ್ಚಾ</value></data>
@@ -1060,10 +1060,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ಪ್ರಾರಂಭ ಮತ್ತು ಮಿನಿಮೈಸ್ ವರ್ತನೆ.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮಿನಿಮೈಸ್ ಮಾಡಿ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮುಚ್ಚಿ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ನೀವು ಮುಚ್ಚು ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಅಥವಾ Alt+F4 ಒತ್ತಿದಾಗ PadForge ಚಾಲನೆಯಲ್ಲಿರಲಿ. ನಿರ್ಗಮಿಸಲು ಸಿಸ್ಟಮ್ ಟ್ರೇ ಮೆನುವಿನಲ್ಲಿ ನಿರ್ಗಮಿಸು ಬಳಸಿ.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ನೀವು ವಿಂಡೋವನ್ನು ಮಿನಿಮೈಸ್ ಮಾಡಿದಾಗ PadForge ಅನ್ನು ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಅಲ್ಲ, ಅಧಿಸೂಚನಾ ಪ್ರದೇಶದಲ್ಲಿ ಇರಿಸಿ.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ಅನ್ನು ಸಿಸ್ಟಮ್ ಟ್ರೇಯಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ, ಅಥವಾ ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಆಫ್ ಇದ್ದಾಗ ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಪ್ರಾರಂಭಿಸಿ. ಅದು ಎಂದಿನಂತೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ನೀವು Windows ಗೆ ಸೈನ್ ಇನ್ ಆದಾಗ PadForge ತಾನಾಗಿ ಪ್ರಾರಂಭವಾಗಲಿ. ಇದು ಆನ್ ಇರುವಾಗ, ಶಾರ್ಟ್‌ಕಟ್, ಸ್ಕ್ರಿಪ್ಟ್ ಅಥವಾ ಇನ್ನೊಂದು ಪ್ರೋಗ್ರಾಂನಿಂದಲೂ PadForge Windows ನ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ನೀವು ಮುಚ್ಚು ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಅಥವಾ Alt+F4 ಒತ್ತಿದಾಗ VibeForge ಚಾಲನೆಯಲ್ಲಿರಲಿ. ನಿರ್ಗಮಿಸಲು ಸಿಸ್ಟಮ್ ಟ್ರೇ ಮೆನುವಿನಲ್ಲಿ ನಿರ್ಗಮಿಸು ಬಳಸಿ.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ನೀವು ವಿಂಡೋವನ್ನು ಮಿನಿಮೈಸ್ ಮಾಡಿದಾಗ VibeForge ಅನ್ನು ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಅಲ್ಲ, ಅಧಿಸೂಚನಾ ಪ್ರದೇಶದಲ್ಲಿ ಇರಿಸಿ.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge ಅನ್ನು ಸಿಸ್ಟಮ್ ಟ್ರೇಯಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ, ಅಥವಾ ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಆಫ್ ಇದ್ದಾಗ ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಪ್ರಾರಂಭಿಸಿ. ಅದು ಎಂದಿನಂತೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ನೀವು Windows ಗೆ ಸೈನ್ ಇನ್ ಆದಾಗ VibeForge ತಾನಾಗಿ ಪ್ರಾರಂಭವಾಗಲಿ. ಇದು ಆನ್ ಇರುವಾಗ, ಶಾರ್ಟ್‌ಕಟ್, ಸ್ಕ್ರಿಪ್ಟ್ ಅಥವಾ ಇನ್ನೊಂದು ಪ್ರೋಗ್ರಾಂನಿಂದಲೂ VibeForge Windows ನ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} ನಿಂದ ಚಲಿಸುತ್ತಿದೆ.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ಒಂದೇ ಪ್ರತಿ ಚಲಿಸುವಂತೆ ಮಾಡುವ ಲಾಕ್ ಅನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ಯಾವಾಗಲೂ ಸಿಸ್ಟಮ್ ಟ್ರೇನಲ್ಲಿ ತೋರಿಸಿ</value></data>

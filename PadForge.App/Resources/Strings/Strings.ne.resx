@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>मिनेट (0 = कहिल्यै होइन)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>हर्ज</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>तोकिएको छैन</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>इन्जिन रोकियो</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>यन्त्रहरूको प्रतीक्षामा</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>भर्चुअल कन्ट्रोलर असफल भयो</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>सक्रिय</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>सुरु हुँदैछ</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>भर्चुअल कन्ट्रोलरहरू सक्षम</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>भर्चुअल कन्ट्रोलरहरू असक्षम</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>जोडीका दुवै कुञ्जी थिचिराख्दा खेलहरूले कुन थिचाइ देख्छन्</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>खेलहरूले कन्ट्रोलर संकेतहरू देखाइरहून् भनेर स्टिकको सानो विचलन थिचिराख्छ</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>सक्रिय</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>लाइभ: {1} मध्ये {0}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>सूचीमा एउटा म्याक्रो चयन गर्नुहोस्, वा नयाँ बनाउन “म्याक्रोहरू” छेउको + थिच्नुहोस्।</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>कच्चा</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>सुरुआत र मिनिमाइज व्यवहार।</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>प्रणाली ट्रेमा मिनिमाइज गर्नुहोस्</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>बन्द गर्दा प्रणाली ट्रेमा राख्नुहोस्</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>तपाईंले बन्द गर्नुहोस् क्लिक गर्दा वा Alt+F4 थिच्दा PadForge चलिरहन दिनुहोस्। बाहिर निस्कन प्रणाली ट्रे मेनुको बाहिर निस्कनुहोस् प्रयोग गर्नुहोस्।</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>सञ्झ्याल मिनिमाइज गर्दा PadForge लाई टास्कबारको सट्टा सूचना क्षेत्रमा राख्नुहोस्।</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge प्रणाली ट्रेमा सुरु हुन्छ, वा “प्रणाली ट्रेमा मिनिमाइज गर्नुहोस्” बन्द हुँदा टास्कबारमा मिनिमाइज भएर सुरु हुन्छ। यो सधैँझैँ चल्छ र म्याप गर्छ।</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तपाईं Windows मा साइन इन गर्दा PadForge आफैँ सुरु गर्नुहोस्। यो अन रहँदा PadForge सर्टकट, स्क्रिप्ट वा अर्को प्रोग्रामबाट पनि Windows को प्रम्प्टबिना सुरु हुन्छ।</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>तपाईंले बन्द गर्नुहोस् क्लिक गर्दा वा Alt+F4 थिच्दा VibeForge चलिरहन दिनुहोस्। बाहिर निस्कन प्रणाली ट्रे मेनुको बाहिर निस्कनुहोस् प्रयोग गर्नुहोस्।</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>सञ्झ्याल मिनिमाइज गर्दा VibeForge लाई टास्कबारको सट्टा सूचना क्षेत्रमा राख्नुहोस्।</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge प्रणाली ट्रेमा सुरु हुन्छ, वा “प्रणाली ट्रेमा मिनिमाइज गर्नुहोस्” बन्द हुँदा टास्कबारमा मिनिमाइज भएर सुरु हुन्छ। यो सधैँझैँ चल्छ र म्याप गर्छ।</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तपाईं Windows मा साइन इन गर्दा VibeForge आफैँ सुरु गर्नुहोस्। यो अन रहँदा VibeForge सर्टकट, स्क्रिप्ट वा अर्को प्रोग्रामबाट पनि Windows को प्रम्प्टबिना सुरु हुन्छ।</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} बाट चल्छ।</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ले एउटा मात्र प्रति चलाइराख्ने लक बनाउन सकेन, त्यसैले यो सुरु भएन।</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>सधैँ प्रणाली ट्रेमा देखाउनुहोस्</value></data>

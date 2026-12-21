@@ -116,7 +116,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>segundo</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Diri gin-assign</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -393,10 +393,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Pagsugod ngan pag-minimize.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>I-minimize ngadto ha system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isara ngadto ha system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nadalagan an PadForge kun pidliton mo an Close o pindoton an Alt+F4. Gamita an Exit ha menu han system tray para gumawas.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin an PadForge ha notification area kun i-minimize mo an bintana, imbes ha taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Sugdi an PadForge ha system tray, o naka-minimize ha taskbar kun patay an I-minimize ngadto ha system tray. Nadalagan ngan nagma-map ini sugad han dati.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdi an PadForge kun mag-sign in ka ha Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nadalagan an VibeForge kun pidliton mo an Close o pindoton an Alt+F4. Gamita an Exit ha menu han system tray para gumawas.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin an VibeForge ha notification area kun i-minimize mo an bintana, imbes ha taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Sugdi an VibeForge ha system tray, o naka-minimize ha taskbar kun patay an I-minimize ngadto ha system tray. Nadalagan ngan nagma-map ini sugad han dati.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdi an VibeForge kun mag-sign in ka ha Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Nadalagan an PadForge tikang ha {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Diri nahimo han PadForge an lock nga nagpapabilin hini ha usa la nga nadalagan nga kopya, salit waray ini nagsugod.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Permi ipakita ha system tray</value></data>

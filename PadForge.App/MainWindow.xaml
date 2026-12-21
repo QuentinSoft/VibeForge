@@ -11,7 +11,7 @@
         xmlns:strings="clr-namespace:PadForge.Resources.Strings"
         ExtendsContentIntoTitleBar="True"
         WindowBackdropType="Mica"
-        Title="{Binding Title}"
+        Title="{Binding Title}" Icon="/Resources/VibeForge.ico"
         Height="720" Width="1100"
         MinHeight="600" MinWidth="900"
         Stylus.IsPressAndHoldEnabled="False"
@@ -76,9 +76,9 @@
                     <Border x:Name="AppBrandingBorder" Padding="16,0,12,0" Height="52"
                             Background="Transparent" MouseLeftButtonDown="BrandingBar_MouseDown">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <controls:DecorativeImage FlowDirection="LeftToRight" Source="/Resources/PadForge-icon.png" Width="24" Height="24"
+                            <controls:DecorativeImage FlowDirection="LeftToRight" Source="/Resources/VibeForge-icon.png" Width="24" Height="24"
                                    RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                            <TextBlock Text="PadForge" FontSize="14" FontWeight="SemiBold"
+                            <TextBlock Text="{Binding Common_PadForge, Source={x:Static strings:Strings.Instance}}" FontSize="14" FontWeight="SemiBold"
                                        VerticalAlignment="Center" Margin="10,0,0,0"/>
                         </StackPanel>
                     </Border>

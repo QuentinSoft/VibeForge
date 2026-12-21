@@ -102,7 +102,7 @@ namespace PadForge.Common.Themes
             Color backdrop = dark ? Colors.Black : Colors.White;
             Color ground = Over(Of("SteelGroundBrush") ?? ThemeEngine.StockGround(dark), backdrop);
             Color ember = Over(Of("EmberBrush") ?? ThemeEngine.StockAccent, ground);
-            Color cold = Over(Of("ColdBrush") ?? ThemeEngine.StockSecondary(dark), ground);
+            Color cold = Over(Of("ColdInputBrush") ?? Of("ColdBrush") ?? EmberTheme.StockRawInput(dark), ground);
             static Color Faint(Color color, double alpha) => Color.FromArgb((byte)Math.Round(alpha * 255), color.R, color.G, color.B);
 
             var css = new StringBuilder();

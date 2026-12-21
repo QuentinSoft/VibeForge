@@ -106,7 +106,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>nkeji (0 = ọ dịghị mgbe)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>E kenyeghị</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -267,7 +267,7 @@
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, aka ekpe</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, aka nri</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Na-akpụ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Na-arụ ọrụ: {0} n'ime {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Họrọ macro na ndepụta, ma ọ bụ pịa + n'akụkụ Macro iji mepụta otu.</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Mpụta</value></data>
@@ -3966,7 +3966,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Main_EngineStopped" xml:space="preserve"><value>Engine kwụsịrị</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Na-echere ngwaọrụ</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Njehie na virtual controller</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Na-akpụ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Na-akwado</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controller agbanyere</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controller agbanyụrụ</value></data>
@@ -4253,10 +4253,10 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Omume mgbe ọ malitere na mgbe e mere ka ọ pere mpe.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Mee ka ọ pere mpe gaa na tray sistemụ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Mechie gaa na tray sistemụ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mee ka PadForge na-arụ ọrụ mgbe ị pịrị Mechie ma ọ bụ pịa Alt+F4. Jiri Pụọ na menu tray sistemụ iji pụọ.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Debe PadForge na mpaghara ọkwa mgbe i mere ka window pere mpe, kama na taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge na-amalite na tray sistemụ, ma ọ bụ pere mpe na taskbar mgbe Mee ka ọ pere mpe gaa na tray sistemụ gbanyụrụ. Ọ na-arụ ọrụ ma na-ahazi dịka ọ na-adị.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Malite PadForge n'onwe ya mgbe ị banyere na Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mee ka VibeForge na-arụ ọrụ mgbe ị pịrị Mechie ma ọ bụ pịa Alt+F4. Jiri Pụọ na menu tray sistemụ iji pụọ.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Debe VibeForge na mpaghara ọkwa mgbe i mere ka window pere mpe, kama na taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge na-amalite na tray sistemụ, ma ọ bụ pere mpe na taskbar mgbe Mee ka ọ pere mpe gaa na tray sistemụ gbanyụrụ. Ọ na-arụ ọrụ ma na-ahazi dịka ọ na-adị.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Malite VibeForge n'onwe ya mgbe ị banyere na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge na-agba site na {0}.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge enweghị ike ịgụ faịlụ ahụ.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ahụghị faịlụ ahụ.</value></data>

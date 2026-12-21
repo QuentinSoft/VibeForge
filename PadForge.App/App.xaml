@@ -49,10 +49,10 @@
                          Ember = the virtual side: outputs, targets, anything live.
                          Steel = the ground the two sit on.
                          Green/gold/red stay health-only and are not defined here. -->
-                    <SolidColorBrush x:Key="EmberBrush" Color="#FF6B2C"/>
-                    <SolidColorBrush x:Key="EmberHotBrush" Color="#FF8A57"/>
-                    <SolidColorBrush x:Key="EmberDeepBrush" Color="#C43D0C"/>
-                    <SolidColorBrush x:Key="EmberTintBrush" Color="#1AFF6B2C"/>
+                    <SolidColorBrush x:Key="EmberBrush" Color="#589CFF"/>
+                    <SolidColorBrush x:Key="EmberHotBrush" Color="#83B5FF"/>
+                    <SolidColorBrush x:Key="EmberDeepBrush" Color="#2A63B5"/>
+                    <SolidColorBrush x:Key="EmberTintBrush" Color="#1A589CFF"/>
                     <SolidColorBrush x:Key="ColdBrush" Color="#7CC7EA"/>
                     <SolidColorBrush x:Key="ColdDeepBrush" Color="#2E6A8F"/>
                     <SolidColorBrush x:Key="ColdTintBrush" Color="#1A7CC7EA"/>
@@ -63,31 +63,34 @@
                          takes a brush. Every one holds the stock look's exact
                          value on both grounds, and ThemeEngine turns each to
                          a theme's accent or attention color by its name. -->
-                    <Color x:Key="EmberColor">#FF6B2C</Color>
-                    <Color x:Key="EmberDeepColor">#C43D0C</Color>
-                    <Color x:Key="EmberLightColor">#FFA24D</Color>
-                    <Color x:Key="EmberPaleColor">#FFD2B8</Color>
-                    <Color x:Key="EmberFlashColor">#FFA500</Color>
-                    <Color x:Key="Ember00Color">#00FF6B2C</Color>
-                    <Color x:Key="Ember20Color">#20FF6B2C</Color>
-                    <Color x:Key="Ember21Color">#21FF6B2C</Color>
-                    <Color x:Key="Ember29Color">#29FF6B2C</Color>
-                    <Color x:Key="Ember42Color">#42FF6B2C</Color>
-                    <Color x:Key="Ember61Color">#61FF6B2C</Color>
-                    <Color x:Key="Ember8CColor">#8CFF6B2C</Color>
-                    <Color x:Key="Ember99Color">#99FF6B2C</Color>
+                    <Color x:Key="EmberColor">#589CFF</Color>
+                    <Color x:Key="EmberDeepColor">#2A63B5</Color>
+                    <Color x:Key="EmberLightColor">#78ACFF</Color>
+                    <Color x:Key="EmberPaleColor">#C6DDFF</Color>
+                    <Color x:Key="EmberFlashColor">#9CCBFF</Color>
+                    <Color x:Key="Ember00Color">#00589CFF</Color>
+                    <Color x:Key="Ember20Color">#20589CFF</Color>
+                    <Color x:Key="Ember21Color">#21589CFF</Color>
+                    <Color x:Key="Ember29Color">#29589CFF</Color>
+                    <Color x:Key="Ember42Color">#42589CFF</Color>
+                    <Color x:Key="Ember61Color">#61589CFF</Color>
+                    <Color x:Key="Ember8CColor">#8C589CFF</Color>
+                    <Color x:Key="Ember99Color">#99589CFF</Color>
                     <Color x:Key="Wait00Color">#00F2B84B</Color>
                     <Color x:Key="Wait47Color">#47F2B84B</Color>
                     <Color x:Key="Wait4DColor">#4DF2B84B</Color>
-                    <SolidColorBrush x:Key="Ember14Brush" Color="#14FF6B2C"/>
-                    <SolidColorBrush x:Key="Ember22Brush" Color="#22FF6B2C"/>
-                    <SolidColorBrush x:Key="Ember30Brush" Color="#30FF6B2C"/>
-                    <SolidColorBrush x:Key="Ember33Brush" Color="#33FF6B2C"/>
-                    <SolidColorBrush x:Key="Ember48Brush" Color="#48FF6B2C"/>
-                    <SolidColorBrush x:Key="Ember66Brush" Color="#66FF6B2C"/>
-                    <SolidColorBrush x:Key="Ember80Brush" Color="#80FF6B2C"/>
-                    <SolidColorBrush x:Key="EmberDeep5ABrush" Color="#5AC43D0C"/>
-                    <SolidColorBrush x:Key="EmberDeep8CBrush" Color="#8CC43D0C"/>
+                    <SolidColorBrush x:Key="Ember14Brush" Color="#14589CFF"/>
+                    <SolidColorBrush x:Key="Ember22Brush" Color="#22589CFF"/>
+                    <SolidColorBrush x:Key="Ember30Brush" Color="#30589CFF"/>
+                    <SolidColorBrush x:Key="Ember33Brush" Color="#33589CFF"/>
+                    <SolidColorBrush x:Key="Ember48Brush" Color="#48589CFF"/>
+                    <SolidColorBrush x:Key="Ember66Brush" Color="#66589CFF"/>
+                    <SolidColorBrush x:Key="Ember80Brush" Color="#80589CFF"/>
+                    <SolidColorBrush x:Key="EmberCCBrush" Color="#CC589CFF"/>
+                    <SolidColorBrush x:Key="Danger22Brush" Color="#22FFB08A"/>
+                    <SolidColorBrush x:Key="Danger33Brush" Color="#33FFB08A"/>
+                    <SolidColorBrush x:Key="EmberDeep5ABrush" Color="#5A2A63B5"/>
+                    <SolidColorBrush x:Key="EmberDeep8CBrush" Color="#8C2A63B5"/>
                     <!-- The edge of a destructive button under the pointer,
                          and the rule across a trigger's travel: one value
                          on both grounds, where DangerEdgeBrush and
@@ -100,23 +103,25 @@
                          equalizer's curve, the curve editor's live dot and a
                          community config's lit control. Named (#591), so a
                          theme reaches them. One value on both grounds. -->
-                    <Color x:Key="ColdInputColor">#58B6E4</Color>
-                    <Color x:Key="ColdInput80Color">#8058B6E4</Color>
-                    <SolidColorBrush x:Key="ColdInputBrush" Color="#58B6E4"/>
-                    <SolidColorBrush x:Key="ColdInput14Brush" Color="#1458B6E4"/>
-                    <SolidColorBrush x:Key="ColdInput1ABrush" Color="#1A58B6E4"/>
-                    <SolidColorBrush x:Key="ColdInput59Brush" Color="#5958B6E4"/>
-                    <Color x:Key="EmberTrailColor">#FF8C3C</Color>
-                    <Color x:Key="EmberCurveColor">#F2652A</Color>
-                    <Color x:Key="EmberCurveHotColor">#FF9D5D</Color>
-                    <Color x:Key="EmberDotGlowColor">#FF8228</Color>
-                    <Color x:Key="EmberCalloutColor">#E87A2E</Color>
+                    <Color x:Key="ColdInputColor">#43D6C6</Color>
+                    <Color x:Key="ColdInput80Color">#8043D6C6</Color>
+                    <SolidColorBrush x:Key="ColdInputBrush" Color="#43D6C6"/>
+                    <SolidColorBrush x:Key="ColdInput80Brush" Color="#8043D6C6"/>
+                    <SolidColorBrush x:Key="ColdInputCCBrush" Color="#CC43D6C6"/>
+                    <SolidColorBrush x:Key="ColdInput14Brush" Color="#1443D6C6"/>
+                    <SolidColorBrush x:Key="ColdInput1ABrush" Color="#1A43D6C6"/>
+                    <SolidColorBrush x:Key="ColdInput59Brush" Color="#5943D6C6"/>
+                    <Color x:Key="EmberTrailColor">#639FFF</Color>
+                    <Color x:Key="EmberCurveColor">#4F94F4</Color>
+                    <Color x:Key="EmberCurveHotColor">#8BBCFF</Color>
+                    <Color x:Key="EmberDotGlowColor">#70AEFF</Color>
+                    <Color x:Key="EmberCalloutColor">#528BE3</Color>
                     <!-- An output bar's fill: deep ember running to ember
                          and on to its light. -->
                     <LinearGradientBrush x:Key="EmberBarBrush" StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="#C43D0C" Offset="0"/>
-                        <GradientStop Color="#FF6B2C" Offset="0.5"/>
-                        <GradientStop Color="#FFA24D" Offset="1"/>
+                        <GradientStop Color="#2A63B5" Offset="0"/>
+                        <GradientStop Color="#589CFF" Offset="0.5"/>
+                        <GradientStop Color="#78ACFF" Offset="1"/>
                     </LinearGradientBrush>
                     <!-- Home's engine card: the card's own fill, set by
                          EmberTheme.ApplyAccent on each ground. A theme with
@@ -128,7 +133,7 @@
                          EmberTextBrush = raw-ember text that deepens on
                          white; ColdMutedBrush = secondary cold with the
                          62% dim baked in so consumers stay at Opacity 1. -->
-                    <SolidColorBrush x:Key="EmberTextBrush" Color="#FF6B2C"/>
+                    <SolidColorBrush x:Key="EmberTextBrush" Color="#589CFF"/>
                     <SolidColorBrush x:Key="ColdMutedBrush" Color="#9E7CC7EA"/>
                     <SolidColorBrush x:Key="SteelGroundBrush" Color="#0A0E15"/>
                     <SolidColorBrush x:Key="SteelRaisedBrush" Color="#18202E"/>
@@ -150,24 +155,24 @@
                          one a gold outline. -->
                     <SolidColorBrush x:Key="SteelWindowBrush" Color="#070A10"/>
                     <RadialGradientBrush x:Key="TitleWarmthBrush" Center="0.8,-1.5" GradientOrigin="0.8,-1.5" RadiusX="0.6" RadiusY="3.2">
-                        <GradientStop Color="#66FF6B2C" Offset="0"/>
-                        <GradientStop Color="#00FF6B2C" Offset="0.64"/>
+                        <GradientStop Color="#66589CFF" Offset="0"/>
+                        <GradientStop Color="#00589CFF" Offset="0.64"/>
                     </RadialGradientBrush>
-                    <SolidColorBrush x:Key="EmberRingSoftBrush" Color="#73FF6B2C"/>
-                    <SolidColorBrush x:Key="EmberWashBrush" Color="#0DFF6B2C"/>
+                    <SolidColorBrush x:Key="EmberRingSoftBrush" Color="#73589CFF"/>
+                    <SolidColorBrush x:Key="EmberWashBrush" Color="#0D589CFF"/>
                     <SolidColorBrush x:Key="WaitRingBrush" Color="#66F2B84B"/>
                     <!-- The edge of a forging card and of its state pill,
                          the fainter edge of an extra that is on, the gold
                          wash of a waiting pill, and the steel of a mark at
                          rest: a device's light, a stopped engine's ring. -->
-                    <SolidColorBrush x:Key="EmberRingBrush" Color="#8CFF6B2C"/>
+                    <SolidColorBrush x:Key="EmberRingBrush" Color="#8C589CFF"/>
                     <!-- The type tile in a controller page's header: ember
                          running to deep ember, from its upper left. -->
                     <LinearGradientBrush x:Key="EmberTileBrush" StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#FF6B2C" Offset="0"/>
-                        <GradientStop Color="#C43D0C" Offset="1"/>
+                        <GradientStop Color="#589CFF" Offset="0"/>
+                        <GradientStop Color="#2A63B5" Offset="1"/>
                     </LinearGradientBrush>
-                    <SolidColorBrush x:Key="EmberRingFaintBrush" Color="#4DFF6B2C"/>
+                    <SolidColorBrush x:Key="EmberRingFaintBrush" Color="#4D589CFF"/>
                     <SolidColorBrush x:Key="WaitTintBrush" Color="#1AF2B84B"/>
                     <SolidColorBrush x:Key="SteelMarkBrush" Color="#3A475A"/>
                     <SolidColorBrush x:Key="SteelFieldBrush" Color="#0D131D"/>
@@ -200,23 +205,23 @@
                          step brighter than the text color. -->
                     <SolidColorBrush x:Key="SelectedTextBrush" Color="#FFFFFF"/>
                     <!-- The picked item of a list that stands on a card. -->
-                    <SolidColorBrush x:Key="EmberCardPickBrush" Color="#24160D"/>
+                    <SolidColorBrush x:Key="EmberCardPickBrush" Color="#12223C"/>
                     <!-- An input pill of a macro's trigger: its edge and its words. -->
                     <SolidColorBrush x:Key="InputChipEdgeBrush" Color="#33506A"/>
                     <SolidColorBrush x:Key="InputChipTextBrush" Color="#CFE6F5"/>
                     <!-- Tinted grounds: the square behind a lit flame, a
                          running controller's edge, the selected controller
                          in the sidebar, and the band that offers a device. -->
-                    <SolidColorBrush x:Key="EmberWellBrush" Color="#2A1509"/>
-                    <SolidColorBrush x:Key="EmberEdgeBrush" Color="#4A2C1A"/>
-                    <SolidColorBrush x:Key="EmberPickBrush" Color="#1D1611"/>
-                    <SolidColorBrush x:Key="EmberInkBrush" Color="#160A03"/>
-                    <SolidColorBrush x:Key="EmberLiftBrush" Color="#FF8450"/>
-                    <SolidColorBrush x:Key="EmberPressBrush" Color="#E85F25"/>
+                    <SolidColorBrush x:Key="EmberWellBrush" Color="#142A4B"/>
+                    <SolidColorBrush x:Key="EmberEdgeBrush" Color="#284F80"/>
+                    <SolidColorBrush x:Key="EmberPickBrush" Color="#111F33"/>
+                    <SolidColorBrush x:Key="EmberInkBrush" Color="#07152B"/>
+                    <SolidColorBrush x:Key="EmberLiftBrush" Color="#78ACFF"/>
+                    <SolidColorBrush x:Key="EmberPressBrush" Color="#3C80DE"/>
                     <SolidColorBrush x:Key="DangerEdgeBrush" Color="#7A3A1A"/>
                     <SolidColorBrush x:Key="DangerInkBrush" Color="#FFB08A"/>
                     <!-- A link under the pointer (#574): the boards' a:hover. -->
-                    <SolidColorBrush x:Key="LinkHoverBrush" Color="#FFB08A"/>
+                    <SolidColorBrush x:Key="LinkHoverBrush" Color="#B1D1FF"/>
                     <SolidColorBrush x:Key="WaitWellBrush" Color="#17150F"/>
                     <SolidColorBrush x:Key="WaitEdgeBrush" Color="#3D3220"/>
                     <!-- Words in a wait box, and a wait tile's label (#574 dialogs). -->
@@ -262,12 +267,12 @@
                          awaiting-devices states, anything holding heat. -->
                     <SolidColorBrush x:Key="WaitBrush" Color="#F2B84B"/>
 
-                    <!-- Flame glyph geometry (24x24 space). Material Design
-                         Icons "fire" (Apache-2.0): licked outer silhouette
-                         with an inner-tongue cutout (EvenOdd), so it reads
-                         as fire at 12px instead of a droplet. Fill ember
-                         when lit, gold when cooling, stroke-only when cold. -->
-                    <Geometry x:Key="FlameOuterGeometry">M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2M14.5 17.5C14.22 17.74 13.76 18 13.4 18.1C12.28 18.5 11.16 17.94 10.5 17.28C11.69 17 12.4 16.12 12.61 15.23C12.78 14.43 12.46 13.77 12.33 13C12.21 12.26 12.23 11.63 12.5 10.94C12.69 11.32 12.89 11.7 13.13 12C13.9 13 15.11 13.44 15.37 14.8C15.41 14.94 15.43 15.08 15.43 15.23C15.46 16.05 15.1 16.95 14.5 17.5Z</Geometry>
+                    <!-- Original VibeForge V-flame (24x24 space). Two tapered
+                         flame tips form a single V-shaped silhouette, with an open
+                         center so it reads at the smallest status-icon sizes.
+                         The existing theme controls blue/live, gold/waiting and
+                         steel outline/off; this resource supplies geometry only. -->
+                    <Geometry x:Key="FlameOuterGeometry">M3.1 2.6 C4.5 5.2 7.6 4.8 8.1 8.6 C8.3 10.3 8.2 11 9.2 12.8 L12 17.2 L15.2 11.6 C16.6 9.2 14.9 7.3 16.6 5.3 C17.9 3.7 20 3.5 20.8 1.8 C21.5 4.2 21.8 6.2 20.4 8.4 C20.8 8.5 21.1 8.3 21.5 7.9 C21.4 9.4 21 10.6 20.3 11.8 L14 21.9 Q13.3 23 12 23 Q10.7 23 10 21.9 L3.8 12 C2 9.2 1.9 5.6 3.1 2.6 Z</Geometry>
                     <!-- Liveness flame (#175): the universal serving/online
                          indicator. Unlit outline at rest; sites derive and
                          add one DataTrigger that fills it ember. -->
@@ -913,8 +918,8 @@
 
             <Style x:Key="EmberDestructiveButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
                 <Style.Resources>
-                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{Binding [Ember33Brush], Source={x:Static themes:ThemeTokens.Instance}}"/>
-                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{Binding [Ember22Brush], Source={x:Static themes:ThemeTokens.Instance}}"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{Binding [Danger33Brush], Source={x:Static themes:ThemeTokens.Instance}}"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{Binding [Danger22Brush], Source={x:Static themes:ThemeTokens.Instance}}"/>
                     <SolidColorBrush x:Key="ControlElevationBorderBrush" Color="{Binding [DangerEdgeDeepBrush], Source={x:Static themes:ThemeTokens.Instance}}"/>
                 </Style.Resources>
                 <Setter Property="MinHeight" Value="36"/>
@@ -1694,6 +1699,7 @@
             <conv:IndexLessThanVisibilityConverter x:Key="IndexLessThanVisibilityConverter" />
             <conv:OneBasedIndexConverter x:Key="OneBasedIndexConverter" />
             <conv:BytePercentConverter x:Key="BytePercentConverter" />
+            <conv:PercentEditConverter x:Key="PercentEditConverter" />
             <conv:LogScaleConverter x:Key="LogScaleConverter" />
             <conv:CultureLanguageConverter x:Key="CultureLanguageConverter" />
             <conv:LanguageFaceConverter x:Key="LanguageFaceConverter" />

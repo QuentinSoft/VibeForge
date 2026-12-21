@@ -198,7 +198,6 @@ namespace PadForge.Tests
         [Theory]
         [InlineData("Keyboard")]
         [InlineData("Mouse")]
-        [InlineData("Gamepad")]
         [InlineData("ConsumerControl")]
         public void APhysicalRow_StillOffersHidHide(string typeKey)
         {

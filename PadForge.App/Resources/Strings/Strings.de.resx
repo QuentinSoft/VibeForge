@@ -120,7 +120,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>Minuten (0 = nie)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nicht zugewiesen</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -182,7 +182,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Engine angehalten</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Warte auf Geräte</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtueller Controller fehlgeschlagen</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Initialisierung</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuelle Controller aktiviert</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuelle Controller deaktiviert</value></data>
@@ -709,10 +709,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Start- und Minimierungsverhalten.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>In den Infobereich minimieren</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Beim Schließen in den Infobereich minimieren</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge läuft weiter, wenn Sie auf Schließen klicken oder Alt+F4 drücken. Wählen Sie Beenden im Infobereich-Menü, um das Programm zu beenden.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Behalten Sie PadForge im Infobereich, wenn Sie das Fenster minimieren, statt in der Taskleiste.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Startet PadForge im Infobereich oder minimiert in der Taskleiste, wenn In den Infobereich minimieren ausgeschaltet ist. Es läuft und mappt wie gewohnt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starten Sie PadForge automatisch, wenn Sie sich bei Windows anmelden. Solange dies eingeschaltet ist, startet PadForge auch ohne die Windows-Abfrage von einer Verknüpfung, einem Skript oder einem anderen Programm aus.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge läuft weiter, wenn Sie auf Schließen klicken oder Alt+F4 drücken. Wählen Sie Beenden im Infobereich-Menü, um das Programm zu beenden.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Behalten Sie VibeForge im Infobereich, wenn Sie das Fenster minimieren, statt in der Taskleiste.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Startet VibeForge im Infobereich oder minimiert in der Taskleiste, wenn In den Infobereich minimieren ausgeschaltet ist. Es läuft und mappt wie gewohnt.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starten Sie VibeForge automatisch, wenn Sie sich bei Windows anmelden. Solange dies eingeschaltet ist, startet VibeForge auch ohne die Windows-Abfrage von einer Verknüpfung, einem Skript oder einem anderen Programm aus.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge läuft aus {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge konnte die Sperre nicht anlegen, die nur eine laufende Kopie zulässt, und wurde deshalb nicht gestartet.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Immer im Infobereich anzeigen</value></data>
@@ -4069,7 +4069,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows hat den USB-Treiber von PadForge auf diesem PC abgelehnt, und auch der eigene WinUSB-Treiber von Windows hat den Controller nicht übernommen.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Bereit. Trennen Sie den Controller und drücken Sie die PS-Taste. Er erscheint dann in Ihrer Geräteliste.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Controller wird eingerichtet. Lassen Sie ihn über USB verbunden.</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Schmieden</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} von {1}</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Ausgabe</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Kurve</value></data>

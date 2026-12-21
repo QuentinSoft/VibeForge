@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minute (0 = nooit)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nie toegewys nie</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Enjin gestop</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Wag vir toestelle</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuele controller het misluk</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Smee</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inisialiseer tans</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuele controllers aangeskakel</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuele controllers afgeskakel</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Watter druk speletjies sien wanneer albei sleutels van 'n paar vasgehou word</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Hou 'n klein stokkie-uitwyking vas sodat speletjies controller-aanwysings bly wys</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Smee</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Regstreeks: {0} van {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Kies 'n makro in die lys, of druk + langs Makro's om een te skep.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Rou</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Begin- en minimeergedrag.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimeer na stelselbalk</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sluit na stelselbalk</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Hou PadForge aan die gang wanneer jy op Sluit klik of Alt+F4 druk. Gebruik Verlaat in die stelselbalkkieslys om te stop.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hou PadForge in die kennisgewingarea wanneer jy die venster minimeer, in plaas van op die taakbalk.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Begin PadForge in die stelselbalk, of geminimeer op die taakbalk wanneer Minimeer na stelselbalk af is. Dit loop en wys toe soos gewoonlik.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Begin PadForge outomaties wanneer jy by Windows aanmeld. Solank dit aan is, begin PadForge ook sonder Windows se venster vanaf 'n kortpad, 'n skrip of 'n ander program.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Hou VibeForge aan die gang wanneer jy op Sluit klik of Alt+F4 druk. Gebruik Verlaat in die stelselbalkkieslys om te stop.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hou VibeForge in die kennisgewingarea wanneer jy die venster minimeer, in plaas van op die taakbalk.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Begin VibeForge in die stelselbalk, of geminimeer op die taakbalk wanneer Minimeer na stelselbalk af is. Dit loop en wys toe soos gewoonlik.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Begin VibeForge outomaties wanneer jy by Windows aanmeld. Solank dit aan is, begin VibeForge ook sonder Windows se venster vanaf 'n kortpad, 'n skrip of 'n ander program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge loop vanaf {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kon nie die slot maak wat dit tot een lopende kopie beperk nie, so dit het nie begin nie.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Wys altyd in stelselbalk</value></data>

@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>րոպէ (0 = երբեք)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Չնշանակուած</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Շարժիչը կեցած է</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Սարքերու սպասում</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Վիրթուալ կառավարիչը ձախողեցաւ</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Կը դարբնէ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Կը սկզբնաւորուի</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Վիրթուալ կառավարիչները միացուած են</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Վիրթուալ կառավարիչները անջատուած են</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Որ սեղմումը կը տեսնեն խաղերը, երբ զոյգի երկու ստեղներն ալ սեղմուած են</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Լծակի փոքր շեղում մը կը պահէ, որպէսզի խաղերը շարունակեն կառավարիչի ցուցումներ ցոյց տալ</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Կը դարբնէ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Գործօն: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Ընտրեցէք մաքրօ մը ցանկէն, կամ սեղմեցէք «Մաքրօներ» վերնագրին քովի + նշանը՝ նորը ստեղծելու համար։</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Հում</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Գործարկման եւ փոքրացման վարքագիծ։</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Փոքրացնել ծանուցումներու գօտիին մէջ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Փակել ծանուցումներու գօտիին մէջ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge-ը աշխատող պահել, երբ սեղմէք «Փակել» կամ Alt+F4։ Ելլելու համար գործածեցէք ծանուցումներու գօտիի ցանկին «Ելք»-ը։</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge-ը ծանուցումներու գօտիին մէջ պահել պատուհանը փոքրացնելու ատեն՝ առաջադրանքներու վահանակին փոխարէն։</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge-ը կը գործարկուի ծանուցումներու գօտիին մէջ, կամ փոքրացուած առաջադրանքներու գօտիին վրայ, երբ «Փոքրացնել ծանուցումներու գօտիին մէջ» կարգաւորումը անջատ է։ Ան կ՚աշխատի եւ կը համապատասխանեցնէ սովորականին պէս։</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge-ը ինքնաբերաբար գործարկել, երբ Windows մուտք գործէք։ Մինչ ասիկա միացած է, PadForge-ը կը գործարկուի նաեւ առանց Windows-ի հարցումին՝ դիւրանցումէ մը, սքրիփթէ մը կամ ուրիշ ծրագիրէ մը։</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge-ը աշխատող պահել, երբ սեղմէք «Փակել» կամ Alt+F4։ Ելլելու համար գործածեցէք ծանուցումներու գօտիի ցանկին «Ելք»-ը։</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>VibeForge-ը ծանուցումներու գօտիին մէջ պահել պատուհանը փոքրացնելու ատեն՝ առաջադրանքներու վահանակին փոխարէն։</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge-ը կը գործարկուի ծանուցումներու գօտիին մէջ, կամ փոքրացուած առաջադրանքներու գօտիին վրայ, երբ «Փոքրացնել ծանուցումներու գօտիին մէջ» կարգաւորումը անջատ է։ Ան կ՚աշխատի եւ կը համապատասխանեցնէ սովորականին պէս։</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge-ը ինքնաբերաբար գործարկել, երբ Windows մուտք գործէք։ Մինչ ասիկա միացած է, VibeForge-ը կը գործարկուի նաեւ առանց Windows-ի հարցումին՝ դիւրանցումէ մը, սքրիփթէ մը կամ ուրիշ ծրագիրէ մը։</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge-ը կ՚աշխատի հետեւեալ տեղէն՝ {0}։</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-ը չկրցաւ ստեղծել այն կողպէքը, որ զայն մէկ աշխատող օրինակի կը սահմանափակէ, ուստի չսկսաւ։</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Միշտ ցուցադրել ծանուցումներու գօտիին մէջ</value></data>

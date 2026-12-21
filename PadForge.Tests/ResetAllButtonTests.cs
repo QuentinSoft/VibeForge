@@ -92,12 +92,12 @@ namespace PadForge.Tests
         /// Install Updates Automatically on (UpdateController.AutoInstallOn),
         /// as the Window card's Reset All turns Start at Login off.</summary>
         [Fact]
-        public void TheUpdatesCardsResetAll_AsksAsRunningAProgram()
+        public void RetiredUpdatesCardHasNoResetAction()
         {
-            var (cls, why) = ClassOf("SettingsPage.xaml", "Settings_ResetAll_Updates");
-            Assert.Equal((ReachClass.Asks, ReachReason.RunsProgram), (cls, why));
-            Assert.Equal(PadForge.Resources.Strings.Strings.Instance.Automation_Ask_RunsProgram, AssistantToolWords.Reason(why));
-            Assert.Equal(ClassOf("SettingsPage.xaml", "Settings_ResetAll_Window"), (cls, why));
+            string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "SettingsPage.xaml");
+            Assert.DoesNotContain("Settings_ResetAll_Updates", page);
+            Assert.Equal((ReachClass.Asks, ReachReason.RunsProgram),
+                ClassOf("SettingsPage.xaml", "Settings_ResetAll_Window"));
         }
 
         /// <summary>The Devices Settings card's Reset All turns Hide from

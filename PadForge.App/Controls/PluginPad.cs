@@ -149,13 +149,13 @@ namespace PadForge.Controls
             double w = ActualWidth, h = ActualHeight;
             if (w <= 2 || h <= 2) return;
             var line = new Pen(Find("SteelLineSoftBrush", Brushes.Gray), 1);
-            var frame = new Pen(IsKeyboardFocused ? Find("EmberBrush", Brushes.OrangeRed) : Find("CardStrokeColorDefaultBrush", Brushes.Gray), 1);
+            var frame = new Pen(IsKeyboardFocused ? Find("EmberBrush", PadForge.Common.Themes.ThemeLook.AccentBrush) : Find("CardStrokeColorDefaultBrush", Brushes.Gray), 1);
             dc.DrawRoundedRectangle(Find("CardBackgroundFillColorSecondaryBrush", Brushes.Transparent), frame, new Rect(0.5, 0.5, w - 1, h - 1), 6, 6);
             dc.DrawLine(line, new Point(Math.Round(w / 2) + 0.5, 1), new Point(Math.Round(w / 2) + 0.5, h - 1));
             dc.DrawLine(line, new Point(1, Math.Round(h / 2) + 0.5), new Point(w - 1, Math.Round(h / 2) + 0.5));
             double x = (X + 100) / 200 * w, y = (Y + 100) / 200 * h;
             bool off = _dragging || Math.Abs(X) > 0.05 || Math.Abs(Y) > 0.05;
-            dc.DrawEllipse(off ? Find("EmberBrush", Brushes.OrangeRed) : Find("TextFillColorSecondaryBrush", Brushes.Gray), null,
+            dc.DrawEllipse(off ? Find("EmberBrush", PadForge.Common.Themes.ThemeLook.AccentBrush) : Find("TextFillColorSecondaryBrush", Brushes.Gray), null,
                 new Point(Math.Clamp(x, 6, w - 6), Math.Clamp(y, 6, h - 6)), 6, 6);
         }
 

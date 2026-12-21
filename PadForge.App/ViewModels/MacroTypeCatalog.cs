@@ -94,6 +94,7 @@ namespace PadForge.ViewModels
         {
             _choices.Clear();
             Build(_choices);
+            _choices.RemoveAll(choice => !PadForge.Services.ControllerOnlyPolicy.AllowsAction(choice.Type));
             _built = true;
         }
 

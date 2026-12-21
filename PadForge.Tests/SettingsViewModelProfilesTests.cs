@@ -144,6 +144,32 @@ namespace PadForge.Tests
         }
 
         [Fact]
+        public void TuningHeaderTracksTheActiveProfileNotTheCardSelection()
+        {
+            var (vm, builtIn, active, idle) = Arrange();
+            Assert.Same(active, vm.ActiveTuningProfile);
+            vm.SelectedProfile = idle;
+            Assert.Same(active, vm.ActiveTuningProfile);
+
+            var changed = new List<string>();
+            vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+            // Even equal display names must not hide an identity change.
+            idle.Name = active.Name;
+            SettingsManager.ActiveProfileId = idle.Id;
+            vm.ActiveProfileInfo = active.Name;
+            Assert.Same(idle, vm.ActiveTuningProfile);
+            Assert.Contains(nameof(SettingsViewModel.ActiveTuningProfile), changed);
+
+            SettingsManager.ActiveProfileId = null;
+            vm.ActiveProfileInfo = builtIn.Name;
+            Assert.Same(builtIn, vm.ActiveTuningProfile);
+            vm.ProfileItems.Clear();
+            Assert.Null(vm.ActiveTuningProfile);
+            vm.ProfileItems.Add(builtIn);
+            Assert.Same(builtIn, vm.ActiveTuningProfile);
+        }
+
+        [Fact]
         public void EachCardCommand_SetsTheProfile_AndRaisesItsEvent()
         {
             var (vm, builtIn, active, idle) = Arrange();

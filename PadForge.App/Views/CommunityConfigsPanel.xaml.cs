@@ -122,7 +122,7 @@ namespace PadForge.Views
         internal event EventHandler StateChanged;
 
         /// <summary>Whether a translated config is ready to save.</summary>
-        internal bool CanSave => _outcome?.Profile != null;
+        internal bool CanSave => _outcome?.Profile != null && _outcome.NeedsGamepad && !PadForge.Services.ControllerOnlyPolicy.IsKeyboardOnly(_outcome.Profile);
 
         /// <summary>The profile a Save would add, or null while none is
         /// ready.</summary>
@@ -1312,7 +1312,7 @@ namespace PadForge.Views
             BecomesState(bool needsGamepad, VirtualControllerType chosen)
             => needsGamepad
                 ? (true, true, false, chosen == VirtualControllerType.PlayStation ? VirtualControllerType.PlayStation : VirtualControllerType.Xbox)
-                : (false, false, true, VirtualControllerType.KeyboardMouse);
+                : (false, false, false, VirtualControllerType.Xbox);
 
         /// <summary>Puts the Becomes choices to the translation's answer.</summary>
         private void UpdateBecomes(bool needsGamepad)
@@ -1323,10 +1323,8 @@ namespace PadForge.Views
             {
                 Becomes_Xbox.IsEnabled = state.Xbox;
                 Becomes_PlayStation.IsEnabled = state.PlayStation;
-                Becomes_KeyboardMouse.IsEnabled = state.KeyboardMouse;
                 Becomes_Xbox.IsChecked = state.Checked == VirtualControllerType.Xbox;
                 Becomes_PlayStation.IsChecked = state.Checked == VirtualControllerType.PlayStation;
-                Becomes_KeyboardMouse.IsChecked = state.Checked == VirtualControllerType.KeyboardMouse;
             }
             finally { _syncingBecomes = false; }
         }
@@ -1400,7 +1398,7 @@ namespace PadForge.Views
         internal bool TrySave(bool applyAfter, out string statusText)
         {
             statusText = null;
-            if (_outcome?.Profile == null || ImportSink == null) return false;
+            if (!CanSave || ImportSink == null) return false;
             // The materializer stamped ImportedAt when the manifest was
             // built (config selection). Re-stamp at the actual import so
             // time spent reading the dossier doesn't age the record.

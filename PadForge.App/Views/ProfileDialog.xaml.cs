@@ -96,6 +96,13 @@ namespace PadForge.Views
         /// window's data a program's Save reads (#600).</summary>
         internal void ForSaveAs(PadForge.ViewModels.MainViewModel now) => Reads(now);
 
+        internal void ForTuningCopy(PadForge.ViewModels.MainViewModel now, int pollingOverrideHz)
+        {
+            SelectPollingOverride(pollingOverrideHz);
+            ProfileMore.IsExpanded = PollingRateBox.SelectedIndex != 0;
+            ForSaveAs(now);
+        }
+
         /// <summary>Gives Save the reader a program's question card reads
         /// (#600, Reach.Starts), once the window's data is at hand.</summary>
         private void Reads(PadForge.ViewModels.MainViewModel now)
@@ -167,6 +174,15 @@ namespace PadForge.Views
             foreach (var p in exePaths)
                 ExecutablePaths.Add(p);
             _gamesBefore = ExecutablePaths.ToArray();
+            SelectPollingOverride(pollingOverrideHz);
+            Title = Strings.Instance.ProfileDialog_Edit;
+            Subtitle = Strings.Instance.ProfileDialog_EditDescription;
+            // A profile with a rate of its own shows it: More opens on it.
+            ProfileMore.IsExpanded = PollingRateBox.SelectedIndex != 0;
+        }
+
+        private void SelectPollingOverride(int pollingOverrideHz)
+        {
             // The engine holds an override to the range its loop runs in,
             // so that is what a stored one means. A rate no level holds (a
             // profile from before PadForge 6 at 3 ms, a hand-edited file)
@@ -179,10 +195,6 @@ namespace PadForge.Views
                     shown = choice;
             if (shown.IsCustom) CustomPollingHz = hz;
             PollingRateBox.SelectedItem = shown;
-            Title = Strings.Instance.ProfileDialog_Edit;
-            Subtitle = Strings.Instance.ProfileDialog_EditDescription;
-            // A profile with a rate of its own shows it: More opens on it.
-            ProfileMore.IsExpanded = PollingRateBox.SelectedIndex != 0;
         }
 
         /// <summary>A game's file name, as its chip shows it. A stored entry

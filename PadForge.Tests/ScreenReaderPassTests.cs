@@ -675,7 +675,7 @@ namespace PadForge.Tests
             XDocument add = XDocument.Parse(RepoText("PadForge.App", "Views", "AddControllerView.xaml"));
             Assert.Equal(S("AddController_DrivenBy"), NameOn(add, "DrivenByList"));
             Assert.Equal(S("AddController_Common"), NameOn(add, "CommonTiles"));
-            Assert.Equal(S("AddController_MoreOutputs"), NameOn(add, "MoreTiles"));
+            Assert.DoesNotContain(add.Descendants(), e => (string)e.Attribute(x + "Name") == "MoreTiles");
             Assert.Equal(S("Devices_UsedBy"), NameOn(XDocument.Parse(RepoText("PadForge.App", "Views", "DevicesPage.xaml")), "UsedByChips"));
             XDocument pad = XDocument.Parse(RepoText("PadForge.App", "Views", "PadPage.xaml"));
             Assert.Equal(S("Pad_View_Picture"), NameOn(pad, "ControllerModel3D"));

@@ -62,24 +62,20 @@ namespace PadForge.Tests
                 ResxValue(resx, "About_TestimonyDoxology"));
         }
 
-        /// <summary>The page contracts: the panel binds the split ref,
-        /// the invitation TextBlock is the named code-behind target with
-        /// no XAML hyperlink left behind, and the code-behind split
-        /// rebuilds on culture change with the ember resource on the
-        /// link.</summary>
+        /// <summary>The focused fork keeps the original resources and
+        /// license attribution without displaying the non-tuning panel.</summary>
         [Fact]
-        public void PageAndCodeBehind_BuildTheSplitLink()
+        public void FocusedAboutPage_OmitsInvitationAndPreservesUpstreamAttribution()
         {
             string page = RepoText("PadForge.App", "Views", "AboutPage.xaml");
-            Assert.Contains("Binding About_TestimonyRef", page);
-            Assert.Contains("x:Name=\"InviteLine\"", page);
-            Assert.DoesNotContain("<Hyperlink", page);
+            Assert.DoesNotContain("Binding About_TestimonyRef", page);
+            Assert.DoesNotContain("InviteLine", page);
+            Assert.Contains("Binding About_VibeForgeAttribution", page);
+            Assert.Contains("Binding About_LicenseText", page);
 
             string code = RepoText("PadForge.App", "Views", "AboutPage.xaml.cs");
-            Assert.Contains("const string Marker = \"ComeUntoChrist.org\";", code);
-            Assert.Contains("Strings.CultureChanged += BuildInviteLine;", code);
-            Assert.Contains("link.SetResourceReference(TextElement.ForegroundProperty, \"EmberHotBrush\");", code);
-            Assert.Contains("NavigateUri = new Uri(\"https://www.comeuntochrist.org\")", code);
+            Assert.DoesNotContain("BuildInviteLine", code);
+            Assert.Contains("UpdateService.Repo", code);
         }
 
         private static string RepoText(params string[] parts)

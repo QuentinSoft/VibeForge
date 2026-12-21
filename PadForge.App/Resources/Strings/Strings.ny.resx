@@ -92,7 +92,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>mphindi (0 = sizichitika)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Sinaperekedwe</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -118,7 +118,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injini yayima</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Ikudikira zipangizo</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Kontrola ya pakompyuta yalephera</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ikusula</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ikukonzekera</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Makontrola a pakompyuta ayatsidwa</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Makontrola a pakompyuta azimitsidwa</value></data>
@@ -250,7 +250,7 @@
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, dzanja lamanzere</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, dzanja lamanja</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ikusula</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Zikugwira ntchito: {0} mwa {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Sankhani macro pamndandanda, kapena dinani + pafupi ndi Ma macro kuti mupange imodzi.</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Zotulutsa</value></data>
@@ -4153,10 +4153,10 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Kuyamba ndi kuchepetsa zenera.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Chepetsani ku system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tsekani ku system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge ipitirize kugwira ntchito mukadina Tsekani kapena Alt+F4. Gwiritsani ntchito Tulukani mu menyu ya system tray kuti mutuluke.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sungani PadForge mu malo a zidziwitso mukachepetsa zenera, m’malo mwa pa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge imayambira mu system tray, kapena itachepetsedwa pa taskbar pamene Chepetsani ku system tray yazimitsidwa. Imagwira ntchito ndi kupanga mapu monga mwa nthawi zonse.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Yambitsani PadForge yokha mukalowa mu Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge ipitirize kugwira ntchito mukadina Tsekani kapena Alt+F4. Gwiritsani ntchito Tulukani mu menyu ya system tray kuti mutuluke.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sungani VibeForge mu malo a zidziwitso mukachepetsa zenera, m’malo mwa pa taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge imayambira mu system tray, kapena itachepetsedwa pa taskbar pamene Chepetsani ku system tray yazimitsidwa. Imagwira ntchito ndi kupanga mapu monga mwa nthawi zonse.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Yambitsani VibeForge yokha mukalowa mu Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ikuyenda kuchokera ku {0}.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge sikutha kuwerenga fayiloyo.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge sikupeza fayiloyo.</value></data>

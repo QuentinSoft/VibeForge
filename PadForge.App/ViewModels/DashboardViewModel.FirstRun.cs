@@ -127,22 +127,8 @@ namespace PadForge.ViewModels
 
         private IReadOnlyList<ControllerTypeChoice> _firstRunTypes;
 
-        /// <summary>The three tiles: Xbox, PlayStation and Keyboard +
-        /// Mouse.</summary>
+        /// <summary>The two virtual gamepad outputs.</summary>
         public IReadOnlyList<ControllerTypeChoice> FirstRunTypes => _firstRunTypes ??= ControllerTypeChoice.FirstRunSet();
-
-        /// <summary>The line under the tiles in three parts, so the four other
-        /// types' names make a link that opens Add a Controller.</summary>
-        public string MoreTypesLead => MoreTypesPart(0);
-
-        public string MoreTypesLink => MoreTypesPart(1);
-
-        public string MoreTypesTail => MoreTypesPart(2);
-
-        private static string MoreTypesPart(int part)
-            => BracketPart(string.Format(Strings.Instance.Home_FirstRun_MoreTypes_Format,
-                Strings.Instance.ControllerType_Nintendo, Strings.Instance.ControllerType_Extended,
-                Strings.Instance.ControllerType_MIDI, Strings.Instance.ControllerType_VR), part);
 
         /// <summary>Names the controller the first page shows, and follows its
         /// row for the battery and the link. InputService calls it on every
@@ -234,9 +220,6 @@ namespace PadForge.ViewModels
         {
             _firstRunTypes = ControllerTypeChoice.FirstRunSet();
             base.OnPropertyChanged(new PropertyChangedEventArgs(nameof(FirstRunTypes)));
-            base.OnPropertyChanged(new PropertyChangedEventArgs(nameof(MoreTypesLead)));
-            base.OnPropertyChanged(new PropertyChangedEventArgs(nameof(MoreTypesLink)));
-            base.OnPropertyChanged(new PropertyChangedEventArgs(nameof(MoreTypesTail)));
             RaiseFirstRunCard();
         }
     }

@@ -56,55 +56,7 @@ namespace PadForge
         /// loaded. From here the Automation switch starts and stops it.</summary>
         private void StartAutomationHost()
         {
-            _automation = new AutomationHost(new AutomationTarget(this), new DispatcherAutomationUi(Dispatcher));
-            _automation.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(ShowAutomationState));
-            // The status line and the title bar's mark name the programs
-            // connected.
-            _automation.Clients.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(ShowAutomationState));
-            // The mark hides on Home and on Automation's page (#600 item 13).
-            _viewModel.PropertyChanged += (s, e) =>
-            {
-                if (e.PropertyName == nameof(MainViewModel.SelectedNavTag)) ShowConnectedMark();
-            };
-            ExtrasPageView.ExtraShown += (s, e) => ShowConnectedMark();
-            // An assistant row and its menu join the catalog through the one
-            // seam for live rows (#600 items 1 and 9).
-            PadForge.Services.Catalog.LiveCatalog.AddProvider(_viewModel.Dashboard.AssistantCatalogItems);
-            // The Automation page's questions, record and the buttons of the
-            // parts later builds provide, and the card that asks above other
-            // windows from the same list of questions.
-            _viewModel.Dashboard.AttachAutomation(_automation, Dispatcher);
-            _requestCard = new Views.AutomationRequestCard(_viewModel.Dashboard.AutomationRequests,
-                () => new System.Windows.Interop.WindowInteropHelper(this).Handle);
-            // Nothing can release a profile a program held once the pipe is
-            // gone, so it is let go, and switching by game goes on.
-            _automation.TurnedOff += (s, e) => _inputService?.ReleaseExternalPin();
-            // The record lines reach the problem recorder, which is joined to
-            // the window before this, so a starting copy's --record start
-            // finds it at the tail of the engine's start.
-            ConnectProblemRecorderToAutomation();
-            // The Automation pipe's programs follow the profile by its name
-            // and reach the engine while it runs (#600).
-            _automation.ProfileName = () => _inputService?.ActiveProfileForState().Name;
-            _inputService?.AttachAutomation(_automation);
-            // The assistants' server, the call line of scripts, Save the
-            // Skill and the Activity card's Undo (#600).
-            StartAssistants();
-            // Reach PadForge From the Web (#600 item 11).
-            StartWebDoor();
-            // Answer From Another Device (#600).
-            StartAnswerPage();
-            _viewModel.Dashboard.PropertyChanged += (s, e) =>
-            {
-                if (e.PropertyName is nameof(DashboardViewModel.EnableAutomation)
-                    or nameof(DashboardViewModel.AutomationLevel))
-                    ApplyAutomationSettings();
-            };
-            // The status line is the host's own words, in the language in
-            // use now.
-            Strings.CultureChanged += ShowAutomationState;
-            ApplyAutomationSettings();
-            ShowAutomationState();
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         private void ApplyAutomationSettings()

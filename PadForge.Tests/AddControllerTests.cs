@@ -87,18 +87,20 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>Common holds Xbox, PlayStation and Nintendo, More Outputs
-        /// the other four, as the board draws them: every type once.</summary>
+        /// <summary>All conventional controller outputs are offered; desktop and legacy extras are not.</summary>
         [Fact]
-        public void TheTiles_RunInTheBoardsOrder()
+        public void TheTiles_OfferConventionalControllerOutputs()
         {
             var vm = AddControllerViewModel.Build(null, _ => 0, 0, true, true);
-            Assert.Equal(new[] { VirtualControllerType.Xbox, VirtualControllerType.PlayStation, VirtualControllerType.Nintendo },
+            Assert.Equal(new[] { VirtualControllerType.Xbox, VirtualControllerType.PlayStation,
+                VirtualControllerType.Nintendo, VirtualControllerType.Extended },
                 vm.Common.Select(c => c.Type).ToArray());
-            Assert.Equal(new[] { VirtualControllerType.KeyboardMouse, VirtualControllerType.Extended, VirtualControllerType.Midi, VirtualControllerType.Vr },
-                vm.More.Select(c => c.Type).ToArray());
-            Assert.Equal(Enum.GetValues(typeof(VirtualControllerType)).Length, vm.Common.Count + vm.More.Count);
+            Assert.Empty(vm.More);
             Assert.False(vm.IsFull);
+            foreach (VirtualControllerType type in Enum.GetValues(typeof(VirtualControllerType)))
+                Assert.Equal(type is VirtualControllerType.Xbox or VirtualControllerType.PlayStation
+                    or VirtualControllerType.Nintendo or VirtualControllerType.Extended,
+                    ControllerTypeChoice.IsControllerOutput(type));
         }
 
         /// <summary>A type that cannot be made keeps its tile and says why: the
@@ -299,10 +301,9 @@ namespace PadForge.Tests
             int subtitle = At(view, "Text=\"{Binding AddController_Subtitle, Source={x:Static strings:Strings.Instance}}\"");
             int close = At(view, "AutomationProperties.AutomationId=\"AddController_Close\"");
             int drivenBy = At(view, "Text=\"{Binding AddController_DrivenBy, Source={x:Static strings:Strings.Instance}}\"");
-            int common = At(view, "<controls:TileGridPanel MinItemWidth=\"150\" Gap=\"12\" MaxColumns=\"3\"/>");
-            int more = At(view, "<controls:TileGridPanel MinItemWidth=\"120\" Gap=\"12\" MaxColumns=\"4\"/>");
+            int common = At(view, "<controls:TileGridPanel MinItemWidth=\"150\" Gap=\"12\" MaxColumns=\"2\"/>");
             int foot = At(view, "<TextBlock Margin=\"24,18,24,22\" FontSize=\"13\"");
-            Assert.True(title < subtitle && subtitle < close && close < drivenBy && drivenBy < common && common < more && more < foot,
+            Assert.True(title < subtitle && subtitle < close && close < drivenBy && drivenBy < common && common < foot,
                 "the dialog's parts are out of the board's order");
             string closeButton = Regex.Match(view, "<ui:Button x:Name=\"CloseButton\".*?</ui:Button>", RegexOptions.Singleline).Value;
             Assert.Contains("Style=\"{StaticResource QuietButton}\"", closeButton);
@@ -310,7 +311,7 @@ namespace PadForge.Tests
             Assert.Contains("Data=\"{StaticResource CloseLineGeometry}\" Size=\"16\" StrokeWidth=\"1.8\"", closeButton);
             Assert.Contains("FontSize=\"14\"", view.Substring(subtitle, close - subtitle));
             // The tiles keep the popup's AvailabilityButton.
-            Assert.Equal(2, Regex.Matches(view, "<controls:AvailabilityButton Style=\"\\{StaticResource TypeTileButton\\}\"").Count);
+            Assert.Equal(1, Regex.Matches(view, "<controls:AvailabilityButton Style=\"\\{StaticResource TypeTileButton\\}\"").Count);
         }
 
         /// <summary>The shipped ShellDialog style, read from the markup: the

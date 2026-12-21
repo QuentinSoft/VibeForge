@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>munud (0 = byth)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Heb ei neilltuo</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injan wedi stopio</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Yn aros am ddyfeisiau</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Methodd y rheolydd rhithwir</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Gofannu</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Yn cychwyn</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Rheolyddion Rhithwir wedi'u Galluogi</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Rheolyddion Rhithwir wedi'u Hanalluogi</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Pa wasgiad y mae gemau'n ei weld pan ddelir dwy fysell pâr</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Yn dal gwyriad bach ar ffon fel bod gemau'n dal i ddangos anogaethau rheolydd</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Gofannu</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Yn fyw: {0} o {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Dewiswch facro yn y rhestr, neu pwyswch + wrth ymyl Macros i greu un.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Crai</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Ymddygiad cychwyn a lleihau.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Lleihau i'r Hambwrdd System</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Cau i'r Hambwrdd System</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cadwch PadForge yn rhedeg pan fyddwch yn clicio Cau neu'n pwyso Alt+F4. Defnyddiwch Gadael yn newislen yr hambwrdd system i adael.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cadwch PadForge yn yr ardal hysbysu pan fyddwch yn lleihau'r ffenestr, yn hytrach nag ar y bar tasgau.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mae PadForge yn cychwyn yn yr hambwrdd system, neu wedi'i leihau ar y bar tasgau pan fydd Lleihau i'r Hambwrdd System wedi'i ddiffodd. Mae'n rhedeg ac yn mapio fel arfer.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Cychwyn PadForge yn awtomatig pan fyddwch yn mewngofnodi i Windows. Tra bo hwn ymlaen, mae PadForge hefyd yn cychwyn heb anogwr Windows o lwybr byr, sgript neu raglen arall.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cadwch VibeForge yn rhedeg pan fyddwch yn clicio Cau neu'n pwyso Alt+F4. Defnyddiwch Gadael yn newislen yr hambwrdd system i adael.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cadwch VibeForge yn yr ardal hysbysu pan fyddwch yn lleihau'r ffenestr, yn hytrach nag ar y bar tasgau.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mae VibeForge yn cychwyn yn yr hambwrdd system, neu wedi'i leihau ar y bar tasgau pan fydd Lleihau i'r Hambwrdd System wedi'i ddiffodd. Mae'n rhedeg ac yn mapio fel arfer.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Cychwyn VibeForge yn awtomatig pan fyddwch yn mewngofnodi i Windows. Tra bo hwn ymlaen, mae VibeForge hefyd yn cychwyn heb anogwr Windows o lwybr byr, sgript neu raglen arall.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Mae PadForge yn rhedeg o {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Nid oedd PadForge yn gallu creu'r clo sy'n ei gyfyngu i un copi sy'n rhedeg, felly ni chychwynnodd.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Dangos yn yr Hambwrdd System Bob Amser</value></data>

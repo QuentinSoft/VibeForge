@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuts (0 = mai)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Sense assignar</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor aturat</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Esperant dispositius</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Ha fallat el comandament virtual</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Forjant</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inicialitzant</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Comandaments virtuals activats</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Comandaments virtuals desactivats</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Quina pulsació veuen els jocs quan es mantenen premudes les dues tecles d'un parell</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Manté una petita desviació de la palanca perquè els jocs mostrin les indicacions del comandament</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Forjant</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>En viu: {0} de {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Selecciona una macro de la llista o prem + al costat de Macros per crear-ne una.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Brut</value></data>
@@ -1060,10 +1060,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Comportament en iniciar i en minimitzar.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimitza a la safata del sistema</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tanca a la safata del sistema</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Manté PadForge en execució quan fas clic a Tanca o prems Alt+F4. Per sortir, fes servir Surt al menú de la safata del sistema.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Manté PadForge a l'àrea de notificació quan minimitzes la finestra, en lloc de a la barra de tasques.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Inicia PadForge a la safata del sistema, o minimitzat a la barra de tasques quan Minimitza a la safata del sistema està desactivat. S'executa i assigna com sempre.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Inicia PadForge automàticament quan inicies la sessió a Windows. Mentre això estigui activat, PadForge també s'inicia sense l'avís de Windows des d'una drecera, un script o un altre programa.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Manté VibeForge en execució quan fas clic a Tanca o prems Alt+F4. Per sortir, fes servir Surt al menú de la safata del sistema.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Manté VibeForge a l'àrea de notificació quan minimitzes la finestra, en lloc de a la barra de tasques.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Inicia VibeForge a la safata del sistema, o minimitzat a la barra de tasques quan Minimitza a la safata del sistema està desactivat. S'executa i assigna com sempre.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Inicia VibeForge automàticament quan inicies la sessió a Windows. Mentre això estigui activat, VibeForge també s'inicia sense l'avís de Windows des d'una drecera, un script o un altre programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge s'executa des de {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge no ha pogut crear el bloqueig que n'impedeix executar-ne més d'una còpia, així que no s'ha iniciat.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Mostra sempre a la safata del sistema</value></data>

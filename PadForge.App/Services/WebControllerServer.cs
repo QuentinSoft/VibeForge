@@ -67,7 +67,7 @@ namespace PadForge.Services
         /// <summary>The PadForge icon the phone's home page shows beside its
         /// name (#574), the title bar's own picture, served from the image
         /// cache at /img/ like the controller art.</summary>
-        internal const string HomeMarkPath = "Resources/PadForge-icon.png";
+        internal const string HomeMarkPath = "Resources/VibeForge-icon.png";
 
         private IWebControllerListener _listener;
         private readonly object _lifecycleLock = new();

@@ -26,8 +26,8 @@ namespace PadForge.Converters
             {
                 case double slid:
                     return ToByte(slid);
-                case string typed when double.TryParse(typed, NumberStyles.Float, culture, out double percent) && !double.IsNaN(percent):
-                    return ToByte(percent);
+                case string typed when PadForge.Common.PercentEdit.TryRead(typed, culture, out decimal percent):
+                    return ToByte((double)percent);
                 default:
                     return Binding.DoNothing;
             }

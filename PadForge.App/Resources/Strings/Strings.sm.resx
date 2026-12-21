@@ -121,7 +121,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>sekone</value></data>
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minute (0 = e leai lava)</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Le tofia</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -2781,7 +2781,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Pad_Kind_MouseMovement" xml:space="preserve"><value>Minoi o le mouse</value></data>
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, lima agavale</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, lima taumatau</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>O loʻo galue</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu fou</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Aveʻese le sela mulimuli</value></data>
   <data name="Menu_EditCell" xml:space="preserve"><value>Faʻasaʻo le sela</value></data>
@@ -2947,7 +2947,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Main_EngineStopped" xml:space="preserve"><value>Ua taofi le afi</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>O loʻo faʻatali mo masini</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Ua lē manuia le masini taʻalo faʻafoliga</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>O loʻo galue</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>O loʻo sauniuni</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ua Ki Masini Taʻalo Faʻafoliga</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ua Tape Masini Taʻalo Faʻafoliga</value></data>
@@ -3182,10 +3182,10 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Amataga ma le faʻaitiitia.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Faʻaitiitia i le System Tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tapuni i le System Tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Taofi pea le PadForge o galue pe a e kiliki Tapuni pe ʻoʻomi Alt+F4. Faʻaaogā le Ulufafo i le lisi o le system tray e tuʻu ai.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Taofi le PadForge i le notification area pe a e faʻaitiitia le faʻamalama, nai lo le taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Amata le PadForge i le System Tray, pe faʻaitiitia i le taskbar pe a tape le Faʻaitiitia i le System Tray. E galue ma faʻafanua e pei ona masani ai.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Amata le PadForge pe a e saini i totonu o Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Taofi pea le VibeForge o galue pe a e kiliki Tapuni pe ʻoʻomi Alt+F4. Faʻaaogā le Ulufafo i le lisi o le system tray e tuʻu ai.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Taofi le VibeForge i le notification area pe a e faʻaitiitia le faʻamalama, nai lo le taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Amata le VibeForge i le System Tray, pe faʻaitiitia i le taskbar pe a tape le Faʻaitiitia i le System Tray. E galue ma faʻafanua e pei ona masani ai.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Amata le VibeForge pe a e saini i totonu o Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>E galue PadForge mai {0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Faʻaali Pea i le System Tray</value></data>
   <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Taofi le icon o le tray ia vaʻaia aʻo tatala le faʻamalama, ina ia tasi lava le kiliki i le Ulufafo i lona lisi.</value></data>

@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minute (0 = niciodată)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Neatribuit</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor oprit</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Se așteaptă dispozitive</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Controlerul virtual a eșuat</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Forjare</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inițializare</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Controlere virtuale activate</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Controlere virtuale dezactivate</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Ce apăsare vede jocul când ambele taste ale unei perechi sunt ținute apăsate</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Menține o mică deplasare a stickului ca jocurile să afișeze în continuare indicațiile controlerului</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Forjare</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Active: {0} din {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Selectați o macrocomandă din listă sau apăsați + de lângă Macrocomenzi pentru a crea una.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Brut</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Comportamentul la pornire și la minimizare.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizare în zona de notificare</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Închidere în zona de notificare</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Păstrează PadForge în execuție când faceți clic pe Închidere sau apăsați Alt+F4. Pentru a ieși, folosiți Ieșire din meniul din zona de notificare.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Păstrează PadForge în zona de notificare când minimizați fereastra, în loc de bara de activități.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge pornește în zona de notificare sau, când Minimizare în zona de notificare este dezactivată, minimizat pe bara de activități. Programul rulează și mapează ca de obicei.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pornește PadForge automat când vă conectați la Windows. Cât timp este activat, PadForge pornește și fără solicitarea Windows dintr-o scurtătură, un script sau alt program.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Păstrează VibeForge în execuție când faceți clic pe Închidere sau apăsați Alt+F4. Pentru a ieși, folosiți Ieșire din meniul din zona de notificare.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Păstrează VibeForge în zona de notificare când minimizați fereastra, în loc de bara de activități.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge pornește în zona de notificare sau, când Minimizare în zona de notificare este dezactivată, minimizat pe bara de activități. Programul rulează și mapează ca de obicei.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pornește VibeForge automat când vă conectați la Windows. Cât timp este activat, VibeForge pornește și fără solicitarea Windows dintr-o scurtătură, un script sau alt program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge rulează din {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nu a putut crea blocajul care îl limitează la o singură copie în execuție, deci nu a pornit.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Afișare permanentă în zona de notificare</value></data>

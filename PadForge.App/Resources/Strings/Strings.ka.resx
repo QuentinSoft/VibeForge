@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>წუთი (0 = არასდროს)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>ჰც</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>მიუნიჭებელი</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>ძრავა გაჩერებულია</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>მოწყობილობების მოლოდინი</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>ვირტუალური კონტროლერი ვერ გაეშვა</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>ჭედვა</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>ინიციალიზაცია</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ვირტუალური კონტროლერები ჩართულია</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ვირტუალური კონტროლერები გამორთულია</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>რომელ დაჭერას ხედავს თამაში, როცა წყვილის ორივე კლავიში დაჭერილია</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ინარჩუნებს სტიკის მცირე გადახრას, რომ თამაშებმა კონტროლერის მინიშნებები აჩვენონ</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>ჭედვა</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ჩართულია {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>აირჩიეთ მაკრო სიაში ან ახლის შესაქმნელად დააჭირეთ + ღილაკს „მაკროების“ გვერდით.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>ნედლი</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>გაშვებისა და ჩაკეცვის ქცევა.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>სისტემურ უჯრაში ჩაკეცვა</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>სისტემურ უჯრაში დახურვა</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge-ის გაშვებული დატოვება, როცა დააწკაპუნებთ „დახურვაზე“ ან დააჭერთ Alt+F4-ს. გასასვლელად გამოიყენეთ „გასვლა“ სისტემური უჯრის მენიუში.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge-ის შეტყობინებების არეში დატოვება ფანჯრის ჩაკეცვისას, ამოცანათა ზოლის ნაცვლად.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge-ის გაშვება სისტემურ უჯრაში, ან ჩაკეცილი სახით ამოცანების პანელზე, როცა „სისტემურ უჯრაში ჩაკეცვა“ გამორთულია. ის ჩვეულებრივ მუშაობს და მიბმებს ამუშავებს.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge-ის ავტომატური გაშვება Windows-ში შესვლისას. სანამ ეს ჩართულია, PadForge ჩაირთვება Windows-ის მოთხოვნის გარეშეც ბმულიდან, სკრიპტიდან ან სხვა პროგრამიდან.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge-ის გაშვებული დატოვება, როცა დააწკაპუნებთ „დახურვაზე“ ან დააჭერთ Alt+F4-ს. გასასვლელად გამოიყენეთ „გასვლა“ სისტემური უჯრის მენიუში.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>VibeForge-ის შეტყობინებების არეში დატოვება ფანჯრის ჩაკეცვისას, ამოცანათა ზოლის ნაცვლად.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge-ის გაშვება სისტემურ უჯრაში, ან ჩაკეცილი სახით ამოცანების პანელზე, როცა „სისტემურ უჯრაში ჩაკეცვა“ გამორთულია. ის ჩვეულებრივ მუშაობს და მიბმებს ამუშავებს.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge-ის ავტომატური გაშვება Windows-ში შესვლისას. სანამ ეს ჩართულია, VibeForge ჩაირთვება Windows-ის მოთხოვნის გარეშეც ბმულიდან, სკრიპტიდან ან სხვა პროგრამიდან.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge გაშვებულია აქედან: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-მა ვერ შექმნა ბლოკი, რომელიც მხოლოდ ერთ გაშვებულ ასლს ინარჩუნებს, ამიტომ არ გაეშვა.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ყოველთვის ჩვენება სისტემურ უჯრაში</value></data>

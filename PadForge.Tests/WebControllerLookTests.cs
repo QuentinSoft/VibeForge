@@ -159,7 +159,7 @@ namespace PadForge.Tests
             Assert.DoesNotContain("ApplicationBackgroundBrush", sheet);
 
             // The ones the pages lean on most, by name.
-            foreach (string pair in new[] { "--ground: #0a0e15;", "--card: #121925;", "--ember: #ff6b2c;", "--ember-ink: #160a03;", "--cold: #7cc7ea;", "--wait: #f2b84b;" })
+            foreach (string pair in new[] { "--ground: #0a0e15;", "--card: #121925;", "--ember: #589cff;", "--ember-ink: #07152b;", "--cold: #7cc7ea;", "--wait: #f2b84b;" })
                 Assert.Contains(pair, sheet);
         }
 
@@ -201,7 +201,7 @@ namespace PadForge.Tests
             string css = Web("css", "controller.css");
             Assert.Contains(".touch-zone.touchpad-zone {", css);
             Assert.Contains(".touchpad-dot.f0 { background: var(--ember-dot); border: 2px solid var(--ember); }", css);
-            Assert.Contains(".touchpad-dot.f1 { background: var(--cold-dot); border: 2px solid var(--cold); }", css);
+            Assert.Contains(".touchpad-dot.f1 { background: var(--cold-dot); border: 2px solid var(--cold-input); }", css);
             // What the page has to say is a pill at the top's middle. A
             // strip across the top lay over the fullscreen button.
             Assert.Matches(@"#statusBar \{[^}]*left: 50%;[^}]*transform: translateX\(-50%\);[^}]*width: max-content;", css);

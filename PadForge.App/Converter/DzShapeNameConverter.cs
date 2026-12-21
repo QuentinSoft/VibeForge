@@ -25,6 +25,8 @@ namespace PadForge.Converters
                 3 => s.Pad_DZHybrid,
                 4 => s.Pad_DZSlopedScaledAxial,
                 5 => s.Pad_DZSlopedAxial,
+                6 => s.VibeForge_DzSquare,
+                7 => s.VibeForge_DzDiagonalCross,
                 _ => s.Pad_DZScaledRadial,
             };
         }

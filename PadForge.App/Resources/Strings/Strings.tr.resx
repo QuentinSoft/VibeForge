@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>dakika (0 = hiç)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Atanmamış</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor durduruldu</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Cihazlar bekleniyor</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Sanal kontrolcü hatası</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>İşleniyor</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Başlatılıyor</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Sanal kontrolcüler etkin</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Sanal kontrolcüler devre dışı</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Bir çiftin iki tuşu da basılıyken oyunların hangi basışı gördüğü</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Küçük bir çubuk itişini tutar, oyunlar kontrolcü istemlerini göstermeyi sürdürür</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>İşleniyor</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Canlı: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Listeden bir makro seçin veya yeni bir tane oluşturmak için Makrolar'ın yanındaki + düğmesine basın.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Ham</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Başlangıç ve simge durumuna küçültme davranışı.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Sistem tepsisine küçült</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sistem tepsisine kapat</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kapat'a tıkladığınızda veya Alt+F4'e bastığınızda PadForge çalışmaya devam eder. Çıkmak için sistem tepsisi menüsündeki Çıkış'ı kullanın.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pencereyi simge durumuna küçülttüğünüzde PadForge görev çubuğu yerine bildirim alanında durur.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge'u sistem tepsisinde başlatır, Sistem tepsisine küçült kapalıysa görev çubuğunda küçültülmüş başlatır. Program her zamanki gibi çalışır ve eşleme yapar.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows'ta oturum açtığınızda PadForge'u otomatik olarak başlatır. Bu açıkken PadForge, bir kısayoldan, bir betikten ya da başka bir programdan da Windows'un istemi olmadan başlar.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kapat'a tıkladığınızda veya Alt+F4'e bastığınızda VibeForge çalışmaya devam eder. Çıkmak için sistem tepsisi menüsündeki Çıkış'ı kullanın.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pencereyi simge durumuna küçülttüğünüzde VibeForge görev çubuğu yerine bildirim alanında durur.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge'u sistem tepsisinde başlatır, Sistem tepsisine küçült kapalıysa görev çubuğunda küçültülmüş başlatır. Program her zamanki gibi çalışır ve eşleme yapar.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows'ta oturum açtığınızda VibeForge'u otomatik olarak başlatır. Bu açıkken VibeForge, bir kısayoldan, bir betikten ya da başka bir programdan da Windows'un istemi olmadan başlar.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge şuradan çalışıyor: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge'un yalnızca tek kopyanın çalışmasını sağlayan kilidi oluşturamadı, bu yüzden başlamadı.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Sistem tepsisinde her zaman göster</value></data>

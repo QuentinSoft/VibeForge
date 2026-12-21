@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minutter (0 = aldri)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ikke tilordnet</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motoren er stoppet</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Venter på enheter</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Den virtuelle kontrolleren feilet</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Smir</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Initialiserer</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuelle kontrollere aktivert</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuelle kontrollere deaktivert</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Hvilket trykk spillet ser når begge tastene i et par holdes inne</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Holder et lite stikkeutslag slik at spill fortsetter å vise kontrollerikoner</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Smir</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Aktive: {0} av {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Velg en makro i listen, eller trykk på + ved siden av Makroer for å opprette en.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Rå</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Oppførsel ved oppstart og minimering.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimer til systemstatusfeltet</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Lukk til systemstatusfeltet</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>La PadForge fortsette å kjøre når du klikker Lukk eller trykker Alt+F4. Bruk Avslutt i menyen i systemstatusfeltet for å avslutte.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hold PadForge i systemstatusfeltet når du minimerer vinduet, i stedet for på oppgavelinjen.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge starter i systemstatusfeltet, eller minimert på oppgavelinjen når Minimer til systemstatusfeltet er slått av. Programmet kjører og tilordner som vanlig.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatisk når du logger på Windows. Mens dette er på, starter PadForge også uten ledeteksten fra Windows fra en snarvei, et skript eller et annet program.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>La VibeForge fortsette å kjøre når du klikker Lukk eller trykker Alt+F4. Bruk Avslutt i menyen i systemstatusfeltet for å avslutte.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hold VibeForge i systemstatusfeltet når du minimerer vinduet, i stedet for på oppgavelinjen.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge starter i systemstatusfeltet, eller minimert på oppgavelinjen når Minimer til systemstatusfeltet er slått av. Programmet kjører og tilordner som vanlig.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start VibeForge automatisk når du logger på Windows. Mens dette er på, starter VibeForge også uten ledeteksten fra Windows fra en snarvei, et skript eller et annet program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge kjører fra {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kunne ikke opprette låsen som sørger for at bare én kopi kjører, så den startet ikke.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vis alltid i systemstatusfeltet</value></data>

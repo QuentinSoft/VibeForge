@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>خولەک (0 = هەرگیز)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>دیارینەکراو</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>بزوێنەر وەستاوە</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>چاوەڕوانی ئامێرەکان</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>کۆنترۆڵەری مەجازی شکستی هێنا</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>لە کاردایە</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>ئامادەکردن</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>کۆنترۆڵەرە مەجازییەکان چالاکن</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>کۆنترۆڵەرە مەجازییەکان ناچالاکن</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>یارییەکان کام داگرتن دەبینن کاتێک هەردوو کلیلی جووتێک ڕاگیراون</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>لادانێکی بچووکی ستیک ڕادەگرێت تا یارییەکان بەردەوام نیشانەکانی کۆنترۆڵەر پیشان بدەن</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>لە کاردایە</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>چالاک: {0} لە {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ماکرۆیەک لە لیستەکەدا هەڵبژێرە، یان دوگمەی + لە تەنیشت «ماکرۆکان» دابگرە بۆ دروستکردنی یەکێکی نوێ.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>خاو</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ڕەفتاری دەستپێکردن و بچووککردنەوە.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>بچووککردنەوە بۆ سینی سیستەم</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>داخستن بۆ سینی سیستەم</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge با کار بکات کاتێک کلیک لە داخستن دەکەیت یان Alt+F4 دادەگریت. بۆ دەرچوون، «دەرچوون» لە مێنیوی سینی سیستەم بەکاربهێنە.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge لە ناوچەی ئاگادارکردنەوەدا بهێڵەوە کاتێک پەنجەرەکە بچووک دەکەیتەوە، نەک لە شریتی ئەرک.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge لە سینی سیستەمدا دەست پێدەکات، یان کاتێک «بچووککردنەوە بۆ سینی سیستەم» کوژاوەیە، بە بچووککراوەیی لەسەر شریتی ئەرکەکان. وەک هەمیشە کاردەکات و دەبەستێتەوە.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge خۆکارانە دەست پێبکە کاتێک دەچیتە ناو Windows ەوە. لە کاتێکدا ئەمە هەڵکراوە، PadForge هەروەها بەبێ پرسیاری Windows لە ڕێگەی کورتەڕێیەک، سکریپتێک یان بەرنامەیەکی ترەوە دەست پێدەکات.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge با کار بکات کاتێک کلیک لە داخستن دەکەیت یان Alt+F4 دادەگریت. بۆ دەرچوون، «دەرچوون» لە مێنیوی سینی سیستەم بەکاربهێنە.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>VibeForge لە ناوچەی ئاگادارکردنەوەدا بهێڵەوە کاتێک پەنجەرەکە بچووک دەکەیتەوە، نەک لە شریتی ئەرک.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge لە سینی سیستەمدا دەست پێدەکات، یان کاتێک «بچووککردنەوە بۆ سینی سیستەم» کوژاوەیە، بە بچووککراوەیی لەسەر شریتی ئەرکەکان. وەک هەمیشە کاردەکات و دەبەستێتەوە.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge خۆکارانە دەست پێبکە کاتێک دەچیتە ناو Windows ەوە. لە کاتێکدا ئەمە هەڵکراوە، VibeForge هەروەها بەبێ پرسیاری Windows لە ڕێگەی کورتەڕێیەک، سکریپتێک یان بەرنامەیەکی ترەوە دەست پێدەکات.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge لە {0} ەوە کار دەکات.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge نەیتوانی ئەو قوفڵە دروست بکات کە تەنها یەک لەبەرگیراوەی کاراوی دەهێڵێتەوە، بۆیە دەستی پێنەکرد.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>هەمیشە لە سینی سیستەمدا پیشان بدە</value></data>

@@ -312,7 +312,7 @@ namespace PadForge.ViewModels
             get => (int)Entry.Kind;
             set
             {
-                if (value < 0) return;
+                if (value < 0 || value == (int)MenuKind.Keyboard) return;
                 var kind = value switch
                 {
                     1 => MenuKind.Grid,
@@ -622,7 +622,6 @@ namespace PadForge.ViewModels
         {
             new MenuIntOption { Value = 0, Label = Strings.Instance.Menu_Style_Radial },
             new MenuIntOption { Value = 1, Label = Strings.Instance.Menu_Style_Grid },
-            new MenuIntOption { Value = 2, Label = Strings.Instance.Menu_Style_Keyboard },
             new MenuIntOption { Value = 3, Label = Strings.Instance.Menu_Style_Hotbar },
         };
 

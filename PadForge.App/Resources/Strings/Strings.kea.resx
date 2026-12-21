@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minutu (0 = nunka)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ka atribuídu</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -181,7 +181,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor paradu</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Ta spera dispozitivus</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Komandu virtual falha</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ta forja</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ta inisializa</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Komandus virtual ativadu</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Komandus virtual dizativadu</value></data>
@@ -416,7 +416,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Kal karga ki jogu ta odja kantu tudu dôs tékla di un par sta sigurado</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Ta manti stick un poku dizviadu pa jogu kontinua ta mostra botons di komandu</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ta forja</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Dashboard_StatusCold" xml:space="preserve"><value>Friu</value></data>
   <data name="Pad_Tab_Preview" xml:space="preserve"><value>Previzualizason</value></data>
   <data name="Dashboard_MotionServer" xml:space="preserve"><value>Servidor di muvimentu</value></data>
@@ -697,10 +697,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Komportamentu di inísiu i di minimiza.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimiza pa bandeja di sistema</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Fitxa pa bandeja di sistema</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantem PadForge ta funsiona ora ki bu klika Fitxa o karga Alt+F4. Uza Sai na menu di bandeja di sistema pa sai.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantem PadForge na área di notifikason ora ki bu minimiza janela, en bes di na barra di tarefas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kumesa PadForge na bandeja di sistema, o minimizadu na barra di tarefas ora ki Minimiza pa bandeja di sistema sta disligadu. E ta funsiona i ta mapia sima sempri.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kumesa PadForge automatikamenti ora ki bu entra na Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantem VibeForge ta funsiona ora ki bu klika Fitxa o karga Alt+F4. Uza Sai na menu di bandeja di sistema pa sai.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantem VibeForge na área di notifikason ora ki bu minimiza janela, en bes di na barra di tarefas.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kumesa VibeForge na bandeja di sistema, o minimizadu na barra di tarefas ora ki Minimiza pa bandeja di sistema sta disligadu. E ta funsiona i ta mapia sima sempri.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kumesa VibeForge automatikamenti ora ki bu entra na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ta roda di {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ka konsigi kria trava ki ta manti-l na un sô kópia ki sta ta roda, pur isu e ka inisia.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Mostra sempri na bandeja di sistema</value></data>

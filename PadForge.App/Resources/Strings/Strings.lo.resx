@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>ນາທີ (0 = ບໍ່ເຄີຍ)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>ບໍ່ໄດ້ກຳນົດ</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>ເອັນຈິນຢຸດແລ້ວ</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>ກຳລັງລໍຖ້າອຸປະກອນ</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນລົ້ມເຫຼວ</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>ກຳລັງຫຼອມ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>ກຳລັງເລີ່ມຕົ້ນ</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ເປີດໃຊ້ຕົວຄວບຄຸມສະເໝືອນແລ້ວ</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ປິດໃຊ້ຕົວຄວບຄຸມສະເໝືອນແລ້ວ</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>ການກົດທີ່ເກມເຫັນເມື່ອປຸ່ມແປ້ນພິມທັງສອງຂອງຄູ່ຖືກກົດຄ້າງ</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ຄ້າງການເບນສະຕິກເລັກນ້ອຍໄວ້ ເພື່ອໃຫ້ເກມສະແດງສັນຍາລັກປຸ່ມຂອງຕົວຄວບຄຸມຕໍ່ໄປ</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>ກຳລັງຫຼອມ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ເຮັດວຽກ: {0} ຈາກ {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ເລືອກມາໂຄຣໃນລາຍການ, ຫຼື ກົດ + ຂ້າງ “ມາໂຄຣ” ເພື່ອສ້າງໃໝ່.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>ດິບ</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ພຶດຕິກຳການເລີ່ມ ແລະ ການຫຍໍ້.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>ຫຍໍ້ໄປໄວ້ຖາດລະບົບ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ປິດໄປໄວ້ຖາດລະບົບ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ໃຫ້ PadForge ເຮັດວຽກຕໍ່ເມື່ອທ່ານຄລິກ ປິດ ຫຼື ກົດ Alt+F4. ໃຊ້ ອອກ ໃນເມນູຖາດລະບົບເພື່ອອອກຈາກໂປຣແກຣມ.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ເກັບ PadForge ໄວ້ໃນພື້ນທີ່ແຈ້ງເຕືອນເມື່ອທ່ານຫຍໍ້ໜ້າຕ່າງ, ແທນທີ່ຈະຢູ່ໃນແຖບໜ້າວຽກ.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ຈະເລີ່ມໃນຖາດລະບົບ, ຫຼື ຫຍໍ້ໄວ້ໃນແຖບໜ້າວຽກເມື່ອປິດ “ຫຍໍ້ໄປໄວ້ຖາດລະບົບ” ໄວ້. ມັນຍັງເຮັດວຽກ ແລະ ແມັບຕາມປົກກະຕິ.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ເລີ່ມ PadForge ອັດຕະໂນມັດເມື່ອທ່ານເຂົ້າສູ່ລະບົບ Windows. ຂະນະທີ່ສິ່ງນີ້ເປີດຢູ່, PadForge ຍັງເລີ່ມໄດ້ໂດຍບໍ່ມີການຖາມຂອງ Windows ຈາກທາງລັດ, ສະຄຣິບ ຫຼື ໂປຣແກຣມອື່ນ.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ໃຫ້ VibeForge ເຮັດວຽກຕໍ່ເມື່ອທ່ານຄລິກ ປິດ ຫຼື ກົດ Alt+F4. ໃຊ້ ອອກ ໃນເມນູຖາດລະບົບເພື່ອອອກຈາກໂປຣແກຣມ.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ເກັບ VibeForge ໄວ້ໃນພື້ນທີ່ແຈ້ງເຕືອນເມື່ອທ່ານຫຍໍ້ໜ້າຕ່າງ, ແທນທີ່ຈະຢູ່ໃນແຖບໜ້າວຽກ.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge ຈະເລີ່ມໃນຖາດລະບົບ, ຫຼື ຫຍໍ້ໄວ້ໃນແຖບໜ້າວຽກເມື່ອປິດ “ຫຍໍ້ໄປໄວ້ຖາດລະບົບ” ໄວ້. ມັນຍັງເຮັດວຽກ ແລະ ແມັບຕາມປົກກະຕິ.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ເລີ່ມ VibeForge ອັດຕະໂນມັດເມື່ອທ່ານເຂົ້າສູ່ລະບົບ Windows. ຂະນະທີ່ສິ່ງນີ້ເປີດຢູ່, VibeForge ຍັງເລີ່ມໄດ້ໂດຍບໍ່ມີການຖາມຂອງ Windows ຈາກທາງລັດ, ສະຄຣິບ ຫຼື ໂປຣແກຣມອື່ນ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ເຮັດວຽກຈາກ {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ບໍ່ສາມາດສ້າງລັອກທີ່ຈຳກັດໃຫ້ມັນເຮັດວຽກໄດ້ພຽງສຳເນົາດຽວ, ສະນັ້ນມັນຈຶ່ງບໍ່ໄດ້ເລີ່ມ.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ສະແດງໃນຖາດລະບົບສະເໝີ</value></data>

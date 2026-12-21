@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>luig (0 = allu)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ú-annannen</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Naur postannen</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Hora cerf</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Maethas nem dewant</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Maga</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Iestad</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Maethais nem echuiannen</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Maethais nem lorthannen</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>I nistad i cenir in thelias ir ledil tad o ialthad mangannen</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Manga haered dithen o vang, a in thelias tanar ui sarth maethas</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Maga</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Cui: {0} o {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Cilo carthas ben narth, egor nisto + bo Carthas an echad min.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Ú-gwistannen</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Iestad a níthad.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Nítho na dast</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Holo na dast</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Heb PadForge norol ir nistal Holo egor Alt+F4. Maetho Uthwen vi narth i dast na haenad.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Heb PadForge vi tast ir níthal i henneth, ú vi rib carthas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Iesto PadForge vi dast, egor níthannen vi rib carthas ir Nítho na dast lorn. Nor a sesta sui senu.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Iesto PadForge ir minnal Windows. Lo hen cui, PadForge iesta eithro pen ceth Windows o râd thent, teithas egor curu egel.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Heb VibeForge norol ir nistal Holo egor Alt+F4. Maetho Uthwen vi narth i dast na haenad.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Heb VibeForge vi tast ir níthal i henneth, ú vi rib carthas.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Iesto VibeForge vi dast, egor níthannen vi rib carthas ir Nítho na dast lorn. Nor a sesta sui senu.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Iesto VibeForge ir minnal Windows. Lo hen cui, VibeForge iesta eithro pen ceth Windows o râd thent, teithas egor curu egel.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge cuia o {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ú-pol adab i sarth i boda PadForge tad cuia, sui ú-iestant.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Tano anuir vi dast</value></data>

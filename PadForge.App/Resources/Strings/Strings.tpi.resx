@@ -123,7 +123,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minit (0 = nogat wanpela taim)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>I no putim</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -165,7 +165,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Ensin i stop pinis</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Wetim ol masin</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtual kontrola i no wok</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>I wok</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>I kirap nau</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ol virtual kontrola i on</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ol virtual kontrola i of</value></data>
@@ -342,7 +342,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Wanem pres ol gem i lukim taim yu holim tupela ki wantaim</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Holim liklik muv bilong stik olsem na ol gem i soim yet ol mak bilong kontrola</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>I wok</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Dashboard_GameMods" xml:space="preserve"><value>Ol mod bilong gem</value></data>
   <data name="Dashboard_GameModsDescription" xml:space="preserve"><value>I larim ol mod bilong gem ol i wokim bilong DSX i setim ol adaptive trigger, laitba, lait bilong pleia na lait bilong mute bilong DualSense o DualShock 4.</value></data>
   <data name="Dashboard_EnableGameMods" xml:space="preserve"><value>Kisim ol DSX mod bilong gem</value></data>
@@ -600,10 +600,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Pasin bilong stat na mekim windo i liklik.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Mekim liklik i go long tre</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Pasim i go long tre</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge i ran yet taim yu klikim Pasim o presim Alt+F4. Yusim Pinis long menu bilong tre bilong lusim.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Holim PadForge long notifikesen eria taim yu mekim windo i liklik, i no long taskba.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Statim PadForge long tre, o i stap liklik long taskbar taim Mekim liklik i go long tre i of. Em i ran na mepim olsem oltaim.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kirapim PadForge otomatik taim yu sain i go insait long Windows. Taim dispela i on, PadForge i stat tu na Windows i no askim yu, long sotkat, skrip o narapela program.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge i ran yet taim yu klikim Pasim o presim Alt+F4. Yusim Pinis long menu bilong tre bilong lusim.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Holim VibeForge long notifikesen eria taim yu mekim windo i liklik, i no long taskba.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Statim VibeForge long tre, o i stap liklik long taskbar taim Mekim liklik i go long tre i of. Em i ran na mepim olsem oltaim.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kirapim VibeForge otomatik taim yu sain i go insait long Windows. Taim dispela i on, VibeForge i stat tu na Windows i no askim yu, long sotkat, skrip o narapela program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge i ran long {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge i no inap wokim lok i save larim wanpela kopi tasol i ran, olsem na em i no stat.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Soim oltaim long tre</value></data>

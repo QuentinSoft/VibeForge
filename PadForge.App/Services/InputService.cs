@@ -2431,7 +2431,7 @@ namespace PadForge.Services
             // tick ships the snapshot + drained deltas instead of calling the
             // wrappers' destructive GetCurrentState from its timer thread.
             // Cheap no-op while nothing is exposed. Dies with the instance.
-            _inputManager.RemoteLinkPollTick = RemoteLinkPollAccumulate;
+            // No remote input accumulation in the local-only edition.
             AttachSensorFilters(_inputManager);
 
             // Per-(slot, device) lightbar configs — drives the
@@ -2568,31 +2568,9 @@ namespace PadForge.Services
             // Start audio bass rumble detector if any slot has it enabled.
             SyncAudioBassDetector();
 
-            // Clear the HidHide blacklist entries a session before left
-            // behind, then apply device hiding (HidHide + input hooks) if the
-            // master switch is on. The two are one apply
-            // (ApplyDeviceHidingAtEngineStart, ClearCloaksLeftBehind).
-            // After the clear this hides everything again, so every
-            // hidden USB controller that is connected goes to the release at
-            // each engine start, and the release reconnects it in Windows
-            // where its rules allow (HidHideController.PickUsbDeviceToCycle).
-            // That is intended: it takes the controller from a program that
-            // opened it while PadForge was closed or stopped
-            // (HiddenControllerRelease). Keep Devices Cloaked Between
-            // Launches leaves the entries in place, and then this apply finds
-            // them there, adds nothing and reconnects nothing. The exception
-            // is a controller set to hide whose nodes the kept list does not
-            // carry, such as one moved to another USB port while PadForge
-            // was closed: its nodes are added and go to the release.
-            //
-            // The poll thread started a moment ago and has marked few rows
-            // online or none, and this apply does not wait for it. So it does
-            // not read an offline row as a device that is gone: a row left
-            // visible holds new hides off its nodes whether or not it is
-            // online yet (BuildHidHideKeepOut, RowsAreCurrent), and the
-            // release waits for the engine to list its devices before it
-            // counts the controllers on a USB device (EngineIsListing,
-            // CountControllerRowsPerUsbDevice).
+            // Start the visibility policy without clearing the shared driver list.
+            // The first enumeration and subsequent UI passes wait for actual
+            // connected virtual outputs before hiding their physical sources.
             ApplyDeviceHidingAtEngineStart();
 
             // Create UI update timer on the dispatcher.
@@ -2759,11 +2737,9 @@ namespace PadForge.Services
             StopWebServer();
             StopRemoteLink();
             StopAudioBassDetector();
-            // Honor the persistent-cloaks setting on shutdown only.
-            // Mid-session toggling EnableInputHiding off still decloaks
-            // immediately (handled by the property-change branch around
-            // line ~2080), as expected.
-            RemoveDeviceHiding(keepCloaks: _mainVm.Settings.KeepHidHideCloaksBetweenLaunches);
+            // Automatic hiding belongs to the running virtual controller.
+            // Never retain VibeForge-owned cloaks across Stop or shutdown.
+            RemoveDeviceHiding();
 
             // Heavy engine teardown — InputManager.Stop calls
             // AwaitPendingLifecycleTasks (waits for in-flight HM connect /
@@ -2823,6 +2799,12 @@ namespace PadForge.Services
                 // their followers hear it.
                 DetachAutomationFromEngine();
                 _inputManager.Dispose();
+                if (HidHideController.HasManagedDevices)
+                {
+                    try { HidHideController.RemoveManagedDevices(); } catch { }
+                    if (HidHideController.HasManagedDevices)
+                        PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE: could not release all VibeForge-owned entries on Stop. Check the HidHide Configuration Client.");
+                }
                 // The problem recorder reads no stopped engine's slots: a
                 // slot's type or preset changed while stopped would come out
                 // as the engine had it at the stop.
@@ -3280,7 +3262,7 @@ namespace PadForge.Services
                 // below feed ONLY the Pad page's groups; when no Pad page is
                 // showing, skip them (the next visible tick refreshes at
                 // 30 Hz). Mirrors the UpdateMappingLiveValues gate.
-                if (IsPadPageVisible)
+                if (IsPadPageVisible && _mainVm.SelectedPadIndex == i)
                 {
                 if (_inputManager.SlotControllerTypes[i] == VirtualControllerType.KeyboardMouse)
                 {
@@ -3315,7 +3297,9 @@ namespace PadForge.Services
                             // for a per-device input preview. Reading
                             // ud.InputState directly shows each physical
                             // device's actual stick/trigger position.
-                            padVm.UpdateDeviceState(BuildPerDeviceSticksFromInputState(selected.InstanceGuid, us));
+                            var physical = BuildPerDeviceSticksFromInputState(selected.InstanceGuid, us);
+                            int edgeMask = _inputManager.IsRunning && selected.IsOnline ? us?.TemporaryEdgeActiveMask ?? 0 : 0;
+                            padVm.UpdateDeviceState(physical, selected.IsOnline ? us?.OutputState : default(Gamepad), edgeMask);
                         }
                     }
                     else if (_inputManager.SlotRawHidSurface[i])
@@ -3327,7 +3311,14 @@ namespace PadForge.Services
                     }
                     else
                     {
-                        padVm.UpdateDeviceState(gp);
+                        int edgeMask = 0;
+                        if (_inputManager.IsRunning && (padVm.LeftTemporaryEdgesEnabled || padVm.RightTemporaryEdgesEnabled))
+                        {
+                            lock (SettingsManager.UserSettings.SyncRoot)
+                                foreach (var assignment in SettingsManager.UserSettings.Items)
+                                    if (assignment.MapTo == i) edgeMask |= assignment.TemporaryEdgeActiveMask;
+                        }
+                        padVm.UpdateDeviceState(gp, gp, edgeMask);
                     }
                 }
 
@@ -3438,6 +3429,10 @@ namespace PadForge.Services
             NoteUiPassStart(sender);
             try
             {
+                // Controller visibility runs even when the window is minimized
+                // or display mirrors are suspended. No driver IO on the input poll thread.
+                TickAutomaticControllerHiding();
+
                 // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
                 ulong lap = UiThreadMeter.Mark();
 
@@ -3476,7 +3471,7 @@ namespace PadForge.Services
                 TickBlissBox();
 
                 // ── Keyboard screens (#519): ungated too ──
-                TickKeyboardScreens();
+                // Keyboard-screen service retired.
 
                 // ── Web Menus phones (#471): ungated too, since the phone is the
                 //    point while a game holds the focus ──
@@ -5111,7 +5106,8 @@ namespace PadForge.Services
                 ps.LeftThumbDeadZoneX, ps.LeftThumbDeadZoneY,
                 ps.LeftThumbAntiDeadZoneX, ps.LeftThumbAntiDeadZoneY, ps.LeftThumbAntiDeadZone,
                 ps.LeftThumbLinear,
-                ps.LeftThumbSensitivityCurveX, ps.LeftThumbSensitivityCurveY,
+                !pointerSticks && ps.LeftThumbCurveMode == "1" ? "0" : ps.LeftThumbSensitivityCurveX,
+                !pointerSticks && ps.LeftThumbCurveMode == "1" ? "0" : ps.LeftThumbSensitivityCurveY,
                 ps.LeftThumbDeadZoneShape,
                 ps.LeftThumbAxisXInvert, ps.LeftThumbAxisYInvert,
                 ps.LeftThumbMaxRangeX, ps.LeftThumbMaxRangeY,
@@ -5121,12 +5117,107 @@ namespace PadForge.Services
                 ps.RightThumbDeadZoneX, ps.RightThumbDeadZoneY,
                 ps.RightThumbAntiDeadZoneX, ps.RightThumbAntiDeadZoneY, ps.RightThumbAntiDeadZone,
                 ps.RightThumbLinear,
-                ps.RightThumbSensitivityCurveX, ps.RightThumbSensitivityCurveY,
+                !pointerSticks && ps.RightThumbCurveMode == "1" ? "0" : ps.RightThumbSensitivityCurveX,
+                !pointerSticks && ps.RightThumbCurveMode == "1" ? "0" : ps.RightThumbSensitivityCurveY,
                 ps.RightThumbDeadZoneShape,
                 ps.RightThumbAxisXInvert, ps.RightThumbAxisYInvert,
                 ps.RightThumbMaxRangeX, ps.RightThumbMaxRangeY,
                 ps.RightThumbMaxRangeXNeg, ps.RightThumbMaxRangeYNeg,
                 ps.RightThumbCenterOffsetX, ps.RightThumbCenterOffsetY);
+            if (!pointerSticks)
+            {
+                AppendPrecisionStickTokens(parts, true, ps.LeftThumbOutputShape, ps.LeftThumbHybridStrength,
+                    ps.LeftThumbAxisGainX, ps.LeftThumbAxisGainY, ps.LeftThumbOutputInvertX,
+                    ps.LeftThumbOutputInvertY, ps.LeftThumbHybridSideAngle, ps.LeftThumbHybridExpansionStart,
+                    ps.LeftThumbOuterWidthX, ps.LeftThumbOuterWidthY, ps.LeftThumbMaxOutput);
+                if (ps.LeftThumbTemporaryEdgesEnabled == "1")
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, Strings.Instance.VibeForge_TemporaryEdges));
+                AppendPrecisionStickTokens(parts, false, ps.RightThumbOutputShape, ps.RightThumbHybridStrength,
+                    ps.RightThumbAxisGainX, ps.RightThumbAxisGainY, ps.RightThumbOutputInvertX,
+                    ps.RightThumbOutputInvertY, ps.RightThumbHybridSideAngle, ps.RightThumbHybridExpansionStart,
+                    ps.RightThumbOuterWidthX, ps.RightThumbOuterWidthY, ps.RightThumbMaxOutput);
+                if (ps.RightThumbTemporaryEdgesEnabled == "1")
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, Strings.Instance.VibeForge_TemporaryEdges));
+                AppendRadialCurveToken(parts, true, ps.LeftThumbCurveMode, ps.LeftThumbRadialCurve);
+                AppendRadialCurveToken(parts, false, ps.RightThumbCurveMode, ps.RightThumbRadialCurve);
+                AppendCleanupStickTokens(parts, true, ps.LeftThumbSmoothingMs, ps.LeftThumbAntiSnapbackStrength,
+                    ps.LeftThumbAntiSnapbackWindowMs, ps.LeftThumbJitterAmount, ps.LeftThumbJitterAxis);
+                AppendCleanupStickTokens(parts, false, ps.RightThumbSmoothingMs, ps.RightThumbAntiSnapbackStrength,
+                    ps.RightThumbAntiSnapbackWindowMs, ps.RightThumbJitterAmount, ps.RightThumbJitterAxis);
+            }
+        }
+
+        private static void AppendRadialCurveToken(List<string> parts, bool left, string mode, string curve)
+        {
+            if (mode != "1") return;
+            var s = Strings.Instance;
+            string name = RadialResponseCurve.Match(curve) switch
+            {
+                0 => s.Curve_Linear,
+                1 => s.VibeForge_CurveFineControl,
+                2 => s.VibeForge_CurvePrecisionBoost,
+                3 => s.VibeForge_CurveFastEdge,
+                4 => s.Curve_SCurve,
+                5 => s.VibeForge_CurveQuickResponse,
+                _ => s.Curve_Custom
+            };
+            AddToken(parts, StageOn(left ? s.Home_Stage_LeftStick : s.Home_Stage_RightStick,
+                StageValue(s.VibeForge_RadialCurve, name)));
+        }
+
+        private static void AppendCleanupStickTokens(List<string> parts, bool left, string smoothing,
+            string strength, string window, string jitter, string jitterAxis)
+        {
+            var s = Strings.Instance;
+            string stick = left ? s.Home_Stage_LeftStick : s.Home_Stage_RightStick;
+            double ms = TryParseFloatPs(smoothing, 0f);
+            if (ms > 0)
+                AddToken(parts, StageOn(stick, StageValue(s.VibeForge_SmoothingMs, StageNumber(ms) + " ms")));
+            if (TryParseFloatPs(strength, 0f) > 0)
+            {
+                AddPctToken(parts, stick, s.VibeForge_SnapbackStrength, strength, 0f);
+                AddToken(parts, StageOn(stick, StageValue(s.VibeForge_SnapbackWindow,
+                    StageNumber(TryParseFloatPs(window, 25f)) + " ms")));
+            }
+            if (TryParseFloatPs(jitter, 0f) > 0)
+            {
+                AddPctToken(parts, stick, s.VibeForge_JitterAmount, jitter, 0f);
+                string axis = jitterAxis == "0" ? "X" : jitterAxis == "1" ? "Y" : "XY";
+                AddToken(parts, StageOn(stick, StageValue(s.VibeForge_JitterAxis, axis)));
+            }
+        }
+
+        private static void AppendPrecisionStickTokens(List<string> parts, bool left, string shapeValue,
+            string strength, string gainX, string gainY, string invertX, string invertY,
+            string sideAngle, string expansionStart, string outerWidthX, string outerWidthY, string maxOutput)
+        {
+            var s = Strings.Instance;
+            string stick = left ? s.Home_Stage_LeftStick : s.Home_Stage_RightStick;
+            var shape = StickOutputTransform.ParseShape(shapeValue);
+            string shapeName = shape switch
+            {
+                StickOutputShape.Circle => s.Pad_OutputShapeCircle,
+                StickOutputShape.Square => s.Pad_OutputShapeSquare,
+                StickOutputShape.VerticalHybrid => s.Pad_OutputShapeVerticalHybrid,
+                _ => null
+            };
+            if (shapeName != null)
+                AddToken(parts, StageOn(stick, StageValue(s.Pad_OutputShape, shapeName)));
+            AddPctToken(parts, stick, s.VibeForge_GainX, gainX, 100f);
+            AddPctToken(parts, stick, s.VibeForge_OuterWidthX, outerWidthX, 0f);
+            AddPctToken(parts, stick, s.VibeForge_OuterWidthY, outerWidthY, 0f);
+            AddPctToken(parts, stick, s.VibeForge_MaxOutput, maxOutput, 100f);
+            AddPctToken(parts, stick, s.VibeForge_GainY, gainY, 100f);
+            if (invertX == "1") AddToken(parts, StageOn(stick, s.VibeForge_InvertX));
+            if (invertY == "1") AddToken(parts, StageOn(stick, s.VibeForge_InvertY));
+            if (shape == StickOutputShape.VerticalHybrid)
+            {
+                AddPctToken(parts, stick, s.Pad_OutputHybridStrength, strength, 100f);
+                AddPctToken(parts, stick, s.VibeForge_HybridExpansionStart, expansionStart, 65f);
+                double angle = TryParseFloatPs(sideAngle, 30f);
+                if (Math.Abs(angle - 30) > 0.0001)
+                    AddToken(parts, StageOn(stick, StageValue(s.VibeForge_HybridSideAngle, StageNumber(angle) + "°")));
+            }
         }
 
         private static void AppendStickSideTokens(List<string> parts, bool left,
@@ -5174,6 +5265,8 @@ namespace PadForge.Services
             DeadZoneShape.SlopedAxial => Strings.Instance.Pad_DZSlopedAxial,
             DeadZoneShape.SlopedScaledAxial => Strings.Instance.Pad_DZSlopedScaledAxial,
             DeadZoneShape.Hybrid => Strings.Instance.Pad_DZHybrid,
+            DeadZoneShape.Square => Strings.Instance.VibeForge_DzSquare,
+            DeadZoneShape.DiagonalCross => Strings.Instance.VibeForge_DzDiagonalCross,
             _ => Strings.Instance.Pad_DZScaledRadial,
         };
 
@@ -7890,7 +7983,54 @@ namespace PadForge.Services
             ps.RightThumbDeadZoneY = padVm.RightDeadZoneY.ToString(ic);
 
             // Dead zone shapes (enum — not affected, but consistent).
+            ps.LeftThumbOutputShape = ((int)padVm.LeftOutputShape).ToString(ic);
+            ps.LeftThumbHybridStrength = padVm.LeftHybridStrength.ToString(ic);
+            ps.LeftThumbAxisGainX = padVm.LeftGainX.ToString(ic);
+            ps.LeftThumbAxisGainY = padVm.LeftGainY.ToString(ic);
+            ps.LeftThumbOutputInvertX = padVm.LeftInvertX ? "1" : "0";
+            ps.LeftThumbOutputInvertY = padVm.LeftInvertY ? "1" : "0";
+            ps.LeftThumbHybridSideAngle = padVm.LeftHybridSideAngle.ToString(ic);
+            ps.LeftThumbHybridExpansionStart = padVm.LeftHybridExpansionStart.ToString(ic);
+            ps.LeftThumbOuterWidthX = padVm.LeftOuterWidthX.ToString(ic);
+            ps.LeftThumbOuterWidthY = padVm.LeftOuterWidthY.ToString(ic);
+            ps.LeftThumbMaxOutput = padVm.LeftMaxOutput.ToString(ic);
+            ps.LeftThumbTemporaryEdgesEnabled = padVm.LeftTemporaryEdgesEnabled ? "1" : "0";
+            ps.LeftThumbTemporaryEdgeButton = padVm.LeftTemporaryEdgeButton.ToString(ic);
+            ps.LeftThumbTemporaryWidthX = padVm.LeftTemporaryWidthX.ToString(ic);
+            ps.LeftThumbTemporaryWidthY = padVm.LeftTemporaryWidthY.ToString(ic);
+            ps.LeftThumbTemporaryDurationMs = padVm.LeftTemporaryDurationMs.ToString(ic);
+            ps.LeftThumbSmoothingMs = padVm.LeftSmoothingMs.ToString(ic);
+            ps.LeftThumbAntiSnapbackStrength = padVm.LeftAntiSnapbackStrength.ToString(ic);
+            ps.LeftThumbAntiSnapbackWindowMs = padVm.LeftAntiSnapbackWindowMs.ToString(ic);
+            ps.LeftThumbJitterAmount = padVm.LeftJitterAmount.ToString(ic);
+            ps.LeftThumbJitterAxis = padVm.LeftJitterAxis.ToString(ic);
+            ps.LeftThumbCurveMode = padVm.LeftCurveMode.ToString(ic);
+            ps.LeftThumbRadialCurve = padVm.LeftRadialCurve ?? Common.RadialResponseCurve.Linear;
+            ps.LinkStickTuning = padVm.LinkStickTuning ? "1" : "0";
             ps.LeftThumbDeadZoneShape = padVm.LeftDeadZoneShape.ToString();
+            ps.RightThumbOutputShape = ((int)padVm.RightOutputShape).ToString(ic);
+            ps.RightThumbHybridStrength = padVm.RightHybridStrength.ToString(ic);
+            ps.RightThumbAxisGainX = padVm.RightGainX.ToString(ic);
+            ps.RightThumbAxisGainY = padVm.RightGainY.ToString(ic);
+            ps.RightThumbOutputInvertX = padVm.RightInvertX ? "1" : "0";
+            ps.RightThumbOutputInvertY = padVm.RightInvertY ? "1" : "0";
+            ps.RightThumbHybridSideAngle = padVm.RightHybridSideAngle.ToString(ic);
+            ps.RightThumbHybridExpansionStart = padVm.RightHybridExpansionStart.ToString(ic);
+            ps.RightThumbOuterWidthX = padVm.RightOuterWidthX.ToString(ic);
+            ps.RightThumbOuterWidthY = padVm.RightOuterWidthY.ToString(ic);
+            ps.RightThumbMaxOutput = padVm.RightMaxOutput.ToString(ic);
+            ps.RightThumbTemporaryEdgesEnabled = padVm.RightTemporaryEdgesEnabled ? "1" : "0";
+            ps.RightThumbTemporaryEdgeButton = padVm.RightTemporaryEdgeButton.ToString(ic);
+            ps.RightThumbTemporaryWidthX = padVm.RightTemporaryWidthX.ToString(ic);
+            ps.RightThumbTemporaryWidthY = padVm.RightTemporaryWidthY.ToString(ic);
+            ps.RightThumbTemporaryDurationMs = padVm.RightTemporaryDurationMs.ToString(ic);
+            ps.RightThumbSmoothingMs = padVm.RightSmoothingMs.ToString(ic);
+            ps.RightThumbAntiSnapbackStrength = padVm.RightAntiSnapbackStrength.ToString(ic);
+            ps.RightThumbAntiSnapbackWindowMs = padVm.RightAntiSnapbackWindowMs.ToString(ic);
+            ps.RightThumbJitterAmount = padVm.RightJitterAmount.ToString(ic);
+            ps.RightThumbJitterAxis = padVm.RightJitterAxis.ToString(ic);
+            ps.RightThumbCurveMode = padVm.RightCurveMode.ToString(ic);
+            ps.RightThumbRadialCurve = padVm.RightRadialCurve ?? Common.RadialResponseCurve.Linear;
             ps.RightThumbDeadZoneShape = padVm.RightDeadZoneShape.ToString();
 
             // Anti-deadzones (per-axis).
@@ -8281,7 +8421,54 @@ namespace PadForge.Services
         private static void LoadPadSettingIntoViewModelCore(PadViewModel padVm, PadSetting ps, Guid deviceGuid)
         {
             // Dead zones.
+            padVm.LeftOutputShape = PadForge.Engine.StickOutputTransform.ParseShape(ps.LeftThumbOutputShape);
+            padVm.LeftHybridStrength = TryParseDouble(ps.LeftThumbHybridStrength, 100);
+            padVm.LeftGainX = TryParseDouble(ps.LeftThumbAxisGainX, 100);
+            padVm.LeftGainY = TryParseDouble(ps.LeftThumbAxisGainY, 100);
+            padVm.LeftInvertX = ps.LeftThumbOutputInvertX == "1";
+            padVm.LeftInvertY = ps.LeftThumbOutputInvertY == "1";
+            padVm.LeftHybridSideAngle = TryParseDouble(ps.LeftThumbHybridSideAngle, 30);
+            padVm.LeftHybridExpansionStart = TryParseDouble(ps.LeftThumbHybridExpansionStart, 65);
+            padVm.LeftOuterWidthX = TryParseDouble(ps.LeftThumbOuterWidthX, 0);
+            padVm.LeftOuterWidthY = TryParseDouble(ps.LeftThumbOuterWidthY, 0);
+            padVm.LeftMaxOutput = TryParseDouble(ps.LeftThumbMaxOutput, 100);
+            padVm.LeftTemporaryEdgesEnabled = ps.LeftThumbTemporaryEdgesEnabled == "1";
+            padVm.LeftTemporaryEdgeButton = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.LeftThumbTemporaryEdgeButton, 0);
+            padVm.LeftTemporaryWidthX = TryParseDouble(ps.LeftThumbTemporaryWidthX, 0);
+            padVm.LeftTemporaryWidthY = TryParseDouble(ps.LeftThumbTemporaryWidthY, 0);
+            padVm.LeftTemporaryDurationMs = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.LeftThumbTemporaryDurationMs, 150);
+            padVm.LeftSmoothingMs = TryParseDouble(ps.LeftThumbSmoothingMs, 0);
+            padVm.LeftAntiSnapbackStrength = TryParseDouble(ps.LeftThumbAntiSnapbackStrength, 0);
+            padVm.LeftAntiSnapbackWindowMs = TryParseDouble(ps.LeftThumbAntiSnapbackWindowMs, 25);
+            padVm.LeftJitterAmount = TryParseDouble(ps.LeftThumbJitterAmount, 0);
+            padVm.LeftJitterAxis = (int)TryParseDouble(ps.LeftThumbJitterAxis, 2);
+            padVm.LeftCurveMode = ps.LeftThumbCurveMode == "1" ? 1 : 0;
+            padVm.LeftRadialCurve = ps.LeftThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
+            padVm.LinkStickTuning = ps.LinkStickTuning == "1";
             padVm.LeftDeadZoneShape = (int)Common.Input.InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape);
+            padVm.RightOutputShape = PadForge.Engine.StickOutputTransform.ParseShape(ps.RightThumbOutputShape);
+            padVm.RightHybridStrength = TryParseDouble(ps.RightThumbHybridStrength, 100);
+            padVm.RightGainX = TryParseDouble(ps.RightThumbAxisGainX, 100);
+            padVm.RightGainY = TryParseDouble(ps.RightThumbAxisGainY, 100);
+            padVm.RightInvertX = ps.RightThumbOutputInvertX == "1";
+            padVm.RightInvertY = ps.RightThumbOutputInvertY == "1";
+            padVm.RightHybridSideAngle = TryParseDouble(ps.RightThumbHybridSideAngle, 30);
+            padVm.RightHybridExpansionStart = TryParseDouble(ps.RightThumbHybridExpansionStart, 65);
+            padVm.RightOuterWidthX = TryParseDouble(ps.RightThumbOuterWidthX, 0);
+            padVm.RightOuterWidthY = TryParseDouble(ps.RightThumbOuterWidthY, 0);
+            padVm.RightMaxOutput = TryParseDouble(ps.RightThumbMaxOutput, 100);
+            padVm.RightTemporaryEdgesEnabled = ps.RightThumbTemporaryEdgesEnabled == "1";
+            padVm.RightTemporaryEdgeButton = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.RightThumbTemporaryEdgeButton, 0);
+            padVm.RightTemporaryWidthX = TryParseDouble(ps.RightThumbTemporaryWidthX, 0);
+            padVm.RightTemporaryWidthY = TryParseDouble(ps.RightThumbTemporaryWidthY, 0);
+            padVm.RightTemporaryDurationMs = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.RightThumbTemporaryDurationMs, 150);
+            padVm.RightSmoothingMs = TryParseDouble(ps.RightThumbSmoothingMs, 0);
+            padVm.RightAntiSnapbackStrength = TryParseDouble(ps.RightThumbAntiSnapbackStrength, 0);
+            padVm.RightAntiSnapbackWindowMs = TryParseDouble(ps.RightThumbAntiSnapbackWindowMs, 25);
+            padVm.RightJitterAmount = TryParseDouble(ps.RightThumbJitterAmount, 0);
+            padVm.RightJitterAxis = (int)TryParseDouble(ps.RightThumbJitterAxis, 2);
+            padVm.RightCurveMode = ps.RightThumbCurveMode == "1" ? 1 : 0;
+            padVm.RightRadialCurve = ps.RightThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
             padVm.RightDeadZoneShape = (int)Common.Input.InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape);
             padVm.LeftDeadZoneX = TryParseDouble(ps.LeftThumbDeadZoneX, 0);
             padVm.LeftDeadZoneY = TryParseDouble(ps.LeftThumbDeadZoneY, 0);
@@ -9063,13 +9250,14 @@ namespace PadForge.Services
             // with its device's GUID + friendly label so the picker
             // groups by device.
             var orderedDevices = new System.Collections.Generic.List<(System.Guid g, UserDevice u)>();
-            if (ud != null && ud.InstanceGuid != System.Guid.Empty)
+            if (ControllerOnlyPolicy.AllowsDevice(ud) && ud.InstanceGuid != System.Guid.Empty)
                 orderedDevices.Add((ud.InstanceGuid, ud));
             foreach (var md in padVm.MappedDevices)
             {
                 if (md == null || md.InstanceGuid == System.Guid.Empty) continue;
                 if (orderedDevices.Exists(t => t.g == md.InstanceGuid)) continue;
-                orderedDevices.Add((md.InstanceGuid, FindUserDevice(md.InstanceGuid)));
+                var device = FindUserDevice(md.InstanceGuid);
+                if (ControllerOnlyPolicy.AllowsDevice(device)) orderedDevices.Add((md.InstanceGuid, device));
             }
 
             var flat = new System.Collections.Generic.List<PadForge.ViewModels.InputChoice>();
@@ -9091,6 +9279,7 @@ namespace PadForge.Services
             string anyLabel = ResolveDeviceLabel(null);
             foreach (var c in MappingDisplayResolver.BuildDeviceAgnosticChoices())
             {
+                if (!ControllerOnlyPolicy.AllowsDescriptor(c.Descriptor)) continue;
                 flat.Add(new PadForge.ViewModels.InputChoice
                 {
                     Descriptor = c.Descriptor,
@@ -9167,6 +9356,7 @@ namespace PadForge.Services
                           ?? System.Array.Empty<PadForge.ViewModels.InputChoice>();
                 foreach (var c in raw)
                 {
+                    if (!ControllerOnlyPolicy.AllowsDescriptor(c.Descriptor)) continue;
                     flat.Add(new PadForge.ViewModels.InputChoice
                     {
                         Descriptor = c.Descriptor,
@@ -11429,34 +11619,9 @@ namespace PadForge.Services
         /// </summary>
         private void SyncMacroSnapshots()
         {
-            if (_inputManager == null)
-                return;
-
-            bool macroAudioDemandChanged = false;
-            for (int i = 0; i < InputManager.MaxPads && i < _mainVm.Pads.Count; i++)
-            {
-                var padVm = _mainVm.Pads[i];
-                // The snapshot array is replaced only when the slot's list
-                // changed, so the engine sees a new array only then. The
-                // MacroItem objects are shared references. Runtime state
-                // (IsExecuting, CurrentActionIndex, etc.) is read/written by
-                // the engine thread, but the properties themselves are simple
-                // fields that don't need locking for this use case.
-                MacroItem[] snapshot = SameMacros(_inputManager.MacroSnapshots[i], padVm.Macros)
-                    ? _inputManager.MacroSnapshots[i]
-                    : TakeMacroSnapshot(padVm.Macros);
-                if (!ReferenceEquals(_inputManager.MacroSnapshots[i], snapshot))
-                    _inputManager.MacroSnapshots[i] = snapshot;
-
-                bool wants = SoundMacroService.SnapshotWantsControllerAudio(snapshot);
-                if (wants != _lastSlotWantsMacroAudio[i])
-                {
-                    _lastSlotWantsMacroAudio[i] = wants;
-                    macroAudioDemandChanged = true;
-                }
-            }
-            if (macroAudioDemandChanged)
-                AudioPassthroughService.Reconcile();
+            // Legacy macros remain readable for profile migration, never published to the poller.
+            if (_inputManager == null) return;
+            Array.Clear(_inputManager.MacroSnapshots, 0, _inputManager.MacroSnapshots.Length);
         }
 
         // ─────────────────────────────────────────────
@@ -12250,6 +12415,10 @@ namespace PadForge.Services
             {
                 _inputManager.HmInactivityTimeoutSeconds = _mainVm.Settings.HmInactivityDestroyTimeoutSeconds;
             }
+            else if (e.PropertyName == nameof(SettingsViewModel.AutoHidePhysicalControllers))
+            {
+                ApplyDeviceHiding();
+            }
             else if (e.PropertyName == nameof(SettingsViewModel.EnableInputHiding))
             {
                 if (_mainVm.Settings.EnableInputHiding)
@@ -12614,46 +12783,7 @@ namespace PadForge.Services
 
         private void StartDsuServerIfEnabled()
         {
-            if (!_mainVm.Dashboard.EnableDsuMotionServer || _inputManager == null)
-                return;
-
-            if (_dsuServer != null)
-                return; // Already running.
-
-            _dsuServer = new DsuMotionServer();
-            _dsuServer.StatusChanged += (_, status) =>
-            {
-                _dispatcher.BeginInvoke(() =>
-                {
-                    _mainVm.Dashboard.DsuServerStatus = status;
-                    // Flame truth (#175 phase 2 item 2): evaluated at dispatch
-                    // time, after a failed Start has already torn the server
-                    // down, so the flame tracks the lifecycle, not the checkbox.
-                    _mainVm.Dashboard.IsDsuServerRunning = _dsuServer != null;
-                });
-            };
-
-            int port = _mainVm.Dashboard.DsuMotionServerPort;
-            if (port < 1024 || port > 65535)
-                port = 26760;
-
-            if (_dsuServer.Start(port))
-            {
-                _dsuFailed = false;
-                _dsuPortInUse = false;
-                _inputManager.DsuServer = _dsuServer;
-            }
-            else
-            {
-                // A port another program holds is tried again on the
-                // dashboard tick (RetryDsuServerOnPortInUse).
-                _dsuFailed = true;
-                _dsuPortInUse = _dsuServer.PortInUse;
-                _dsuFailedPort = port;
-                _dsuFailedMs = Environment.TickCount64;
-                _dsuServer.Dispose();
-                _dsuServer = null;
-            }
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         /// <summary>Whether the motion server's last start failed, whether
@@ -12890,109 +13020,7 @@ namespace PadForge.Services
 
         private void StartWebServerIfEnabled()
         {
-            // The web controller while the engine runs, or the answer page
-            // alone while the web controller does not run (#600).
-            bool controls = WebControllerWanted;
-            if (!(controls || AnswerRouteWanted))
-                return;
-
-            if (_webServer != null)
-            {
-                // Already running, unless a run for the answer page alone
-                // gives the port to the web controller's.
-                if (_webServerControls || !controls) return;
-                StopWebServer();
-            }
-            _webServerControls = controls;
-
-            _webServer = WebServerFactory?.Invoke() ?? new WebControllerServer();
-            var server = _webServer;
-            _webServer.StatusChanged += OnWebServerStatusChanged;
-            _webServer.DeviceConnected += device =>
-            {
-                _inputManager.RegisterExternalDevice(device);
-                // The Phones card (#574). Raised on the socket's thread, and a
-                // stopped server's late session is dropped.
-                _dispatcher.BeginInvoke(new Action(() =>
-                {
-                    if (ReferenceEquals(_webServer, server)) _mainVm.Dashboard.AddWebControllerPhone(device);
-                }));
-            };
-            // The controller picture page (#555) reads slots through these.
-            _webServer.DisplaySlot = DisplayFrameFor;
-            _webServer.DisplayChatSlot = FirstTwitchChatSlot;
-            _webServer.DisplayNamedSlot = SettingsManager.SlotOrders.PadIndexForGlobalSlotNumber;
-            _webServer.DisplayShownNumber = ShownSlotNumber;
-            _webServer.DeviceDisconnected += device =>
-            {
-                _inputManager.UnregisterExternalDevice(device.InstanceGuid);
-                _dispatcher.BeginInvoke(new Action(() => _mainVm.Dashboard.RemoveWebControllerPhone(device)));
-            };
-            _webServer.ProfileSwitchRequested += id =>
-            {
-                // The latest request wins, and a burst takes one dispatch.
-                if (System.Threading.Interlocked.Exchange(ref _pendingWebMenusProfile, id) == null)
-                    _dispatcher.BeginInvoke(new Action(() => RequestProfileFromWebMenus(
-                        System.Threading.Interlocked.Exchange(ref _pendingWebMenusProfile, null))));
-            };
-
-            int port = _mainVm.Dashboard.WebControllerPort;
-            if (port < 1024 || port > 65535)
-                port = 8080;
-            // The code goes in before the start, so a new code set while the
-            // server starts replaces it instead of being overwritten by it.
-            _webServer.SetPlainAccessCode(_mainVm.Dashboard.WebControllerAccessCode);
-            _webServer.Answers = Answers;
-            var plain = controls && _mainVm.Dashboard.EnableWebControllerPlainHttp
-                ? new WebControllerServer.PlainHttpOptions(
-                    _mainVm.Dashboard.WebControllerPlainHttpPort, _mainVm.Dashboard.WebControllerPlainHttpLocalOnly)
-                : null;
-
-            // Start off the UI thread. It runs netsh up to three times for the
-            // HTTPS binding plus the firewall rule, each with a five-second
-            // cap, and this method is reached straight from the checkbox's
-            // PropertyChanged handler: ticking the box could freeze the window
-            // for as long as those calls took. Nothing here needs the result
-            // synchronously.
-            var launching = _webServer;
-            System.Threading.Tasks.Task.Run(() =>
-            {
-                bool ok = false;
-                try { ok = launching.Start(port, plain, controls); }
-                catch { ok = false; }
-                _dispatcher.BeginInvoke(() =>
-                {
-                    // The user may have switched the toggle off, or changed the
-                    // port (which stops and restarts), while this was starting.
-                    bool wanted = (controls ? WebControllerWanted : AnswerRouteWanted)
-                                  && ReferenceEquals(_webServer, launching);
-                    if (ok && wanted)
-                    {
-                        _webOutageLogged = false;
-                        _webPlainRetryMs = Environment.TickCount64;
-                        return;
-                    }
-                    // A port another program holds is probed again on the
-                    // dashboard tick while the switch stays on
-                    // (RetryWebServerOnPortInUse). One line for the outage.
-                    if (!ok && wanted && launching.PortInUse)
-                    {
-                        if (!_webOutageLogged)
-                            PadForge.Engine.SdlDiagLog.WriteLine($"Web controller: port {port} is in use");
-                        _webOutageLogged = true;
-                        _webPortInUse = true;
-                        _webFailedPort = port;
-                        _webFailedMs = Environment.TickCount64;
-                    }
-                    launching.StatusChanged -= OnWebServerStatusChanged;
-                    try { launching.Dispose(); } catch { }
-                    if (ReferenceEquals(_webServer, launching))
-                    {
-                        _webServer = null;
-                        _mainVm.Dashboard.IsWebControllerRunning = false;
-                    }
-                });
-            });
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         /// <summary>A Web Menus phone chose a profile (#471). Only an entry of
@@ -13160,150 +13188,7 @@ namespace PadForge.Services
 
         private void StartRemoteLinkIfEnabled()
         {
-            if (!_mainVm.Dashboard.EnableRemoteLink || _inputManager == null) return;
-            if (_linkServer != null) return;
-
-            // Loads the identity, prompting for the portable-password unlock if needed.
-            var identity = EnsureIdentityUnlocked();
-            if (identity == null) return;
-            var trust = _settingsService?.RemoteLink?.Trust ?? new PeerTrustStore();
-
-            if (!_remoteLinkConnectWired)
-            {
-                _mainVm.Dashboard.ConnectToPeerRequested += OnConnectToPeerRequested;
-                _remoteLinkConnectWired = true;
-            }
-
-            _linkServer = new LinkServer(identity, trust, ApprovePairing);
-            // Expose this PC's devices to inbound peers too (bidirectional sharing).
-            _linkServer.ExposeProvider = () => BuildExposedDevices();
-            _linkServer.StatusChanged += st => _dispatcher.BeginInvoke(() =>
-            {
-                // A first-contact grant, the pairwise rendezvous capability and
-                // the peer's machine name are all written into the trust store
-                // inside the handshake, and only DeviceConnected saved them. A
-                // peer that shares NO devices raises no such event, so its
-                // pairing lived in memory and was gone on the next launch: the
-                // user had to run the SAS prompt again every time. Saving on
-                // the connect status covers that case too.
-                if (st.Kind == PadForge.Engine.RemoteLink.LinkServer.LinkStatusKind.PeerConnected)
-                {
-                    try { _settingsService?.Save(); } catch { }
-                    _mainVm.Settings.RefreshTrustedPeers(
-                        _settingsService?.RemoteLink?.Trust?.Peers, _linkServer?.ConnectedFingerprints());
-                }
-                _mainVm.Dashboard.RemoteLinkStatus = FormatLinkStatus(st);
-                // Flame truth (#175 phase 2 item 2): a failed Start has
-                // already nulled the field by the time this dispatches, and
-                // peer-level errors (timeout, rejected) keep a listening
-                // server lit. Lifecycle, not the checkbox or the text.
-                _mainVm.Dashboard.IsRemoteLinkRunning = _linkServer != null;
-            });
-            // Reverse output relay (#138): our game's output for a remote device is
-            // shipped to its owner; a peer's output for OUR device drives our hardware.
-            RemoteLinkOutputRouter.SendScopedOutput = (connection, slot, id, payload) =>
-                _linkServer?.PushOutputEffect(connection, slot, id, payload) == true;
-            RemoteLinkOutputRouter.SendScopedAudio = (connection, slot, id, payload) =>
-                _linkServer?.PushAudio(connection, slot, id, payload) == true;
-            // Reverse DEMAND relay (#241): a live NFC mapping on our side arms
-            // the reader on the device's owner, and a peer's demand arms ours.
-            RemoteLinkOutputRouter.SendScopedDemand = (connection, slot, id, payload) =>
-                _linkServer?.PushSourceDemand(connection, slot, id, payload) == true;
-            // Bound to THIS server (#416): a frame decoded by a server that has
-            // since been stopped is refused inside the device gate, so it cannot
-            // overwrite a reconnected peer's output on the server that replaced it.
-            var origin = _linkServer;
-            var assignments = new RemoteAssignmentService(_mainVm, _settingsService, DeviceAssignments);
-            origin.AssignmentHandler = context => _dispatcher.InvokeAsync(() =>
-                ReferenceEquals(_linkServer, origin) ? assignments.Handle(context)
-                    : LinkAssignmentReply.For(context.Request, LinkAssignmentStatus.Unavailable)).Task;
-            origin.FrameReceived += frame => OnRemoteFrameReceived(origin, frame);
-            // A peer's last session dropped: release the output ownership it held
-            // on local shared devices (#402), so a rumble it left running ends.
-            _linkServer.PeerDropped += RemoteLinkOutputRouter.ReleasePeer;
-            // And what it left on a DualSense goes back, after the release.
-            _linkServer.PeerDropped += UserEffectsDispatcher.NotePeerDropped;
-            // Membership for the router's claim and release decisions (#402):
-            // the link server's own list, read at the moment of the decision.
-            var link = _linkServer;
-            RemoteLinkOutputRouter.IsPeerConnected = fp => ReferenceEquals(_linkServer, link) && link.IsPeerConnected(fp);
-
-            _linkServer.DeviceConnected += device =>
-            {
-                if (!TryRegisterRemotePeer(origin, device)) return;
-                // A remote pad connects AFTER the startup audio-reconcile check, so its
-                // speaker-passthrough config is never seen. Kick the audio service now so
-                // the worker starts and evaluates this peer:// pad as a ship target (#138).
-                PadForge.Common.Input.AudioPassthroughService.Reconcile();
-                // Persist a freshly granted peer + refresh the manager list (the grant
-                // happened inside the handshake, just before this fires).
-                _dispatcher.BeginInvoke(() =>
-                {
-                    try { _settingsService?.Save(); } catch { }
-                    _mainVm.Settings.RefreshTrustedPeers(_settingsService?.RemoteLink?.Trust?.Peers, _linkServer?.ConnectedFingerprints());
-                });
-                OnLinkPeersChanged(); // refresh Nearby PCs so this peer reads "Connected"
-            };
-            // A peer's analog keyboard reported a key its owner's list lacked
-            // (#468): the same rebuild a local one gets.
-            _linkServer.DeviceKeyOrderChanged += _ => OnAnalogKeyOrdersChanged(null, EventArgs.Empty);
-            _linkServer.DeviceDisconnected += device =>
-            {
-                lock (_remotePeerRegistrationLock)
-                {
-                    var current = SettingsManager.FindDeviceByInstanceGuid(device.InstanceGuid);
-                    if (ReferenceEquals(current?.Device, device) && _inputManager != null)
-                    {
-                        _inputManager.SetDeviceRestricted(device.InstanceGuid, false);
-                        _inputManager.UnregisterExternalDevice(device.InstanceGuid);
-                    }
-                    RemoteLinkOutputRouter.Unregister(device.DevicePath, device);
-                }
-                OnLinkPeersChanged();
-            };
-
-            int port = _mainVm.Dashboard.RemoteLinkPort;
-            if (port < 1024 || port > 65535) port = 27500;
-            if (!_linkServer.Start(port))
-            {
-                // Port unavailable: tear down so the _linkServer != null re-entry guard clears
-                // and a later enable can retry on a free port (the Web/DSU server idiom) (#138 F05).
-                _linkServer.Dispose();
-                _linkServer = null;
-                return;
-            }
-
-            // LAN auto-discovery so peers appear by name — no IP typing.
-            _linkDiscovery = new LinkDiscovery();
-            _linkDiscovery.PeersChanged += OnLinkPeersChanged;
-            _linkDiscovery.Start(port, Environment.MachineName, identity.FingerprintHex);
-
-            // Stream exposed devices at ~125 Hz off the hot path.
-            _remoteLinkStreamTimer?.Dispose();
-            _remoteLinkStreamTimer = new System.Threading.Timer(RemoteLinkStreamTick, null, 8, 8);
-
-            // Live device sync (#138): every 2s re-publish OUR current shareable set to peers
-            // so a controller plugged in after connect appears (and one unplugged disappears)
-            // on the other end, and keep the peer-manager online dots live. Cheap; once per 2 s.
-            _remoteLinkSyncTimer?.Dispose();
-            _remoteLinkSyncTimer = new System.Threading.Timer(_ =>
-            {
-                var s = _linkServer;
-                if (s == null) return;
-                // BuildExposedDevices rebuilds the stream snapshot too, so a new device starts streaming.
-                try { s.PushDeviceList(BuildExposedDevices()); } catch { }
-                // Connect/disconnect doesn't always raise a discovery change; refresh on the UI thread.
-                var fps = s.ConnectedFingerprints();
-                _dispatcher.BeginInvoke(() => _mainVm.Settings.UpdatePeerOnlineStatus(fps));
-            }, null, 2000, 2000);
-
-            // #294 internet reach: STUN-probe our public endpoint, publish this
-            // PC's shareable connection code, arm the responder so a peer can
-            // punch to us with no VPN, and start the DHT presence loop so paired
-            // peers auto-reconnect after either side moves. All best-effort and
-            // off the hot path; failures (DHT blocked, no STUN answer) degrade
-            // to the LAN + Connect-by-Address paths.
-            StartRemoteLinkInternetLane(identity);
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         /// <summary>#294: mint + show this PC's connection code, arm the punch
@@ -15601,7 +15486,8 @@ namespace PadForge.Services
         internal static HashSet<string> BuildHidHideKeepOut(
             UserDevice[] snapshot, Func<string, IReadOnlyList<string>> chainOf,
             bool rowsCurrent, Func<string, bool> alreadyHidden,
-            Func<UserDevice, string> xinputNodeOf = null)
+            Func<UserDevice, string> xinputNodeOf = null,
+            Func<UserDevice, bool> wantsHide = null)
         {
             var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (snapshot == null) return set;
@@ -15610,7 +15496,7 @@ namespace PadForge.Services
             foreach (var ud in snapshot)
             {
                 // A touchpad PadForge reads alone is hidden, not left visible.
-                if (ud == null || ud.HidHideEnabled || ud.TouchpadOnlyInPadForge) continue;
+                if (ud == null || (wantsHide?.Invoke(ud) ?? ud.HidHideEnabled) || ud.TouchpadOnlyInPadForge) continue;
                 bool offline = !ud.IsOnline;
                 if (offline && rowsCurrent) continue;
                 string id = HidHideController.DevicePathToInstanceId(ud.DevicePath);
@@ -15895,21 +15781,16 @@ namespace PadForge.Services
             try { ReleaseTouchpadsNow(); } catch { }
         }
 
-        /// <summary>Clears every HidHide blacklist entry, exactly like the
-        /// engine-start stale-cloak sweep. Reset to Defaults calls this
-        /// because ApplyDeviceHiding's diff only removes cloaks in the
-        /// in-process managed set: cloaks persisted by "keep cloaks
-        /// between launches" in a session where the engine never started
-        /// would otherwise stay asserted with every UI record of them
-        /// wiped.</summary>
+        /// <summary>Releases only this process's known HidHide entries.
+        /// Pre-existing entries have no trustworthy ownership information.</summary>
         public void PurgeStaleHidHideCloaks()
         {
             try
             {
                 if (HidHideController.IsAvailable())
-                    HidHideController.ClearAll();
+                    HidHideController.RemoveManagedDevices();
             }
-            catch { /* best effort, same as the engine-start sweep */ }
+            catch { /* best effort, leave other applications' entries untouched */ }
         }
 
         /// <summary>The desired blacklist the last apply computed, and the
@@ -15939,11 +15820,6 @@ namespace PadForge.Services
         /// cloak is on rides in it and an apply under the cloak can leave the
         /// desired set as it was.</summary>
         private bool? _lastHidHideInversePrinted;
-
-        /// <summary>Whether this process has already taken ownership of the
-        /// cloaks a previous session left behind. One adoption per process:
-        /// after it, the managed set tracks what we wrote.</summary>
-        private bool _hidHideCloaksAdopted;
 
         /// <summary>HidHide refused this process its own open of a device it
         /// had just hidden (#484), so PadForge hides nothing until the
@@ -16092,42 +15968,6 @@ namespace PadForge.Services
             written = null;
         }
 
-        /// <summary>Takes ownership of blacklist entries this process did not
-        /// write, so the sync can retire them. Runs once, and only while
-        /// Keep devices cloaked between launches is on, which is the setting
-        /// that leaves entries behind in the first place. With the setting
-        /// off, engine start clears the list outright and there is nothing to
-        /// adopt.</summary>
-        private void EnsureHidHideCloaksAdopted()
-        {
-            if (_hidHideCloaksAdopted) return;
-            if (!_mainVm.Settings.KeepHidHideCloaksBetweenLaunches)
-            {
-                // Nothing was kept, so there is nothing to take ownership of
-                // and the one-shot latch is the right answer here.
-                _hidHideCloaksAdopted = true;
-                return;
-            }
-            try
-            {
-                // Latch AFTER the read succeeds. Set on entry, one refused read
-                // of the exclusive control device retired adoption for the whole
-                // process: the managed set stayed empty, the sync computed its
-                // removals from nothing, and the kept cloaks could never be
-                // retired. A negative count is a failed read, zero is an empty
-                // list, and only the second is an answer. A retry re-seeds from
-                // the driver's list, which already holds anything this session
-                // wrote, so it can only widen ownership, never lose it.
-                int adopted = HidHideController.AdoptExistingAsManaged();
-                if (adopted < 0) return;
-                _hidHideCloaksAdopted = true;
-                if (adopted > 0)
-                    PadForge.Engine.SdlDiagLog.WriteLine(
-                        $"HIDHIDE adopted {adopted} kept entr{(adopted == 1 ? "y" : "ies")} from the previous session");
-            }
-            catch { /* best effort, the next apply retries */ }
-        }
-
         /// <summary>
         /// Checks lifetime when queued policy work reaches the UI thread.
         /// Explicit settings changes continue to use ApplyDeviceHiding.
@@ -16181,8 +16021,8 @@ namespace PadForge.Services
         private bool _deviceHidingApplyOwed;
 
         /// <summary>
-        /// Applies device hiding based on per-device toggle settings.
-        /// HidHide: Adds devices with HidHideEnabled to the blacklist, whitelists PadForge, activates cloaking.
+        /// Applies automatic physical-controller hiding and legacy per-device settings for other inputs.
+        /// HidHide: Reconciles the desired blacklist, whitelists PadForge, activates cloaking.
         /// Hooks: Starts input hook manager for devices with ConsumeInputEnabled.
         /// Only acts if the master switch (EnableInputHiding) is on.
         /// </summary>
@@ -16223,31 +16063,15 @@ namespace PadForge.Services
             if (_deviceHidingApplyOwed) ApplyAutomaticDeviceHiding();
         }
 
-        /// <summary>Clears stale HidHide blacklist entries from a previous
-        /// crash or kill. The set of entries PadForge counts as its own is
-        /// in memory and lost when PadForge closes, so RemoveManagedDevices
-        /// cannot clean them up.
-        ///
-        /// <para>Skipped when Keep Devices Cloaked Between Launches is on,
-        /// so the persisted cloaks survive into the new session and the
-        /// apply asserts them again, with no moment between two sessions of
-        /// PadForge in which the devices show. Cloaks kept on purpose mean
-        /// this session inherits entries it did not write, and they have to
-        /// be adopted or the sync's removal set is computed from an empty
-        /// set and the driver's list can only grow (#397 follow-up).
-        /// EnsureHidHideCloaksAdopted does it, from inside the apply, so
-        /// every entry point gets it, engine start among them.</para></summary>
+        /// <summary>Resets lifetime tracking at engine start without
+        /// modifying other applications' persisted blacklist entries.</summary>
         private void ClearCloaksLeftBehind()
         {
-            if (!_mainVm.Settings.KeepHidHideCloaksBetweenLaunches)
-            {
-                try
-                {
-                    if (HidHideController.IsAvailable())
-                        HidHideController.ClearAll();
-                }
-                catch { /* best effort */ }
-            }
+            // The driver list is shared with other remappers. Never clear or
+            // adopt the entire list just because this engine is starting.
+            _lastAutomaticControllerHides = null;
+            _automaticHidHideRetry = false;
+            _nextAutomaticControllerHideTick = 0;
             _managedWhitelistDosPaths.Clear();
         }
 
@@ -16257,6 +16081,9 @@ namespace PadForge.Services
             {
                 // Input Hiding off: no HidHide, no consumption, but the
                 // handheld chords still decide the hooks (#343).
+                try { HidHideController.RemoveManagedDevices(); } catch { }
+                _automaticHidHideRetry = HidHideController.HasManagedDevices;
+                _lastAutomaticControllerHides = new HashSet<Guid>();
                 ApplyInputHooks(new HashSet<int>(), new HashSet<int>());
                 return;
             }
@@ -16277,9 +16104,16 @@ namespace PadForge.Services
             // skipped the whole block with nothing said while the UI read
             // Installed off the MSI registry scan.
             bool hidHideUp = HidHideController.TryProbe(out int hidHideErr);
+            var automatic = GetAutomaticControllerHides(snapshot);
+            _lastAutomaticControllerHides = automatic;
+            bool WantsHide(UserDevice ud) => ud != null &&
+                (SettingsService.IsControllerClassDevice(ud)
+                    ? automatic.Contains(ud.InstanceGuid)
+                    : AppliesHidHideFlag(ud));
             int wantHiding = 0;
             foreach (var ud in snapshot)
-                if (AppliesHidHideFlag(ud) || ud.TouchpadOnlyInPadForge && IsTouchpadCollectionRow(ud)) wantHiding++;
+                if (WantsHide(ud) || ud != null && ud.TouchpadOnlyInPadForge && IsTouchpadCollectionRow(ud)) wantHiding++;
+            _automaticHidHideRetry = !hidHideUp && (wantHiding > 0 || HidHideController.HasManagedDevices);
             if (!hidHideUp && wantHiding > 0)
             {
                 PadForge.Engine.SdlDiagLog.WriteLine(
@@ -16295,16 +16129,8 @@ namespace PadForge.Services
                 if (!_hidHideAnnounced)
                     _hidHideAnnounced = HidHideController.AnnounceThisProcess();
 
-                // Adoption belongs to the OPERATION, not to Start(). Kept
-                // cloaks mean this session inherits entries it did not write,
-                // and the sync's removal set is computed from _managedDeviceIds,
-                // so without adopting them the driver's list can only grow.
-                // Start() was the only caller that adopted, while this method
-                // has eleven call sites and ten of them run with the engine
-                // stopped: a save, an autosave, a reset, a whitelist edit, a
-                // hiding-toggle change, and WM_DEVICECHANGE all reach here
-                // first on a launch where the user never presses Start.
-                EnsureHidHideCloaksAdopted();
+                // Only entries actually written by VibeForge are managed.
+                // Do not adopt entries owned by other applications.
 
                 // Buffered, printed at the end only when the desired set
                 // moved, a one-time line came, or the sync misbehaved (see
@@ -16410,6 +16236,8 @@ namespace PadForge.Services
                 // Collect all desired blacklist IDs first, then sync atomically
                 // to avoid a window where devices briefly become visible.
                 var desiredIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var automaticIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                bool automaticIdentityPending = false;
                 bool cacheUpdated = false;
 
                 // #400: rows the user left visible own their nodes. Built
@@ -16418,7 +16246,8 @@ namespace PadForge.Services
                 // devices no row is online, so a row left visible then holds
                 // new hides off its nodes whether it is online or not.
                 bool rowsCurrent = RowsAreCurrent();
-                var keepOutSet = BuildHidHideKeepOut(snapshot, null, rowsCurrent, HidHideController.IsManagedDevice);
+                var keepOutSet = BuildHidHideKeepOut(snapshot, null, rowsCurrent, HidHideController.IsManagedDevice,
+                    wantsHide: WantsHide);
                 Func<string, bool> keepOut = id => keepOutSet.Contains(id);
                 if (keepOutSet.Count > 0)
                 {
@@ -16445,7 +16274,32 @@ namespace PadForge.Services
                     // A device PadForge's own driver serves is already gone
                     // from Windows, and its node is no HID device for HidHide
                     // to cloak (#549).
-                    if (AppliesHidHideFlag(ud))
+                    if (ud != null && automatic.Contains(ud.InstanceGuid))
+                    {
+                        // Automatic mode is scoped to the currently opened
+                        // physical instance. Never sweep a whole VID/PID or
+                        // reuse stale cached device IDs for an automatic hide.
+                        string node = HidHideController.DevicePathToInstanceId(ud.DevicePath);
+                        if (!HidHideController.IsDeviceNodeId(node))
+                            node = OwnXInputNode(ud, FindInstanceIdsForDevice(ud));
+                        if (!HidHideController.IsDeviceNodeId(node))
+                        {
+                            automaticIdentityPending = true;
+                            continue;
+                        }
+                        if (HidHideController.IsHidMaestroDeviceInstance(node))
+                            continue;
+
+                        var kept = new List<string>();
+                        foreach (var id in HidHideController.ExpandToBaseContainerAndChildren(node, keepOut, kept))
+                        {
+                            automaticIds.Add(id);
+                            desiredIds.Add(id);
+                        }
+                        hidLog.Add($"HIDHIDE automatic {ud.InstanceGuid} node={node}" + HidHideKeptNote(kept));
+                        continue;
+                    }
+                    if (WantsHide(ud))
                     {
                         string instanceId = HidHideController.DevicePathToInstanceId(ud.DevicePath);
 
@@ -16865,8 +16719,11 @@ namespace PadForge.Services
                 // (CountControllerRowsNow), so a controller shown again by
                 // then, or a receiver carrying another controller, stays
                 // connected.
+                // A forced USB reconnect can destroy the active virtual slot,
+                // immediately undoing an automatic hide and repeating the cycle.
+                // Existing game handles may require restarting the game.
                 if (synced && !refusedNow && _hidHideReachConfirmed && added.Count > 0)
-                    _controllerRelease.Release(added.Where(id => !tabletIds.Contains(id) && !touchpadIds.Contains(id)));
+                    _controllerRelease.Release(added.Where(id => !automaticIds.Contains(id) && !tabletIds.Contains(id) && !touchpadIds.Contains(id)));
 
                 // #391: read the driver's list back. A write the caller
                 // believes landed but the driver dropped is the one failure
@@ -16875,6 +16732,8 @@ namespace PadForge.Services
                 var held = new HashSet<string>(heldBack, StringComparer.OrdinalIgnoreCase);
                 var missing = HidHideController.MissingFromBlacklist(desiredIds.Where(id => !held.Contains(id)));
                 bool active = HidHideController.GetActive();
+                _automaticHidHideRetry = automaticIdentityPending || !synced || whitelistTrouble || missing == null || missing.Count > 0
+                    || (desiredIds.Count > 0 && !active);
                 RefreshTabletCapture(snapshot, synced, added);
                 RefreshTouchpadCapture(snapshot, synced, added, removed);
                 hidLog.Add(
@@ -16943,29 +16802,8 @@ namespace PadForge.Services
                 }
             }
 
-            // ── Input hooks ──
-            var suppressedKeys = new HashSet<int>();
-            var suppressedMouse = new HashSet<int>();
-            var layerGated = new List<InputManager.HookTriggerKey>();
-            var rowGated = new List<InputManager.HookRowKey>();
-
-            foreach (var ud in snapshot)
-            {
-                if (!ud.ConsumeInputEnabled) continue;
-                if (!HasAnySlotAssignment(ud.InstanceGuid)) continue;
-                // A device PadForge reads over WinUSB never reaches the hook,
-                // and the hook cannot tell keyboards apart, so its mapped keys
-                // would be swallowed on every other keyboard instead (#549).
-                if (ServedByPadForgeDriver(ud)) continue;
-
-                // Collect all mapped virtual key codes / mouse buttons from this device's mappings.
-                CollectSuppressedInputs(ud, suppressedKeys, suppressedMouse, rowGated);
-                CollectMacroTriggerKeys(ud,
-                    slot => (uint)slot < (uint)_mainVm.Pads.Count ? _mainVm.Pads[slot].Macros : null,
-                    suppressedKeys, suppressedMouse, layerGated);
-            }
-
-            ApplyInputHooks(suppressedKeys, suppressedMouse, layerGated, rowGated);
+            // No desktop input suppression. HidHide above handles game controllers.
+            ApplyInputHooks(new HashSet<int>(), new HashSet<int>());
         }
 
         /// <summary>Installs or removes the low-level keyboard and mouse
@@ -16984,31 +16822,14 @@ namespace PadForge.Services
         private void ApplyInputHooks(HashSet<int> suppressedKeys, HashSet<int> suppressedMouse,
             List<InputManager.HookTriggerKey> layerGated = null, List<InputManager.HookRowKey> rowGated = null)
         {
-            bool chordHooks = PadForge.Common.Input.HandheldChordRuntime.NeedsHooks;
-            var gated = layerGated?.ToArray() ?? Array.Empty<InputManager.HookTriggerKey>();
-            var gatedRows = rowGated?.ToArray() ?? Array.Empty<InputManager.HookRowKey>();
-            InputManager.SetLayerGatedHookKeys(gated);
-            InputManager.SetLayerGatedHookRows(gatedRows);
-
-            if (suppressedKeys.Count > 0 || suppressedMouse.Count > 0 || gated.Length > 0
-                || gatedRows.Length > 0 || chordHooks)
+            InputManager.SetLayerGatedHookKeys(Array.Empty<InputManager.HookTriggerKey>());
+            InputManager.SetLayerGatedHookRows(Array.Empty<InputManager.HookRowKey>());
+            if (_hookManager != null)
             {
-                EnsureHookManager();
-                _hookManager.SetSuppressedKeys(suppressedKeys);
-                _hookManager.SetSuppressedMouseButtons(suppressedMouse);
-            }
-            else
-            {
-                // Nothing to suppress and no chord needs a hook. Stop the
-                // hooks if they are running.
-                if (_hookManager != null)
-                {
-                    _hookManager.Stop();
-                    _hookManager.Dispose();
-                    _hookManager = null;
-                    // The engine will see no more ups for keys it holds down.
-                    PadForge.Common.Input.HandheldChordRuntime.OnHooksDetached();
-                }
+                _hookManager.Stop();
+                _hookManager.Dispose();
+                _hookManager = null;
+                PadForge.Common.Input.HandheldChordRuntime.OnHooksDetached();
             }
         }
 
@@ -17209,6 +17030,8 @@ namespace PadForge.Services
                         HidHideController.RemoveManagedDevices();
                 }
                 catch { /* Best effort — driver may not be available */ }
+                _lastAutomaticControllerHides = null;
+                _automaticHidHideRetry = HidHideController.HasManagedDevices;
                 _managedWhitelistDosPaths.Clear();
                 FinishTabletRelease(tabletInputs);
             }
@@ -17598,7 +17421,7 @@ namespace PadForge.Services
             // Update existing rows and add new ones (skip virtual devices).
             foreach (var ud in snapshot)
             {
-                if (IsVirtualOrShadowDevice(ud))
+                if (!ControllerOnlyPolicy.AllowsDevice(ud) || IsVirtualOrShadowDevice(ud))
                     continue;
 
                 var row = devVm.FindByGuid(ud.InstanceGuid);
@@ -17623,7 +17446,7 @@ namespace PadForge.Services
                 {
                     if (ud.InstanceGuid == row.InstanceGuid)
                     {
-                        if (IsVirtualOrShadowDevice(ud))
+                        if (!ControllerOnlyPolicy.AllowsDevice(ud) || IsVirtualOrShadowDevice(ud))
                         {
                             isVirtual = true;
                             break;
@@ -21837,6 +21660,7 @@ namespace PadForge.Services
         /// </summary>
         public void ApplyProfile(ProfileData profile)
         {
+            ControllerOnlyPolicy.CleanImportedProfile(profile);
             if (profile == null)
                 return;
 
@@ -22897,6 +22721,32 @@ namespace PadForge.Services
             SettingsManager.Profiles.Add(profile);
             ProfDiag("CreateEmptyProfile:exit");
             return profile;
+        }
+
+        /// <summary>
+        /// A built-in choice materializes only after an eligible controller
+        /// is selected; keep the active setup and every other snapshot intact.
+        /// </summary>
+        internal ProfileData CreateRocketLeagueProfile(RocketLeagueProfileDefinition definition, int slot, Guid device)
+        {
+            if (definition == null || device == Guid.Empty || slot < 0 || slot >= _mainVm.Pads.Count
+                || SettingsManager.Profiles.Any(p => p.Id == definition.Id))
+                return null;
+            var pad = _mainVm.Pads[slot];
+            if (pad.OutputType is not (VirtualControllerType.Xbox or VirtualControllerType.PlayStation)
+                || pad.SelectedMappedDevice?.InstanceGuid != device || !SettingsManager.SlotCreated[slot])
+                return null;
+
+            var snapshot = SnapshotCurrentProfile();
+            if (!definition.TryApplyToSnapshot(snapshot, slot, device)) return null;
+            snapshot.Id = definition.Id;
+            snapshot.Name = SettingsManager.UniqueProfileName(definition.Name);
+            snapshot.ExecutableNames = string.Empty;
+            snapshot.PollingRateOverrideHz =
+                SettingsManager.Profiles.Find(p => p.Id == SettingsManager.ActiveProfileId)?.PollingRateOverrideHz ?? 0;
+            SettingsManager.Profiles.Add(snapshot);
+            ControllerDatabaseMine.Change(m => m.CopyProfile(ControllerDatabaseMineRow.ActiveProfile, snapshot.Id));
+            return snapshot;
         }
 
         /// <summary>

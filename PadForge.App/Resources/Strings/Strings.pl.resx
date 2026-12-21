@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>min (0 = nigdy)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nieprzypisane</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Silnik zatrzymany</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Oczekiwanie na urządzenia</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Błąd wirtualnego kontrolera</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Kucie</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inicjowanie</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Wirtualne kontrolery włączone</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Wirtualne kontrolery wyłączone</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Które naciśnięcie widzi gra, gdy oba klawisze pary są wciśnięte</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Utrzymuje niewielkie wychylenie drążka, by gry nadal pokazywały podpowiedzi kontrolera</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Kucie</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Aktywne: {0} z {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Wybierz makro z listy lub naciśnij + obok nagłówka Makra, aby utworzyć nowe.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Surowe</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Zachowanie przy uruchamianiu i minimalizowaniu.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimalizuj do zasobnika systemowego</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Zamykaj do zasobnika systemowego</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge działa dalej po kliknięciu przycisku Zamknij lub naciśnięciu Alt+F4. Aby zakończyć program, użyj polecenia Zakończ w menu zasobnika systemowego.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Po zminimalizowaniu okna PadForge pozostaje w obszarze powiadomień zamiast na pasku zadań.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Program PadForge uruchamia się w zasobniku systemowym albo zminimalizowany na pasku zadań, gdy opcja Minimalizuj do zasobnika systemowego jest wyłączona. Program działa i mapuje jak zwykle.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Uruchamiaj PadForge automatycznie po zalogowaniu się do systemu Windows. Gdy to jest włączone, PadForge uruchamia się też bez monitu systemu Windows ze skrótu, skryptu lub innego programu.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge działa dalej po kliknięciu przycisku Zamknij lub naciśnięciu Alt+F4. Aby zakończyć program, użyj polecenia Zakończ w menu zasobnika systemowego.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Po zminimalizowaniu okna VibeForge pozostaje w obszarze powiadomień zamiast na pasku zadań.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Program VibeForge uruchamia się w zasobniku systemowym albo zminimalizowany na pasku zadań, gdy opcja Minimalizuj do zasobnika systemowego jest wyłączona. Program działa i mapuje jak zwykle.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Uruchamiaj VibeForge automatycznie po zalogowaniu się do systemu Windows. Gdy to jest włączone, VibeForge uruchamia się też bez monitu systemu Windows ze skrótu, skryptu lub innego programu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge działa z folderu {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nie mógł utworzyć blokady, która pozwala działać tylko jednej kopii, więc się nie uruchomił.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Zawsze pokazuj w zasobniku systemowym</value></data>

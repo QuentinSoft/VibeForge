@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>မိနစ် (0 = မည်သည့်အခါမျှ)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>သတ်မှတ်မထား</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>အင်ဂျင် ရပ်ထားသည်</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>စက်ပစ္စည်းများကို စောင့်နေသည်</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာ မအောင်မြင်ပါ</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>ပုံသွင်းနေသည်</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>စတင်ပြင်ဆင်နေသည်</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာများ ဖွင့်ထားသည်</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာများ ပိတ်ထားသည်</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>အတွဲတစ်ခု၏ ကီးနှစ်ခုလုံး ဖိထားချိန်တွင် ဂိမ်းမြင်ရမည့် နှိပ်ချက်</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ဂိမ်းများက ကွန်ထရိုလာ ညွှန်ပြချက်များ ဆက်ပြစေရန် စတစ်ကို အနည်းငယ် တွန်းထားသည်</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>ပုံသွင်းနေသည်</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>အလုပ်လုပ်နေ: {0}/{1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>စာရင်းထဲရှိ မက်ခရိုတစ်ခုကို ရွေးပါ၊ သို့မဟုတ် အသစ်ဖန်တီးရန် “မက်ခရိုများ” ဘေးရှိ + ကို နှိပ်ပါ။</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>မူရင်း</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>စတင်ခြင်းနှင့် အသေးချုံ့ခြင်း အပြုအမူ။</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>စနစ်ထရေးသို့ အသေးချုံ့ရန်</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ပိတ်လျှင် စနစ်ထရေးသို့ ပို့ရန်</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ပိတ်ရန် ကို နှိပ်သည့်အခါ သို့မဟုတ် Alt+F4 ကို နှိပ်သည့်အခါ PadForge ကို ဆက်လည်ပတ်စေပါ။ အပြီးထွက်ရန် စနစ်ထရေး မီနူးရှိ ထွက်ရန် ကို အသုံးပြုပါ။</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ဝင်းဒိုးကို အသေးချုံ့သည့်အခါ PadForge ကို တက်စ်ဘားပေါ်တွင် မဟုတ်ဘဲ အသိပေးချက်နေရာတွင် ထားပါ။</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge သည် စနစ်ထရေးတွင် စတင်သည်၊ သို့မဟုတ် “စနစ်ထရေးသို့ အသေးချုံ့ရန်” ပိတ်ထားလျှင် taskbar ပေါ်တွင် အသေးချုံ့လျက် စတင်သည်။ ၎င်းသည် ပုံမှန်အတိုင်း လည်ပတ်ပြီး မက်ပ်လုပ်သည်။</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows သို့ ဝင်ရောက်သည့်အခါ PadForge ကို အလိုအလျောက် စတင်ပါ။ ဤအရာ ဖွင့်ထားစဉ် PadForge သည် shortcut၊ script သို့မဟုတ် အခြား ပရိုဂရမ်တစ်ခုမှလည်း Windows ၏ မေးမြန်းချက် မပါဘဲ စတင်သည်။</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ပိတ်ရန် ကို နှိပ်သည့်အခါ သို့မဟုတ် Alt+F4 ကို နှိပ်သည့်အခါ VibeForge ကို ဆက်လည်ပတ်စေပါ။ အပြီးထွက်ရန် စနစ်ထရေး မီနူးရှိ ထွက်ရန် ကို အသုံးပြုပါ။</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ဝင်းဒိုးကို အသေးချုံ့သည့်အခါ VibeForge ကို တက်စ်ဘားပေါ်တွင် မဟုတ်ဘဲ အသိပေးချက်နေရာတွင် ထားပါ။</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge သည် စနစ်ထရေးတွင် စတင်သည်၊ သို့မဟုတ် “စနစ်ထရေးသို့ အသေးချုံ့ရန်” ပိတ်ထားလျှင် taskbar ပေါ်တွင် အသေးချုံ့လျက် စတင်သည်။ ၎င်းသည် ပုံမှန်အတိုင်း လည်ပတ်ပြီး မက်ပ်လုပ်သည်။</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows သို့ ဝင်ရောက်သည့်အခါ VibeForge ကို အလိုအလျောက် စတင်ပါ။ ဤအရာ ဖွင့်ထားစဉ် VibeForge သည် shortcut၊ script သို့မဟုတ် အခြား ပရိုဂရမ်တစ်ခုမှလည်း Windows ၏ မေးမြန်းချက် မပါဘဲ စတင်သည်။</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge သည် {0} မှ လည်ပတ်သည်။</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge သည် ၎င်းကို တစ်ခုတည်းသာ လည်ပတ်စေသော သော့ခတ်မှုကို ပြုလုပ်၍ မရသဖြင့် မစတင်ခဲ့ပါ။</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>စနစ်ထရေးတွင် အမြဲပြရန်</value></data>

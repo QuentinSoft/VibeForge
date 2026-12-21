@@ -208,14 +208,14 @@ namespace PadForge.Tests
         [Fact]
         public void ThePageShowsTheAppsOwnIcon()
         {
-            Assert.Equal("Resources/PadForge-icon.png", WebControllerServer.HomeMarkPath);
-            Assert.Contains("src=\"/img/Resources/PadForge-icon.png\"", Web("index.html"));
+            Assert.Equal("Resources/VibeForge-icon.png", WebControllerServer.HomeMarkPath);
+            Assert.Contains("src=\"/img/Resources/VibeForge-icon.png\"", Web("index.html"));
             string server = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "Services", "WebControllerServer.cs"));
             int load = server.IndexOf("private static Dictionary<string, byte[]> LoadImageCache()", StringComparison.Ordinal);
             int end = server.IndexOf("return cache;", load, StringComparison.Ordinal);
             Assert.True(load > 0 && end > load);
             Assert.Contains("Load(HomeMarkPath);", server.Substring(load, end - load));
-            Assert.Contains("<Resource Include=\"Resources\\PadForge-icon.png\" />",
+            Assert.Contains("<Resource Include=\"Resources\\VibeForge-icon.png\" />",
                 File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "PadForge.App.csproj")));
         }
 

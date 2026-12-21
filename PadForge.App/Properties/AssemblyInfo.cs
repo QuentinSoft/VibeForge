@@ -2,11 +2,11 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 
-[assembly: AssemblyTitle("PadForge")]
-[assembly: AssemblyDescription("PadForge — Modern controller mapping application.")]
+[assembly: AssemblyTitle("VibeForge")]
+[assembly: AssemblyDescription("VibeForge — precision controller tuning, based on PadForge.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("PadForge")]
-[assembly: AssemblyProduct("PadForge")]
+[assembly: AssemblyCompany("VibeForge Contributors")]
+[assembly: AssemblyProduct("VibeForge")]
 [assembly: AssemblyCopyright("Copyright © PadForge Contributors")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

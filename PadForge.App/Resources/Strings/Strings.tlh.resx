@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>tup (0 = not)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>noblu'be'</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>QuQ mevpu'</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>janmey loStaH</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>SeHjan velqa' luj</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>mItlhtaH</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>taghtaH</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>SeHjan velqa'mey chu'lu'pu'</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>SeHjan velqa'mey chu'Ha'lu'pu'</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>nelbogh cha' nItlh leQ 'uylu'taHvIS, 'uy wa' neH legh Qujmey</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>SeHjan leQ pongmey 'angtaHmeH Qujmey, naQ botlh chuq mach pol</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>mItlhtaH</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>QaptaH: {0}, Hoch {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>tetlhDaq mIw yIwIv, pagh mIw DachenmoHmeH mIwmey retlhDaq + yI'uy.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>tlhol</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>tagh Ho'DoS, mach Ho'DoS je.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>vep yoSDaq yImachmoH</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>vep yoSDaq yISoQmoH</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>SoQmoH leQ DarISDI' ghap Alt+F4 Da'uyDI', PadForge yIQapmoHtaH. bupmeH, vep yoS HIDjolevDaq 'elHa' yIlo'.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Qorwagh DamachmoHDI', vep yoSDaq PadForge yIpol, Qu' naQDaq yIpolQo'.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>taghDI' PadForge, vep yoSDaq Qorwagh yIpol, pagh vep yoSDaq yImachmoH chu'Ha'lu'chugh, Qu' naQDaq Qorwagh yImachmoH. motlh Qap 'ej nel.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows DangaQHa'moHDI', PadForge yItagh. Dochvam chu'taHvIS, qIghvo', ghItlhvo' latlh nIqHomvo' ghap PadForge taghlu'DI', Windows yu'meH Qorwagh 'anglu'be'.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>SoQmoH leQ DarISDI' ghap Alt+F4 Da'uyDI', VibeForge yIQapmoHtaH. bupmeH, vep yoS HIDjolevDaq 'elHa' yIlo'.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Qorwagh DamachmoHDI', vep yoSDaq VibeForge yIpol, Qu' naQDaq yIpolQo'.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>taghDI' VibeForge, vep yoSDaq Qorwagh yIpol, pagh vep yoSDaq yImachmoH chu'Ha'lu'chugh, Qu' naQDaq Qorwagh yImachmoH. motlh Qap 'ej nel.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows DangaQHa'moHDI', VibeForge yItagh. Dochvam chu'taHvIS, qIghvo', ghItlhvo' latlh nIqHomvo' ghap VibeForge taghlu'DI', Windows yu'meH Qorwagh 'anglu'be'.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>{0} Daq Qap PadForge.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>wa' QaptaHbogh velqa' neH chaw'bogh Durghang chenmoHlaHbe'pu' PadForge, vaj taghbe'.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>reH vep yoSDaq yI'ang</value></data>

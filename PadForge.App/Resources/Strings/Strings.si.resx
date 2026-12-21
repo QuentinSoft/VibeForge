@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>මිනිත්තු (0 = කිසි විටෙක නැත)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>පවරා නැත</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>එන්ජිම නවතා ඇත</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>උපාංග සඳහා රැඳී සිටිමින්</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>අතථ්‍ය පාලකය අසමත් විය</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>ක්‍රියාත්මකයි</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>ආරම්භ කරමින්</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>අතථ්‍ය පාලක සබලයි</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>අතථ්‍ය පාලක අබලයි</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>යුගලයක යතුරු දෙකම ඔබා ඇති විට ක්‍රීඩා දකින එබීම</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ක්‍රීඩා පාලක ඉඟි දිගටම පෙන්වන ලෙස කුඩා ස්ටික් අපගමනයක් රඳවයි</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>ක්‍රියාත්මකයි</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>සජීවී: {0}/{1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ලැයිස්තුවෙන් මැක්‍රෝවක් තෝරන්න, නැතහොත් එකක් සෑදීමට මැක්‍රෝ අසල ඇති + ඔබන්න.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>අමු</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ආරම්භක සහ අවම කිරීමේ හැසිරීම.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>පද්ධති තැටියට අවම කරන්න</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>පද්ධති තැටියට වසන්න</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ඔබ වසන්න ක්ලික් කළ විට හෝ Alt+F4 එබූ විට PadForge ධාවනය වෙමින් තබා ගන්න. ඉවත් වීමට පද්ධති තැටි මෙනුවේ පිටවන්න භාවිත කරන්න.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ඔබ කවුළුව අවම කළ විට, PadForge කාර්ය තීරුව වෙනුවට දැනුම්දීම් ප්‍රදේශයේ තබා ගන්න.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge පද්ධති තැටියේ ආරම්භ කරන්න, නැතහොත් “පද්ධති තැටියට අවම කරන්න” අක්‍රිය විට කාර්ය තීරුවේ අවම කර ආරම්භ කරන්න. එය සුපුරුදු පරිදි ධාවනය වී සිතියම්ගත කරයි.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ඔබ Windows වෙත පුරනය වූ විට PadForge ස්වයංක්‍රීයව ආරම්භ කරන්න. මෙය ක්‍රියාත්මක අතරතුර, කෙටිමඟකින්, ස්ක්‍රිප්ටයකින් හෝ වෙනත් වැඩසටහනකින් PadForge Windows හි විමසුමකින් තොරව ද ආරම්භ වේ.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ඔබ වසන්න ක්ලික් කළ විට හෝ Alt+F4 එබූ විට VibeForge ධාවනය වෙමින් තබා ගන්න. ඉවත් වීමට පද්ධති තැටි මෙනුවේ පිටවන්න භාවිත කරන්න.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ඔබ කවුළුව අවම කළ විට, VibeForge කාර්ය තීරුව වෙනුවට දැනුම්දීම් ප්‍රදේශයේ තබා ගන්න.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge පද්ධති තැටියේ ආරම්භ කරන්න, නැතහොත් “පද්ධති තැටියට අවම කරන්න” අක්‍රිය විට කාර්ය තීරුවේ අවම කර ආරම්භ කරන්න. එය සුපුරුදු පරිදි ධාවනය වී සිතියම්ගත කරයි.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ඔබ Windows වෙත පුරනය වූ විට VibeForge ස්වයංක්‍රීයව ආරම්භ කරන්න. මෙය ක්‍රියාත්මක අතරතුර, කෙටිමඟකින්, ස්ක්‍රිප්ටයකින් හෝ වෙනත් වැඩසටහනකින් VibeForge Windows හි විමසුමකින් තොරව ද ආරම්භ වේ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ධාවනය වන්නේ {0} සිටය.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>ධාවනය වන පිටපත් එකකට සීමා කරන අගුල සෑදීමට PadForge හට නොහැකි වූ බැවින්, එය ආරම්භ නොවීය.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>සැමවිටම පද්ධති තැටියේ පෙන්වන්න</value></data>

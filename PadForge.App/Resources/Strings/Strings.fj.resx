@@ -113,7 +113,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>sekodi</value></data>
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>miniti (0 = sega vakadua)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -2503,7 +2503,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="ThemeBuilder_GameCredits_Format" xml:space="preserve"><value>Iyaloyalo: na library art ni Steam me baleta na {0}.</value></data>
   <data name="Settings_PollingRate" xml:space="preserve"><value>Polling Rate (Vakavo ke veisautaka e dua na profile)</value></data>
   <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>E wilika na engine na iyaya kece ka vakavoutaka na controller vakaivakarau ena levu ni gauna oqo ena dua na sekodi, mai na 60 ki na 10000. E vakayagataka e levu cake na gauna ni processor e dua na rate e cecere cake. Ena PC oqo, e vakayadrata na Windows na engine e {0} na gauna ena dua na sekodi na levu duadua, sa koya e dua na rate e cecere cake e wilika vakavica na iyaya ena veiyadra kece. Ni cakacaka tiko e dua na profile e tu vua na nona polling rate, e vakayagataki ga na rate koya. Ena lesu mai na value oqo ni sa vakamatei na profile.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tekivuna vakataki koya na PadForge ni o curu ki na Windows.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tekivuna vakataki koya na VibeForge ni o curu ki na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>E cakacaka na PadForge mai na {0}.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Tomana na Vakau</value></data>
   <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Faile ni Controller Pak (*.mpk)|*.mpk|Faile kece (*.*)|*.*</value></data>

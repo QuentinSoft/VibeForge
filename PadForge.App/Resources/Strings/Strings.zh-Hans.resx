@@ -120,7 +120,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>分钟（0 = 永不）</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>未分配</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -182,7 +182,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>引擎已停止</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>等待设备</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>虚拟控制器创建失败</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>活跃</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>正在初始化</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>虚拟控制器已启用</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>虚拟控制器已禁用</value></data>
@@ -709,10 +709,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>启动和最小化行为。</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>最小化到系统托盘</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>关闭时最小化到系统托盘</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>点击关闭按钮或按 Alt+F4 后，PadForge 将继续运行。要退出程序，请在系统托盘菜单中选择“退出”。</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化窗口时将 PadForge 留在通知区域，而不是任务栏。</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge 启动到系统托盘，“最小化到系统托盘”关闭时则最小化到任务栏。它照常运行并进行映射。</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登录 Windows 时自动启动 PadForge。启用后，从快捷方式、脚本或其他程序启动 PadForge 时，也不会出现 Windows 的提示。</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>点击关闭按钮或按 Alt+F4 后，VibeForge 将继续运行。要退出程序，请在系统托盘菜单中选择“退出”。</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化窗口时将 VibeForge 留在通知区域，而不是任务栏。</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge 启动到系统托盘，“最小化到系统托盘”关闭时则最小化到任务栏。它照常运行并进行映射。</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登录 Windows 时自动启动 VibeForge。启用后，从快捷方式、脚本或其他程序启动 VibeForge 时，也不会出现 Windows 的提示。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge 从 {0} 运行。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge 无法创建保证只运行一个副本的锁，因此没有启动。</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>始终显示在系统托盘</value></data>
@@ -4069,7 +4069,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows 拒绝了这台电脑上 PadForge 的 USB 驱动程序，Windows 自带的 WinUSB 驱动程序也未能接管控制器。</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>就绪。拔下控制器并按下 PS 键，它会出现在你的设备列表中。</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>正在设置控制器。请保持 USB 连接。</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>锻造中</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>运行中：{0}/{1}</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>输出</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>曲线</value></data>

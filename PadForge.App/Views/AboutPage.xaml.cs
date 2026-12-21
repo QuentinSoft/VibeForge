@@ -3,27 +3,18 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using PadForge.Common;
 using PadForge.Services;
+using PadForge.ViewModels;
 using Strings = PadForge.Resources.Strings.Strings;
 
 namespace PadForge.Views
 {
-    /// <summary>
-    /// About (#574): PadForge with its version and update state, the
-    /// invitation, the overview, the credits and the license. The credits
-    /// show their first five rows until Show All Credits opens the list, and
-    /// the field over them finds a credit by its name, description or
-    /// license. The page's DataContext is the settings view model, which
-    /// holds the version, the update state and the update commands.
-    /// </summary>
+    /// <summary>VibeForge's overview, upstream attribution and searchable dependency credits.</summary>
     public partial class AboutPage : UserControl
     {
         /// <summary>The rows the credits show while the list is folded.</summary>
         internal const int FirstCredits = 5;
-
-        internal const string DocumentationUrl = "https://padforge.org/docs/";
 
         /// <summary>Whether Show All Credits has opened the list. It lasts
         /// as long as the page.</summary>
@@ -32,54 +23,19 @@ namespace PadForge.Views
         public AboutPage()
         {
             InitializeComponent();
-            BuildInviteLine();
             ApplyCreditsView();
             // Weak events: the page can be collected while subscribed.
-            Strings.CultureChanged += BuildInviteLine;
             Strings.CultureChanged += ApplyCreditsView;
         }
 
-        /// <summary>The invitation sentence with only ComeUntoChrist.org
-        /// rendered as the ember link, the padforge.org invite panel's
-        /// split. Built in code because inline runs cannot bind around a
-        /// marker whose position moves per language, and rebuilt on
-        /// culture change for the same reason.</summary>
-        private void BuildInviteLine()
-        {
-            const string Marker = "ComeUntoChrist.org";
-            string text = Strings.Instance.About_TestimonyInvite ?? "";
-            InviteLine.Inlines.Clear();
+        // The shell owns navigation; these actions only request a local Settings group.
+        public event EventHandler<SettingsGroup> SettingsGroupRequested;
 
-            var link = new Hyperlink(new Run(Marker))
-            {
-                NavigateUri = new Uri("https://www.comeuntochrist.org"),
-            };
-            link.RequestNavigate += OnInviteNavigate;
-            link.SetResourceReference(TextElement.ForegroundProperty, "EmberHotBrush");
+        private void OpenGuide_Click(object sender, RoutedEventArgs e)
+            => SettingsGroupRequested?.Invoke(this, SettingsGroup.Guide);
 
-            int at = text.IndexOf(Marker, StringComparison.Ordinal);
-            if (at < 0)
-            {
-                // A translation without the literal marker still gets a
-                // working link carrying the whole sentence.
-                link.Inlines.Clear();
-                link.Inlines.Add(new Run(text));
-                InviteLine.Inlines.Add(link);
-                return;
-            }
-            if (at > 0) InviteLine.Inlines.Add(new Run(text.Substring(0, at)));
-            InviteLine.Inlines.Add(link);
-            if (at + Marker.Length < text.Length)
-                InviteLine.Inlines.Add(new Run(text.Substring(at + Marker.Length)));
-        }
-
-        private void OnInviteNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
-        {
-            Open(e.Uri.AbsoluteUri);
-            e.Handled = true;
-        }
-
-        private void Documentation_Click(object sender, RoutedEventArgs e) => Open(DocumentationUrl);
+        private void OpenData_Click(object sender, RoutedEventArgs e)
+            => SettingsGroupRequested?.Invoke(this, SettingsGroup.Data);
 
         private void GitHub_Click(object sender, RoutedEventArgs e) => Open("https://github.com/" + UpdateService.Repo);
 

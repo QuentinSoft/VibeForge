@@ -118,7 +118,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = mana hayk'aqpas)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Mana asignasqachu</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -139,7 +139,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor sayachisqa</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Dispositivokunata suyachkan</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Control virtual mana llamk'arqanchu</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Forjachkan</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Qallarichkan</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Control virtualkuna hap'ichisqa</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Control virtualkuna wañuchisqa</value></data>
@@ -286,7 +286,7 @@
   <data name="Pad_Socd_FoldHint" xml:space="preserve"><value>Iskay botonkuna kuska hap'isqa kaqtinku, mayqin ñit'iyta pukllaykuna rikunku</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Iskay teclakuna kuska hap'isqa kaqtinku, mayqin ñit'iyta pukllaykuna rikunku</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Forjachkan</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Chawa</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Lluqsiq</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Curva</value></data>
@@ -4039,10 +4039,10 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Qallariypi, huch'uyachiypi ruwaynin.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Sistemapa bandejanman huch'uyachiy</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sistemapa bandejanman wisq'ay</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Wisq'ay ñit'iqtiyki utaq Alt+F4 ñit'iqtiyki PadForge-ta llamk'achkaqta saqiy. Lluqsinaykipaq bandejapa menunpi Lluqsiy nisqata llamk'achiy.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ventanata huch'uyachiqtiyki, PadForge-ta willakuy areapi waqaychay, tareakuna barrapi rantinmanta.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge-ta sistemapa bandejanpi qallarichiy, utaq Sistemapa bandejanman huch'uyachiy wañusqa kaptin, tareakuna barrapi huch'uyachisqata. Imayna kaqllata llamk'an, asignanpas.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-man yaykuqtiyki PadForge-ta kikillanmanta qallarichiy.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Wisq'ay ñit'iqtiyki utaq Alt+F4 ñit'iqtiyki VibeForge-ta llamk'achkaqta saqiy. Lluqsinaykipaq bandejapa menunpi Lluqsiy nisqata llamk'achiy.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ventanata huch'uyachiqtiyki, VibeForge-ta willakuy areapi waqaychay, tareakuna barrapi rantinmanta.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge-ta sistemapa bandejanpi qallarichiy, utaq Sistemapa bandejanman huch'uyachiy wañusqa kaptin, tareakuna barrapi huch'uyachisqata. Imayna kaqllata llamk'an, asignanpas.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-man yaykuqtiyki VibeForge-ta kikillanmanta qallarichiy.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqamanta llamk'an.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Kachachkallay</value></data>
   <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Controller Pak archivokuna (*.mpk)|*.mpk|Llapan archivokuna (*.*)|*.*</value></data>

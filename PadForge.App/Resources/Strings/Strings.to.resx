@@ -110,7 +110,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>sekoni</value></data>
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>miniti (0 = ʻikai teitei)</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>ʻIkai vaheʻi</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -263,7 +263,7 @@
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Tauhi ha tatau…</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Liliu tēma</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Matapā</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kamata ʻataʻatā ʻa e PadForge ʻi hoʻo hū ki Windows.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kamata ʻataʻatā ʻa e VibeForge ʻi hoʻo hū ki Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>ʻOku lele ʻa e PadForge mei he {0}.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Ngaahi fakafoʻou</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Vakaiʻi ʻataʻatā ha ngaahi fakafoʻou</value></data>
@@ -3170,7 +3170,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ko e hingoa ʻo ha naunau kuo mape mo e ngaahi virtual controller ʻoku ne puleʻi, ʻi heʻene fakafehokotaki.</value></data>
   <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller ʻi he driver WinUSB ʻo Windows</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Naʻe taliteʻi ʻe Windows ʻa e driver USB ʻa PadForge ʻi he PC ko ʻeni, pea naʻe ʻikai foki tali ʻe he driver WinUSB ʻa Windows tonu ʻa e controller.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kamata ʻa PadForge ʻi he system tray, pe fakasiʻisiʻi ʻi he taskbar ʻo kapau ʻoku tāmateʻi ʻa e Minimize to System Tray. ʻOku ngāue mo fakafehokotaki ia ʻo hangē ko e angamaheni.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kamata ʻa VibeForge ʻi he system tray, pe fakasiʻisiʻi ʻi he taskbar ʻo kapau ʻoku tāmateʻi ʻa e Minimize to System Tray. ʻOku ngāue mo fakafehokotaki ia ʻo hangē ko e angamaheni.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ko e meʻangāue fakaongo ʻoku ne maʻu ʻa e ngaahi leʻo ngalulu. ʻOku muimui ʻa e Angamaheni ʻo e sisitemi ki he meʻangāue fakaongo angamaheni ʻa Windows. Kapau ʻe mole ʻa e meʻangāue kuo fili, ʻe kei tāmateʻi pē ʻa e ongo kae ʻoua kuo foki mai.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ngaahi tick haptic ʻo e swipe, ko e mālohi ʻo e tick mo e click ʻo e touchpad mo e pad ʻoku lele ai ʻa e fekau haptic taki taha, ngaahi bit button ʻo e lipooti 0x42, ko e fekau ke tāmateʻi, mo e relay ʻo e dongle, naʻe lau mei he libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL pe AGPL ʻe kau mai.</value></data>

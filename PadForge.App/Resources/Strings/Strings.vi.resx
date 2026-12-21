@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>phút (0 = không bao giờ)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Chưa gán</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Bộ máy đã dừng</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Đang chờ thiết bị</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Tay cầm ảo gặp lỗi</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Đang rèn</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Đang khởi tạo</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Đã bật tay cầm ảo</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Đã tắt tay cầm ảo</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Game thấy lần nhấn nào khi giữ cả hai phím của một cặp</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Giữ cần analog lệch nhẹ để game luôn hiện gợi ý tay cầm</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Đang rèn</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Chạy: {0} trên {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Chọn một macro trong danh sách, hoặc nhấn + bên cạnh Macro để tạo mới.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Thô</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Cách khởi động và thu nhỏ.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Thu nhỏ xuống khay hệ thống</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Đóng xuống khay hệ thống</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Giữ PadForge chạy khi bạn nhấp Đóng hoặc nhấn Alt+F4. Dùng Thoát trong menu khay hệ thống để thoát hẳn.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Giữ PadForge trong vùng thông báo khi bạn thu nhỏ cửa sổ, thay vì trên thanh tác vụ.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Khởi động PadForge trong khay hệ thống, hoặc ở dạng thu nhỏ trên thanh tác vụ khi Thu nhỏ xuống khay hệ thống đang tắt. Chương trình vẫn chạy và ánh xạ như thường.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tự động khởi động PadForge khi bạn đăng nhập Windows. Khi mục này bật, PadForge cũng khởi động mà không có lời nhắc của Windows từ một lối tắt, một tập lệnh hoặc chương trình khác.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Giữ VibeForge chạy khi bạn nhấp Đóng hoặc nhấn Alt+F4. Dùng Thoát trong menu khay hệ thống để thoát hẳn.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Giữ VibeForge trong vùng thông báo khi bạn thu nhỏ cửa sổ, thay vì trên thanh tác vụ.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Khởi động VibeForge trong khay hệ thống, hoặc ở dạng thu nhỏ trên thanh tác vụ khi Thu nhỏ xuống khay hệ thống đang tắt. Chương trình vẫn chạy và ánh xạ như thường.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tự động khởi động VibeForge khi bạn đăng nhập Windows. Khi mục này bật, VibeForge cũng khởi động mà không có lời nhắc của Windows từ một lối tắt, một tập lệnh hoặc chương trình khác.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge chạy từ {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge không tạo được khóa để chỉ cho một bản chạy duy nhất, nên đã không khởi động.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Luôn hiện trong khay hệ thống</value></data>

@@ -120,7 +120,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>분 (0 = 사용 안 함)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>할당되지 않음</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -182,7 +182,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>엔진 중지됨</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>장치 대기 중</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>가상 컨트롤러 생성 실패</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>초기화 중</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>가상 컨트롤러 활성화</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>가상 컨트롤러 비활성화</value></data>
@@ -709,10 +709,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>시작 및 최소화 동작을 설정합니다.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>시스템 트레이로 최소화</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>닫을 때 시스템 트레이로 최소화</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>닫기 버튼을 클릭하거나 Alt+F4를 눌러도 PadForge는 계속 실행됩니다. 프로그램을 끝내려면 시스템 트레이 메뉴에서 종료를 선택하세요.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>창을 최소화할 때 작업 표시줄 대신 알림 영역에 PadForge를 두세요.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge를 시스템 트레이에서 시작하거나, 시스템 트레이로 최소화가 꺼져 있으면 작업 표시줄에 최소화된 상태로 시작합니다. 평소처럼 실행되고 매핑합니다.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows에 로그인할 때 PadForge를 자동으로 시작합니다. 이 설정이 켜져 있는 동안에는 바로 가기, 스크립트 또는 다른 프로그램에서 시작해도 PadForge가 Windows의 확인 창 없이 시작됩니다.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>닫기 버튼을 클릭하거나 Alt+F4를 눌러도 VibeForge는 계속 실행됩니다. 프로그램을 끝내려면 시스템 트레이 메뉴에서 종료를 선택하세요.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>창을 최소화할 때 작업 표시줄 대신 알림 영역에 VibeForge를 두세요.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge를 시스템 트레이에서 시작하거나, 시스템 트레이로 최소화가 꺼져 있으면 작업 표시줄에 최소화된 상태로 시작합니다. 평소처럼 실행되고 매핑합니다.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows에 로그인할 때 VibeForge를 자동으로 시작합니다. 이 설정이 켜져 있는 동안에는 바로 가기, 스크립트 또는 다른 프로그램에서 시작해도 VibeForge가 Windows의 확인 창 없이 시작됩니다.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge는 {0}에서 실행됩니다.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge가 한 번에 하나만 실행되게 하는 잠금을 만들지 못해 시작하지 않았습니다.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>항상 시스템 트레이에 표시</value></data>
@@ -4069,7 +4069,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows가 이 PC에서 PadForge의 USB 드라이버를 거부했고, Windows의 WinUSB 드라이버도 컨트롤러를 인식하지 못했습니다.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>준비되었습니다. 컨트롤러를 분리하고 PS 버튼을 누르세요. 장치 목록에 나타납니다.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>컨트롤러를 설정하는 중입니다. USB 연결을 유지하세요.</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>벼리는 중</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>실행 중: {0} / {1}</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>출력</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>곡선</value></data>

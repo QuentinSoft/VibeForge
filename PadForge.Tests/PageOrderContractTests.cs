@@ -239,7 +239,7 @@ namespace PadForge.Tests
             Assert.Contains("{Binding SteamVrStatusText}", settings);
         }
 
-        /// <summary>Settings (#574): the five group buttons, the five groups'
+        /// <summary>Settings (#574): the six group buttons, the six groups'
         /// panels in the same order, and each card's title inside its group's
         /// panel in the board's order. The rows that were cards once (the
         /// handheld buttons, the keyboard screens, the Falcon, each driver)
@@ -248,7 +248,7 @@ namespace PadForge.Tests
         public void Settings_CardsRunInTheDecidedOrder()
         {
             string page = RepoText("PadForge.App", "Views", "SettingsPage.xaml");
-            string[] groups = { "General", "Input", "Hardware", "Drivers", "Data" };
+            string[] groups = { "General", "Input", "Hardware", "Drivers", "Data", "Guide" };
             AssertTitleOrder(page, "Content=\"{Binding Settings_Group_", ", Source={x:Static strings:Strings.Instance}}\"", groups);
             AssertTitleOrder(page, "x:Name=\"", "Group\" ", groups);
 
@@ -258,15 +258,18 @@ namespace PadForge.Tests
                 ("Settings_Language", "General"),
                 ("Settings_Appearance", "General"),
                 ("Settings_Window", "General"),
-                ("Settings_Updates", "General"),
                 ("Settings_InputEngine", "Input"),
                 ("Settings_AssignOffer", "Input"),
                 ("Settings_BatteryNotify", "Input"),
                 ("Settings_HardwareSupport", "Hardware"),
                 ("Settings_Group_Drivers", "Drivers"),
-                ("Settings_CommunityConfigs", "Data"),
                 ("Settings_SettingsFile", "Data"),
                 ("Settings_Diagnostics", "Data"),
+                ("VibeForge_GuideSetup", "Guide"),
+                ("VibeForge_GuideGameSettings", "Guide"),
+                ("VibeForge_GuideProfiles", "Guide"),
+                ("VibeForge_GuideTune", "Guide"),
+                ("VibeForge_GuideTroubleshoot", "Guide"),
             };
             AssertTitleOrder(page, "{Binding ", suffix, titles.Select(t => t.Key).ToArray());
             for (int g = 0; g < groups.Length; g++)

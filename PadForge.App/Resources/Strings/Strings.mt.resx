@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuti (0 = qatt)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Mhux assenjat</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Il-magna waqfet</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Qed jistenna l-apparati</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Il-kontrollur virtwali falla</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Qed jiffoġġja</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Qed jiġi inizjalizzat</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolluri virtwali attivati</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolluri virtwali diżattivati</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Liema għafsa tara l-logħba meta ż-żewġ tasti ta' par jinżammu</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Iżżomm devjazzjoni żgħira tal-istick biex il-logħob ikompli juri prompts tal-kontrollur</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Mixgħul</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Ħaj: {0} minn {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Agħżel makro fil-lista, jew agħfas + ħdejn Makros biex toħloq waħda.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Mhux ipproċessat</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Imġiba fil-bidu u meta tiġi minimizzata t-tieqa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizza fis-system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Agħlaq fis-system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Żomm PadForge għaddej meta tikklikkja Agħlaq jew tagħfas Alt+F4. Uża Oħroġ fil-menu tat-tray tas-sistema biex toħroġ.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Żomm PadForge fiż-żona tan-notifiki meta timinimizza t-tieqa, minflok fuq it-taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge jibda fis-system tray, jew minimizzat fuq it-taskbar meta Minimizza fis-system tray ikun mitfi. Jaħdem u jagħmel il-mappjar bħas-soltu.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ibda PadForge awtomatikament meta tidħol f'Windows. Sakemm din tkun mixgħula, PadForge jibda wkoll mingħajr il-prompt ta' Windows minn shortcut, script jew programm ieħor.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Żomm VibeForge għaddej meta tikklikkja Agħlaq jew tagħfas Alt+F4. Uża Oħroġ fil-menu tat-tray tas-sistema biex toħroġ.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Żomm VibeForge fiż-żona tan-notifiki meta timinimizza t-tieqa, minflok fuq it-taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge jibda fis-system tray, jew minimizzat fuq it-taskbar meta Minimizza fis-system tray ikun mitfi. Jaħdem u jagħmel il-mappjar bħas-soltu.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ibda VibeForge awtomatikament meta tidħol f'Windows. Sakemm din tkun mixgħula, VibeForge jibda wkoll mingħajr il-prompt ta' Windows minn shortcut, script jew programm ieħor.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge jaħdem minn {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ma setax joħloq il-lock li jżommu f'kopja waħda li taħdem, għalhekk ma bediex.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Dejjem uri fis-system tray</value></data>

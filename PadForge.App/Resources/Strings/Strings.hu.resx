@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>perc (0 = soha)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nincs hozzárendelve</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>A bemeneti motor leállt</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Várakozás eszközökre</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Hiba a virtuális kontrollerrel</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Kovácsolás</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inicializálás</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuális kontrollerek engedélyezve</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuális kontrollerek letiltva</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Melyik lenyomást látja a játék, ha egy pár mindkét billentyűje le van nyomva</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Kis karkitérést tart, hogy a játékok kontrollerjelzéseket mutassanak</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Kovácsolás</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Élő: {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Válasszon egy makrót a listában, vagy hozzon létre egyet a Makrók melletti + gombbal.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Nyers</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Indítási és kis méretre állítási viselkedés.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Kicsinyítés a rendszertálcára</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Bezárás a rendszertálcára</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>A PadForge tovább fut, amikor a Bezárás gombra kattint vagy megnyomja az Alt+F4 billentyűkombinációt. A kilépéshez használja a rendszertálca menüjének Kilépés parancsát.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Az ablak kis méretre állításakor a PadForge a tálca helyett az értesítési területen marad.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>A PadForge a rendszertálcán indul, vagy kicsinyítve a tálcán, ha a Kicsinyítés a rendszertálcára ki van kapcsolva. A program a szokott módon fut és végzi a hozzárendeléseket.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>A PadForge automatikus indítása a Windowsba való bejelentkezéskor. Amíg ez be van kapcsolva, a PadForge a Windows kérdése nélkül is elindul parancsikonból, szkriptből vagy másik programból.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>A VibeForge tovább fut, amikor a Bezárás gombra kattint vagy megnyomja az Alt+F4 billentyűkombinációt. A kilépéshez használja a rendszertálca menüjének Kilépés parancsát.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Az ablak kis méretre állításakor a VibeForge a tálca helyett az értesítési területen marad.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>A VibeForge a rendszertálcán indul, vagy kicsinyítve a tálcán, ha a Kicsinyítés a rendszertálcára ki van kapcsolva. A program a szokott módon fut és végzi a hozzárendeléseket.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>A VibeForge automatikus indítása a Windowsba való bejelentkezéskor. Amíg ez be van kapcsolva, a VibeForge a Windows kérdése nélkül is elindul parancsikonból, szkriptből vagy másik programból.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>A PadForge innen fut: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>A PadForge nem tudta létrehozni azt a zárat, amely egyetlen futó példányra korlátozza, ezért nem indult el.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Megjelenítés mindig a rendszertálcán</value></data>

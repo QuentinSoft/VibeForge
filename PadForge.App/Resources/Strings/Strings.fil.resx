@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = hindi kailanman)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Hindi nakatalaga</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Huminto ang engine</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Naghihintay ng mga device</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Pumalya ang virtual controller</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Nagpapanday</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inihahanda</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Naka-enable ang mga virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Naka-disable ang mga virtual controller</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Aling pindot ang makikita ng laro kapag sabay na hawak ang dalawang key ng isang pares</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Humahawak ng maliit na deflection ng stick para patuloy na ipakita ng laro ang mga prompt ng controller</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Nagpapanday</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} sa {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Pumili ng macro sa listahan, o pindutin ang + sa tabi ng Mga Macro para gumawa ng isa.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Raw</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Gawi sa pagsisimula at pag-minimize.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>I-minimize sa system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isara sa system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Panatilihing tumatakbo ang PadForge kapag nag-click ka sa Isara o pinindot ang Alt+F4. Gamitin ang Lumabas sa menu ng system tray para umalis.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Panatilihin ang PadForge sa notification area kapag minimize mo ang window, sa halip na sa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Simulan ang PadForge sa system tray, o naka-minimize sa taskbar kapag naka-off ang I-minimize sa system tray. Tumatakbo at nagma-map ito gaya ng dati.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatikong simulan ang PadForge kapag nag-sign in ka sa Windows. Habang naka-on ito, nagsisimula rin ang PadForge nang walang prompt ng Windows mula sa isang shortcut, isang script o ibang program.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Panatilihing tumatakbo ang VibeForge kapag nag-click ka sa Isara o pinindot ang Alt+F4. Gamitin ang Lumabas sa menu ng system tray para umalis.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Panatilihin ang VibeForge sa notification area kapag minimize mo ang window, sa halip na sa taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Simulan ang VibeForge sa system tray, o naka-minimize sa taskbar kapag naka-off ang I-minimize sa system tray. Tumatakbo at nagma-map ito gaya ng dati.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatikong simulan ang VibeForge kapag nag-sign in ka sa Windows. Habang naka-on ito, nagsisimula rin ang VibeForge nang walang prompt ng Windows mula sa isang shortcut, isang script o ibang program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Tumatakbo ang PadForge mula sa {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Hindi magawa ng PadForge ang lock na nagpapanatili dito sa isang tumatakbong kopya lang, kaya hindi ito nagsimula.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Laging ipakita sa system tray</value></data>

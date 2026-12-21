@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>ደቂቃ (0 = በጭራሽ)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>አልተመደበም</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>ሞተሩ ቆሟል</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>መሣሪያዎችን በመጠባበቅ ላይ</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያው አልተሳካም</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>በመቀጥቀጥ ላይ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>በማስጀመር ላይ</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎች ነቅተዋል</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎች ተሰናክለዋል</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>የአንድ ጥንድ ሁለቱም ቁልፎች ሲያዙ ጨዋታዎች የትኛውን መጫን እንደሚያዩ</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ጨዋታዎች የመቆጣጠሪያ ጥቆማዎችን ማሳየታቸውን እንዲቀጥሉ ትንሽ የስቲክ ማፈንገጥ ይይዛል</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>በመቀጥቀጥ ላይ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ቀጥታ: {0} ከ{1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ከዝርዝሩ ውስጥ ማክሮ ይምረጡ፣ ወይም አዲስ ለመፍጠር ከ«ማክሮዎች» አጠገብ ያለውን + ይጫኑ።</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>ጥሬ</value></data>
@@ -1063,10 +1063,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>የማስጀመሪያ እና የማሳነስ ባህሪ።</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>ወደ ስርዓት መሣቢያ አሳንስ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ወደ ስርዓት መሣቢያ ዝጋ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«ዝጋ»ን ጠቅ ሲያደርጉ ወይም Alt+F4ን ሲጫኑ PadForge እየሄደ ይቆያል። ለመውጣት በስርዓት መሣቢያ ምናሌው ውስጥ «ውጣ»ን ይጠቀሙ።</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>መስኮቱን ሲያሳንሱ PadForge በተግባር አሞሌው ላይ ሳይሆን በማሳወቂያ ቦታው ውስጥ ይቆያል።</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge በስርዓት መሣቢያው ውስጥ ይጀምራል፣ ወይም «ወደ ስርዓት መሣቢያ አሳንስ» ሲጠፋ በተግባር አሞሌው ላይ ተሳንሶ ይጀምራል። እንደተለመደው ይሠራል እና ያዛምዳል።</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ወደ Windows ሲገቡ PadForge በራስ-ሰር ይጀምራል። ይህ በርቶ ሳለ PadForge ከአቋራጭ፣ ከስክሪፕት ወይም ከሌላ ፕሮግራም ሲጀመርም ያለ Windows ጥያቄ ይጀምራል።</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«ዝጋ»ን ጠቅ ሲያደርጉ ወይም Alt+F4ን ሲጫኑ VibeForge እየሄደ ይቆያል። ለመውጣት በስርዓት መሣቢያ ምናሌው ውስጥ «ውጣ»ን ይጠቀሙ።</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>መስኮቱን ሲያሳንሱ VibeForge በተግባር አሞሌው ላይ ሳይሆን በማሳወቂያ ቦታው ውስጥ ይቆያል።</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge በስርዓት መሣቢያው ውስጥ ይጀምራል፣ ወይም «ወደ ስርዓት መሣቢያ አሳንስ» ሲጠፋ በተግባር አሞሌው ላይ ተሳንሶ ይጀምራል። እንደተለመደው ይሠራል እና ያዛምዳል።</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ወደ Windows ሲገቡ VibeForge በራስ-ሰር ይጀምራል። ይህ በርቶ ሳለ VibeForge ከአቋራጭ፣ ከስክሪፕት ወይም ከሌላ ፕሮግራም ሲጀመርም ያለ Windows ጥያቄ ይጀምራል።</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge የሚሄደው ከ{0} ነው።</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge አንድ ቅጂ ብቻ እንዲሄድ የሚያደርገውን መቆለፊያ መፍጠር ስላልቻለ አልጀመረም።</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ሁልጊዜ በስርዓት መሣቢያ ውስጥ አሳይ</value></data>

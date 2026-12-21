@@ -113,3 +113,14 @@ PadForge.SteamWorkshop.Tests/TestResults/
 
 # WPF XAML compilation temp project. A generated copy was committed twice before this pattern existed.
 *_wpftmp.csproj
+
+# VibeForge development deliveries and portable release archives
+/vibeforge-dev-*.zip
+/vibeforge-dev-*.patch
+/padforge-dev-*.zip
+/padforge-dev-*.patch
+/vibeforge-*-context*.zip
+/VibeForge-win-*.zip
+/VibeForge-win-*.zip.sha256
+/vibeforge-v*-publication.zip
+/vibeforge-v*-publication.patch

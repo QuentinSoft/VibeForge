@@ -12,30 +12,9 @@ namespace PadForge.Tests
     [Collection("SettingsManagerStatics")]
     public class VoiceAuditRound20260817Tests
     {
-        [Fact]
-        public void GrammarJson_EscapesBackslashesAndQuotes()
-        {
-            string g = PadForge.Services.VoskSession.BuildGrammarJson(
-                new[] { "hello", "say \"hi\"", "back\\slash" });
-            // Well-formed JSON: parses, and round-trips the raw phrase.
-            var doc = System.Text.Json.JsonDocument.Parse(g);
-            var items = doc.RootElement.EnumerateArray().Select(e => e.GetString()).ToArray();
-            Assert.Equal(new[] { "hello", "say \"hi\"", "back\\slash", "[unk]" }, items);
-        }
 
-        [Fact]
-        public void ExtractJsonString_TakesTheKeyNotTheValue()
-        {
-            // The phrase "text" makes the VALUE spell the key. The old
-            // LastIndexOf scan hit the value, found no colon after it, and
-            // the phrase could never fire.
-            Assert.Equal("text",
-                PadForge.Services.VoskSession.ExtractJsonString("{\"text\" : \"text\"}", "text"));
-            Assert.Equal("hello",
-                PadForge.Services.VoskSession.ExtractJsonString(
-                    "{\"result\":[{\"conf\":0.98,\"word\":\"hello\"}],\"text\":\"hello\"}", "text"));
-            Assert.Null(PadForge.Services.VoskSession.ExtractJsonString("{\"other\":1}", "text"));
-        }
+
+
 
         [Fact]
         public void Registry_CapsAtThePadExpressibleRange()

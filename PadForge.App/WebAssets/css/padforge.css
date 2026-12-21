@@ -17,20 +17,21 @@
     --text-1: #eef2f7;      /* TextFillColorPrimaryBrush */
     --text-2: #a9b4c4;      /* TextFillColorSecondaryBrush */
     --text-3: #8693a6;      /* TextFillColorTertiaryBrush, TextControlPlaceholderForeground */
-    --ember: #ff6b2c;       /* EmberBrush */
-    --ember-lift: #ff8450;  /* EmberLiftBrush */
-    --ember-press: #e85f25; /* EmberPressBrush */
-    --ember-hot: #ff8a57;   /* EmberHotBrush */
-    --ember-ink: #160a03;   /* EmberInkBrush */
-    --ember-pick: #1d1611;  /* EmberPickBrush */
-    --ember-tint: rgba(255, 107, 44, 0.10);  /* EmberTintBrush */
-    --ember-glow: rgba(255, 107, 44, 0.30);  /* ember, as the light around a lit tile */
-    --ember-dot: rgba(255, 107, 44, 0.60);   /* ember, as a touchpad's first finger */
+    --ember: #589cff;       /* EmberBrush */
+    --ember-lift: #78acff;  /* EmberLiftBrush */
+    --ember-press: #3c80de; /* EmberPressBrush */
+    --ember-hot: #83b5ff;   /* EmberHotBrush */
+    --ember-ink: #07152b;   /* EmberInkBrush */
+    --ember-pick: #111f33;  /* EmberPickBrush */
+    --ember-tint: rgba(88, 156, 255, 0.10);  /* EmberTintBrush */
+    --ember-glow: rgba(88, 156, 255, 0.30);  /* ember, as the light around a lit tile */
+    --ember-dot: rgba(88, 156, 255, 0.60);   /* ember, as a touchpad's first finger */
     --dot-ring: #3a475a;    /* SteelMarkBrush */
     --cold: #7cc7ea;        /* ColdBrush */
     --cold-tint: rgba(124, 199, 234, 0.10);  /* ColdTintBrush */
     --cold-line: rgba(124, 199, 234, 0.62);  /* ColdMutedBrush */
-    --cold-dot: rgba(124, 199, 234, 0.60);   /* cold, as a touchpad's second finger */
+    --cold-input: #43d6c6;  /* ColdInputBrush */
+    --cold-dot: rgba(67, 214, 198, 0.60);   /* raw, as a touchpad's second finger */
     --wait: #f2b84b;        /* WaitBrush */
     --focus: #7cc7ea;       /* ColdBrush */
     --veil: rgba(10, 14, 21, 0.82);  /* the ground, over a picture or a page */

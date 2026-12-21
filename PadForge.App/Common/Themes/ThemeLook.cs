@@ -47,24 +47,24 @@ namespace PadForge.Common.Themes
         internal static Color Accent => ThemeTokens.Of("EmberColor", EmberTheme.Accent);
 
         /// <summary>The accent's deep, light, pale and flash tones.</summary>
-        internal static Color AccentDeep => ThemeTokens.Of("EmberDeepColor", Color.FromRgb(0xC4, 0x3D, 0x0C));
-        internal static Color AccentLight => ThemeTokens.Of("EmberLightColor", Color.FromRgb(0xFF, 0xA2, 0x4D));
-        internal static Color AccentPale => ThemeTokens.Of("EmberPaleColor", Color.FromRgb(0xFF, 0xD2, 0xB8));
-        internal static Color AccentFlash => ThemeTokens.Of("EmberFlashColor", Color.FromRgb(0xFF, 0xA5, 0x00));
+        internal static Color AccentDeep => ThemeTokens.Of("EmberDeepColor", Color.FromRgb(0x2A, 0x63, 0xB5));
+        internal static Color AccentLight => ThemeTokens.Of("EmberLightColor", Color.FromRgb(0x78, 0xAC, 0xFF));
+        internal static Color AccentPale => ThemeTokens.Of("EmberPaleColor", Color.FromRgb(0xC6, 0xDD, 0xFF));
+        internal static Color AccentFlash => ThemeTokens.Of("EmberFlashColor", Color.FromRgb(0x9C, 0xCB, 0xFF));
 
         /// <summary>The tones code draws an output in, each by its token:
         /// a stick's output trail, the equalizer's curve and its handle
         /// under the pointer, the light of the curve editor's live dot, and
         /// a community config's lit control.</summary>
-        internal static Color Trail => ThemeTokens.Of("EmberTrailColor", Color.FromRgb(0xFF, 0x8C, 0x3C));
-        internal static Color Curve => ThemeTokens.Of("EmberCurveColor", Color.FromRgb(0xF2, 0x65, 0x2A));
-        internal static Color CurveHot => ThemeTokens.Of("EmberCurveHotColor", Color.FromRgb(0xFF, 0x9D, 0x5D));
-        internal static Color DotGlow => ThemeTokens.Of("EmberDotGlowColor", Color.FromRgb(0xFF, 0x82, 0x28));
-        internal static Color Callout => ThemeTokens.Of("EmberCalloutColor", Color.FromRgb(0xE8, 0x7A, 0x2E));
+        internal static Color Trail => ThemeTokens.Of("EmberTrailColor", Color.FromRgb(0x63, 0x9F, 0xFF));
+        internal static Color Curve => ThemeTokens.Of("EmberCurveColor", Color.FromRgb(0x4F, 0x94, 0xF4));
+        internal static Color CurveHot => ThemeTokens.Of("EmberCurveHotColor", Color.FromRgb(0x8B, 0xBC, 0xFF));
+        internal static Color DotGlow => ThemeTokens.Of("EmberDotGlowColor", Color.FromRgb(0x70, 0xAE, 0xFF));
+        internal static Color Callout => ThemeTokens.Of("EmberCalloutColor", Color.FromRgb(0x52, 0x8B, 0xE3));
 
         /// <summary>The raw input signal's color, of the secondary's
-        /// family: the cold blue under PadForge's own look.</summary>
-        internal static Color Input => ThemeTokens.Of("ColdInputColor", Color.FromRgb(0x58, 0xB6, 0xE4));
+        /// family: the teal raw signal under VibeForge's own look.</summary>
+        internal static Color Input => ThemeTokens.Of("ColdInputColor", EmberTheme.StockRawInput(true));
 
         // The brushes of those tones, each frozen and shared until the look changes.
         internal static Brush AccentBrush => Solid("Accent", () => Accent);

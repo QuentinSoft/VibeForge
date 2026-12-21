@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>dakika (0 = kamwe)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Haijapangiwa</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injini imesimamishwa</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Inasubiri vifaa</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Kidhibiti pepe kimeshindwa</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Inaunda</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inaanzisha</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Vidhibiti pepe vimewashwa</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Vidhibiti pepe vimezimwa</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Bonyezo lipi mchezo unaliona vitufe vyote viwili vya jozi vikishikiliwa</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Hushikilia mkengeuko mdogo wa kijiti ili michezo iendelee kuonyesha vielekezo vya kidhibiti</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Inaunda</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Hai: {0} kati ya {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Chagua makro kwenye orodha, au bonyeza + kando ya Makro ili kuunda mpya.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Ghafi</value></data>
@@ -1060,10 +1060,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Tabia ya kuanza na kupunguza.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Punguza hadi trei ya mfumo</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Funga hadi trei ya mfumo</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Endelea kuendesha PadForge unapobofya Funga au kubonyeza Alt+F4. Tumia Toka kwenye menyu ya trei ya mfumo ili kufunga.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Weka PadForge kwenye eneo la arifa unapopunguza dirisha, badala ya upau wa kazi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Anzisha PadForge kwenye trei ya mfumo, au ikiwa imepunguzwa kwenye upau wa kazi wakati Punguza hadi trei ya mfumo imezimwa. Inaendesha na kupanga ramani kama kawaida.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Anzisha PadForge kiotomatiki unapoingia kwenye Windows. Hii ikiwa imewashwa, PadForge pia huanza bila ombi la Windows kutoka kwenye njia ya mkato, hati au programu nyingine.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Endelea kuendesha VibeForge unapobofya Funga au kubonyeza Alt+F4. Tumia Toka kwenye menyu ya trei ya mfumo ili kufunga.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Weka VibeForge kwenye eneo la arifa unapopunguza dirisha, badala ya upau wa kazi.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Anzisha VibeForge kwenye trei ya mfumo, au ikiwa imepunguzwa kwenye upau wa kazi wakati Punguza hadi trei ya mfumo imezimwa. Inaendesha na kupanga ramani kama kawaida.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Anzisha VibeForge kiotomatiki unapoingia kwenye Windows. Hii ikiwa imewashwa, VibeForge pia huanza bila ombi la Windows kutoka kwenye njia ya mkato, hati au programu nyingine.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge inaendesha kutoka {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge haikuweza kuunda kufuli inayoiwezesha kuendesha nakala moja tu, kwa hiyo haikuanza.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Onyesha kila wakati kwenye trei ya mfumo</value></data>

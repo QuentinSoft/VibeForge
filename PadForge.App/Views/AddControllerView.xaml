@@ -56,38 +56,6 @@
             </DataTemplate.Triggers>
         </DataTemplate>
 
-        <!-- A More Outputs tile: the same, smaller. Icon 22, name 14, padding 14. -->
-        <DataTemplate x:Key="MoreTypeTile" DataType="{x:Type vm:ControllerTypeChoice}">
-            <controls:AvailabilityButton Style="{StaticResource TypeTileButton}" Padding="14"
-                    Background="{DynamicResource SteelRaisedBrush}"
-                    IsAvailable="{Binding IsAvailable, Mode=OneTime}" ToolTip="{Binding ToolTip, Mode=OneTime}"
-                    AutomationProperties.AutomationId="{Binding AutomationId, Mode=OneTime}"
-                    AutomationProperties.Name="{Binding Name, Mode=OneTime, TargetNullValue='', FallbackValue=''}"
-                    AutomationProperties.HelpText="{Binding Line, Mode=OneTime, TargetNullValue='', FallbackValue=''}"
-                    Click="TypeTile_Click">
-                <StackPanel>
-                    <Grid x:Name="Icon" Width="22" Height="22" HorizontalAlignment="Left">
-                        <Path FlowDirection="LeftToRight" Data="{Binding Geometry, Mode=OneTime}" Stretch="Uniform"
-                              Fill="{DynamicResource EmberHotBrush}"/>
-                        <controls:GlyphText Text="{Binding Glyph, Mode=OneTime}" FontFamily="Segoe MDL2 Assets" FontSize="22"
-                                            Foreground="{DynamicResource EmberHotBrush}"
-                                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                                            Visibility="{Binding Glyph, Converter={StaticResource StringToVisibility}}"/>
-                    </Grid>
-                    <TextBlock x:Name="TypeName" Text="{Binding Name, Mode=OneTime}" Margin="0,6,0,0"
-                               FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="20.3" LineStackingStrategy="BlockLineHeight"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                    <TextBlock Text="{Binding Line, Mode=OneTime}" Margin="0,6,0,0" FontSize="13" TextWrapping="Wrap" LineHeight="18.85" LineStackingStrategy="BlockLineHeight"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                </StackPanel>
-            </controls:AvailabilityButton>
-            <DataTemplate.Triggers>
-                <DataTrigger Binding="{Binding IsAvailable}" Value="False">
-                    <Setter TargetName="Icon" Property="Opacity" Value="0.45"/>
-                    <Setter TargetName="TypeName" Property="Opacity" Value="0.45"/>
-                </DataTrigger>
-            </DataTemplate.Triggers>
-        </DataTemplate>
     </UserControl.Resources>
 
     <!-- Add a Controller (#574), top to bottom as its board draws it: the
@@ -142,7 +110,7 @@
             </ItemsControl>
         </StackPanel>
 
-        <!-- Common: three columns at every width the window allows. -->
+        <!-- Virtual gamepad outputs. -->
         <StackPanel Margin="24,20,24,0">
             <TextBlock Style="{StaticResource SectionTitle}" HorizontalAlignment="Left" LineHeight="18.85" LineStackingStrategy="BlockLineHeight"
                        Text="{Binding AddController_Common, Source={x:Static strings:Strings.Instance}}"/>
@@ -153,24 +121,7 @@
                           AutomationProperties.Name="{Binding AddController_Common, Source={x:Static strings:Strings.Instance}}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <controls:TileGridPanel MinItemWidth="150" Gap="12" MaxColumns="3"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-            </ItemsControl>
-        </StackPanel>
-
-        <!-- More Outputs: four columns at every width the window allows. -->
-        <StackPanel Margin="24,20,24,0">
-            <TextBlock Style="{StaticResource SectionTitle}" HorizontalAlignment="Left" LineHeight="18.85" LineStackingStrategy="BlockLineHeight"
-                       Text="{Binding AddController_MoreOutputs, Source={x:Static strings:Strings.Instance}}"/>
-            <ItemsControl x:Name="MoreTiles" Margin="0,10,0,0" ItemsSource="{Binding More}"
-                          ItemTemplate="{StaticResource MoreTypeTile}"
-                          KeyboardNavigation.DirectionalNavigation="Contained"
-                          AutomationProperties.AutomationId="AddController_More"
-                          AutomationProperties.Name="{Binding AddController_MoreOutputs, Source={x:Static strings:Strings.Instance}}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <controls:TileGridPanel MinItemWidth="120" Gap="12" MaxColumns="4"/>
+                        <controls:TileGridPanel MinItemWidth="150" Gap="12" MaxColumns="2"/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
             </ItemsControl>

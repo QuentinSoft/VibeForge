@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuta (0 = kurrë)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>I pacaktuar</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motori u ndal</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Në pritje të pajisjeve</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Kontrolluesi virtual dështoi</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Po farkëton</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Po inicializohet</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolluesit virtualë janë aktivizuar</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolluesit virtualë janë çaktivizuar</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Cilën shtypje e sheh loja kur mbahen të dy tastet e një çifti</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Mban një devijim të vogël të levës që lojërat të shfaqin treguesit e kontrolluesit</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Po farkëton</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Aktivë: {0} nga {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Zgjidh një makro në listë ose shtyp + pranë titullit Makrot për të krijuar një.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>E papërpunuar</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Sjellja e nisjes dhe e minimizimit.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizo në tabakanë e sistemit</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Mbyll në tabakanë e sistemit</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mbaje PadForge në punë kur klikon Mbyll ose shtyp Alt+F4. Përdor Dil te menyja e tabakasë së sistemit për të dalë.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mbaje PadForge në zonën e njoftimeve kur minimizon dritaren, në vend të shiritit të detyrave.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nis PadForge në tabakanë e sistemit, ose të minimizuar në shiritin e detyrave kur Minimizo në tabakanë e sistemit është joaktiv. Ai punon dhe hartëzon si zakonisht.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Nise PadForge automatikisht kur hyn në Windows. Sa kohë është aktive, PadForge niset edhe pa pyetjen e Windows nga një shkurtore, një skript ose një program tjetër.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mbaje VibeForge në punë kur klikon Mbyll ose shtyp Alt+F4. Përdor Dil te menyja e tabakasë së sistemit për të dalë.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mbaje VibeForge në zonën e njoftimeve kur minimizon dritaren, në vend të shiritit të detyrave.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nis VibeForge në tabakanë e sistemit, ose të minimizuar në shiritin e detyrave kur Minimizo në tabakanë e sistemit është joaktiv. Ai punon dhe hartëzon si zakonisht.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Nise VibeForge automatikisht kur hyn në Windows. Sa kohë është aktive, VibeForge niset edhe pa pyetjen e Windows nga një shkurtore, një skript ose një program tjetër.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge punon nga {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nuk mundi të krijonte kyçin që e mban në një kopje të vetme në punë, ndaj nuk u nis.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Shfaq gjithmonë në tabakanë e sistemit</value></data>

@@ -17,11 +17,7 @@ namespace PadForge
 
         private void StartPlugins()
         {
-            if (_automation == null || _plugins != null) return;
-            _plugins = new PluginsController(_automation, _viewModel.Dashboard, Dispatcher);
-            // A plugin device's row the user removes takes its values with it
-            // (#600 item 17).
-            _viewModel.Devices.RemoveDeviceRequested += OnPluginDeviceRemoved;
+            // Retired in VibeForge: no worker, listener or external service is created.
         }
 
         private void OnPluginDeviceRemoved(object sender, System.Guid instanceGuid) => _plugins?.DeviceRemoved(instanceGuid);

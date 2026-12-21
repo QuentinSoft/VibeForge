@@ -13,6 +13,22 @@
              PreviewKeyDown="Page_PreviewKeyDown">
 
     <UserControl.Resources>
+        <!-- Read-only guide sections use the Settings theme, wrap at any width,
+             and are indexed as ordinary searchable SettingItem rows. -->
+        <Style x:Key="GuideRowTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+        </Style>
+        <Style x:Key="GuideBody" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="21"/>
+            <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Style>
         <!-- A row, as the board draws one: 20 in from the card's edge and
              10 from its end, and with 2 over and under its 44 the board's
              48. Its label takes the room and its controls stand at the
@@ -309,6 +325,11 @@
                                      Tag="{x:Static vm:SettingsGroup.Data}" Checked="Group_Checked"
                                      AutomationProperties.AutomationId="Settings_Group_Data"
                                      Content="{Binding Settings_Group_Data, Source={x:Static strings:Strings.Instance}}"/>
+                        <RadioButton x:Name="GroupGuide" Style="{StaticResource SettingsGroupButton}"
+                                     local:SettingsPage.GroupIcon="{StaticResource NavAboutGeometry}"
+                                     Tag="{x:Static vm:SettingsGroup.Guide}" Checked="Group_Checked"
+                                     AutomationProperties.AutomationId="Settings_Group_Guide"
+                                     Content="{Binding Settings_Group_Guide, Source={x:Static strings:Strings.Instance}}"/>
                     </StackPanel>
                 </Grid>
 
@@ -498,145 +519,11 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Updates (#457): releases, or with Include Pre-Releases the
-                             rolling dev build, from GitHub. UpdateController drives the
-                             status line, the progress bar and the two action buttons. -->
+                        <!-- Controller mappings database. App updates are not offered by this fork. -->
                         <Border Style="{StaticResource CardBorder}"
-                                controls:SettingSearch.Card="{Binding Settings_Updates, Source={x:Static strings:Strings.Instance}}"
-                                controls:SettingSearch.Terms="{Binding Settings_UpdatesDesc, Source={x:Static strings:Strings.Instance}}">
+                                controls:SettingSearch.Card="{Binding Settings_ControllerDatabase, Source={x:Static strings:Strings.Instance}}"
+                                controls:SettingSearch.Terms="{Binding Settings_ControllerDatabaseDesc, Source={x:Static strings:Strings.Instance}}">
                             <StackPanel>
-                                <DockPanel LastChildFill="False" MinHeight="52" Margin="20,0,10,0">
-                                    <TextBlock Text="{Binding Settings_Updates, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}"
-                                               ToolTip="{Binding Settings_UpdatesDesc, Source={x:Static strings:Strings.Instance}}"/>
-                                    <ui:Button common:Reach.Class="Asks" common:Reach.Why="RunsProgram" Style="{StaticResource ResetAllButton}" Command="{Binding ResetCardCommand}" CommandParameter="Updates"
-                                               Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}"
-                                               AutomationProperties.AutomationId="Settings_ResetAll_Updates">
-                                        <ui:Button.ToolTip>
-                                            <MultiBinding Converter="{StaticResource FormatTextConverter}">
-                                                <Binding Path="Settings_Updates" Source="{x:Static strings:Strings.Instance}"/>
-                                                <Binding Path="Pad_ResetSection_Format" Source="{x:Static strings:Strings.Instance}"/>
-                                            </MultiBinding>
-                                        </ui:Button.ToolTip>
-                                    </ui:Button>
-                                </DockPanel>
-                                <!-- The status, first under the card's head as the board has
-                                     it, on the band's fill: a mark, then what the last check
-                                     found, or PadForge's version before any check has run, and
-                                     the actions at the row's end. The mark is the cold check
-                                     once this build is the newest and the ember arrow while an
-                                     update waits. The progress bar shows under them while an
-                                     update downloads. -->
-                                <controls:SettingItem x:Name="UpdateStatusItem" Background="{DynamicResource SteelBandBrush}">
-                                    <controls:SettingRow MinHeight="56" Margin="20,2,20,2">
-                                        <DockPanel x:Name="UpdateStatusLine" VerticalAlignment="Center" Margin="0,0,12,0">
-                                            <controls:DecorativeStrokeIcon DockPanel.Dock="Left" Size="18" StrokeWidth="2"
-                                                                           Margin="0,0,10,0" VerticalAlignment="Center">
-                                                <controls:DecorativeStrokeIcon.Style>
-                                                    <Style TargetType="controls:DecorativeStrokeIcon">
-                                                        <Setter Property="Data" Value="{StaticResource NavAboutGeometry}"/>
-                                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsUpToDate}" Value="True">
-                                                                <Setter Property="Data" Value="{StaticResource CheckCircleGeometry}"/>
-                                                                <Setter Property="Foreground" Value="{DynamicResource ColdBrush}"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
-                                                                <Setter Property="Data" Value="{StaticResource DownloadLineGeometry}"/>
-                                                                <Setter Property="Foreground" Value="{DynamicResource EmberBrush}"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </controls:DecorativeStrokeIcon.Style>
-                                            </controls:DecorativeStrokeIcon>
-                                            <Grid VerticalAlignment="Center">
-                                                <!-- Before any check: PadForge and its version, in
-                                                     tabular figures and the cold color as the board has it. -->
-                                                <TextBlock x:Name="UpdateVersionLine" TextWrapping="Wrap"><TextBlock.Style>
-                                                        <Style TargetType="TextBlock">
-                                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding UpdateStatusText}" Value="">
-                                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style><Run Text="{Binding Common_PadForge, Source={x:Static strings:Strings.Instance}, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" "/><Run Text="{Binding VersionNumber, Mode=OneWay}" Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource ColdBrush}"/></TextBlock>
-                                                <TextBlock x:Name="UpdateStatusLineText" common:LiveText.Polite="True" Text="{Binding UpdateStatusText}" TextWrapping="Wrap"
-                                                           Visibility="{Binding UpdateStatusText, Converter={StaticResource StringToVisibility}}">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock">
-                                                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
-                                                                    <Setter Property="Foreground" Value="{DynamicResource EmberTextBrush}"/>
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
-                                            </Grid>
-                                        </DockPanel>
-                                        <!-- Check Now, and while an update waits Release Notes
-                                             and then Install and Restart, the main action, at
-                                             the row's end. A line that wraps keeps its buttons
-                                             at the end, as the driver rows do. -->
-                                        <controls:FlexLinePanel controls:SettingRow.Fills="True" VerticalAlignment="Center"
-                                                                Gap="12" LineGap="8" EndsApart="True" Margin="12,0,0,0">
-                                            <Button controls:FlexLinePanel.AtEnd="True" Content="{Binding Settings_CheckNow, Source={x:Static strings:Strings.Instance}}"
-                                                    Command="{Binding CheckForUpdatesNowCommand}" Margin="0,4,0,4"/>
-                                            <Button common:Reach.Class="Asks" common:Reach.Why="OpensPlace" controls:FlexLinePanel.AtEnd="True" Content="{Binding Settings_ReleaseNotes, Source={x:Static strings:Strings.Instance}}"
-                                                    Command="{Binding OpenReleaseNotesCommand}" Margin="0,4,0,4"
-                                                    Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                            <Button common:Reach.Class="Asks" common:Reach.Why="RunsProgram" controls:FlexLinePanel.AtEnd="True" Content="{Binding Settings_InstallAndRestart, Source={x:Static strings:Strings.Instance}}"
-                                                    Command="{Binding InstallUpdateCommand}"
-                                                    Style="{StaticResource EmberAccentButton}" Padding="14,0" Margin="0,4,0,4"
-                                                    Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                        </controls:FlexLinePanel>
-                                    </controls:SettingRow>
-                                    <ProgressBar Value="{Binding UpdateProgress}" Maximum="100" Height="4"
-                                                 AutomationProperties.Name="{Binding Settings_Updates, Source={x:Static strings:Strings.Instance}}"
-                                                 Margin="20,0,20,12"
-                                                 Visibility="{Binding IsUpdateDownloading, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                </controls:SettingItem>
-                                <controls:SettingItem common:Reach.Class="Asks" common:Reach.Why="RunsProgram">
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_CheckForUpdates, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_CheckForUpdates, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_CheckForUpdatesTip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding CheckForUpdatesAutomatically}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="CheckForUpdatesAutomatically"
-                                                                  SettingLabel="{Binding Settings_CheckForUpdates, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_CheckForUpdatesAutomatically_4571"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
-                                <!-- Installing automatically needs the automatic check, so it
-                                     shows only while that is on. -->
-                                <controls:SettingItem common:Reach.Class="Asks" common:Reach.Why="RunsProgram" Visibility="{Binding CheckForUpdatesAutomatically, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_InstallUpdatesAutomatically, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_InstallUpdatesAutomatically, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_InstallUpdatesAutomaticallyTip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding InstallUpdatesAutomatically}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="InstallUpdatesAutomatically"
-                                                                  SettingLabel="{Binding Settings_InstallUpdatesAutomatically, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_InstallUpdatesAutomatically_4572"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
-                                <!-- With Install Updates Automatically on, the next start
-                                     installs what this switch lets in, so a program asks
-                                     before it changes which versions PadForge runs. -->
-                                <controls:SettingItem common:Reach.Class="Asks" common:Reach.Why="RunsProgram">
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_IncludePreReleases, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_IncludePreReleases, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_IncludePreReleasesTip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding IncludePreReleaseUpdates}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="IncludePreReleaseUpdates"
-                                                                  SettingLabel="{Binding Settings_IncludePreReleases, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_IncludePreReleaseUpdates_4573"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
                                 <!-- Controller Database (#600): the community's controller
                                      mappings, fetched when the user presses Update Now and kept
                                      in PadForge.xml. The status line counts what this version
@@ -1037,7 +924,7 @@
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44">
                                         <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_BatteryNotifyThreshold, Source={x:Static strings:Strings.Instance}}"/>
-                                        <ui:NumberBox Value="{Binding BatteryNotifyThreshold, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        <ui:NumberBox common:PercentEdit.MaxDecimals="0" AcceptsExpression="False" MaxDecimalPlaces="0" Value="{Binding BatteryNotifyThreshold, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                       Minimum="5" Maximum="50"
                                                       AutomationProperties.Name="{Binding Settings_BatteryNotifyThreshold, Source={x:Static strings:Strings.Instance}}"
                                                       IsEnabled="{Binding DataContext.BatteryNotifyEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
@@ -1148,46 +1035,7 @@
                                 </controls:SettingItem>
                                 <!-- Logitech G-keys (#454): which of the seven cases the
                                      machine is in, so a quiet G-key is never a mystery. -->
-                                <controls:SettingItem>
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_GKeys, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox x:Name="GKeysEnableCheckBox" Style="{StaticResource SwitchCheckBox}"
-                                                  Content="{Binding Settings_GKeys, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_GKeysTooltip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding GKeysEnabled}"/>
-                                        <TextBlock common:LiveText.Polite="True" Text="{Binding GKeysStatus}"
-                                                   Visibility="{Binding GKeysStatus, Converter={StaticResource StringToVisibility}}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock" BasedOn="{StaticResource RowStatus}">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding GKeysStatusIsWarning}" Value="True">
-                                                            <Setter Property="Foreground" Value="{DynamicResource WaitBrush}"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="GKeysEnabled"
-                                                                  SettingLabel="{Binding Settings_GKeys, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_GKeysEnabled_186"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
                                 <!-- Analog keyboards (#468): that no supported keyboard was found. -->
-                                <controls:SettingItem>
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_AnalogKeyboards, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox x:Name="AnalogKeyboardsEnableCheckBox" Style="{StaticResource SwitchCheckBox}"
-                                                  Content="{Binding Settings_AnalogKeyboards, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_AnalogKeyboardsTooltip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding AnalogKeyboardsEnabled}"/>
-                                        <TextBlock Style="{StaticResource RowStatus}" common:LiveText.Polite="True" Text="{Binding AnalogKeyboardsStatus}"
-                                                   Foreground="{DynamicResource WaitBrush}"
-                                                   Visibility="{Binding AnalogKeyboardsStatus, Converter={StaticResource StringToVisibility}}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="AnalogKeyboardsEnabled"
-                                                                  SettingLabel="{Binding Settings_AnalogKeyboards, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_AnalogKeyboardsEnabled_188"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
                                 <!-- Bliss-Box adapters (#469): that no port was found. -->
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44">
@@ -1207,18 +1055,6 @@
                                 <!-- Handheld PC Buttons (#343). On, the Devices page gains the
                                      machine's Hidden Buttons row, learned by pressing, and its
                                      System Motion row. -->
-                                <controls:SettingItem controls:SettingSearch.Terms="{Binding Settings_Handheld, Source={x:Static strings:Strings.Instance}}">
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_HandheldEnable, Source={x:Static strings:Strings.Instance}}"
-                                                   ToolTip="{Binding Settings_HandheldDesc, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_HandheldEnable, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_HandheldEnable_Tooltip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding HandheldButtonsEnabled}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="HandheldButtonsEnabled"
-                                                                  SettingLabel="{Binding Settings_HandheldEnable, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_HandheldButtonsEnabled_245"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
                                 <!-- Keyboard Screens (#519): the Logitech GamePanel screens, Arx
                                      Control and the S.T.R.I.K.E. 7. The feature's lines are the
                                      vendor libraries and no screen found. Each screen's own row is
@@ -1226,42 +1062,6 @@
                                      7's library line: Mad Catz's SDK fetched at the user's click,
                                      or a copy the user has, and the Visual C++ 2008 runtime it
                                      links. -->
-                                <controls:SettingItem controls:SettingSearch.Terms="{Binding Settings_KeyboardScreens_Title, Source={x:Static strings:Strings.Instance}}">
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_KeyboardScreens, Source={x:Static strings:Strings.Instance}}"
-                                                   ToolTip="{Binding Settings_KeyboardScreens_Desc, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox x:Name="KeyboardScreensEnableCheckBox" Style="{StaticResource SwitchCheckBox}"
-                                                  Content="{Binding Settings_KeyboardScreens, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_KeyboardScreensTooltip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding KeyboardScreensEnabled}"/>
-                                        <TextBlock common:LiveText.Polite="True" Text="{Binding KeyboardScreensStatus}"
-                                                   Visibility="{Binding KeyboardScreensStatus, Converter={StaticResource StringToVisibility}}">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock" BasedOn="{StaticResource RowStatus}">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding KeyboardScreensStatusIsWarning}" Value="True">
-                                                            <Setter Property="Foreground" Value="{DynamicResource WaitBrush}"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="KeyboardScreensEnabled"
-                                                                  SettingLabel="{Binding Settings_KeyboardScreens, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_KeyboardScreensEnabled_13109"/>
-                                    </controls:SettingRow>
-                                    <WrapPanel Margin="20,2,10,4"
-                                               Visibility="{Binding KeyboardScreensEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <Button Content="{Binding KeyboardScreens_DownloadStrike7, Source={x:Static strings:Strings.Instance}}"
-                                                ToolTip="{Binding KeyboardScreens_DownloadStrike7_Tooltip, Source={x:Static strings:Strings.Instance}}"
-                                                Command="{Binding DownloadStrike7LibraryCommand}" Margin="0,0,12,8"/>
-                                        <Button Content="{Binding KeyboardScreens_PickStrike7, Source={x:Static strings:Strings.Instance}}"
-                                                Command="{Binding PickStrike7LibraryCommand}" Margin="0,0,12,8"/>
-                                        <Button common:Reach.Class="Asks" common:Reach.Why="RunsProgram" Content="{Binding KeyboardScreens_InstallVc2008, Source={x:Static strings:Strings.Instance}}"
-                                                ToolTip="{Binding KeyboardScreens_InstallVc2008_Tooltip, Source={x:Static strings:Strings.Instance}}"
-                                                Command="{Binding InstallVc2008RuntimeCommand}" Margin="0,0,12,8"/>
-                                    </WrapPanel>
-                                </controls:SettingItem>
                                 <!-- Novint Falcon (#521): PadForge opens each Falcon through Force
                                      Dimension's library, the user's own install of its SDK. The
                                      lines say which library runs and, while no Falcon is open,
@@ -1700,13 +1500,13 @@
                                         </controls:SettingItem>
                                         <controls:SettingItem>
                                             <controls:SettingRow MinHeight="44">
-                                                <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_KeepCloaksBetweenLaunches, Source={x:Static strings:Strings.Instance}}"/>
-                                                <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_KeepCloaksBetweenLaunches, Source={x:Static strings:Strings.Instance}}"
-                                                          ToolTip="{Binding Settings_KeepCloaksBetweenLaunchesTooltip, Source={x:Static strings:Strings.Instance}}"
-                                                          IsChecked="{Binding KeepHidHideCloaksBetweenLaunches}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="KeepHidHideCloaksBetweenLaunches"
-                                                                          SettingLabel="{Binding Settings_KeepCloaksBetweenLaunches, Source={x:Static strings:Strings.Instance}}"
-                                                                          AutomationProperties.AutomationId="Reset_SettingsViewModel_KeepHidHideCloaksBetweenLaunches_355"/>
+                                                <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_AutoHidePhysicalControllers, Source={x:Static strings:Strings.Instance}}"/>
+                                                <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_AutoHidePhysicalControllers, Source={x:Static strings:Strings.Instance}}"
+                                                          ToolTip="{Binding Settings_AutoHidePhysicalControllersTooltip, Source={x:Static strings:Strings.Instance}}"
+                                                          IsChecked="{Binding AutoHidePhysicalControllers}"/>
+                                                <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="AutoHidePhysicalControllers"
+                                                                          SettingLabel="{Binding Settings_AutoHidePhysicalControllers, Source={x:Static strings:Strings.Instance}}"
+                                                                          AutomationProperties.AutomationId="Reset_SettingsViewModel_AutoHidePhysicalControllers_355"/>
                                             </controls:SettingRow>
                                         </controls:SettingItem>
                                         <!-- The applications HidHide lets see the hidden devices. The
@@ -1772,87 +1572,6 @@
                                 controls:SettingSearch.Group="{Binding Settings_Group_Data, Source={x:Static strings:Strings.Instance}}">
                         <TextBlock x:Name="DataHeading" Style="{StaticResource SectionTitle}" Visibility="Collapsed" Margin="0,0,0,12"
                                    Text="{Binding Settings_Group_Data, Source={x:Static strings:Strings.Instance}}"/>
-
-                        <!-- Community Configs (Steam Workshop, #9). The paragraph says when
-                             PadForge reaches Steam, and What Is Sent opens the full account
-                             in place. Clear Cached Configs and the update check stay with
-                             the opt-in off: the check answers with a status message instead
-                             of reaching the network. -->
-                        <Border Style="{StaticResource CardBorder}"
-                                controls:SettingSearch.Card="{Binding Settings_CommunityConfigs, Source={x:Static strings:Strings.Instance}}"
-                                controls:SettingSearch.Terms="{Binding Settings_CommunityConfigsDesc, Source={x:Static strings:Strings.Instance}}">
-                            <StackPanel>
-                                <TextBlock Text="{Binding Settings_CommunityConfigs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}" Margin="20,16,10,16"/>
-                                <controls:SettingItem>
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_EnableCommunityConfigs, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_EnableCommunityConfigs, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding EnableCommunityConfigLookup}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableCommunityConfigLookup"
-                                                                  SettingLabel="{Binding Settings_EnableCommunityConfigs, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_EnableCommunityConfigLookup_573"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
-                                <controls:SettingItem Visibility="{Binding EnableCommunityConfigLookup, Converter={StaticResource BoolToVisibilityConverter}}">
-                                    <controls:SettingRow MinHeight="44">
-                                        <TextBlock Style="{StaticResource DzSubLabel}" Text="{Binding Settings_ShowLegacyConfigs, Source={x:Static strings:Strings.Instance}}"/>
-                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_ShowLegacyConfigs, Source={x:Static strings:Strings.Instance}}"
-                                                  ToolTip="{Binding Settings_ShowLegacyConfigsTooltip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding ShowLegacyWorkshopConfigs}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="ShowLegacyWorkshopConfigs"
-                                                                  SettingLabel="{Binding Settings_ShowLegacyConfigs, Source={x:Static strings:Strings.Instance}}"
-                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_ShowLegacyWorkshopConfigs_581"/>
-                                    </controls:SettingRow>
-                                </controls:SettingItem>
-                                <!-- What Is Sent stands under the line it adds to and
-                                     opens the full account under itself, with the
-                                     chevron every fold on the page has (More, HidHide
-                                     Options): before the words, pointing at them while
-                                     closed and down while open. Beside the two buttons
-                                     and with no chevron it read as their name. Its
-                                     chevron starts where the line's words do, and its
-                                     fill under the pointer reaches 10 past them at each
-                                     side. -->
-                                <controls:SettingItem>
-                                    <TextBlock Text="{Binding Settings_CommunityConfigs_Line, Source={x:Static strings:Strings.Instance}}"
-                                               Style="{StaticResource CardDescription}" Margin="20,12,10,2"/>
-                                    <ToggleButton x:Name="WhatIsSentToggle" Style="{StaticResource QuietToggle}" Padding="10,0" Margin="10,0,10,0"
-                                                  HorizontalAlignment="Left" AutomationProperties.AutomationId="Settings_WhatIsSent"
-                                                  AutomationProperties.Name="{Binding Settings_WhatIsSent, Source={x:Static strings:Strings.Instance}}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Path x:Name="WhatIsSentChevron" FlowDirection="LeftToRight" Data="M 3,1 L 7,5 L 3,9" Width="10" Height="10" Margin="0,0,8,0"
-                                                  Stroke="{DynamicResource TextFillColorSecondaryBrush}" StrokeThickness="1.4"
-                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                                                  VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
-                                                <Path.Style>
-                                                    <Style TargetType="Path">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsChecked, ElementName=WhatIsSentToggle}" Value="True">
-                                                                <Setter Property="RenderTransform">
-                                                                    <Setter.Value>
-                                                                        <RotateTransform Angle="90"/>
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Path.Style>
-                                            </Path>
-                                            <TextBlock Text="{Binding Settings_WhatIsSent, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </ToggleButton>
-                                    <TextBlock x:Name="WhatIsSentAccount" Text="{Binding Settings_CommunityConfigsDesc, Source={x:Static strings:Strings.Instance}}"
-                                               Style="{StaticResource CardDescription}" Margin="20,2,10,6"
-                                               Visibility="{Binding IsChecked, ElementName=WhatIsSentToggle, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                    <controls:FlexLinePanel Gap="12" LineGap="12" MinLineHeight="44" Margin="20,2,10,4">
-                                        <Button Content="{Binding Settings_ClearWorkshopCache, Source={x:Static strings:Strings.Instance}}"
-                                                Command="{Binding ClearWorkshopCacheCommand}"/>
-                                        <Button Content="{Binding Settings_CheckWorkshopUpdates, Source={x:Static strings:Strings.Instance}}"
-                                                Command="{Binding CheckWorkshopUpdatesCommand}"/>
-                                    </controls:FlexLinePanel>
-                                </controls:SettingItem>
-                            </StackPanel>
-                        </Border>
 
                         <!-- Settings File. Save commits the file. Reset to Defaults stands
                              apart at the line's end in the danger tint. -->
@@ -2101,6 +1820,200 @@
                                             </controls:SettingItem>
                                         </StackPanel>
                                     </controls:MoreRow>
+                                </controls:SettingItem>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ═══ Rocket League guide: local, searchable, read-only ═══ -->
+                    <StackPanel x:Name="GuideGroup" Visibility="Collapsed"
+                                controls:SettingSearch.Group="{Binding Settings_Group_Guide, Source={x:Static strings:Strings.Instance}}">
+                        <TextBlock x:Name="GuideHeading" Style="{StaticResource SectionTitle}" Visibility="Collapsed" Margin="0,0,0,12"
+                                   Text="{Binding Settings_Group_Guide, Source={x:Static strings:Strings.Instance}}"/>
+                        <Border Style="{StaticResource CardBorder}"
+                                controls:SettingSearch.Card="{Binding VibeForge_GuideSetup, Source={x:Static strings:Strings.Instance}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VibeForge_GuideSetup, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}"
+                                           AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" Margin="20,16,20,16"/>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideBaseline, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideBaselineBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideConnection, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideConnectionBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideHiding, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideHidingBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}"
+                                controls:SettingSearch.Card="{Binding VibeForge_GuideGameSettings, Source={x:Static strings:Strings.Instance}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VibeForge_GuideGameSettings, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}"
+                                           AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" Margin="20,16,20,16"/>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideControllerDeadzone, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideControllerDeadzoneBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideDeadzoneExample, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideDeadzoneExampleBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideDodgeDeadzone, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideDodgeDeadzoneBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideSensitivity, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideSensitivityBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}"
+                                controls:SettingSearch.Card="{Binding VibeForge_GuideProfiles, Source={x:Static strings:Strings.Instance}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VibeForge_GuideProfiles, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}"
+                                           AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" Margin="20,16,20,16"/>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_RocketLeagueBalanced, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideBalancedBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_RocketLeagueHybrid, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideHybridBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_RocketLeagueDriftResistant, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideDriftBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideSave, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideSaveBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}"
+                                controls:SettingSearch.Card="{Binding VibeForge_GuideTune, Source={x:Static strings:Strings.Instance}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VibeForge_GuideTune, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}"
+                                           AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" Margin="20,16,20,16"/>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideMonitor, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideMonitorBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideGeometry, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideGeometryBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideCleanup, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideCleanupBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideTemporary, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideTemporaryBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}"
+                                controls:SettingSearch.Card="{Binding VibeForge_GuideTroubleshoot, Source={x:Static strings:Strings.Instance}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding VibeForge_GuideTroubleshoot, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardTitle}"
+                                           AutomationProperties.HeadingLevel="Level2" TextWrapping="Wrap" Margin="20,16,20,16"/>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideDoubleInput, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideDoubleInputBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideNoInput, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideNoInputBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideRestore, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideRestoreBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideCompatibility, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideCompatibilityBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
                                 </controls:SettingItem>
                             </StackPanel>
                         </Border>

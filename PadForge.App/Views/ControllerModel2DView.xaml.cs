@@ -645,7 +645,6 @@ namespace PadForge.Views
             {
                 Width = dotDiameter,
                 Height = dotDiameter,
-                Fill = new SolidColorBrush(Color.FromArgb(0xCC, 0xFF, 0x66, 0x00)), // orange
                 Stroke = Brushes.White,
                 StrokeThickness = 1.5,
                 IsHitTestVisible = false,
@@ -655,12 +654,13 @@ namespace PadForge.Views
             {
                 Width = dotDiameter,
                 Height = dotDiameter,
-                Fill = new SolidColorBrush(Color.FromArgb(0xCC, 0x00, 0x66, 0xFF)), // blue
                 Stroke = Brushes.White,
                 StrokeThickness = 1.5,
                 IsHitTestVisible = false,
                 Visibility = Visibility.Collapsed,
             };
+            _touchpadFinger0Dot.SetResourceReference(Shape.FillProperty, "EmberCCBrush");
+            _touchpadFinger1Dot.SetResourceReference(Shape.FillProperty, "ColdInputCCBrush");
             Panel.SetZIndex(_touchpadFinger0Dot, 7);
             Panel.SetZIndex(_touchpadFinger1Dot, 7);
             ModelCanvas.Children.Add(_touchpadFinger0Dot);

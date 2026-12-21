@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>मिनिटे (0 = कधीच नाही)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>नियुक्त नाही</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>इंजिन थांबले</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>डिव्हाइसची प्रतीक्षा</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर अयशस्वी</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>घडवत आहे</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>सुरू होत आहे</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर सक्षम</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर अक्षम</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>जोडीच्या दोन्ही की दाबलेल्या असताना गेमला कोणता दाब दिसतो</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>गेम कंट्रोलर प्रॉम्प्ट दाखवत राहावेत म्हणून स्टिक थोडी वळलेली ठेवते</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>घडवत आहे</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>{1} पैकी {0} सक्रिय</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>यादीतील एक मॅक्रो निवडा, किंवा नवीन तयार करण्यासाठी “मॅक्रो” शेजारील + दाबा.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>रॉ</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>सुरुवात आणि मिनिमाइझ वर्तन.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>सिस्टम ट्रेमध्ये मिनिमाइझ करा</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>सिस्टम ट्रेमध्ये बंद करा</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>बंद करा क्लिक केल्यावर किंवा Alt+F4 दाबल्यावर PadForge चालू ठेवा. बाहेर पडण्यासाठी सिस्टम ट्रे मेनूमधील बाहेर पडा वापरा.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>विंडो मिनिमाइझ करता तेव्हा PadForge टास्कबारऐवजी सूचना क्षेत्रात ठेवा.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge सिस्टम ट्रेमध्ये सुरू होते, किंवा “सिस्टम ट्रेमध्ये मिनिमाइझ करा” बंद असल्यास टास्कबारवर मिनिमाइझ होऊन सुरू होते. ते नेहमीप्रमाणे चालते आणि मॅप करते.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तुम्ही Windows मध्ये साइन इन करता तेव्हा PadForge आपोआप सुरू करा. हे चालू असताना PadForge शॉर्टकट, स्क्रिप्ट किंवा दुसऱ्या प्रोग्रामकडून Windows च्या प्रॉम्प्टशिवायही सुरू होते.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>बंद करा क्लिक केल्यावर किंवा Alt+F4 दाबल्यावर VibeForge चालू ठेवा. बाहेर पडण्यासाठी सिस्टम ट्रे मेनूमधील बाहेर पडा वापरा.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>विंडो मिनिमाइझ करता तेव्हा VibeForge टास्कबारऐवजी सूचना क्षेत्रात ठेवा.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge सिस्टम ट्रेमध्ये सुरू होते, किंवा “सिस्टम ट्रेमध्ये मिनिमाइझ करा” बंद असल्यास टास्कबारवर मिनिमाइझ होऊन सुरू होते. ते नेहमीप्रमाणे चालते आणि मॅप करते.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तुम्ही Windows मध्ये साइन इन करता तेव्हा VibeForge आपोआप सुरू करा. हे चालू असताना VibeForge शॉर्टकट, स्क्रिप्ट किंवा दुसऱ्या प्रोग्रामकडून Windows च्या प्रॉम्प्टशिवायही सुरू होते.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} मधून चालते.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge एकावेळी एकच प्रत चालू ठेवणारे लॉक तयार करू शकले नाही, म्हणून ते सुरू झाले नाही.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>नेहमी सिस्टम ट्रेमध्ये दाखवा</value></data>

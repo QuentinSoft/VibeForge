@@ -108,7 +108,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>imizuzwana</value></data>
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>imizuzu (0 = soze)</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ayabelwanga</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -245,7 +245,7 @@
   <data name="Pad_Kind_AnalogPull" xml:space="preserve"><value>Ukutsala kwe-analog</value></data>
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, isandla sasekhohlo</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, isandla sasekunene</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Iyakhanda</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Ezisebenzayo: {0} kwe-{1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Khetha i-macro kuluhlu, okanye cinezela u-+ ecaleni kwe-Macros ukuze wenze enye.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Ekrwada</value></data>
@@ -477,10 +477,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Indlela yokuqalisa nokunciphisa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Nciphisa uye kwi-system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Vala uye kwi-system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-PadForge isebenza xa ucofa iqhosha lokuvala okanye ucinezela Alt+F4. Sebenzisa i-Exit kwimenyu ye-system tray ukuze uphume.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gcina i-PadForge kwindawo yezaziso xa unciphisa ifestile, endaweni yokuba kwi-taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qalisa i-PadForge kwi-system tray, okanye incitshisiwe kwi-taskbar xa isetingi ethi Nciphisa uye kwi-system tray icimile. Isebenza kwaye imephe njengesiqhelo.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qalisa i-PadForge ngokuzenzekelayo xa ungena kwi-Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-VibeForge isebenza xa ucofa iqhosha lokuvala okanye ucinezela Alt+F4. Sebenzisa i-Exit kwimenyu ye-system tray ukuze uphume.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gcina i-VibeForge kwindawo yezaziso xa unciphisa ifestile, endaweni yokuba kwi-taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qalisa i-VibeForge kwi-system tray, okanye incitshisiwe kwi-taskbar xa isetingi ethi Nciphisa uye kwi-system tray icimile. Isebenza kwaye imephe njengesiqhelo.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qalisa i-VibeForge ngokuzenzekelayo xa ungena kwi-Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>I-PadForge isebenza ukusuka ku-{0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Soloko ubonisa kwi-system tray</value></data>
   <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Gcina i-icon ye-tray ibonakala ngelixa ifestile ivuliwe, ukuze i-Exit kwimenyu yayo isoloko ifikeleleka ngokucofa kanye.</value></data>
@@ -4084,7 +4084,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injini imisiwe</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Kulindwe izixhobo</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Isilawuli esibonakalayo sisilele</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Iyakhanda</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Iyaqaliswa</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Izilawuli ezibonakalayo zivuliwe</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Izilawuli ezibonakalayo zivaliwe</value></data>

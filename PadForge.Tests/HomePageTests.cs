@@ -103,7 +103,6 @@ namespace PadForge.Tests
                 "AutomationProperties.AutomationId=\"Home_FirstRun_Device\"",
                 "AutomationProperties.AutomationId=\"Home_FirstRun_Start\"",
                 "AutomationProperties.AutomationId=\"Home_FirstRun_Types\"",
-                "AutomationProperties.AutomationId=\"Home_FirstRun_MoreTypes\"",
                 "AutomationProperties.AutomationId=\"Home_FirstRun_Pair\"",
                 "AutomationProperties.AutomationId=\"Home_FirstRun_Profile\"",
             })
@@ -1907,19 +1906,15 @@ namespace PadForge.Tests
             Assert.DoesNotContain(nameof(DashboardViewModel.FirstRunLineBattery), raised);
         }
 
-        /// <summary>The line under the tiles links the four other types.</summary>
+        /// <summary>First-run setup offers conventional controller outputs.</summary>
         [Fact]
-        public void TheMoreTypesLine_LinksTheFourOtherTypes()
+        public void FirstRunOffersConventionalControllerOutputs()
         {
             var vm = new DashboardViewModel();
-            string link = vm.MoreTypesLink;
-            foreach (string type in new[] { Strings.Instance.ControllerType_Nintendo, Strings.Instance.ControllerType_Extended,
-                         Strings.Instance.ControllerType_MIDI, Strings.Instance.ControllerType_VR })
-                Assert.Contains(type, link);
-            Assert.Equal("More types: ", vm.MoreTypesLead);
-            Assert.Equal(string.Empty, vm.MoreTypesTail);
-            Assert.Equal(new[] { "Home_FirstRun_Xbox", "Home_FirstRun_PlayStation", "Home_FirstRun_KeyboardMouse" },
+            Assert.Equal(new[] { "Home_FirstRun_Xbox", "Home_FirstRun_PlayStation",
+                "Home_FirstRun_Nintendo", "Home_FirstRun_Extended" },
                 vm.FirstRunTypes.Select(t => t.AutomationId).ToArray());
+            Assert.DoesNotContain("Home_FirstRun_MoreTypes", Home());
         }
 
         /// <summary>The first page as its board draws it, top to bottom.</summary>
@@ -1935,9 +1930,8 @@ namespace PadForge.Tests
             int title = At(first, "Text=\"{Binding Home_FirstRun_Title, Source={x:Static strings:Strings.Instance}}\"");
             int body = At(first, "<TextBlock x:Name=\"FirstRunBody\" Text=\"{Binding FirstRunBody}\" Margin=\"0,8,0,0\" FontSize=\"15\"");
             int tiles = At(first, "<controls:TileGridPanel MinItemWidth=\"200\" Gap=\"16\" FillRows=\"True\"/>");
-            int more = At(first, "<TextBlock x:Name=\"MoreTypesLine\"");
             int foot = At(first, "<controls:FlexLinePanel Gap=\"32\" LineGap=\"12\">");
-            Assert.True(card < title && title < body && body < tiles && tiles < more && more < foot, "the first page is out of order");
+            Assert.True(card < title && title < body && body < tiles && tiles < foot, "the first page is out of order");
             At(first, "FontSize=\"30\" FontWeight=\"SemiBold\"");
             At(first, "Click=\"FirstRunStart_Click\"");
             // The engine's flame is the page's one engine switch, and it is
@@ -1955,7 +1949,6 @@ namespace PadForge.Tests
         {
             string code = WindowCode();
             At(code, "HomePageView.FirstRunTypeChosen += (s, type) => CreateController(type, _viewModel.Dashboard.FirstRunDeviceGuid);");
-            At(code, "HomePageView.FirstRunMoreTypesRequested += (s, opener) => OpenAddController(_viewModel.Dashboard.FirstRunDeviceGuid, opener);");
             string svc = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             int pads = svc.IndexOf("EvaluateAssignOffers();", StringComparison.Ordinal);
             int offer = svc.IndexOf("EvaluateHomeOffer();", pads, StringComparison.Ordinal);

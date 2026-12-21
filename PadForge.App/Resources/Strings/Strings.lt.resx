@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>min (0 = niekada)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Nepriskirta</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Variklis sustabdytas</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Laukiama įrenginių</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtualaus valdiklio klaida</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Kalama</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Inicijuojama</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtualūs valdikliai įjungti</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtualūs valdikliai išjungti</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Kurį paspaudimą mato žaidimai, kai laikomi abu poros klavišai</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Laiko nedidelį svirtelės nuokrypį, kad žaidimai rodytų valdiklio užuominas</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Kalama</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Veikia: {0} iš {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Pasirinkite makrokomandą sąraše arba spustelėkite + šalia „Makrokomandos“, kad sukurtumėte naują.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Neapdoroti</value></data>
@@ -1060,10 +1060,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Paleidimas ir sumažinimas.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Sumažinti į pranešimų sritį</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Uždaryti į pranešimų sritį</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>„PadForge“ toliau veikia, kai spustelėjate „Uždaryti“ arba paspaudžiate Alt+F4. Norėdami išeiti, pranešimų srities meniu pasirinkite „Išeiti“.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sumažinus langą, „PadForge“ lieka pranešimų srityje, o ne užduočių juostoje.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Paleidus „PadForge“, jis atsiduria pranešimų srityje arba, kai išjungta „Sumažinti į pranešimų sritį“, užduočių juostoje sumažintas. Programa veikia ir priskiria įvestis kaip įprastai.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiškai paleisti „PadForge“, kai prisijungiate prie „Windows“. Kol tai įjungta, „PadForge“ taip pat paleidžiamas be „Windows“ raginimo iš nuorodos, scenarijaus ar kitos programos.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>„VibeForge“ toliau veikia, kai spustelėjate „Uždaryti“ arba paspaudžiate Alt+F4. Norėdami išeiti, pranešimų srities meniu pasirinkite „Išeiti“.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sumažinus langą, „VibeForge“ lieka pranešimų srityje, o ne užduočių juostoje.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Paleidus „VibeForge“, jis atsiduria pranešimų srityje arba, kai išjungta „Sumažinti į pranešimų sritį“, užduočių juostoje sumažintas. Programa veikia ir priskiria įvestis kaip įprastai.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiškai paleisti „VibeForge“, kai prisijungiate prie „Windows“. Kol tai įjungta, „VibeForge“ taip pat paleidžiamas be „Windows“ raginimo iš nuorodos, scenarijaus ar kitos programos.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>„PadForge“ veikia iš {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>„PadForge“ nepavyko sukurti užrakto, kuris leidžia veikti tik vienai kopijai, todėl ji nepasileido.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Visada rodyti pranešimų srityje</value></data>

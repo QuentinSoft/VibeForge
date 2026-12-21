@@ -5,13 +5,13 @@ using Wpf.Ui.Appearance;
 
 namespace PadForge.Common
 {
-    // Ember identity (#175): the app accent is the forge orange from the
-    // PadForge logo, never the Windows accent. Re-apply after every theme
+    // VibeForge identity: the stock accent is blue, never the Windows accent. Re-apply after every theme
     // apply, because ApplicationThemeManager.Apply and ApplySystemTheme
     // re-derive the accent from the system color by default.
     internal static class EmberTheme
     {
-        public static readonly Color Accent = Color.FromRgb(0xFF, 0x6B, 0x2C);
+        public static readonly Color Accent = Color.FromRgb(0x58, 0x9C, 0xFF);
+        internal static Color StockRawInput(bool dark) => dark ? Color.FromRgb(0x43, 0xD6, 0xC6) : Color.FromRgb(0x08, 0x7D, 0x72);
 
         /// <summary>The fill of Home's engine card (#591). It is the
         /// card's own fill on either ground, under a key of its own: a
@@ -49,17 +49,17 @@ namespace PadForge.Common
         // Dark-ground text colors.
         private static readonly Color ColdDark = Color.FromRgb(0x7C, 0xC7, 0xEA);
         private static readonly Color ColdDeepDark = Color.FromRgb(0x2E, 0x6A, 0x8F);
-        private static readonly Color EmberHotDark = Color.FromRgb(0xFF, 0x8A, 0x57);
-        private static readonly Color EmberDeepDark = Color.FromRgb(0xC4, 0x3D, 0x0C);
+        private static readonly Color EmberHotDark = Color.FromRgb(0x83, 0xB5, 0xFF);
+        private static readonly Color EmberDeepDark = Color.FromRgb(0x2A, 0x63, 0xB5);
 
         // Light-ground variants (#175 Light sweep): the dark-ground cold and
         // hot-ember tones fail contrast on white, so text brushes deepen.
         private static readonly Color ColdLight = Color.FromRgb(0x1E, 0x6E, 0x9F);
         private static readonly Color ColdDeepLight = Color.FromRgb(0x17, 0x54, 0x7A);
-        private static readonly Color EmberHotLight = Color.FromRgb(0xC2, 0x4A, 0x12);
+        private static readonly Color EmberHotLight = Color.FromRgb(0x1A, 0x5E, 0xBD);
         // Light accent ramp mid-stop (round-3 A2): sits between raw ember
         // and the deepened hot, for the Secondary accent brush on white.
-        private static readonly Color EmberMidLight = Color.FromRgb(0xE6, 0x60, 0x28);
+        private static readonly Color EmberMidLight = Color.FromRgb(0x2A, 0x72, 0xD3);
 
         public static void ApplyAccent()
         {
@@ -83,7 +83,7 @@ namespace PadForge.Common
             // Secondary/Tertiary accent shades from the base color, which
             // turns ember into a washed #EF9770 salmon on checked CheckBox /
             // ToggleSwitch fills. On dark, pin both the Color and Brush keys
-            // to the sanctioned ember ramp. Apply rewrites the Color keys on
+            // to the VibeForge blue ramp. Apply rewrites the Color keys on
             // every call, so light needs no color cleanup. The Brush keys are
             // ours alone (Accent.xaml never updates them), so light pins its
             // own deepened ember ramp (round-3 A2): removing them let lookup
@@ -158,14 +158,14 @@ namespace PadForge.Common
             SetTitleWarmth(dark ? (byte)0x66 : (byte)0x38);
             // A forging controller's pill: a soft ember outline and wash.
             // A waiting one: a gold outline.
-            SetBrush("EmberRingSoftBrush", dark ? Color.FromArgb(0x73, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0x99, 0xC2, 0x4A, 0x12));
-            SetBrush("EmberWashBrush", dark ? Color.FromArgb(0x0D, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0x14, 0xFF, 0x6B, 0x2C));
+            SetBrush("EmberRingSoftBrush", dark ? Color.FromArgb(0x73, 0x58, 0x9C, 0xFF) : Color.FromArgb(0x99, 0x1A, 0x5E, 0xBD));
+            SetBrush("EmberWashBrush", dark ? Color.FromArgb(0x0D, 0x58, 0x9C, 0xFF) : Color.FromArgb(0x14, 0x58, 0x9C, 0xFF));
             SetBrush("WaitRingBrush", dark ? Color.FromArgb(0x66, 0xF2, 0xB8, 0x4B) : Color.FromArgb(0x99, 0xB0, 0x7C, 0x10));
             // The edge of a forging card and of its state pill, the fainter
             // edge of an extra that is on, the gold wash of a waiting pill,
             // and the steel of a mark at rest.
-            SetBrush("EmberRingBrush", dark ? Color.FromArgb(0x8C, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0xB3, 0xC2, 0x4A, 0x12));
-            SetBrush("EmberRingFaintBrush", dark ? Color.FromArgb(0x4D, 0xFF, 0x6B, 0x2C) : Color.FromArgb(0x66, 0xC2, 0x4A, 0x12));
+            SetBrush("EmberRingBrush", dark ? Color.FromArgb(0x8C, 0x58, 0x9C, 0xFF) : Color.FromArgb(0xB3, 0x1A, 0x5E, 0xBD));
+            SetBrush("EmberRingFaintBrush", dark ? Color.FromArgb(0x4D, 0x58, 0x9C, 0xFF) : Color.FromArgb(0x66, 0x1A, 0x5E, 0xBD));
             SetBrush("WaitTintBrush", dark ? Color.FromArgb(0x1A, 0xF2, 0xB8, 0x4B) : Color.FromArgb(0x24, 0xB0, 0x7C, 0x10));
             SetBrush("SteelMarkBrush", dark ? Color.FromRgb(0x3A, 0x47, 0x5A) : Color.FromRgb(0xAE, 0xB6, 0xC4));
             SetBrush("SteelFieldBrush", dark ? Color.FromRgb(0x0D, 0x13, 0x1D) : Color.FromRgb(0xFF, 0xFF, 0xFF));
@@ -203,19 +203,19 @@ namespace PadForge.Common
             SetBrush("QuietGlyphBrush", dark ? Color.FromRgb(0x6B, 0x78, 0x90) : Color.FromRgb(0x8A, 0x96, 0xAB));
             SetBrush("SubRowTextBrush", dark ? Color.FromRgb(0xCF, 0xD7, 0xE3) : Color.FromRgb(0x2D, 0x39, 0x4B));
             // The picked item of a list that stands on a card.
-            SetBrush("EmberCardPickBrush", dark ? Color.FromRgb(0x24, 0x16, 0x0D) : Color.FromRgb(0xFF, 0xEA, 0xDF));
+            SetBrush("EmberCardPickBrush", dark ? Color.FromRgb(0x12, 0x22, 0x3C) : Color.FromRgb(0xEA, 0xF2, 0xFF));
             // An input pill of a macro's trigger: its edge and its words.
             SetBrush("InputChipEdgeBrush", dark ? Color.FromRgb(0x33, 0x50, 0x6A) : Color.FromRgb(0x9D, 0xBB, 0xD2));
             SetBrush("InputChipTextBrush", dark ? Color.FromRgb(0xCF, 0xE6, 0xF5) : Color.FromRgb(0x1D, 0x4B, 0x6B));
-            SetBrush("EmberWellBrush", dark ? Color.FromRgb(0x2A, 0x15, 0x09) : Color.FromRgb(0xFF, 0xE9, 0xDD));
-            SetBrush("EmberEdgeBrush", dark ? Color.FromRgb(0x4A, 0x2C, 0x1A) : Color.FromRgb(0xF0, 0xB7, 0x9C));
-            SetBrush("EmberPickBrush", dark ? Color.FromRgb(0x1D, 0x16, 0x11) : Color.FromRgb(0xFF, 0xF1, 0xE9));
-            SetBrush("EmberInkBrush", Color.FromRgb(0x16, 0x0A, 0x03));
-            SetBrush("EmberLiftBrush", Color.FromRgb(0xFF, 0x84, 0x50));
-            SetBrush("EmberPressBrush", Color.FromRgb(0xE8, 0x5F, 0x25));
+            SetBrush("EmberWellBrush", dark ? Color.FromRgb(0x14, 0x2A, 0x4B) : Color.FromRgb(0xE6, 0xF0, 0xFF));
+            SetBrush("EmberEdgeBrush", dark ? Color.FromRgb(0x28, 0x4F, 0x80) : Color.FromRgb(0x9B, 0xBF, 0xEB));
+            SetBrush("EmberPickBrush", dark ? Color.FromRgb(0x11, 0x1F, 0x33) : Color.FromRgb(0xF0, 0xF6, 0xFF));
+            SetBrush("EmberInkBrush", Color.FromRgb(0x07, 0x15, 0x2B));
+            SetBrush("EmberLiftBrush", Color.FromRgb(0x78, 0xAC, 0xFF));
+            SetBrush("EmberPressBrush", Color.FromRgb(0x3C, 0x80, 0xDE));
             SetBrush("DangerEdgeBrush", dark ? Color.FromRgb(0x7A, 0x3A, 0x1A) : Color.FromRgb(0xC9, 0x6A, 0x3D));
             SetBrush("DangerInkBrush", dark ? Color.FromRgb(0xFF, 0xB0, 0x8A) : Color.FromRgb(0x9A, 0x3A, 0x10));
-            SetBrush("LinkHoverBrush", dark ? Color.FromRgb(0xFF, 0xB0, 0x8A) : Color.FromRgb(0x9A, 0x3A, 0x10));
+            SetBrush("LinkHoverBrush", dark ? Color.FromRgb(0xB1, 0xD1, 0xFF) : Color.FromRgb(0x17, 0x50, 0xA6));
             SetBrush("WaitWellBrush", dark ? Color.FromRgb(0x17, 0x15, 0x0F) : Color.FromRgb(0xFF, 0xF6, 0xDF));
             SetBrush("WaitEdgeBrush", dark ? Color.FromRgb(0x3D, 0x32, 0x20) : Color.FromRgb(0xE8, 0xCE, 0x8A));
             SetBrush("WaitTextBrush", dark ? Color.FromRgb(0xE8, 0xD9, 0xB5) : Color.FromRgb(0x5C, 0x4A, 0x16));
@@ -261,6 +261,7 @@ namespace PadForge.Common
             // the dark side bakes the 62% dim into the color's alpha so the
             // light side can carry deepened cold at high alpha and hold 4:1.
             SetBrush("EmberTextBrush", dark ? Accent : EmberHotLight);
+            SetRawInputTones(StockRawInput(dark));
             SetBrush("ColdMutedBrush", dark
                 ? Color.FromArgb(0x9E, ColdDark.R, ColdDark.G, ColdDark.B)
                 : Color.FromArgb(0xCC, ColdLight.R, ColdLight.G, ColdLight.B));
@@ -365,9 +366,9 @@ namespace PadForge.Common
             // §2 Primary text: the theme originals StaticResource-capture
             // black TextOnAccentFillColorPrimary at load, so Color pins
             // cannot reach them.
-            SetBrush("AccentButtonForeground", Color.FromRgb(0x16, 0x0A, 0x03));
-            SetBrush("AccentButtonForegroundPointerOver", Color.FromRgb(0x16, 0x0A, 0x03));
-            SetBrush("AccentButtonForegroundPressed", Color.FromRgb(0x16, 0x0A, 0x03));
+            SetBrush("AccentButtonForeground", Color.FromRgb(0x07, 0x15, 0x2B));
+            SetBrush("AccentButtonForegroundPointerOver", Color.FromRgb(0x07, 0x15, 0x2B));
+            SetBrush("AccentButtonForegroundPressed", Color.FromRgb(0x07, 0x15, 0x2B));
 
             // §4 ComboBox closed control.
             SetBrush("ComboBoxBackground", Color.FromRgb(0x18, 0x20, 0x2E));
@@ -562,7 +563,7 @@ namespace PadForge.Common
         // The keys only the contrast look sets: PadForge's own looks take
         // them from App.xaml or from wpf-ui's Light and Dark dictionaries, so
         // they come off when high contrast does.
-        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey }
+        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "EmberColor", "Ember80Brush", "EmberCCBrush", "Danger22Brush", "Danger33Brush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey }
             .Concat(ContrastControlButtonTextKeys).Concat(ContrastControlWindowTextKeys).Concat(ContrastControlGrayTextKeys).ToArray();
 
         /// <summary>
@@ -597,8 +598,28 @@ namespace PadForge.Common
             SetBrush("DeadZoneFillBrush", Color.FromArgb(0x2E, c.GrayText.R, c.GrayText.G, c.GrayText.B));
             SetBrush("DeadZoneFaintFillBrush", Color.FromArgb(0x18, c.GrayText.R, c.GrayText.G, c.GrayText.B));
             SetBrush("EmberInkBrush", c.HighlightText);
+            res["EmberColor"] = c.Highlight;
+            SetBrush("Ember80Brush", c.Highlight);
+            SetBrush("EmberCCBrush", c.Highlight);
+            SetBrush("Danger22Brush", Colors.Transparent);
+            SetBrush("Danger33Brush", Colors.Transparent);
+            SetRawInputTones(c.WindowText);
             SetTitleWarmth(0);
             res[HomeEngineCardKey] = res["CardBackgroundFillColorDefaultBrush"];
+        }
+
+        // The raw signal has a separate hue and a deeper tone on light backgrounds.
+        private static void SetRawInputTones(Color raw)
+        {
+            Color Alpha(byte a) => Color.FromArgb(a, raw.R, raw.G, raw.B);
+            Application.Current.Resources["ColdInputColor"] = raw;
+            Application.Current.Resources["ColdInput80Color"] = Alpha(0x80);
+            SetBrush("ColdInputBrush", raw);
+            SetBrush("ColdInput80Brush", Alpha(0x80));
+            SetBrush("ColdInputCCBrush", Alpha(0xCC));
+            SetBrush("ColdInput14Brush", Alpha(0x14));
+            SetBrush("ColdInput1ABrush", Alpha(0x1A));
+            SetBrush("ColdInput59Brush", Alpha(0x59));
         }
 
         private static void SetBrush(string key, Color color)

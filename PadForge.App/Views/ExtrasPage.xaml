@@ -2070,11 +2070,11 @@
                              rows take theirs. -->
                         <controls:SettingRow MinHeight="44">
                             <TextBlock Text="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                            <Slider Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
+                            <Slider TickFrequency="0.01" IsSnapToTickEnabled="True" Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
                                     Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1"
                                     Value="{Binding TouchpadOverlayOpacity, Mode=TwoWay}"/>
-                            <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                     Text="{Binding TouchpadOverlayOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                     Text="{Binding TouchpadOverlayOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                      AutomationProperties.Name="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}"/>
                             <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                             <reset:SettingResetButton Command="{Binding ResetOpacityCommand}" SettingLabel="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}"/>
@@ -2264,8 +2264,8 @@
                                     Value="{Binding TouchControllerOpacityPercent, Mode=TwoWay}"
                                     AutomationProperties.AutomationId="TouchController_Opacity"
                                     AutomationProperties.Name="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}"/>
-                            <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                     Text="{Binding TouchControllerOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                     Text="{Binding TouchControllerOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                      AutomationProperties.Name="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}"/>
                             <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                             <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerOpacityPercent" SettingLabel="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerOpacityPercent_59902"/>
@@ -2298,8 +2298,8 @@
                                     Value="{Binding TouchControllerSizePercent, Mode=TwoWay}"
                                     AutomationProperties.AutomationId="TouchController_Size"
                                     AutomationProperties.Name="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}"/>
-                            <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                     Text="{Binding TouchControllerSizePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                     Text="{Binding TouchControllerSizePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                      AutomationProperties.Name="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}"/>
                             <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                             <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerSizePercent" SettingLabel="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerSizePercent_59905"/>
@@ -2502,12 +2502,12 @@
                                     </controls:SettingRow>
                                     <controls:SettingRow MinHeight="44">
                                         <TextBlock Text="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                        <Slider Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
+                                        <Slider TickFrequency="0.01" IsSnapToTickEnabled="True" Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
                                                 AutomationProperties.AutomationId="{Binding OpacityId}"
                                                 Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1"
                                                 Value="{Binding Opacity, Mode=TwoWay}"/>
-                                        <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                                 Text="{Binding OpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                                 Text="{Binding OpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                                  AutomationProperties.Name="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}"/>
                                         <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                         <reset:SettingResetButton Command="{Binding ResetOpacityCommand}" SettingLabel="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}"/>
@@ -2797,12 +2797,12 @@
                                                               Red="{Binding ColorR, Mode=TwoWay}" Green="{Binding ColorG, Mode=TwoWay}" Blue="{Binding ColorB, Mode=TwoWay}"/>
                                     <controls:SettingRow MinHeight="44">
                                         <TextBlock Text="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                        <Slider Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
+                                        <Slider TickFrequency="0.01" IsSnapToTickEnabled="True" Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
                                                 Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1"
                                                 Value="{Binding Opacity, Mode=TwoWay}"
                                                 AutomationProperties.Name="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}"/>
-                                        <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                                 Text="{Binding OpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                                 Text="{Binding OpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                                  AutomationProperties.Name="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}"/>
                                         <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                         <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="OpacityPercent" SettingLabel="{Binding Dashboard_TouchpadOverlayOpacity, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_CrosshairItem_OpacityPercent_58517"/>
@@ -2976,8 +2976,8 @@
                                         Value="{Binding ZoomPercent, Mode=TwoWay}"
                                         AutomationProperties.AutomationId="Magnifier_Zoom"
                                         AutomationProperties.Name="{Binding Extras_Magnifier_Zoom, Source={x:Static strings:Strings.Instance}}"/>
-                                <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                         Text="{Binding ZoomPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                         Text="{Binding ZoomPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                          AutomationProperties.Name="{Binding Extras_Magnifier_Zoom, Source={x:Static strings:Strings.Instance}}"/>
                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                 <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="ZoomPercent" SettingLabel="{Binding Extras_Magnifier_Zoom, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MagnifierItem_ZoomPercent_58534"/>
@@ -3092,8 +3092,8 @@
                                         Minimum="10" Maximum="95" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True" TickFrequency="1"
                                         Value="{Binding SpotlightDimPercent, Mode=TwoWay}"
                                         AutomationProperties.Name="{Binding Extras_Magnifier_SpotlightDim, Source={x:Static strings:Strings.Instance}}"/>
-                                <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
-                                         Text="{Binding SpotlightDimPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Style="{StaticResource DzValueEdit}" FontSize="12"
+                                         Text="{Binding SpotlightDimPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                          AutomationProperties.Name="{Binding Extras_Magnifier_SpotlightDim, Source={x:Static strings:Strings.Instance}}"/>
                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                 <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="SpotlightDimPercent" SettingLabel="{Binding Extras_Magnifier_SpotlightDim, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MagnifierItem_SpotlightDimPercent_58543"/>

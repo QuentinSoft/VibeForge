@@ -15,7 +15,7 @@ namespace PadForge.Common
     /// interpolated along the path, so the trail is single-file and evenly
     /// spaced at any hand speed and immune to sensor jitter. Dots age out
     /// over about a second, so the trail drains when the stick rests. The
-    /// 60Hz sampler only runs while the canvas is visible.</summary>
+    /// UI-rate sampler runs only while enabled, loaded and visible.</summary>
     public static class StickTrailBehavior
     {
         private const int MaxDots = 46;
@@ -31,11 +31,14 @@ namespace PadForge.Common
         public static void SetIsEnabled(DependencyObject obj, bool value) => obj.SetValue(IsEnabledProperty, value);
         public static bool GetIsEnabled(DependencyObject obj) => (bool)obj.GetValue(IsEnabledProperty);
 
+        private static readonly DependencyProperty StateProperty =
+            DependencyProperty.RegisterAttached("State", typeof(TrailState), typeof(StickTrailBehavior),
+                new PropertyMetadata(null));
+
+
         private sealed class Signal
         {
             public Ellipse[] Dots;
-            public double[] Xs;
-            public double[] Ys;
             public double[] AgeMs;
             public int Head;
             public int Count;
@@ -49,6 +52,7 @@ namespace PadForge.Common
             public DispatcherTimer Timer;
             public Signal Raw;
             public Signal Out;
+            public long LastTimestamp;
         }
 
         private static Signal MakeSignal(Canvas canvas, Brush brush)
@@ -56,8 +60,6 @@ namespace PadForge.Common
             var sig = new Signal
             {
                 Dots = new Ellipse[MaxDots],
-                Xs = new double[MaxDots],
-                Ys = new double[MaxDots],
                 AgeMs = new double[MaxDots],
             };
             for (int i = 0; i < MaxDots; i++)
@@ -77,48 +79,109 @@ namespace PadForge.Common
 
         private static void OnIsEnabledChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
-            if (d is not Canvas canvas || !(bool)e.NewValue) return;
+            if (d is not Canvas canvas) return;
+            var state = (TrailState)canvas.GetValue(StateProperty);
+            if (!(bool)e.NewValue)
+            {
+                if (state != null) Stop(state);
+                return;
+            }
 
-            // Reduced motion (#175): when the OS animation preference is off,
-            // never start the 60Hz trail sampler. Trail dots stay off; the
-            // live position dots are bound in XAML and keep working.
-            if (!SystemParameters.ClientAreaAnimation) return;
+            // Lazy installation: the clean monitor defaults to no trail.
+            // No timer, dots or theme handlers are allocated until requested.
+            if (state == null)
+            {
+                if (!SystemParameters.ClientAreaAnimation) return;
+                state = CreateState(canvas);
+                canvas.SetValue(StateProperty, state);
+            }
+            RefreshTimer(canvas, state);
+        }
 
+        private static TrailState CreateState(Canvas canvas)
+        {
             var state = new TrailState
             {
-                // The raw signal in the look's input color and the output in
-                // its trail tone (#591).
                 Raw = MakeSignal(canvas, PadForge.Common.Themes.ThemeLook.InputBrush),
                 Out = MakeSignal(canvas, PadForge.Common.Themes.ThemeLook.TrailBrush),
             };
-            // A look put on while the plot shows gives the dots their tones.
             PadForge.Common.Themes.ThemeTokens.Follow(canvas, () =>
             {
                 foreach (var dot in state.Raw.Dots) dot.Fill = PadForge.Common.Themes.ThemeLook.InputBrush;
                 foreach (var dot in state.Out.Dots) dot.Fill = PadForge.Common.Themes.ThemeLook.TrailBrush;
             });
-
-            state.Timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(16) };
+            // The input service publishes preview samples at 30Hz. Sampling
+            // twice per sample adds layout work without adding information.
+            state.Timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(33) };
             state.Timer.Tick += (_, _) =>
             {
-                // Iconic gate: element IsVisible stays true while the window
-                // is minimized, so the visibility start/stop never fires.
-                if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized) return;
-                if (canvas.DataContext is not StickConfigItem stick) return;
-                StepSignal(state.Raw, stick.RawPosX, stick.RawPosY);
-                StepSignal(state.Out, stick.LiveX, stick.LiveY);
+                long now = System.Diagnostics.Stopwatch.GetTimestamp();
+                double elapsedMs = (now - state.LastTimestamp) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                state.LastTimestamp = now;
+
+                if (!GetIsEnabled(canvas) || !canvas.IsLoaded || !canvas.IsVisible)
+                {
+                    Stop(state);
+                    return;
+                }
+                if (!SystemParameters.ClientAreaAnimation || AmbientMotionProbe.Instance.IsWindowMinimized ||
+                    canvas.DataContext is not StickConfigItem stick)
+                {
+                    if (state.Raw.HasLast || state.Out.HasLast)
+                    {
+                        ResetSignal(state.Raw);
+                        ResetSignal(state.Out);
+                    }
+                    return;
+                }
+                StepSignal(state.Raw, stick.RawPosX, stick.RawPosY, elapsedMs);
+                StepSignal(state.Out, stick.LiveX, stick.LiveY, elapsedMs);
             };
-            canvas.IsVisibleChanged += (_, args) =>
+            canvas.Loaded += (_, _) => RefreshTimer(canvas, state);
+            canvas.Unloaded += (_, _) => Stop(state);
+            canvas.IsVisibleChanged += (_, _) => RefreshTimer(canvas, state);
+            canvas.DataContextChanged += (_, _) =>
             {
-                if ((bool)args.NewValue) state.Timer.Start();
-                else state.Timer.Stop();
+                ResetSignal(state.Raw);
+                ResetSignal(state.Out);
             };
-            if (canvas.IsVisible) state.Timer.Start();
-            canvas.Unloaded += (_, _) => state.Timer.Stop();
+            return state;
         }
 
-        private static void StepSignal(Signal s, double x, double y)
+        private static void RefreshTimer(Canvas canvas, TrailState state)
         {
+            if (!GetIsEnabled(canvas) || !canvas.IsLoaded || !canvas.IsVisible || !SystemParameters.ClientAreaAnimation)
+            {
+                Stop(state);
+                return;
+            }
+            if (!state.Timer.IsEnabled)
+            {
+                state.LastTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
+                state.Timer.Start();
+            }
+        }
+
+        private static void Stop(TrailState state)
+        {
+            state.Timer.Stop();
+            ResetSignal(state.Raw);
+            ResetSignal(state.Out);
+        }
+
+        private static void ResetSignal(Signal s)
+        {
+            s.Head = 0;
+            s.Count = 0;
+            s.HasLast = false;
+            foreach (var dot in s.Dots) dot.Opacity = 0;
+        }
+
+        private static void StepSignal(Signal s, double x, double y, double elapsedMs)
+        {
+            if (!double.IsFinite(x) || !double.IsFinite(y)) return;
+            x = Math.Clamp(x, 0, 1);
+            y = Math.Clamp(y, 0, 1);
             if (!s.HasLast)
             {
                 s.LastX = x;
@@ -148,13 +211,11 @@ namespace PadForge.Common
             for (int i = 0; i < s.Count; i++)
             {
                 int idx = (s.Head - s.Count + i + MaxDots * 2) % MaxDots;
-                s.AgeMs[idx] += 16;
+                s.AgeMs[idx] += Math.Max(0, elapsedMs);
                 double rampAlpha = (i + 1) / (double)s.Count * 0.5;
                 double ageAlpha = Math.Max(0, 1.0 - s.AgeMs[idx] / FadeMs);
                 var dot = s.Dots[idx];
                 dot.Opacity = rampAlpha * ageAlpha;
-                Canvas.SetLeft(dot, s.Xs[idx] * PlotSize - DotSize / 2);
-                Canvas.SetTop(dot, s.Ys[idx] * PlotSize - DotSize / 2);
             }
             // Drop fully dissolved dots off the tail.
             while (s.Count > 0)
@@ -168,8 +229,9 @@ namespace PadForge.Common
 
         private static void Emit(Signal s, double x, double y)
         {
-            s.Xs[s.Head] = x;
-            s.Ys[s.Head] = y;
+            // A dot never moves after emission; only its opacity changes.
+            Canvas.SetLeft(s.Dots[s.Head], x * PlotSize - DotSize / 2);
+            Canvas.SetTop(s.Dots[s.Head], y * PlotSize - DotSize / 2);
             s.AgeMs[s.Head] = 0;
             s.Head = (s.Head + 1) % MaxDots;
             if (s.Count < MaxDots) s.Count++;

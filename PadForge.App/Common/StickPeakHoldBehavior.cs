@@ -22,7 +22,7 @@ namespace PadForge.Common
     /// live either way). The peak resets when the canvas DataContext swaps
     /// to another StickConfigItem, i.e. when the stick config changes.
     /// Sibling of StickTrailBehavior, sharing its plot conventions
-    /// (200x200 plot, normalized 0..1 positions, y-down) and its 60Hz
+    /// (200x200 plot, normalized 0..1 positions, y-down) and its UI-rate
     /// visible-only sampler lifecycle.</summary>
     public static class StickPeakHoldBehavior
     {
@@ -54,6 +54,7 @@ namespace PadForge.Common
             public double PeakMag;   // normalized 0..1 OUT deflection
             public double AgeMs;
             public bool HasPeak;
+            public long LastTimestamp;
         }
 
         private static void OnIsEnabledChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -77,22 +78,37 @@ namespace PadForge.Common
             // tick stays a static last-peak marker instead of fading.
             bool animate = SystemParameters.ClientAreaAnimation;
 
-            state.Timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(16) };
-            state.Timer.Tick += (_, _) => Step(canvas, state, animate);
-            canvas.IsVisibleChanged += (_, args) =>
+            state.Timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(33) };
+            state.Timer.Tick += (_, _) =>
             {
-                if ((bool)args.NewValue) state.Timer.Start();
-                else state.Timer.Stop();
+                long now = System.Diagnostics.Stopwatch.GetTimestamp();
+                double elapsedMs = (now - state.LastTimestamp) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                state.LastTimestamp = now;
+                Step(canvas, state, animate, elapsedMs);
             };
-            if (canvas.IsVisible) state.Timer.Start();
+            void RefreshTimer()
+            {
+                if (canvas.IsLoaded && canvas.IsVisible)
+                {
+                    if (!state.Timer.IsEnabled)
+                    {
+                        state.LastTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
+                        state.Timer.Start();
+                    }
+                }
+                else state.Timer.Stop();
+            }
+            canvas.Loaded += (_, _) => RefreshTimer();
+            canvas.IsVisibleChanged += (_, _) => RefreshTimer();
             canvas.Unloaded += (_, _) => state.Timer.Stop();
+            RefreshTimer();
             // A look put on while the plot shows gives the tick its tone.
             PadForge.Common.Themes.ThemeTokens.Follow(canvas, () => state.Tick.Stroke = PadForge.Common.Themes.ThemeLook.TrailBrush);
             // Stick config change = template rebind: forget the old stick's peak.
             canvas.DataContextChanged += (_, _) => Reset(canvas, state);
         }
 
-        private static void Step(Canvas canvas, PeakState s, bool animate)
+        private static void Step(Canvas canvas, PeakState s, bool animate, double elapsedMs)
         {
             // Iconic gate: element IsVisible stays true while minimized.
             if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized) return;
@@ -120,7 +136,7 @@ namespace PadForge.Common
 
             if (!s.HasPeak || !animate) return; // static last-peak without animations
 
-            s.AgeMs += 16;
+            s.AgeMs += Math.Max(0, elapsedMs);
             double alpha = 1.0 - s.AgeMs / DecayMs;
             if (alpha > 0)
             {

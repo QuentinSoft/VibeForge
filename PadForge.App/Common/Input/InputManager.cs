@@ -2003,21 +2003,14 @@ namespace PadForge.Common.Input
 
             RawInputListener.Start();
 
-            // Remove MIDI endpoint devnodes stranded by a previous run.
-            // Windows MIDI Services can leave them behind when its own
-            // teardown fails, and they otherwise sit in Device Manager
-            // forever and poison later MIDI slot creation.
-            MidiEndpointJanitor.ScheduleSweep(0);
+            // Only a legacy MIDI output needs endpoint maintenance.
+            // A profile may introduce one later, so CreateMidiController
+            // also calls the same once-per-run guard.
+            Interlocked.Exchange(ref _midiStartupSweepScheduled, 0);
+            if (SettingsManager.HasCreatedSlotOfType(VirtualControllerType.Midi))
+                EnsureMidiEndpointCleanupScheduled();
 
-            // PTP reader always runs so Devices page can preview touchpad input.
-            // Note: on shared hardware (laptop trackpads), the digitizer registration
-            // stops Windows from synthesizing mouse reports for the same device.
-            // It leaves HIDMaestro's own touchpads out, as the listener
-            // above and the tablet reader do.
-            _ptpReader = new PrecisionTouchpadReader(RawInputListener.IsOwnVirtualDevicePath);
-            AttachTouchpadCaptures(_ptpReader);
-            _ptpReader.Start();
-            StartTabletReader();
+            // Controller-integrated touchpads are provided by SDL. Do not claim desktop touchpads/tablets.
 
             // The last stop handed the Sony pads' audio routes back (#546).
             UserEffectsDispatcher.ResumeAudioRoutes();
@@ -2026,7 +2019,7 @@ namespace PadForge.Common.Input
             // (#566), and its text-focus watcher listens only while a
             // keyboard menu asks.
             ResetOnScreenKeyboardRuntime();
-            StartTextFocusWatcher();
+            // No on-screen keyboard or text-focus watcher.
 
             // The last stop closed the Bliss-Box runtime (#469).
             BlissBoxRuntime.Open();
@@ -2051,14 +2044,8 @@ namespace PadForge.Common.Input
             };
             _pollingThread.Start();
 
-            var pollThread = _pollingThread;
-            _mouseInjectorThread = new Thread(() => MouseInjectorLoop(generation, pollThread))
-            {
-                Name = "PadForge.MouseInjector",
-                IsBackground = true,
-                Priority = ThreadPriority.AboveNormal
-            };
-            _mouseInjectorThread.Start();
+            // No desktop output injector thread in VibeForge.
+
         }
 
         /// <summary>
@@ -2408,7 +2395,6 @@ namespace PadForge.Common.Input
                                 if (idleEnumMs >= 25)
                                     Engine.SdlDiagLog.WriteLine($"STALL idle enum={idleEnumMs}ms");
                             }
-                            RetryPendingBlissBoxRows();
                             FlydigiReprobeTick();
                             RunControllerDatabaseWork();
 
@@ -2420,27 +2406,7 @@ namespace PadForge.Common.Input
                             using (EnterMenuPublication())
                             {
                                 UpdateInputStates();
-                                // Remote Link accumulation runs in idle mode too:
-                                // shared devices keep streaming while no slot is
-                                // active on this end.
-                                TickRemoteLink(timed: false);
-
-                                // Evaluate global macros (profile shortcuts) even in idle
-                                // so the user can switch away from an empty profile.
-                                EvaluateGlobalMacros();
-                                // The slot macros that read a device's
-                                // connection (#600 item 43): the engine idles
-                                // once the last device drops, which is the
-                                // moment they are most often made for.
-                                // Their output carries the causes of this
-                                // pass (#600), worked out as an active pass
-                                // does.
                                 WorkOutOutputCauses();
-                                EvaluateConnectionMacros();
-
-                                // An open On-Screen Keyboard (#566) keeps
-                                // working, and closing, with no slot active.
-                                TickOnScreenKeyboard(step5Runs: false);
 
                                 // No motor takes a Touch Controller press's
                                 // pulse (#599) while no slot is active.
@@ -2554,7 +2520,6 @@ namespace PadForge.Common.Input
                             UpdateDevices();
                             enumMs = (Stopwatch.GetTimestamp() - tsEnum) * 1000 / Stopwatch.Frequency;
                         }
-                        RetryPendingBlissBoxRows();
                         FlydigiReprobeTick();
                         RunControllerDatabaseWork();
                         _pollLoad.Mark(PollStep.Sweep);
@@ -2562,14 +2527,6 @@ namespace PadForge.Common.Input
                         using (EnterMenuPublication())
                         {
                             UpdateInputStates();
-                            // Remote Link (#138): fold this tick's fresh snapshots
-                            // into the per-exposed-device delta accumulators. The
-                            // poll thread is the SOLE GetCurrentState caller; the
-                            // 125 Hz stream tick ships snapshots + drained deltas,
-                            // never reads the wrappers (destructive mouse / JC2
-                            // baseline reads split motion between two callers).
-                            // The bench meter times the parts (PADFORGE_DIAG).
-                            TickRemoteLink(timed: true);
                             _pollLoad.Mark(PollStep.Read);
                             UpdateGyroEngageStates();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.GyroEngage);
@@ -2588,16 +2545,8 @@ namespace PadForge.Common.Input
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Causes);
                             _pollLoad.Mark(PollStep.Map);
                             CheckReadGateLate();
-                            EvaluateMacros();
-                            // The Touch Controller's Press Rumble (#599)
-                            // fires where a Rumble macro fires.
-                            FireTouchControllerPulses();
+                            // The local-only pipeline has no macro or on-screen keyboard pass.
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MacroPass);
-                            // The On-Screen Keyboard (#566) runs after the
-                            // macro pass, which may switch the layer that
-                            // holds it open, and before Step 5, which sends
-                            // a slot's keyboard the keys it typed.
-                            TickOnScreenKeyboard(step5Runs: true);
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Osk);
                             // The layers are final for this tick: the hooks
                             // eat a layer macro's trigger input only while
@@ -2617,7 +2566,6 @@ namespace PadForge.Common.Input
                             _pollLoad.Mark(PollStep.Virtual);
                         }
                         if (QuietPassCount.Armed) _quietCount?.SubFrom();
-                        PublishSteeringAngles();
                         UpdateDs3PlayerNumber();
                         UpdateMovePlayerNumber();
                         if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Players);

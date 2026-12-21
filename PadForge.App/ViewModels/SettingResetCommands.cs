@@ -71,6 +71,7 @@ namespace PadForge.ViewModels
             nameof(BatteryNotifyRepeatMinutes) or
             nameof(BatteryNotifyFull) or
             nameof(EnableInputHiding) or
+            nameof(AutoHidePhysicalControllers) or
             nameof(KeepHidHideCloaksBetweenLaunches) or
             nameof(SteamVrInstallDir) or
             nameof(EnableCommunityConfigLookup) or
@@ -256,6 +257,11 @@ namespace PadForge.ViewModels
                 case nameof(EnableInputHiding):
                 {
                     EnableInputHiding = true;
+                    break;
+                }
+                case nameof(AutoHidePhysicalControllers):
+                {
+                    AutoHidePhysicalControllers = true;
                     break;
                 }
                 case nameof(KeepHidHideCloaksBetweenLaunches):

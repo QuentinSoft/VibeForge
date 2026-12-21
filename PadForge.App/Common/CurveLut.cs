@@ -15,6 +15,9 @@ namespace PadForge.Common
     {
         private static readonly ConcurrentDictionary<string, double[]> _cache = new();
         private const int LutSize = 256;
+        internal const int CacheCapacity = 512;
+        // A non-null sentinel allows identity curves to be memoized without a LUT.
+        private static readonly double[] Identity = Array.Empty<double>();
 
         /// <summary>
         /// Gets (or builds and caches) a LUT for the given curve string.
@@ -22,10 +25,19 @@ namespace PadForge.Common
         /// </summary>
         public static double[] GetOrBuild(string curveString)
         {
-            if (string.IsNullOrEmpty(curveString) || curveString == "0")
+            if (string.IsNullOrEmpty(curveString) || curveString == "0"
+                || curveString == "0,0;1,1" || curveString == "0.000,0.000;1.000,1.000")
                 return null;
 
-            return _cache.GetOrAdd(curveString, Build);
+            if (!_cache.TryGetValue(curveString, out var value))
+            {
+                // A curve editor can produce thousands of unique strings.
+                // Bound retention; compiled configurations keep their own LUTs.
+                // Only misses touch Count/Clear, never the warmed polling path.
+                if (_cache.Count >= CacheCapacity) _cache.Clear();
+                value = _cache.GetOrAdd(curveString, Build);
+            }
+            return ReferenceEquals(value, Identity) ? null : value;
         }
 
         /// <summary>O(1) LUT lookup with linear interpolation between entries.</summary>
@@ -86,13 +98,7 @@ namespace PadForge.Common
         /// <summary>Check if a curve string represents linear (no curve).</summary>
         public static bool IsLinear(string s)
         {
-            if (string.IsNullOrEmpty(s) || s == "0") return true;
-            if (double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double v)
-                && Math.Abs(v) < 0.5) return true;
-            var pts = Parse(s);
-            if (pts.Count == 2 && Math.Abs(pts[0].X) < 0.001 && Math.Abs(pts[0].Y) < 0.001
-                && Math.Abs(pts[1].X - 1) < 0.001 && Math.Abs(pts[1].Y - 1) < 0.001) return true;
-            return false;
+            return GetOrBuild(s) == null;
         }
 
         /// <summary>Normalizes a curve string by round-tripping through Parse→Serialize.
@@ -109,8 +115,8 @@ namespace PadForge.Common
         {
             if (string.IsNullOrEmpty(curveString)) return LocalizePresetName(Presets[0].Name);
             var normalized = Normalize(curveString);
-            foreach (var (name, serialized) in Presets)
-                if (normalized == Normalize(serialized)) return LocalizePresetName(name);
+            for (int i = 0; i < Presets.Length; i++)
+                if (normalized == CanonicalPresets[i]) return LocalizePresetName(Presets[i].Name);
             return Strings.Instance.Curve_Custom;
         }
 
@@ -143,6 +149,9 @@ namespace PadForge.Common
             ("Delay",      "0,0;0.8,0.2;1,1"),
         };
 
+        private static readonly string[] CanonicalPresets =
+            Array.ConvertAll(Presets, p => Normalize(p.Serialized));
+
         private static string LocalizePresetName(string internalName) => internalName switch
         {
             "Linear"     => Strings.Instance.Curve_Linear,
@@ -159,6 +168,23 @@ namespace PadForge.Common
         private static double[] Build(string s)
         {
             var points = Parse(s);
+            return BuildUncached(points) ?? Identity;
+        }
+
+        // Called once per editor redraw, not for each graph pixel.
+        internal static double[] BuildUncached(List<(double X, double Y)> points)
+        {
+            if (points.Count >= 2 && points[0] == (0.0, 0.0) && points[^1] == (1.0, 1.0))
+            {
+                bool exactIdentity = true;
+                for (int i = 1; i < points.Count; i++)
+                    if (points[i].X != points[i].Y || points[i].X <= points[i - 1].X)
+                    {
+                        exactIdentity = false;
+                        break;
+                    }
+                if (exactIdentity) return null;
+            }
             return BuildSplineLut(points);
         }
 

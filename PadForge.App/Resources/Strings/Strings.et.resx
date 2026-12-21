@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minutit (0 = mitte kunagi)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Määramata</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Mootor peatatud</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Seadmete ootamine</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Virtuaalse kontrolleri tõrge</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Sepistab</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ettevalmistamine</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuaalsed kontrollerid lubatud</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuaalsed kontrollerid keelatud</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Millist vajutust mäng näeb, kui paari mõlemad klahvid on all</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Hoiab kangi veidi kõrvale, et mängud näitaksid kontrolleri viipasid</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Sepistab</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Töös {0} / {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Valige loendist makro või vajutage uue loomiseks nuppu + pealkirja Makrod kõrval.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Toores</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Käivitamise ja minimeerimise käitumine.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimeeri teavitusalale</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sulge teavitusalale</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge jääb tööle, kui klõpsate nuppu Sulge või vajutate Alt+F4. Väljumiseks kasutage teavitusala menüüs käsku Välju.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Akna minimeerimisel jääb PadForge tegumiriba asemel teavitusalale.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge käivitub teavitusalal või minimeerituna tegumiribal, kui Minimeeri teavitusalale on välja lülitatud. Programm töötab ja vastendab tavapäraselt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käivita PadForge automaatselt, kui logite Windowsi sisse. Kui see on sees, käivitub PadForge ka ilma Windowsi viipata otsetee, skripti või muu programmi kaudu.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge jääb tööle, kui klõpsate nuppu Sulge või vajutate Alt+F4. Väljumiseks kasutage teavitusala menüüs käsku Välju.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Akna minimeerimisel jääb VibeForge tegumiriba asemel teavitusalale.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge käivitub teavitusalal või minimeerituna tegumiribal, kui Minimeeri teavitusalale on välja lülitatud. Programm töötab ja vastendab tavapäraselt.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käivita VibeForge automaatselt, kui logite Windowsi sisse. Kui see on sees, käivitub VibeForge ka ilma Windowsi viipata otsetee, skripti või muu programmi kaudu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge töötab asukohast {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ei saanud luua lukku, mis lubab töötada ainult ühel koopial, seega ta ei käivitunud.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Kuva alati teavitusalal</value></data>

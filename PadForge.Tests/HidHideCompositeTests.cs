@@ -454,7 +454,7 @@ namespace PadForge.Tests
             Assert.True(end > at);
             string body = svc.Substring(at, end - at);
 
-            Assert.Contains("var keepOutSet = BuildHidHideKeepOut(snapshot, null, rowsCurrent, HidHideController.IsManagedDevice);", body);
+            Assert.Contains("var keepOutSet = BuildHidHideKeepOut(snapshot, null, rowsCurrent, HidHideController.IsManagedDevice,", body);
             Assert.Contains("HIDHIDE keepout n={keepOutSet.Count}", body);
             Assert.Contains("ExpandToBaseContainerAndChildren(instanceId, keepOut, kept)", body);
             Assert.Contains("if (keepOut(realId)) { kept.Add(realId); continue; }", body);

@@ -115,7 +115,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>iminota (0 = nta na rimwe)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ntigihujwe</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -136,7 +136,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Moteri yahagaze</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Itegereje ibikoresho</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Kontorola y'ikoranabuhanga yanze gukora</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Irakora</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Iratangira</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontorola z'ikoranabuhanga zirakora</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontorola z'ikoranabuhanga zahagaritswe</value></data>
@@ -308,7 +308,7 @@
   <data name="Pad_Socd_FoldHint" xml:space="preserve"><value>Ikanda imikino ibona iyo buto zombi z'itsinda rimwe zikanzwe icyarimwe</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Ikanda imikino ibona iyo imfunguzo zombi z'itsinda rimwe zikanzwe icyarimwe</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Irakora</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Dashboard_GameMods" xml:space="preserve"><value>Mod z'imikino</value></data>
   <data name="Dashboard_GameModsDescription" xml:space="preserve"><value>Yemerera mod z'imikino zakorewe DSX gushyiraho adaptive trigger, lightbar, amatara y'abakinnyi n'itara rya mute bya DualSense cyangwa DualShock 4.</value></data>
   <data name="Dashboard_EnableGameMods" xml:space="preserve"><value>Emera mod z'imikino za DSX</value></data>
@@ -547,10 +547,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Uko itangira n'uko idirishya rigabanywa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Gabanya ijye muri system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Funga ijye muri system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Komeza PadForge ikora iyo ukanze Funga cyangwa Alt+F4. Koresha Sohoka muri menu ya system tray kugira ngo uyifunge burundu.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gumisha PadForge mu gice cy'amatangazo iyo ugabanyije idirishya, aho kuyishyira kuri taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tangiza PadForge muri system tray, cyangwa igabanyijwe kuri taskbar iyo Gabanya ijye muri system tray izimye. Irakora kandi igahuza nk'ibisanzwe.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tangiza PadForge mu buryo bwikora iyo winjiye muri Windows. Iyo ibi bifunguye, PadForge inatangira idasabye uruhushya rwa Windows iyo itangijwe n'inzira ngufi, skripiti cyangwa indi porogaramu.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Komeza VibeForge ikora iyo ukanze Funga cyangwa Alt+F4. Koresha Sohoka muri menu ya system tray kugira ngo uyifunge burundu.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gumisha VibeForge mu gice cy'amatangazo iyo ugabanyije idirishya, aho kuyishyira kuri taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tangiza VibeForge muri system tray, cyangwa igabanyijwe kuri taskbar iyo Gabanya ijye muri system tray izimye. Irakora kandi igahuza nk'ibisanzwe.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tangiza VibeForge mu buryo bwikora iyo winjiye muri Windows. Iyo ibi bifunguye, VibeForge inatangira idasabye uruhushya rwa Windows iyo itangijwe n'inzira ngufi, skripiti cyangwa indi porogaramu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ikora iturutse muri {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ntiyashoboye gukora ifunga riyigumisha kuri kopi imwe ikora, bityo ntiyatangiye.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Hora igaragara muri system tray</value></data>

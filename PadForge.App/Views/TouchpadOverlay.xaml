@@ -46,9 +46,9 @@
                 <Canvas FlowDirection="LeftToRight" x:Name="RootCanvas" ClipToBounds="True"
                         IsHitTestVisible="False">
                     <Ellipse x:Name="Finger0Dot" Width="20" Height="20"
-                             Fill="#80FF6600" Visibility="Collapsed"/>
+                             Fill="{DynamicResource Ember80Brush}" Visibility="Collapsed"/>
                     <Ellipse x:Name="Finger1Dot" Width="20" Height="20"
-                             Fill="#800066FF" Visibility="Collapsed"/>
+                             Fill="{DynamicResource ColdInput80Brush}" Visibility="Collapsed"/>
                 </Canvas>
             </Grid>
 

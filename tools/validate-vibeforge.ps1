@@ -1,0 +1,213 @@
+[CmdletBinding()]
+param(
+    [switch]$NoBuild,
+    [switch]$SkipBenchmark
+)
+
+$ErrorActionPreference = 'Stop'
+if ($env:OS -ne 'Windows_NT') {
+    throw 'VibeForge validation requires Windows and the .NET 10 SDK.'
+}
+
+$repo = Split-Path -Parent $PSScriptRoot
+$project = Join-Path $repo 'PadForge.Tests\PadForge.Tests.csproj'
+$stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff')
+$suffix = [Guid]::NewGuid().ToString('N').Substring(0, 8)
+$results = Join-Path $repo "publish_output\validation\$stamp-$suffix"
+New-Item -ItemType Directory -Path $results -Force | Out-Null
+$log = Join-Path $results 'validation.log'
+$trx = Join-Path $results 'vibeforge.trx'
+$summaryPath = Join-Path $results 'summary.txt'
+
+# This deliberately excludes the unrelated upstream integration, hardware,
+# web, workshop, automation and locale-coverage suites.
+$classes = @(
+    'StickOutputTransformTests',
+    'StickOutputIntegrationTests',
+    'StickPrecisionTuningTests',
+    'StickCleanupStateTests',
+    'StickSmoothingStateTests',
+    'CompiledGamepadTuningTests',
+    'PreparedStickOutputTests',
+    'RadialResponseCurveTests',
+    'StickBoundaryTests',
+    'AntiDeadZoneMigrationTests',
+    'AntiDeadZoneRadialTests',
+    'AntiDeadZoneRestTests',
+    'CurveRangeShapingTests',
+    'PollingRateLevelsTests',
+    'Dev023TuningAccuracyTests',
+    'Dev024DeadzoneGeometryTests',
+    'Dev025TemporaryEdgeTests',
+    'Dev026StickMonitorTests',
+    'Dev027ControllerFeatureTests',
+    'Dev028BrandingAssetsTests',
+    'Dev029RocketLeagueProfileTests',
+    'Dev030RocketLeagueGuideTests',
+    'Dev031AboutPageTests',
+    'Dev032ReleaseRegressionTests',
+    'AutomaticHidHideTests',
+    'VibeForgeLocalOnlyTests',
+    'StickTuningWorkspaceTests',
+    'PercentEditTests',
+    'VibingBrandingTests',
+    'VibeForgeBlueThemeTests',
+    'VibeFlameGeometryTests',
+    'SettingsViewModelProfilesTests',
+    'ProfileRuntimeSwitchTests',
+    'CurveEditorPointEditTests'
+)
+$cases = @(
+    'AuditRound36FixTests.LegacyDriverStatus_IsDemandGatedBeforeTheRailIsBuilt',
+    'AuditRound36FixTests.MidiEndpointJanitor_SchedulesOnlyForLegacyMidiOutput',
+    'AboutPageTests.ThePageReadsTopToBottomAsItsBoard',
+    'AboutPageTests.VibeForgeCardShowsVersionAndUpstreamSourceWithoutUpdateControls',
+    'AboutInvitationTests.FocusedAboutPage_OmitsInvitationAndPreservesUpstreamAttribution',
+    'AboutPageTests.ThePageReadsInOneColumn_WhateverTheCreditsShow',
+    'AboutPageTests.TheCreditsFoldAndTheFieldFindsACredit',
+    'SettingsPageTests.EverySearchableRowIsAnItem',
+    'PageOrderContractTests.Settings_CardsRunInTheDecidedOrder',
+    'SearchLocatorTests.ASettingOfAnotherSettingsGroup_IsFound_AndItsGroupOpens'
+)
+$filter = (($classes + $cases) | ForEach-Object { "FullyQualifiedName~$_" }) -join '|'
+
+$testArgs = @(
+    'test', $project, '-c', 'Release',
+    '--filter', $filter,
+    '--results-directory', $results,
+    '--logger', 'trx;LogFileName=vibeforge.trx',
+    '--logger', 'console;verbosity=detailed'
+)
+if ($NoBuild) {
+    $testArgs += '--no-build'
+}
+
+$oldBench = [Environment]::GetEnvironmentVariable('VIBEFORGE_BENCH', 'Process')
+$oldEap = $ErrorActionPreference
+$exitCode = 1
+
+try {
+    if ($SkipBenchmark) {
+        $env:VIBEFORGE_BENCH = '0'
+    } else {
+        $env:VIBEFORGE_BENCH = '1'
+    }
+
+    Write-Host "Results folder: $results"
+    Write-Host 'Running focused Release tests. The first run also builds all project references.'
+
+    # Preserve stderr in the log in Windows PowerShell as well as PowerShell 7.
+    # A nonzero dotnet exit code is checked explicitly below.
+    $ErrorActionPreference = 'Continue'
+    & dotnet @testArgs 2>&1 | Tee-Object -FilePath $log
+    $exitCode = $LASTEXITCODE
+}
+finally {
+    $ErrorActionPreference = $oldEap
+    [Environment]::SetEnvironmentVariable('VIBEFORGE_BENCH', $oldBench, 'Process')
+}
+
+$summary = @(
+    'VibeForge DEV032 - release validation'
+    "dotnet exit code: $exitCode"
+    "Benchmark requested: $(-not $SkipBenchmark)"
+    "Build requested: $(-not $NoBuild)"
+)
+if (Test-Path -LiteralPath $trx -PathType Leaf) {
+    try {
+        [xml]$result = Get-Content -LiteralPath $trx -Raw
+        $counters = $result.SelectSingleNode("//*[local-name()='ResultSummary']/*[local-name()='Counters']")
+        if ($null -eq $counters) { throw "No test counters in $trx" }
+        $total = [int]$counters.GetAttribute('total')
+        $executed = [int]$counters.GetAttribute('executed')
+        $passed = [int]$counters.GetAttribute('passed')
+        $failed = [int]$counters.GetAttribute('failed')
+        $skipped = [int]$counters.GetAttribute('notExecuted')
+        $summary += "Discovered: $total; executed: $executed; passed: $passed; failed: $failed; not executed: $skipped"
+        if ($executed -eq 0 -or $passed -ne $executed -or $failed -ne 0 -or $skipped -ne 0 -or $total -ne $executed) { $exitCode = 1 }
+
+        # Check that every requested class AND individual case actually ran.
+        # This catches a stale --no-build binary, typo or dropped test group,
+        # even when dotnet test reports success for the remaining tests.
+        $passedIds = @{}
+        foreach ($row in $result.SelectNodes("//*[local-name()='UnitTestResult']")) {
+            if ($row.GetAttribute('outcome') -eq 'Passed') {
+                $passedIds[$row.GetAttribute('testId')] = $true
+            } else {
+                $exitCode = 1
+            }
+        }
+        $ranClasses = @{}
+        $ranCases = @{}
+        foreach ($unit in $result.SelectNodes("//*[local-name()='UnitTest']")) {
+            if (-not $passedIds.ContainsKey($unit.GetAttribute('id'))) { continue }
+            $method = $unit.SelectSingleNode("*[local-name()='TestMethod']")
+            if ($null -eq $method) { continue }
+            $class = (($method.GetAttribute('className') -split ',')[0] -split '\.')[-1]
+            $name = ($method.GetAttribute('name') -split '\.')[-1]
+            $ranClasses[$class] = $true
+            $ranCases["$class.$name"] = $true
+        }
+        $missingClasses = @($classes | Where-Object { -not $ranClasses.ContainsKey($_) })
+        $missingCases = @($cases | Where-Object { -not $ranCases.ContainsKey($_) })
+        $summary += "Required groups: $($classes.Count - $missingClasses.Count)/$($classes.Count); individual cases: $($cases.Count - $missingCases.Count)/$($cases.Count)"
+        if ($missingClasses.Count -gt 0 -or $missingCases.Count -gt 0) {
+            $summary += "Missing or unsuccessful checks: $(($missingClasses + $missingCases) -join ', ')"
+            $exitCode = 1
+        }
+
+        if (-not $SkipBenchmark) {
+            # Locale-invariant output, with one required result per scenario.
+            # Timing is measured, not compared against fixed machine-specific
+            # thresholds. Dedicated allocation tests enforce zero allocations.
+            $expectedBenchmarks = @(
+                'DEV009 geometry (one stick)',
+                'DEV010 prepared geometry (one stick)',
+                'Full floor path, clamped to zero (one stick)',
+                'DEV010 zero-floor fast path (one stick)',
+                'Default cached pipeline (two sticks + triggers)',
+                'Explicit linear cached pipeline (two sticks + triggers)',
+                'Hybrid cached pipeline (two sticks + triggers)',
+                'Hybrid cached pipeline + cleanup (two sticks + triggers)',
+                'Hybrid cached pipeline + temporary edges (two sticks + triggers)',
+                'Hybrid cached pipeline + cleanup + temporary edges (two sticks + triggers)'
+            )
+            $benchLines = @(
+                $result.SelectNodes("//*[local-name()='StdOut']") |
+                ForEach-Object { $_.InnerText -split '\r?\n' }
+                if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log }
+            )
+            $summary += ''
+            $summary += 'Managed tuning benchmark (not controller-to-game latency):'
+            foreach ($label in $expectedBenchmarks) {
+                $pattern = [regex]::Escape($label) + ': median (\d+(?:\.\d+)?) ns/sample; min window bytes=(\d+) \(\d+ samples\)'
+                $matchesForLabel = @($benchLines | ForEach-Object {
+                    $match = [regex]::Match($_, $pattern)
+                    if ($match.Success) { $match.Value }
+                } | Select-Object -Unique)
+                if ($matchesForLabel.Count -ne 1) {
+                    $summary += "Missing or inconsistent benchmark: $label"
+                    $exitCode = 1
+                } else {
+                    $summary += $matchesForLabel[0]
+                }
+            }
+        }
+    }
+    catch {
+        $summary += "Unable to validate TRX results: $($_.Exception.Message)"
+        $exitCode = 1
+    }
+} else {
+    $summary += 'No TRX produced; build or test startup did not complete.'
+    $exitCode = 1
+}
+$summary += ''
+$summary += "Validation exit code: $exitCode"
+$summary | Set-Content -LiteralPath $summaryPath -Encoding UTF8
+$summary | ForEach-Object { Write-Host $_ }
+Write-Host "Summary: $summaryPath"
+Write-Host "Full log: $log"
+if ($exitCode -ne 0) {
+    throw 'VibeForge validation did not pass. Review the saved results before packaging.'
+}

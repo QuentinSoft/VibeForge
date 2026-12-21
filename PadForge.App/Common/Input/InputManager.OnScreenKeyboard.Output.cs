@@ -346,6 +346,7 @@ namespace PadForge.Common.Input
         /// keyboard menus ask for and removes the ones nothing asks for.</summary>
         private void ReconcileMenuKeyboards(long now)
         {
+            if (!PadForge.Services.ControllerOnlyPolicy.DesktopMappingEnabled) return;
             if (now - _oskHidCheckedMs < 250) return;
             _oskHidCheckedMs = now;
             lock (_oskHidTasks) _oskHidTasks.RemoveAll(t => t.IsCompleted);

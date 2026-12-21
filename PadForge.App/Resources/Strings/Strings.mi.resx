@@ -117,7 +117,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>meneti (0 = kore rawa)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Kāore i tautapatia</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -521,10 +521,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Te whanonga tīmatanga me te whakaiti.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Whakaiti ki te pae pūnaha</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kati ki te pae pūnaha</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kia rere tonu a PadForge ina pāwhiri koe i Kati, ina pēhi rānei i Alt+F4. Whakamahia a Puta i te tahua o te pae pūnaha hei puta.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kia noho a PadForge ki te wāhi pānui ina whakaiti koe i te matapihi, kaua ki te pae mahi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ka tīmata a PadForge ki te pae pūnaha, ka whakaitia rānei ki te pae mahi ina weto a Whakaiti ki te pae pūnaha. Ka rere, ka mahere hoki pērā i te tikanga.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ka tīmata aunoa a PadForge ina takiuru koe ki Windows. I te wā e kā ana tēnei, ka tīmata hoki a PadForge me te kore pātai a Windows mai i tētahi pokatata, tētahi hōtuhi, tētahi atu hōtaka rānei.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kia rere tonu a VibeForge ina pāwhiri koe i Kati, ina pēhi rānei i Alt+F4. Whakamahia a Puta i te tahua o te pae pūnaha hei puta.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kia noho a VibeForge ki te wāhi pānui ina whakaiti koe i te matapihi, kaua ki te pae mahi.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ka tīmata a VibeForge ki te pae pūnaha, ka whakaitia rānei ki te pae mahi ina weto a Whakaiti ki te pae pūnaha. Ka rere, ka mahere hoki pērā i te tikanga.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ka tīmata aunoa a VibeForge ina takiuru koe ki Windows. I te wā e kā ana tēnei, ka tīmata hoki a VibeForge me te kore pātai a Windows mai i tētahi pokatata, tētahi hōtuhi, tētahi atu hōtaka rānei.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Ka rere a PadForge mai i {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Kāore i taea e PadForge te hanga i te raka e mau ai ia ki tētahi tārua kotahi e rere ana, nō reira kāore ia i tīmata.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Whakaatu i te pae pūnaha i ngā wā katoa</value></data>

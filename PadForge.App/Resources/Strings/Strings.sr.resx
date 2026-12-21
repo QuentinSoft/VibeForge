@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>минута (0 = никад)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Хц</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Недодељено</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Механизам је заустављен</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Чекање уређаја</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Грешка виртуелног контролера</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ковање</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Иницијализација</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуелни контролери су омогућени</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуелни контролери су онемогућени</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Који притисак игра виде када су оба тастера пара притиснута</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Држи мали отклон палице да игре и даље приказују ознаке контролера</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ковање</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Активно: {0} од {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Изаберите макро са листе или притисните + поред „Макрои“ да бисте направили нови.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Сирово</value></data>
@@ -1165,10 +1165,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Понашање при покретању и минимизовању.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Минимизуј у системску палету</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Затвори у системску палету</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge наставља да ради када кликнете на „Затвори“ или притиснете Alt+F4. Да бисте изашли, користите „Изађи“ у менију системске палете.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Када минимизујете прозор, PadForge остаје у области за обавештења уместо на траци задатака.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge се покреће у системској палети, или минимизован на траци задатака када је искључено „Минимизуј у системску палету“. Програм ради и мапира као и обично.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се аутоматски покреће када се пријавите у Windows. Док је ово укључено, PadForge се покреће и без Windows упита из пречице, скрипте или другог програма.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>VibeForge наставља да ради када кликнете на „Затвори“ или притиснете Alt+F4. Да бисте изашли, користите „Изађи“ у менију системске палете.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Када минимизујете прозор, VibeForge остаје у области за обавештења уместо на траци задатака.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge се покреће у системској палети, или минимизован на траци задатака када је искључено „Минимизуј у системску палету“. Програм ради и мапира као и обично.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge се аутоматски покреће када се пријавите у Windows. Док је ово укључено, VibeForge се покреће и без Windows упита из пречице, скрипте или другог програма.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ради из {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge није могао да направи браву која га држи на једној покренутој копији, па се није покренуо.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Увек прикажи у системској палети</value></data>

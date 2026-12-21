@@ -108,7 +108,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>metsotswana</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Ga e a abelwa</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -253,7 +253,7 @@
   <data name="Pad_Kind_MouseButton" xml:space="preserve"><value>Konopo ya mouse</value></data>
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, seatla sa molema</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, seatla sa moja</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>E a bopa</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Golaganya</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>E golagantswe</value></data>
   <data name="RemoteLink_PairTitle" xml:space="preserve"><value>Kopanya le khomputara e nngwe?</value></data>
@@ -3372,7 +3372,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Main_EngineStopped" xml:space="preserve"><value>Enjine e emisitswe</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>E letetse didirisiwa</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Controller ya virtual e paletswe</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>E a bopa</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Go simolodisa</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Dicontroller tsa virtual di kgontshitswe</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Dicontroller tsa virtual ga di a kgontshiwa</value></data>
@@ -3581,8 +3581,8 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Boloka didirisiwa di fitlhilwe magareng ga go bula</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Fensetere</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Go simolola le go fokotsa.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Simolola PadForge mo system tray, kgotsa e fokoditswe mo taskbar fa Minimize to System Tray e timile. E dira le go mapa jaaka ka metlha.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Simolola PadForge ka boyona fa o tsena mo Windows.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Simolola VibeForge mo system tray, kgotsa e fokoditswe mo taskbar fa Minimize to System Tray e timile. E dira le go mapa jaaka ka metlha.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Simolola VibeForge ka boyona fa o tsena mo Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge e tsamaya go tswa mo {0}.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge ga e kgone go bala setshwantsho sa Steam sa motshameko o.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Tswelela o romela</value></data>

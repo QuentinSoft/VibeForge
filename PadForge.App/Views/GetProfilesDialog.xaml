@@ -68,7 +68,7 @@
                     <RadioButton x:Name="StartersTab" Style="{StaticResource DialogSegmentRadio}" GroupName="GetProfilesTab"
                                  Tag="Starters" Checked="Tab_Checked" AutomationProperties.AutomationId="GetProfiles_Starters"
                                  Content="{Binding GetProfiles_Starters, Source={x:Static strings:Strings.Instance}}"/>
-                    <RadioButton x:Name="CommunityTab" Style="{StaticResource DialogSegmentRadio}" GroupName="GetProfilesTab"
+                    <RadioButton Visibility="Collapsed" x:Name="CommunityTab" Style="{StaticResource DialogSegmentRadio}" GroupName="GetProfilesTab"
                                  Tag="Community" Checked="Tab_Checked" AutomationProperties.AutomationId="GetProfiles_Community"
                                  Content="{Binding GetProfiles_Community, Source={x:Static strings:Strings.Instance}}"/>
                     <RadioButton x:Name="FileTab" Style="{StaticResource DialogSegmentRadio}" GroupName="GetProfilesTab"

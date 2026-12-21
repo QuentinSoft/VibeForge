@@ -1,129 +1,41 @@
-name: Bug Report
-description: Report a verified bug or unexpected behavior in PadForge
+name: Bug report
+description: Report a reproducible problem in VibeForge.
 title: "[Bug] "
 labels: ["bug"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        ## Before You Start
-
-        Most "it does not work" reports turn out to be setup-order or configuration questions, not bugs. The PadForge issue tracker is for behavior that has already been raised in Discussions and either went unanswered or was confirmed as a bug.
-
-        If you are not certain this is a bug, open a [Q&A Discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) first. Bug reports filed without a prior Discussion link will be closed and redirected automatically.
-
-        Please use this form only after a Discussion thread confirmed the behavior is a bug, or your question went unanswered after a reasonable wait.
-
-  - type: input
-    id: discussion_link
-    attributes:
-      label: Discussion link
-      description: |
-        Link to the Discussion thread where this was raised as a question. The URL must point to a thread at `https://github.com/hifihedgehog/PadForge/discussions/N`. Reports without a valid link are closed automatically.
-      placeholder: "https://github.com/hifihedgehog/PadForge/discussions/123"
-    validations:
-      required: true
-
-  - type: textarea
-    id: description
-    attributes:
-      label: Description
-      description: What happened? What did you expect to happen instead?
-      placeholder: "Describe the bug..."
-    validations:
-      required: true
-
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to Reproduce
-      description: How can we reproduce this issue?
-      placeholder: |
-        1. Open PadForge
-        2. Go to...
-        3. Click on...
-        4. See error
-    validations:
-      required: true
-
   - type: input
     id: version
     attributes:
-      label: PadForge Version
-      description: Found in Settings or the title bar
-      placeholder: "e.g., v2.0.0-beta6"
+      label: VibeForge release tag or build
+      placeholder: v1.0.0
     validations:
       required: true
-
   - type: input
-    id: os
+    id: windows
     attributes:
-      label: Windows Version
-      description: "Run `winver` to check"
-      placeholder: "e.g., Windows 11 24H2"
+      label: Windows version and architecture
     validations:
       required: true
-
   - type: input
-    id: device
+    id: controller
     attributes:
-      label: Controller/Device
-      description: Which device(s) were you using when the bug occurred?
-      placeholder: "e.g., Xbox Wireless Controller, DualSense"
-
-  - type: dropdown
-    id: output_type
-    attributes:
-      label: Virtual Controller Type
-      description: Which output type were you using?
-      options:
-        - Xbox
-        - PlayStation
-        - Extended
-        - Keyboard+Mouse
-        - MIDI
-        - N/A
+      label: Controller model, USB/Bluetooth and virtual output type
     validations:
       required: true
-
   - type: textarea
-    id: logs
+    id: behavior
     attributes:
-      label: Log files
-      description: >-
-        Required. Reports without a log file are closed automatically. In PadForge, open Settings and find
-        the Diagnostics card. Click Start Recording on the Record a Problem row, make the problem happen,
-        then click Stop Recording. PadForge opens the recording for you to review, part by part. Click
-        Save…, pick where it goes, and drag that one file, PadForge-recording-(date).zip, into this box as
-        it is. If PadForge crashed, add crash.log from PadForge's own folder. Copy Summary puts the
-        recording's summary on the clipboard for the Description box above. For a problem you cannot make
-        happen on demand, turn on Keep the Last 60 Seconds under the card's More, then click Save the Last
-        60 Seconds when the problem comes. Save a Snapshot takes PadForge, Windows, your devices and
-        settings as they are now and opens them in the same review.
-        See https://padforge.org/docs/troubleshooting/#logs-and-diagnostics
-      placeholder: Drag the recording here.
+      label: Actual and expected behavior
     validations:
       required: true
-
   - type: textarea
-    id: additional
+    id: steps
     attributes:
-      label: Additional Context
-      description: Screenshots or anything else that might help
-
-  - type: checkboxes
-    id: validations
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
     attributes:
-      label: Pre-submission checklist
-      description: All five boxes must be checked before submitting.
-      options:
-        - label: I searched [existing issues](https://github.com/hifihedgehog/PadForge/issues?q=is%3Aissue) and [Discussions](https://github.com/hifihedgehog/PadForge/discussions) for the same problem.
-          required: true
-        - label: I opened a Q&A Discussion first, and the question was not resolved as a setup issue. The Discussion link is in the field above.
-          required: true
-        - label: I am running the latest PadForge release and can reproduce on a clean PadForge.xml.
-          required: true
-        - label: This is a verified bug, not a usage question.
-          required: true
-        - label: I am not requesting support for a pirated or otherwise illegitimately obtained game.
-          required: true
+      label: Screenshots, profile settings or logs (optional)
+      description: Remove personal information before attaching anything. Include driver and HidHide status if relevant.

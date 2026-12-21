@@ -20,12 +20,8 @@ namespace PadForge.ViewModels
         /// (AutomationHost.Apply).</summary>
         public bool EnableAutomation
         {
-            get => _enableAutomation;
-            set
-            {
-                if (SetProperty(ref _enableAutomation, value))
-                    OnPropertyChanged(nameof(AutomationAllowsLine));
-            }
+            get => false;
+            set { } // Retired in the controller-only edition; legacy profiles may still set it.
         }
 
         private AutomationLevel _automationLevel = AutomationLevel.Commands;

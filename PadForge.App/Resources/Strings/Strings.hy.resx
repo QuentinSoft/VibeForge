@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>րոպե (0 = երբեք)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Հց</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Չնշանակված</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Մեխանիզմը կանգնեցված է</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Սարքերի սպասում</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Վիրտուալ կառավարիչը ձախողվեց</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Դարբնում է</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Նախապատրաստում</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Վիրտուալ կառավարիչները միացված են</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Վիրտուալ կառավարիչները անջատված են</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Որ սեղմումը կտեսնեն խաղերը, երբ զույգի երկու ստեղները սեղմված են</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Պահում է ձողի փոքր շեղում, որպեսզի խաղերը շարունակեն ցույց տալ կառավարիչի հուշումները</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Դարբնում է</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Աշխատում է {0}՝ {1}-ից</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Ընտրեք մակրո ցանկից կամ սեղմեք «Մակրոներ»-ի կողքի + կոճակը՝ նորը ստեղծելու համար։</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Հում</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Գործարկման և ծալման վարքը։</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Ծալել համակարգային սկուտեղ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Փակել համակարգային սկուտեղ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Շարունակեք PadForge-ի աշխատանքը, երբ սեղմում եք Փակել կամ Alt+F4։ Դուրս գալու համար օգտագործեք համակարգային սկուտեղի ընտրացանկի Ելք։</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Պահեք PadForge-ը ծանուցումների տարածքում պատուհանը ծալելիս՝ առաջադրանքների գոտու փոխարեն։</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Մեկնարկեք PadForge-ը համակարգային սկուտեղում կամ ծալված առաջադրանքների գոտում, երբ «Ծալել համակարգային սկուտեղ»-ը անջատված է։ Այն աշխատում և կապակցում է սովորականի պես։</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge-ը մեկնարկում է ինքնաշխատ, երբ մուտք եք գործում Windows։ Քանի դեռ սա միացված է, PadForge-ը մեկնարկում է նաև առանց Windows-ի հարցման՝ դյուրանցումից, սկրիպտից կամ մեկ այլ ծրագրից։</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Շարունակեք VibeForge-ի աշխատանքը, երբ սեղմում եք Փակել կամ Alt+F4։ Դուրս գալու համար օգտագործեք համակարգային սկուտեղի ընտրացանկի Ելք։</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Պահեք VibeForge-ը ծանուցումների տարածքում պատուհանը ծալելիս՝ առաջադրանքների գոտու փոխարեն։</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Մեկնարկեք VibeForge-ը համակարգային սկուտեղում կամ ծալված առաջադրանքների գոտում, երբ «Ծալել համակարգային սկուտեղ»-ը անջատված է։ Այն աշխատում և կապակցում է սովորականի պես։</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>VibeForge-ը մեկնարկում է ինքնաշխատ, երբ մուտք եք գործում Windows։ Քանի դեռ սա միացված է, VibeForge-ը մեկնարկում է նաև առանց Windows-ի հարցման՝ դյուրանցումից, սկրիպտից կամ մեկ այլ ծրագրից։</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge-ը աշխատում է այստեղից՝ {0}։</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-ը չկարողացավ ստեղծել փական, որը թույլ է տալիս աշխատել միայն մեկ օրինակի, ուստի չմեկնարկեց։</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Միշտ ցույց տալ համակարգային սկուտեղում</value></data>

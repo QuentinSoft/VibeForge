@@ -116,7 +116,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>feeb (0 = yeej tsis)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Tsis tau muab</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -4373,10 +4373,10 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Kev pib thiab kev ua kom me.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Ua kom me mus rau system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kaw mus rau system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cia PadForge khiav thaum koj nyem Kaw los sis nias Alt+F4. Siv Tawm hauv cov ntawv qhia system tray kom tawm.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cia PadForge nyob hauv thaj chaw ceeb toom thaum koj ua kom lub qhov rai me, tsis yog nyob rau ntawm taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge pib hauv system tray, los sis me rau ntawm taskbar thaum Ua kom me mus rau system tray kaw. Nws tseem khiav thiab map ib yam li qub.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pib PadForge nws tus kheej thaum koj nkag rau Windows.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cia VibeForge khiav thaum koj nyem Kaw los sis nias Alt+F4. Siv Tawm hauv cov ntawv qhia system tray kom tawm.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cia VibeForge nyob hauv thaj chaw ceeb toom thaum koj ua kom lub qhov rai me, tsis yog nyob rau ntawm taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge pib hauv system tray, los sis me rau ntawm taskbar thaum Ua kom me mus rau system tray kaw. Nws tseem khiav thiab map ib yam li qub.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pib VibeForge nws tus kheej thaum koj nkag rau Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge khiav los ntawm {0}.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge nyeem tsis tau cov ntaub ntawv ntawd.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge nrhiav tsis tau cov ntaub ntawv ntawd.</value></data>

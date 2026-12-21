@@ -175,6 +175,6 @@ namespace PadForge.Models3D
         internal static readonly Color HeadLight = Color.FromRgb(89, 89, 89);
 
         /// <summary>The ember light's color, the page's own.</summary>
-        internal static readonly Color RimLight = Color.FromRgb(0x5A, 0x32, 0x1C);
+        internal static readonly Color RimLight = Color.FromRgb(0x26, 0x3F, 0x66);
     }
 }

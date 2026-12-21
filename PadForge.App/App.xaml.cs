@@ -294,28 +294,7 @@ namespace PadForge
             // inside) as they first show, nothing on screen changing.
             PadForge.Common.AccessibleNames.Start();
 
-            // In-app updates (#457). A copy started from the update folder with
-            // --apply-update is the installer, not PadForge: it replaces the
-            // copy that started it and exits. This runs before everything below,
-            // the single-instance check included, because the old copy still
-            // holds that lock while it closes.
-            if (Services.UpdateService.TryRunApplyMode(e.Args, new UpdateHelperUi()))
-            {
-                // The old copy reads the exit code when the helper leaves
-                // before reporting ready (UpdateService.WrongBuildExitCode).
-                Shutdown(Environment.ExitCode);
-                return;
-            }
-
-            // A committed update helper holds a lease on this exe until it
-            // starts PadForge again itself. A launch meanwhile, from the Start
-            // menu or a launcher, leaves quietly: it would hold the very file
-            // being replaced.
-            if (Services.UpdateService.IsUpdateInProgress(Environment.ProcessPath))
-            {
-                Shutdown();
-                return;
-            }
+            // No upstream installer/apply mode: VibeForge is maintained independently.
 
             _singleInstanceMutex = TakeSingleInstanceLock(out bool isNewInstance);
             if (_singleInstanceMutex == null)
@@ -357,16 +336,6 @@ namespace PadForge
 
             StartupArgs = e.Args ?? Array.Empty<string>();
             StartupRequest = PadForge.Common.CommandLineSwitches.Parse(StartupArgs);
-
-            // An update Install Updates Automatically downloaded last session
-            // installs now, before the engine, the drivers or a window start.
-            // The helper starts PadForge again with every switch of this
-            // start, since none of them has run yet.
-            if (Services.UpdateService.TryStartPendingInstall(StartupArgs))
-            {
-                Shutdown();
-                return;
-            }
 
             base.OnStartup(e);
 
@@ -422,7 +391,8 @@ namespace PadForge
                 {
                     try
                     {
-                        var netRoot = Path.Combine(Path.GetTempPath(), ".net", "PadForge");
+                        var bundleName = Path.GetFileNameWithoutExtension(Environment.ProcessPath) ?? "PadForge";
+                        var netRoot = Path.Combine(Path.GetTempPath(), ".net", bundleName);
                         if (Directory.Exists(netRoot))
                         {
                             extractionDir = Directory.EnumerateDirectories(netRoot)

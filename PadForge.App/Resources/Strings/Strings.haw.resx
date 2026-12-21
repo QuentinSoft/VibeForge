@@ -112,7 +112,7 @@
   <data name="Common_None" xml:space="preserve"><value>ʻAʻohe</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>kekona</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>ʻAʻole i hāʻawi ʻia</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -132,7 +132,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Ua kū ka ʻenekini</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Ke kali nei i nā hāmeʻa</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Ua hāʻule ka controller virtual</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Ke kuʻi nei</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Ke hoʻomākaukau nei</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ua hoʻā ʻia nā controller virtual</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ua pio nā controller virtual</value></data>
@@ -279,7 +279,7 @@
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, lima hema</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, lima ʻākau</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Ke kuʻi nei</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="GameMods_PortInUse_Format" xml:space="preserve"><value>Ke hoʻohana ʻia nei ka port {0} e kekahi polokalamu ʻē aʻe, e like me DSX. E pani iā ia a i ʻole e koho i kekahi port ʻē aʻe.</value></data>
   <data name="GameMods_UnknownSender" xml:space="preserve"><value>He mod pāʻani</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Hōʻole</value></data>
@@ -306,8 +306,8 @@
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Hoʻohui i kekahi kumuhana…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Pukaaniani</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ʻAno o ka hoʻomaka a me ka hoʻoliʻiliʻi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Hoʻomaka ʻo PadForge ma ka system tray, a i ʻole hoʻēmi ʻia ma ka taskbar inā pio ʻo Minimize to System Tray. Holo a hoʻonohonoho ʻo ia e like me ka maʻamau.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Hoʻomaka ʻakomi ʻo PadForge ke komo ʻoe i Windows.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Hoʻomaka ʻo VibeForge ma ka system tray, a i ʻole hoʻēmi ʻia ma ka taskbar inā pio ʻo Minimize to System Tray. Holo a hoʻonohonoho ʻo ia e like me ka maʻamau.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Hoʻomaka ʻakomi ʻo VibeForge ke komo ʻoe i Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Holo ʻo PadForge mai {0}.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Nā hoʻohou</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Nānā ʻakomi i nā hoʻohou</value></data>

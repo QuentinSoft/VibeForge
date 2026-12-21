@@ -81,6 +81,9 @@ namespace PadForge.Services
         /// </summary>
         public void AssignDeviceToSlot(Guid instanceGuid, int slotIndex)
         {
+            if (!ControllerOnlyPolicy.AllowsDevice(SettingsManager.FindDeviceByInstanceGuid(instanceGuid))) return;
+            if ((uint)slotIndex >= (uint)_mainVm.Pads.Count || !ControllerOnlyPolicy.AllowsOutput(_mainVm.Pads[slotIndex].OutputType)) return;
+
             if (slotIndex < 0 || slotIndex >= InputManager.MaxPads) return;
 
             var row = _mainVm.Devices.Devices
@@ -153,8 +156,7 @@ namespace PadForge.Services
 
             row.SetAssignedSlots(SettingsManager.GetAssignedSlots(instanceGuid));
 
-            // Auto-enable input hiding defaults for newly assigned devices.
-            AutoEnableHidingDefaults(udForGuid, row);
+            // Physical controller hiding follows the live virtual slot, not a saved flag.
 
             _settingsService.MarkDirty();
             SettingsService.RefreshMappingSetsFromLegacy();
@@ -410,6 +412,7 @@ namespace PadForge.Services
         /// </summary>
         public int CreateSlot(VirtualControllerType controllerType = VirtualControllerType.Xbox)
         {
+            if (!ControllerOnlyPolicy.AllowsNewController(controllerType)) return -1;
             // Per-type capacity (VR is capped at one, see
             // SettingsManager.CanSlotTakeType). Guarding here means every
             // present and future caller inherits it.
@@ -1135,42 +1138,6 @@ namespace PadForge.Services
                 System.Globalization.CultureInfo.InvariantCulture, out index);
         }
 
-        // ─────────────────────────────────────────────
-        //  Auto-enable hiding defaults
-        // ─────────────────────────────────────────────
-
-        /// <summary>
-        /// Sets default input hiding options when a device is newly assigned to a slot.
-        /// Gamepads: HidHide auto-ON (if installed). Keyboards and mice get
-        /// nothing turned on, because consuming someone's only keyboard or
-        /// mouse locks them out of Windows. A row with no Hide from Games
-        /// switch gets nothing either: the Test Controller, a replay, a web
-        /// controller or a program's device has no HID instance to cloak,
-        /// and a tick the user cannot see or clear held the HidHide
-        /// uninstall back.
-        /// </summary>
-        internal static void AutoEnableHidingDefaults(UserDevice ud, DeviceRowViewModel row, Func<bool> hidHideAvailable = null)
-        {
-            if (ud == null || row == null || !row.ShowHidHideToggle) return;
-
-            bool isGamepad = ud.CapType == InputDeviceType.Gamepad ||
-                             ud.CapType == InputDeviceType.Joystick ||
-                             ud.CapType == InputDeviceType.Driving ||
-                             ud.CapType == InputDeviceType.Flight ||
-                             ud.CapType == InputDeviceType.FirstPerson;
-
-            if (isGamepad)
-            {
-                // Auto-enable HidHide if the driver is available.
-                if ((hidHideAvailable ?? HidHideController.IsAvailable)())
-                {
-                    ud.HidHideEnabled = true;
-                    row.HidHideEnabled = true;
-                }
-            }
-            // Keyboards and mice: do NOT auto-enable consumption — blocking
-            // someone's only mouse/keyboard locks them out of Windows.
-        }
 
     }
 

@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>دقيقة (0 = أبدا)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>هرتز</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>غير معين</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>المحرك متوقف</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>بانتظار الأجهزة</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>فشلت وحدة التحكم الظاهرية</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>قيد السبك</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>جارٍ التهيئة</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>وحدات التحكم الظاهرية مفعلة</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>وحدات التحكم الظاهرية معطلة</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>أي ضغطة تراها الألعاب عند الضغط على مفتاحي زوج معا</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>يثبّت انحرافا صغيرا للعصا لتواصل الألعاب عرض رموز وحدة التحكم</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>قيد السبك</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>مباشر: {0} من {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>اختر ماكرو من القائمة، أو اضغط + بجانب «وحدات الماكرو» لإنشاء واحد.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>خام</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>سلوك بدء التشغيل والتصغير.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>التصغير إلى علبة النظام</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>الإغلاق إلى علبة النظام</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>يبقي PadForge قيد التشغيل عندما تنقر «إغلاق» أو تضغط Alt+F4. استخدم «خروج» في قائمة علبة النظام للإنهاء.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>يبقي PadForge في منطقة الإعلام عند تصغير النافذة، بدلا من شريط المهام.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>يبدأ PadForge في علبة النظام، أو مصغرا على شريط المهام عندما يكون «التصغير إلى علبة النظام» متوقفا. يعمل البرنامج وينفذ التعيينات كالمعتاد.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>تشغيل PadForge تلقائيا عند تسجيل دخولك إلى Windows. ما دام هذا الخيار مفعلا، يبدأ PadForge أيضا من دون مطالبة Windows من اختصار أو سكربت أو برنامج آخر.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>يبقي VibeForge قيد التشغيل عندما تنقر «إغلاق» أو تضغط Alt+F4. استخدم «خروج» في قائمة علبة النظام للإنهاء.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>يبقي VibeForge في منطقة الإعلام عند تصغير النافذة، بدلا من شريط المهام.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>يبدأ VibeForge في علبة النظام، أو مصغرا على شريط المهام عندما يكون «التصغير إلى علبة النظام» متوقفا. يعمل البرنامج وينفذ التعيينات كالمعتاد.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>تشغيل VibeForge تلقائيا عند تسجيل دخولك إلى Windows. ما دام هذا الخيار مفعلا، يبدأ VibeForge أيضا من دون مطالبة Windows من اختصار أو سكربت أو برنامج آخر.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>يعمل PadForge من {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>تعذر على PadForge إنشاء القفل الذي يبقيه نسخة واحدة قيد التشغيل، لذا لم يبدأ.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>الإظهار دائما في علبة النظام</value></data>

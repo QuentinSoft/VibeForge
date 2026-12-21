@@ -1,5 +1,7 @@
 # PadForge: Build & Project Reference
 
+> VibeForge retains this upstream technical reference for the inherited projects and dependencies. Some features and upstream-specific instructions do not apply to this fork. For the supported VibeForge release workflow, see [README.md](README.md) and `tools/release-vibeforge.ps1`.
+
 ## Overview
 
 PadForge is a controller mapping utility (fork of [x360ce](https://github.com/x360ce/x360ce)) rebuilt with:

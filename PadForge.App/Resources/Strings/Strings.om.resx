@@ -118,7 +118,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>daqiiqaa (0 = gonkumaa)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Hin ramadamne</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -165,7 +165,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Meeshaalee eeggachaa jira</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Kontirolaan fakkeessaa hin milkoofne</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Tumaa jira</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Jalqabaa jira</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontirolaawwan fakkeessaa banameera</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontirolaawwan fakkeessaa cufameera</value></data>
@@ -348,8 +348,8 @@
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Teemii haaraa…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Foddaa</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Amala jalqabuu fi xiqqeessuu.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge system tray keessatti jalqaba, ykn yoo Minimize to System Tray cufame taskbar irratti xiqqeeffamee jalqaba. Akkuma yeroo hundaa hojjeta, ni ramadas.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Yeroo Windows seentu PadForge ofumaan jalqabi.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge system tray keessatti jalqaba, ykn yoo Minimize to System Tray cufame taskbar irratti xiqqeeffamee jalqaba. Akkuma yeroo hundaa hojjeta, ni ramadas.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Yeroo Windows seentu VibeForge ofumaan jalqabi.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} irraa hojjeta.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Haaromsa</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Haaromsa ofumaan ilaali</value></data>
@@ -3196,7 +3196,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, harka bitaa</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, harka mirgaa</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Tumaa jira</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Godhi</value></data>
   <data name="Common_Rename" xml:space="preserve"><value>Maqaa jijjiiri</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Baafata haaraa</value></data>

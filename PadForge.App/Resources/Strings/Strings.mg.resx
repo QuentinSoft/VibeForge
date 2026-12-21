@@ -110,7 +110,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minitra (0 = tsy mihitsy)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Tsy voatendry</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -134,7 +134,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>Najanona ny motera</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Miandry fitaovana</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>Tsy nety ny contrôleur virtoaly</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>Manefy</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>Manomana</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Alefa ny contrôleur virtoaly</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Tsy alefa ny contrôleur virtoaly</value></data>
@@ -345,10 +345,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Ny fanombohana sy ny fanakelezana ny varavarankely.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Akelezo ho any amin'ny tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Akatony ho any amin'ny tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tazony mandeha i PadForge rehefa manindry ny Akatona na Alt+F4 ianao. Ampiasao ny Hiala ao amin'ny menu tray raha hiala.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tazony ao amin'ny faritra fampandrenesana i PadForge rehefa akelezinao ny varavarankely, fa tsy ao amin'ny taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Manomboka ao amin'ny tray i PadForge, na akelezina eo amin'ny taskbar rehefa maty ny Akelezo ho any amin'ny tray. Mandeha sy mampifanaraka toy ny mahazatra izy.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Alefaso ho azy i PadForge rehefa miditra amin'ny Windows ianao.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tazony mandeha i VibeForge rehefa manindry ny Akatona na Alt+F4 ianao. Ampiasao ny Hiala ao amin'ny menu tray raha hiala.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tazony ao amin'ny faritra fampandrenesana i VibeForge rehefa akelezinao ny varavarankely, fa tsy ao amin'ny taskbar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Manomboka ao amin'ny tray i VibeForge, na akelezina eo amin'ny taskbar rehefa maty ny Akelezo ho any amin'ny tray. Mandeha sy mampifanaraka toy ny mahazatra izy.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Alefaso ho azy i VibeForge rehefa miditra amin'ny Windows ianao.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Mandeha avy amin'ny {0} i PadForge.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Fanavaozana</value></data>
   <data name="Settings_UpdatesDesc" xml:space="preserve"><value>Jereo ao amin'ny GitHub raha misy version vaovao an'i PadForge ary apetraho avy eto, ary havaozy ny Tahiry contrôleur. Ny GitHub ihany (api.github.com, github.com sy ny serveur fakana azy, ary raw.githubusercontent.com ho an'ny tahiry contrôleur) sy ny adiresy napetrakao ao amin'ny Loharanon'ny fakana amin'ny andalana Tahiry contrôleur no ifandraisan'i PadForge. Ny hany angona alefany dia ny laharan'ny version misy azy ary, ho an'ny tahiry contrôleur, ny tag nomen'ny serveur ny fakana farany.</value></data>
@@ -4298,7 +4298,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Search_WhereSeparator" xml:space="preserve"><value>, </value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Izay fanindriana hitan'ny lalao rehefa samy tazomina ny bokotra fitendry roa</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Mitazona deflection kely amin'ny stick mba hampisehoan'ny lalao foana ny famantarana contrôleur</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>Manefy</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Famantarana rehefa tonga amin'ny fetrany ny familiana</value></data>
   <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Rehefa tonga amin'ny fetra feno ny stick ao amin'ny fomba familiana, ny fidirana Fitongilanana fihetsehana na ny fidirana Mouse Travel, misy famantarana (vibration, trigger na lightbar) mba hahatsapanao ny fetra. Tsy mandeha avokoa par défaut.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Pulse vibration amin'ny fetra</value></data>

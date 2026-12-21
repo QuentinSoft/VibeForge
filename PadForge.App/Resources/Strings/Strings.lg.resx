@@ -114,7 +114,7 @@
   <data name="Common_Seconds" xml:space="preserve"><value>sikonda</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Tekiweereddwa</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -291,8 +291,8 @@
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Gattako endabika…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Eddirisa</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Engeri gy'etandika n'engeri gy'ekendeezebwa.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge etandikira mu system tray, oba nga ekendeezeddwa ku taskbar nga Minimize to System Tray ezikiddwa. Ekola era eteekako nga bulijjo.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tandika PadForge yokka bw'oyingira mu Windows.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge etandikira mu system tray, oba nga ekendeezeddwa ku taskbar nga Minimize to System Tray ezikiddwa. Ekola era eteekako nga bulijjo.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tandika VibeForge yokka bw'oyingira mu Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ekola okuva mu {0}.</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Okukebera oba waliwo enkyusa empya…</value></data>
   <data name="Update_UpToDate_Format" xml:space="preserve"><value>PadForge {0} ye nkyusa esembayo.</value></data>

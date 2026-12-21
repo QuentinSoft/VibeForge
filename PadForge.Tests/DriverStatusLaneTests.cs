@@ -140,11 +140,11 @@ namespace PadForge.Tests
             Assert.Contains("_driverStatusTimer.Tick += (s, ev) => _driverStatus.Tick();", start);
             Assert.Contains("if (!PadForge.Common.AmbientMotionProbe.Instance.IsWindowHidden) EnsureDriverStatusCurrent();", start);
             Assert.Contains("Services.RecorderHost.DriverCardsOwed = () => _driverStatus.Owed;", start);
-            Assert.Contains("EnsureDriverStatusCurrent();", Body(window, "private void ChangeSlotType(int padIndex, VirtualControllerType type)"));
-            Assert.Contains("EnsureDriverStatusCurrent();", Body(window, "private void AddRetypeButtons("));
+            Assert.DoesNotContain("EnsureDriverStatusCurrent();", Body(window, "private void ChangeSlotType(int padIndex, VirtualControllerType type)"));
+            Assert.DoesNotContain("EnsureDriverStatusCurrent();", Body(window, "private void AddRetypeButtons("));
             string assistant = Source("MainWindow.Assistant.cs");
             Assert.Contains("_w.EnsureDriverStatusCurrent();", Body(assistant, "public AssistantSystemResult ReadSystem()"));
-            Assert.Contains("_w.EnsureDriverStatusCurrent();", Body(assistant, "private void CheckTypeAvailable(VirtualControllerType type)"));
+            Assert.Contains("ControllerTypeChoice.IsControllerOutput(type)", Body(assistant, "private void CheckTypeAvailable(VirtualControllerType type)"));
         }
     }
 }

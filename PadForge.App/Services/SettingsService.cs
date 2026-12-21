@@ -296,6 +296,7 @@ namespace PadForge.Services
                 // ProfilePlayStationConfigs. Move them to the new names
                 // before anything consumes the data.
                 data.MigrateLegacySchema();
+                ControllerOnlyPolicy.CleanSettings(data);
 
                 // A file saved while the engine still read the gyro stamps
                 // keeps them on slots whose devices are already assigned.
@@ -414,7 +415,7 @@ namespace PadForge.Services
                             // web controller, a program's device) hides
                             // nothing, and the tick held the HidHide
                             // uninstall back with no way to clear it.
-                            if (ud != null && ud.HidHideEnabled && !DeviceRowViewModel.HidHideCanCloakPath(ud.DevicePath))
+                            if (ud != null && ud.HidHideEnabled && (IsControllerClassDevice(ud) || !DeviceRowViewModel.HidHideCanCloakPath(ud.DevicePath)))
                                 ud.HidHideEnabled = false;
                             SettingsManager.UserDevices.Items.Add(ud);
                         }
@@ -1070,7 +1071,7 @@ namespace PadForge.Services
             // axes / buttons / POVs and the user explicitly authored
             // mappings on them. Excluding them was dropping arcade-stick
             // and joystick mappings during legacy migration. The
-            // controller-class set mirrors DeviceService.AutoEnableHidingDefaults.
+            // controller-class set mirrors the automatic HidHide policy.
             UserDevice[] devSnapshot;
             lock (SettingsManager.UserDevices.SyncRoot)
             {
@@ -2658,6 +2659,7 @@ namespace PadForge.Services
             if (samePick)
                 PadForge.Common.Themes.ThemeManager.Apply(appSettings.ThemeIndex, appSettings.ThemeId);
             vm.EnableInputHiding = appSettings.EnableInputHiding;
+            vm.AutoHidePhysicalControllers = appSettings.AutoHidePhysicalControllers;
             vm.KeepHidHideCloaksBetweenLaunches = appSettings.KeepHidHideCloaksBetweenLaunches;
             vm.FlydigiEnhancedProtocol = appSettings.FlydigiEnhancedProtocol;
             vm.GKeysEnabled = appSettings.GKeysEnabled;
@@ -4227,9 +4229,56 @@ namespace PadForge.Services
                 padVm.RightTriggerRouteActivatorMode = string.IsNullOrEmpty(ps.RightTriggerRouteActivatorMode) ? "Hold" : ps.RightTriggerRouteActivatorMode;
 
                 // Load deadzone settings (independent X/Y).
+                padVm.LeftOutputShape = PadForge.Engine.StickOutputTransform.ParseShape(ps.LeftThumbOutputShape);
+                padVm.LeftHybridStrength = TryParseDouble(ps.LeftThumbHybridStrength, 100);
+                padVm.LeftGainX = TryParseDouble(ps.LeftThumbAxisGainX, 100);
+                padVm.LeftGainY = TryParseDouble(ps.LeftThumbAxisGainY, 100);
+                padVm.LeftInvertX = ps.LeftThumbOutputInvertX == "1";
+                padVm.LeftInvertY = ps.LeftThumbOutputInvertY == "1";
+                padVm.LeftHybridSideAngle = TryParseDouble(ps.LeftThumbHybridSideAngle, 30);
+                padVm.LeftHybridExpansionStart = TryParseDouble(ps.LeftThumbHybridExpansionStart, 65);
+                padVm.LeftOuterWidthX = TryParseDouble(ps.LeftThumbOuterWidthX, 0);
+                padVm.LeftOuterWidthY = TryParseDouble(ps.LeftThumbOuterWidthY, 0);
+                padVm.LeftMaxOutput = TryParseDouble(ps.LeftThumbMaxOutput, 100);
+                padVm.LeftTemporaryEdgesEnabled = ps.LeftThumbTemporaryEdgesEnabled == "1";
+                padVm.LeftTemporaryEdgeButton = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.LeftThumbTemporaryEdgeButton, 0);
+                padVm.LeftTemporaryWidthX = TryParseDouble(ps.LeftThumbTemporaryWidthX, 0);
+                padVm.LeftTemporaryWidthY = TryParseDouble(ps.LeftThumbTemporaryWidthY, 0);
+                padVm.LeftTemporaryDurationMs = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.LeftThumbTemporaryDurationMs, 150);
+                padVm.LeftSmoothingMs = TryParseDouble(ps.LeftThumbSmoothingMs, 0);
+                padVm.LeftAntiSnapbackStrength = TryParseDouble(ps.LeftThumbAntiSnapbackStrength, 0);
+                padVm.LeftAntiSnapbackWindowMs = TryParseDouble(ps.LeftThumbAntiSnapbackWindowMs, 25);
+                padVm.LeftJitterAmount = TryParseDouble(ps.LeftThumbJitterAmount, 0);
+                padVm.LeftJitterAxis = (int)TryParseDouble(ps.LeftThumbJitterAxis, 2);
+                padVm.LeftCurveMode = ps.LeftThumbCurveMode == "1" ? 1 : 0;
+                padVm.LeftRadialCurve = ps.LeftThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
+                padVm.LinkStickTuning = ps.LinkStickTuning == "1";
                 padVm.LeftDeadZoneShape = (int)InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape);
                 padVm.LeftDeadZoneX = TryParseDouble(ps.LeftThumbDeadZoneX, 0);
                 padVm.LeftDeadZoneY = TryParseDouble(ps.LeftThumbDeadZoneY, 0);
+                padVm.RightOutputShape = PadForge.Engine.StickOutputTransform.ParseShape(ps.RightThumbOutputShape);
+                padVm.RightHybridStrength = TryParseDouble(ps.RightThumbHybridStrength, 100);
+                padVm.RightGainX = TryParseDouble(ps.RightThumbAxisGainX, 100);
+                padVm.RightGainY = TryParseDouble(ps.RightThumbAxisGainY, 100);
+                padVm.RightInvertX = ps.RightThumbOutputInvertX == "1";
+                padVm.RightInvertY = ps.RightThumbOutputInvertY == "1";
+                padVm.RightHybridSideAngle = TryParseDouble(ps.RightThumbHybridSideAngle, 30);
+                padVm.RightHybridExpansionStart = TryParseDouble(ps.RightThumbHybridExpansionStart, 65);
+                padVm.RightOuterWidthX = TryParseDouble(ps.RightThumbOuterWidthX, 0);
+                padVm.RightOuterWidthY = TryParseDouble(ps.RightThumbOuterWidthY, 0);
+                padVm.RightMaxOutput = TryParseDouble(ps.RightThumbMaxOutput, 100);
+                padVm.RightTemporaryEdgesEnabled = ps.RightThumbTemporaryEdgesEnabled == "1";
+                padVm.RightTemporaryEdgeButton = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.RightThumbTemporaryEdgeButton, 0);
+                padVm.RightTemporaryWidthX = TryParseDouble(ps.RightThumbTemporaryWidthX, 0);
+                padVm.RightTemporaryWidthY = TryParseDouble(ps.RightThumbTemporaryWidthY, 0);
+                padVm.RightTemporaryDurationMs = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.RightThumbTemporaryDurationMs, 150);
+                padVm.RightSmoothingMs = TryParseDouble(ps.RightThumbSmoothingMs, 0);
+                padVm.RightAntiSnapbackStrength = TryParseDouble(ps.RightThumbAntiSnapbackStrength, 0);
+                padVm.RightAntiSnapbackWindowMs = TryParseDouble(ps.RightThumbAntiSnapbackWindowMs, 25);
+                padVm.RightJitterAmount = TryParseDouble(ps.RightThumbJitterAmount, 0);
+                padVm.RightJitterAxis = (int)TryParseDouble(ps.RightThumbJitterAxis, 2);
+                padVm.RightCurveMode = ps.RightThumbCurveMode == "1" ? 1 : 0;
+                padVm.RightRadialCurve = ps.RightThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
                 padVm.RightDeadZoneShape = (int)InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape);
                 padVm.RightDeadZoneX = TryParseDouble(ps.RightThumbDeadZoneX, 0);
                 padVm.RightDeadZoneY = TryParseDouble(ps.RightThumbDeadZoneY, 0);
@@ -5633,6 +5682,7 @@ namespace PadForge.Services
                 ScreenOverlaysLastOn = _mainVm.Dashboard.ScreenOverlaysLastOn,
                 CrosshairsLastOn = _mainVm.Dashboard.CrosshairsLastOn,
                 EnableInputHiding = vm.EnableInputHiding,
+                AutoHidePhysicalControllers = vm.AutoHidePhysicalControllers,
                 KeepHidHideCloaksBetweenLaunches = vm.KeepHidHideCloaksBetweenLaunches,
                 FlydigiEnhancedProtocol = vm.FlydigiEnhancedProtocol,
                 GKeysEnabled = vm.GKeysEnabled,
@@ -6384,9 +6434,56 @@ namespace PadForge.Services
                     ps.RightTriggerRouteActivatorMode = string.IsNullOrEmpty(padVm.RightTriggerRouteActivatorMode) ? "Hold" : padVm.RightTriggerRouteActivatorMode;
 
                     // Write deadzone settings (independent X/Y).
+                    ps.LeftThumbOutputShape = ((int)padVm.LeftOutputShape).ToString(ic);
+                    ps.LeftThumbHybridStrength = padVm.LeftHybridStrength.ToString(ic);
+                    ps.LeftThumbAxisGainX = padVm.LeftGainX.ToString(ic);
+                    ps.LeftThumbAxisGainY = padVm.LeftGainY.ToString(ic);
+                    ps.LeftThumbOutputInvertX = padVm.LeftInvertX ? "1" : "0";
+                    ps.LeftThumbOutputInvertY = padVm.LeftInvertY ? "1" : "0";
+                    ps.LeftThumbHybridSideAngle = padVm.LeftHybridSideAngle.ToString(ic);
+                    ps.LeftThumbHybridExpansionStart = padVm.LeftHybridExpansionStart.ToString(ic);
+                    ps.LeftThumbOuterWidthX = padVm.LeftOuterWidthX.ToString(ic);
+                    ps.LeftThumbOuterWidthY = padVm.LeftOuterWidthY.ToString(ic);
+                    ps.LeftThumbMaxOutput = padVm.LeftMaxOutput.ToString(ic);
+                    ps.LeftThumbTemporaryEdgesEnabled = padVm.LeftTemporaryEdgesEnabled ? "1" : "0";
+                    ps.LeftThumbTemporaryEdgeButton = padVm.LeftTemporaryEdgeButton.ToString(ic);
+                    ps.LeftThumbTemporaryWidthX = padVm.LeftTemporaryWidthX.ToString(ic);
+                    ps.LeftThumbTemporaryWidthY = padVm.LeftTemporaryWidthY.ToString(ic);
+                    ps.LeftThumbTemporaryDurationMs = padVm.LeftTemporaryDurationMs.ToString(ic);
+                    ps.LeftThumbSmoothingMs = padVm.LeftSmoothingMs.ToString(ic);
+                    ps.LeftThumbAntiSnapbackStrength = padVm.LeftAntiSnapbackStrength.ToString(ic);
+                    ps.LeftThumbAntiSnapbackWindowMs = padVm.LeftAntiSnapbackWindowMs.ToString(ic);
+                    ps.LeftThumbJitterAmount = padVm.LeftJitterAmount.ToString(ic);
+                    ps.LeftThumbJitterAxis = padVm.LeftJitterAxis.ToString(ic);
+                    ps.LeftThumbCurveMode = padVm.LeftCurveMode.ToString(ic);
+                    ps.LeftThumbRadialCurve = padVm.LeftRadialCurve ?? Common.RadialResponseCurve.Linear;
+                    ps.LinkStickTuning = padVm.LinkStickTuning ? "1" : "0";
                     ps.LeftThumbDeadZoneShape = padVm.LeftDeadZoneShape.ToString();
                     ps.LeftThumbDeadZoneX = padVm.LeftDeadZoneX.ToString(ic);
                     ps.LeftThumbDeadZoneY = padVm.LeftDeadZoneY.ToString(ic);
+                    ps.RightThumbOutputShape = ((int)padVm.RightOutputShape).ToString(ic);
+                    ps.RightThumbHybridStrength = padVm.RightHybridStrength.ToString(ic);
+                    ps.RightThumbAxisGainX = padVm.RightGainX.ToString(ic);
+                    ps.RightThumbAxisGainY = padVm.RightGainY.ToString(ic);
+                    ps.RightThumbOutputInvertX = padVm.RightInvertX ? "1" : "0";
+                    ps.RightThumbOutputInvertY = padVm.RightInvertY ? "1" : "0";
+                    ps.RightThumbHybridSideAngle = padVm.RightHybridSideAngle.ToString(ic);
+                    ps.RightThumbHybridExpansionStart = padVm.RightHybridExpansionStart.ToString(ic);
+                    ps.RightThumbOuterWidthX = padVm.RightOuterWidthX.ToString(ic);
+                    ps.RightThumbOuterWidthY = padVm.RightOuterWidthY.ToString(ic);
+                    ps.RightThumbMaxOutput = padVm.RightMaxOutput.ToString(ic);
+                    ps.RightThumbTemporaryEdgesEnabled = padVm.RightTemporaryEdgesEnabled ? "1" : "0";
+                    ps.RightThumbTemporaryEdgeButton = padVm.RightTemporaryEdgeButton.ToString(ic);
+                    ps.RightThumbTemporaryWidthX = padVm.RightTemporaryWidthX.ToString(ic);
+                    ps.RightThumbTemporaryWidthY = padVm.RightTemporaryWidthY.ToString(ic);
+                    ps.RightThumbTemporaryDurationMs = padVm.RightTemporaryDurationMs.ToString(ic);
+                    ps.RightThumbSmoothingMs = padVm.RightSmoothingMs.ToString(ic);
+                    ps.RightThumbAntiSnapbackStrength = padVm.RightAntiSnapbackStrength.ToString(ic);
+                    ps.RightThumbAntiSnapbackWindowMs = padVm.RightAntiSnapbackWindowMs.ToString(ic);
+                    ps.RightThumbJitterAmount = padVm.RightJitterAmount.ToString(ic);
+                    ps.RightThumbJitterAxis = padVm.RightJitterAxis.ToString(ic);
+                    ps.RightThumbCurveMode = padVm.RightCurveMode.ToString(ic);
+                    ps.RightThumbRadialCurve = padVm.RightRadialCurve ?? Common.RadialResponseCurve.Linear;
                     ps.RightThumbDeadZoneShape = padVm.RightDeadZoneShape.ToString();
                     ps.RightThumbDeadZoneX = padVm.RightDeadZoneX.ToString(ic);
                     ps.RightThumbDeadZoneY = padVm.RightDeadZoneY.ToString(ic);
@@ -7085,7 +7182,11 @@ namespace PadForge.Services
                 _onlyViewStateIsDirty = viewState && (!IsDirty || _onlyViewStateIsDirty);
                 IsDirty = true;
             }
-            InvalidateAssignmentSnapshot();
+            if (!viewState)
+            {
+                InvalidateAssignmentSnapshot();
+                System.Threading.Interlocked.Increment(ref _engineEditRevision);
+            }
 
             var dispatcher = System.Windows.Application.Current?.Dispatcher;
             if (dispatcher == null) return; // shutdown: OnClosing's dirty-gated save covers it
@@ -7100,6 +7201,10 @@ namespace PadForge.Services
         /// <summary>TickCount64 of the most recent MarkDirty. The persist
         /// tier waits for this to go quiet.</summary>
         private long _lastDirtyTickMs;
+        // A waiting disk save is not another engine edit. Coalesce UI edits
+        // and avoid repeatedly waking the poll path during the quiet period.
+        private long _engineEditRevision;
+        private long _lastPushedEngineEditRevision;
 
         /// <summary>Quiet time after the last change before the full
         /// serialize-and-write runs. See MarkDirtyOnUiThread.</summary>
@@ -7148,9 +7253,15 @@ namespace PadForge.Services
                 {
                     try
                     {
-                        // Tier 1: engine-visible push.
-                        UpdatePadSettingsFromViewModels();
-                        PushUiExtraSourcesIntoSlotMappingSets();
+                        // Tier 1: push only a new engine-facing edit. The
+                        // writer already pushes MappingSets itself.
+                        long revision = System.Threading.Interlocked.Read(ref _engineEditRevision);
+                        if (revision != _lastPushedEngineEditRevision
+                            && !InputService.VmMappingsStale && !InputService.SuppressMappingEditPush)
+                        {
+                            UpdatePadSettingsFromViewModels();
+                            _lastPushedEngineEditRevision = revision;
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -8643,6 +8754,9 @@ namespace PadForge.Services
         /// </summary>
         [XmlElement]
         public bool EnableInputHiding { get; set; } = true;
+
+        [XmlElement]
+        public bool AutoHidePhysicalControllers { get; set; } = true;
 
         /// <summary>
         /// When true, PadForge keeps its HidHide-managed cloaks asserted

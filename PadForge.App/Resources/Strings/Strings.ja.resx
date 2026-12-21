@@ -120,7 +120,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>分 (0 = 無効)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>未割り当て</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -182,7 +182,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>エンジン停止中</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>デバイス待機中</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>仮想コントローラーの作成に失敗しました</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>アクティブ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>初期化中</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>仮想コントローラーを有効化</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>仮想コントローラーを無効化</value></data>
@@ -709,10 +709,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>起動時および最小化時の動作を設定します。</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>システムトレイに最小化する</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>閉じるときにシステムトレイへ格納</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>閉じるボタンをクリックするかAlt+F4を押しても、PadForgeは動作を続けます。終了するには、システムトレイのメニューから「終了」を選択してください。</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ウィンドウを最小化したとき、タスクバーではなく通知領域に PadForge を置いておきます。</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge をシステムトレイで起動し、「システムトレイに最小化する」がオフの場合はタスクバーに最小化して起動します。動作とマッピングはいつもどおり続きます。</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows にサインインしたときに PadForge を自動で起動します。オンの間は、ショートカット、スクリプト、ほかのプログラムからの起動でも、PadForge は Windows の確認画面なしで起動します。</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>閉じるボタンをクリックするかAlt+F4を押しても、VibeForgeは動作を続けます。終了するには、システムトレイのメニューから「終了」を選択してください。</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ウィンドウを最小化したとき、タスクバーではなく通知領域に VibeForge を置いておきます。</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge をシステムトレイで起動し、「システムトレイに最小化する」がオフの場合はタスクバーに最小化して起動します。動作とマッピングはいつもどおり続きます。</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows にサインインしたときに VibeForge を自動で起動します。オンの間は、ショートカット、スクリプト、ほかのプログラムからの起動でも、VibeForge は Windows の確認画面なしで起動します。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge は {0} から実行されています。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge は、同時に 1 つだけ実行するためのロックを作成できなかったため、起動しませんでした。</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>常にシステムトレイに表示する</value></data>
@@ -4069,7 +4069,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>この PC では Windows が PadForge の USB ドライバーを拒否し、Windows 標準の WinUSB ドライバーもコントローラーを使用できませんでした。</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>準備完了です。ケーブルを抜き、PS ボタンを押してください。デバイス一覧に表示されます。</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>コントローラーを設定中です。USB 接続のままにしてください。</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>鍛造中</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>稼働中: {0} / {1}</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>出力</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>カーブ</value></data>

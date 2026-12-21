@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Net.WebSockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -110,31 +109,6 @@ namespace PadForge.Common.Input.Twitch
         Task<string> ReceiveAsync(CancellationToken ct);
     }
 
-    internal sealed class WebChatSocket : IChatSocket
-    {
-        private readonly ClientWebSocket _socket = new();
-        private readonly byte[] _buffer = new byte[8192];
-
-        public Task ConnectAsync(Uri uri, CancellationToken ct) => _socket.ConnectAsync(uri, ct);
-
-        public Task SendAsync(string line, CancellationToken ct)
-            => _socket.SendAsync(Encoding.UTF8.GetBytes(line), WebSocketMessageType.Text, true, ct);
-
-        public async Task<string> ReceiveAsync(CancellationToken ct)
-        {
-            using var message = new System.IO.MemoryStream();
-            while (true)
-            {
-                var result = await _socket.ReceiveAsync(_buffer, ct).ConfigureAwait(false);
-                if (result.MessageType == WebSocketMessageType.Close) return null;
-                message.Write(_buffer, 0, result.Count);
-                if (result.EndOfMessage) return Encoding.UTF8.GetString(message.ToArray());
-            }
-        }
-
-        public void Dispose() => _socket.Dispose();
-    }
-
     /// <summary>Where the client stands, for the status line on Extras and Home.</summary>
     internal enum TwitchChatState { Connecting, Reading, Retrying, NoChat }
 
@@ -219,7 +193,7 @@ namespace PadForge.Common.Input.Twitch
         public TwitchChatClient(string channel, Func<IChatSocket> newSocket = null)
         {
             _channel = channel ?? throw new ArgumentNullException(nameof(channel));
-            _newSocket = newSocket ?? (() => new WebChatSocket());
+            _newSocket = newSocket ?? (() => throw new NotSupportedException("Twitch is not included in VibeForge."));
         }
 
         public string Channel => _channel;
@@ -233,11 +207,7 @@ namespace PadForge.Common.Input.Twitch
 
         public void Start()
         {
-            lock (_lock)
-            {
-                if (_loop != null) return;
-                _loop = Task.Run(() => RunAsync(SessionAsync, Task.Delay, _stop.Token));
-            }
+            // No network chat worker in VibeForge.
         }
 
         private void SetState(TwitchChatState state, string problem)

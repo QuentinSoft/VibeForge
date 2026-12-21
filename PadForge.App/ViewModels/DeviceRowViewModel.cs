@@ -1043,7 +1043,7 @@ namespace PadForge.ViewModels
         /// offered there anyway, took the tick, saved it, and hid nothing.
         /// Consume Input is a separate route that does work on a merged
         /// keyboard or mouse row, so it keeps its own rule.</summary>
-        public bool ShowHidHideToggle => HidHideCanCloakPath(_devicePath) && !IsPadForgeDriverRow
+        public bool ShowHidHideToggle => !IsGameControllerType && HidHideCanCloakPath(_devicePath) && !IsPadForgeDriverRow
             && !IsTouchpadRow && !_isTouchpadMouse;
 
         /// <summary>Whether a path can name a HID instance for HidHide to

@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>മിനിറ്റ് (0 = ഒരിക്കലും വേണ്ട)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>നിയോഗിച്ചിട്ടില്ല</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>എഞ്ചിൻ നിർത്തി</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>ഉപകരണങ്ങൾക്കായി കാത്തിരിക്കുന്നു</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളർ പരാജയപ്പെട്ടു</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>ഫോർജ് ചെയ്യുന്നു</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>ആരംഭിക്കുന്നു</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ പ്രവർത്തനക്ഷമം</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ പ്രവർത്തനരഹിതം</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>ഒരു ജോടിയിലെ രണ്ട് കീകളും അമർത്തിയാൽ ഗെയിം ഏത് അമർത്തൽ കാണുമെന്ന്</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>ഗെയിമുകൾ കൺട്രോളർ നിർദ്ദേശങ്ങൾ കാണിക്കാൻ ചെറിയ സ്റ്റിക്ക് വ്യതിയാനം പിടിച്ചുനിർത്തുന്നു</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>ഫോർജ് ചെയ്യുന്നു</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ലൈവ്: {1} ൽ {0}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>പട്ടികയിൽ ഒരു മാക്രോ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ പുതിയത് സൃഷ്ടിക്കാൻ മാക്രോകൾ എന്നതിന് അരികിലുള്ള + അമർത്തുക.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>റോ</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ആരംഭവും ചെറുതാക്കലും സംബന്ധിച്ച പെരുമാറ്റം.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>സിസ്റ്റം ട്രേയിലേക്ക് ചെറുതാക്കുക</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>സിസ്റ്റം ട്രേയിലേക്ക് അടയ്ക്കുക</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>അടയ്ക്കുക ക്ലിക്ക് ചെയ്യുമ്പോഴോ Alt+F4 അമർത്തുമ്പോഴോ PadForge പ്രവർത്തനം തുടരും. പുറത്തുകടക്കാൻ സിസ്റ്റം ട്രേ മെനുവിലെ പുറത്തുകടക്കുക ഉപയോഗിക്കുക.</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>വിൻഡോ ചെറുതാക്കുമ്പോൾ PadForge-നെ ടാസ്ക്ബാറിനു പകരം അറിയിപ്പ് ഏരിയയിൽ നിലനിർത്തുക.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge സിസ്റ്റം ട്രേയിൽ ആരംഭിക്കും, “സിസ്റ്റം ട്രേയിലേക്ക് ചെറുതാക്കുക” ഓഫായിരിക്കുമ്പോൾ ടാസ്ക്ബാറിൽ ചെറുതാക്കിയ നിലയിൽ ആരംഭിക്കും. അത് സാധാരണ പോലെ പ്രവർത്തിക്കുകയും മാപ്പ് ചെയ്യുകയും ചെയ്യും.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-ൽ സൈൻ ഇൻ ചെയ്യുമ്പോൾ PadForge സ്വയമേവ ആരംഭിക്കുക. ഇത് ഓണായിരിക്കുമ്പോൾ, ഒരു ഷോർട്ട്കട്ടിൽ നിന്നോ സ്ക്രിപ്റ്റിൽ നിന്നോ മറ്റൊരു പ്രോഗ്രാമിൽ നിന്നോ PadForge Windows-ന്റെ ചോദ്യമില്ലാതെയും ആരംഭിക്കുന്നു.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>അടയ്ക്കുക ക്ലിക്ക് ചെയ്യുമ്പോഴോ Alt+F4 അമർത്തുമ്പോഴോ VibeForge പ്രവർത്തനം തുടരും. പുറത്തുകടക്കാൻ സിസ്റ്റം ട്രേ മെനുവിലെ പുറത്തുകടക്കുക ഉപയോഗിക്കുക.</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>വിൻഡോ ചെറുതാക്കുമ്പോൾ VibeForge-നെ ടാസ്ക്ബാറിനു പകരം അറിയിപ്പ് ഏരിയയിൽ നിലനിർത്തുക.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>VibeForge സിസ്റ്റം ട്രേയിൽ ആരംഭിക്കും, “സിസ്റ്റം ട്രേയിലേക്ക് ചെറുതാക്കുക” ഓഫായിരിക്കുമ്പോൾ ടാസ്ക്ബാറിൽ ചെറുതാക്കിയ നിലയിൽ ആരംഭിക്കും. അത് സാധാരണ പോലെ പ്രവർത്തിക്കുകയും മാപ്പ് ചെയ്യുകയും ചെയ്യും.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-ൽ സൈൻ ഇൻ ചെയ്യുമ്പോൾ VibeForge സ്വയമേവ ആരംഭിക്കുക. ഇത് ഓണായിരിക്കുമ്പോൾ, ഒരു ഷോർട്ട്കട്ടിൽ നിന്നോ സ്ക്രിപ്റ്റിൽ നിന്നോ മറ്റൊരു പ്രോഗ്രാമിൽ നിന്നോ VibeForge Windows-ന്റെ ചോദ്യമില്ലാതെയും ആരംഭിക്കുന്നു.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge പ്രവർത്തിക്കുന്നത് {0}-ൽ നിന്നാണ്.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>ഒരേസമയം ഒരു പകർപ്പ് മാത്രം പ്രവർത്തിപ്പിക്കാനുള്ള ലോക്ക് PadForge-ന് ഉണ്ടാക്കാനായില്ല, അതിനാൽ അത് ആരംഭിച്ചില്ല.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>എപ്പോഴും സിസ്റ്റം ട്രേയിൽ കാണിക്കുക</value></data>

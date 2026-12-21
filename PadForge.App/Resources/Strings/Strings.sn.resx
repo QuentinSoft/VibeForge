@@ -111,7 +111,7 @@
   <data name="Common_None" xml:space="preserve"><value>Hapana</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>masekondi</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Haina kugoverwa</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -3441,8 +3441,8 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Settings_AutoStart" xml:space="preserve"><value>Tanga injini kana PadForge yavhurwa</value></data>
   <data name="Settings_HideDevices" xml:space="preserve"><value>Viga midziyo kumitambo</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Hwindo</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tanga PadForge mu-system tray, kana yakaderedzwa pa-taskbar kana Minimize to System Tray yakadzimwa. Inoshanda nekumepa sezvinowanzoitika.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tanga PadForge pachayo kana wapinda muWindows.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tanga VibeForge mu-system tray, kana yakaderedzwa pa-taskbar kana Minimize to System Tray yakadzimwa. Inoshanda nekumepa sezvinowanzoitika.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tanga VibeForge pachayo kana wapinda muWindows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge inomhanya kubva pa{0}.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge haigone kuverenga mufananidzo weSteam wemutambo uyu.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Ramba Uchitumira</value></data>

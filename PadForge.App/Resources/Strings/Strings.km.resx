@@ -124,7 +124,7 @@
   <data name="Common_MinutesZeroNever" xml:space="preserve"><value>នាទី (0 = មិនដែល)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>មិនទាន់ចាត់តាំង</value></data>
-  <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
+  <data name="Common_PadForge" xml:space="preserve"><value>VibeForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
@@ -186,7 +186,7 @@
   <data name="Main_EngineStopped" xml:space="preserve"><value>ម៉ាស៊ីនបានឈប់</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>កំពុងរង់ចាំឧបករណ៍</value></data>
   <data name="Main_VcFailed" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតបរាជ័យ</value></data>
-  <data name="Main_Active" xml:space="preserve"><value>កំពុងដំណើរការ</value></data>
+  <data name="Main_Active" xml:space="preserve"><value>Vibing</value></data>
   <data name="Main_Initializing" xml:space="preserve"><value>កំពុងចាប់ផ្ដើម</value></data>
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតបានបើក</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតបានបិទ</value></data>
@@ -424,7 +424,7 @@
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>ការចុចដែលហ្គេមឃើញ ពេលសង្កត់គ្រាប់ចុចទាំងពីរនៃគូមួយ</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>រក្សាកម្រិតរុញដងបញ្ជាតិចតួច ដើម្បីឱ្យហ្គេមបន្តបង្ហាញប៊ូតុងរបស់ឧបករណ៍បញ្ជា</value></data>
-  <data name="Engine_Forging" xml:space="preserve"><value>កំពុងដំណើរការ</value></data>
+  <data name="Engine_Forging" xml:space="preserve"><value>Vibing</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ដំណើរការ៖ {0} នៃ {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ជ្រើសម៉ាក្រូក្នុងបញ្ជី ឬចុច + នៅក្បែរ «ម៉ាក្រូ» ដើម្បីបង្កើតមួយ។</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>ដើម</value></data>
@@ -1064,10 +1064,10 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ឥរិយាបថពេលចាប់ផ្ដើម និងពេលបង្រួម។</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>បង្រួមទៅថាសប្រព័ន្ធ</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>បិទទៅថាសប្រព័ន្ធ</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>រក្សា PadForge ឲ្យដំណើរការ ពេលអ្នកចុច «បិទ» ឬចុច Alt+F4។ ប្រើ «ចាកចេញ» ក្នុងម៉ឺនុយថាសប្រព័ន្ធ ដើម្បីបិទកម្មវិធី។</value></data>
-  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>រក្សា PadForge នៅក្នុងតំបន់ជូនដំណឹង ពេលអ្នកបង្រួមបង្អួច ជំនួសឲ្យនៅលើរបារភារកិច្ច។</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>ចាប់ផ្ដើម PadForge នៅក្នុងថាសប្រព័ន្ធ ឬបង្រួមនៅលើរបារភារកិច្ច នៅពេល «បង្រួមទៅថាសប្រព័ន្ធ» បិទ។ វាដំណើរការ និងម៉ាបដូចធម្មតា។</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ចាប់ផ្ដើម PadForge ដោយស្វ័យប្រវត្តិ ពេលអ្នកចូល Windows។ ខណៈនេះបើក PadForge ក៏ចាប់ផ្ដើមដោយគ្មានការសួររបស់ Windows ពីផ្លូវកាត់ ស្គ្រីប ឬកម្មវិធីផ្សេងទៀតដែរ។</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>រក្សា VibeForge ឲ្យដំណើរការ ពេលអ្នកចុច «បិទ» ឬចុច Alt+F4។ ប្រើ «ចាកចេញ» ក្នុងម៉ឺនុយថាសប្រព័ន្ធ ដើម្បីបិទកម្មវិធី។</value></data>
+  <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>រក្សា VibeForge នៅក្នុងតំបន់ជូនដំណឹង ពេលអ្នកបង្រួមបង្អួច ជំនួសឲ្យនៅលើរបារភារកិច្ច។</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>ចាប់ផ្ដើម VibeForge នៅក្នុងថាសប្រព័ន្ធ ឬបង្រួមនៅលើរបារភារកិច្ច នៅពេល «បង្រួមទៅថាសប្រព័ន្ធ» បិទ។ វាដំណើរការ និងម៉ាបដូចធម្មតា។</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ចាប់ផ្ដើម VibeForge ដោយស្វ័យប្រវត្តិ ពេលអ្នកចូល Windows។ ខណៈនេះបើក VibeForge ក៏ចាប់ផ្ដើមដោយគ្មានការសួររបស់ Windows ពីផ្លូវកាត់ ស្គ្រីប ឬកម្មវិធីផ្សេងទៀតដែរ។</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ដំណើរការពី {0}។</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge មិនអាចបង្កើតសោដែលរក្សាឱ្យវាដំណើរការតែមួយច្បាប់បានទេ ដូច្នេះវាមិនបានចាប់ផ្ដើមទេ។</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>បង្ហាញក្នុងថាសប្រព័ន្ធជានិច្ច</value></data>
