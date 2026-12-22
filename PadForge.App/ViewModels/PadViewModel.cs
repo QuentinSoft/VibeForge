@@ -5716,7 +5716,10 @@ namespace PadForge.ViewModels
             LeftInvertY = false;
             LeftHybridSideAngle = 30;
             LeftHybridExpansionStart = 65;
+            LeftPermanentEdgesEnabled = true;
             LeftOuterWidthX = 0;
+            LeftInnerArmCurve = "";
+            LeftDiagonalStability = "";
             LeftOuterWidthY = 0;
             LeftMaxOutput = 100;
             LeftTemporaryEdgesEnabled = false;
@@ -5725,6 +5728,7 @@ namespace PadForge.ViewModels
             LeftTemporaryWidthY = 0;
             LeftTemporaryDurationMs = 150;
             LeftSmoothingMs = 0;
+            LeftCenterDeadzoneSmoothing = 0;
             LeftAntiSnapbackStrength = 0;
             LeftAntiSnapbackWindowMs = 25;
             LeftJitterAmount = 0;
@@ -5754,7 +5758,10 @@ namespace PadForge.ViewModels
             RightInvertY = false;
             RightHybridSideAngle = 30;
             RightHybridExpansionStart = 65;
+            RightPermanentEdgesEnabled = true;
             RightOuterWidthX = 0;
+            RightInnerArmCurve = "";
+            RightDiagonalStability = "";
             RightOuterWidthY = 0;
             RightMaxOutput = 100;
             RightTemporaryEdgesEnabled = false;
@@ -5763,6 +5770,7 @@ namespace PadForge.ViewModels
             RightTemporaryWidthY = 0;
             RightTemporaryDurationMs = 150;
             RightSmoothingMs = 0;
+            RightCenterDeadzoneSmoothing = 0;
             RightAntiSnapbackStrength = 0;
             RightAntiSnapbackWindowMs = 25;
             RightJitterAmount = 0;
@@ -5860,6 +5868,27 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _leftTemporaryDurationMs, Engine.TemporaryEdgeOptions.ClampDuration(value));
         }
 
+        private bool _leftPermanentEdgesEnabled = true;
+        public bool LeftPermanentEdgesEnabled
+        {
+            get => _leftPermanentEdgesEnabled;
+            set => SetProperty(ref _leftPermanentEdgesEnabled, value);
+        }
+
+        private string _leftInnerArmCurve = "";
+        public string LeftInnerArmCurve
+        {
+            get => _leftInnerArmCurve;
+            set => SetProperty(ref _leftInnerArmCurve, Engine.InnerArmCurve.Parse(value).ToStorage());
+        }
+
+        private string _leftDiagonalStability = "";
+        public string LeftDiagonalStability
+        {
+            get => _leftDiagonalStability;
+            set => SetProperty(ref _leftDiagonalStability, Engine.DiagonalStabilityOptions.Parse(value).ToStorage());
+        }
+
         private double _leftOuterWidthX = 0;
         public double LeftOuterWidthX
         {
@@ -5893,6 +5922,13 @@ namespace PadForge.ViewModels
         {
             get => _leftSmoothingMs;
             set => SetProperty(ref _leftSmoothingMs, double.IsFinite(value) ? Math.Clamp(value, 0, 50) : 0);
+        }
+
+        private double _leftCenterDeadzoneSmoothing = 0;
+        public double LeftCenterDeadzoneSmoothing
+        {
+            get => _leftCenterDeadzoneSmoothing;
+            set => SetProperty(ref _leftCenterDeadzoneSmoothing, Engine.CenterDeadzoneSmoothing.ClampPercent(value));
         }
 
         private double _leftAntiSnapbackStrength = 0;
@@ -6049,6 +6085,27 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _rightTemporaryDurationMs, Engine.TemporaryEdgeOptions.ClampDuration(value));
         }
 
+        private bool _rightPermanentEdgesEnabled = true;
+        public bool RightPermanentEdgesEnabled
+        {
+            get => _rightPermanentEdgesEnabled;
+            set => SetProperty(ref _rightPermanentEdgesEnabled, value);
+        }
+
+        private string _rightInnerArmCurve = "";
+        public string RightInnerArmCurve
+        {
+            get => _rightInnerArmCurve;
+            set => SetProperty(ref _rightInnerArmCurve, Engine.InnerArmCurve.Parse(value).ToStorage());
+        }
+
+        private string _rightDiagonalStability = "";
+        public string RightDiagonalStability
+        {
+            get => _rightDiagonalStability;
+            set => SetProperty(ref _rightDiagonalStability, Engine.DiagonalStabilityOptions.Parse(value).ToStorage());
+        }
+
         private double _rightOuterWidthX = 0;
         public double RightOuterWidthX
         {
@@ -6082,6 +6139,13 @@ namespace PadForge.ViewModels
         {
             get => _rightSmoothingMs;
             set => SetProperty(ref _rightSmoothingMs, double.IsFinite(value) ? Math.Clamp(value, 0, 50) : 0);
+        }
+
+        private double _rightCenterDeadzoneSmoothing = 0;
+        public double RightCenterDeadzoneSmoothing
+        {
+            get => _rightCenterDeadzoneSmoothing;
+            set => SetProperty(ref _rightCenterDeadzoneSmoothing, Engine.CenterDeadzoneSmoothing.ClampPercent(value));
         }
 
         private double _rightAntiSnapbackStrength = 0;
@@ -6469,7 +6533,10 @@ namespace PadForge.ViewModels
                             item.InvertY = LeftInvertY;
                             item.HybridSideAngle = LeftHybridSideAngle;
                             item.HybridExpansionStart = LeftHybridExpansionStart;
+                            item.PermanentEdgesEnabled = LeftPermanentEdgesEnabled;
                             item.OuterWidthX = LeftOuterWidthX;
+                            item.InnerArmCurve = LeftInnerArmCurve;
+                            item.DiagonalStability = LeftDiagonalStability;
                             item.OuterWidthY = LeftOuterWidthY;
                             item.MaxOutput = LeftMaxOutput;
                             item.TemporaryEdgesActive = false;
@@ -6479,6 +6546,7 @@ namespace PadForge.ViewModels
                             item.TemporaryWidthY = LeftTemporaryWidthY;
                             item.TemporaryDurationMs = LeftTemporaryDurationMs;
                             item.SmoothingMs = LeftSmoothingMs;
+                            item.CenterDeadzoneSmoothing = LeftCenterDeadzoneSmoothing;
                             item.AntiSnapbackStrength = LeftAntiSnapbackStrength;
                             item.AntiSnapbackWindowMs = LeftAntiSnapbackWindowMs;
                             item.JitterAmount = LeftJitterAmount;
@@ -6516,7 +6584,10 @@ namespace PadForge.ViewModels
                             item.InvertY = RightInvertY;
                             item.HybridSideAngle = RightHybridSideAngle;
                             item.HybridExpansionStart = RightHybridExpansionStart;
+                            item.PermanentEdgesEnabled = RightPermanentEdgesEnabled;
                             item.OuterWidthX = RightOuterWidthX;
+                            item.InnerArmCurve = RightInnerArmCurve;
+                            item.DiagonalStability = RightDiagonalStability;
                             item.OuterWidthY = RightOuterWidthY;
                             item.MaxOutput = RightMaxOutput;
                             item.TemporaryEdgesActive = false;
@@ -6526,6 +6597,7 @@ namespace PadForge.ViewModels
                             item.TemporaryWidthY = RightTemporaryWidthY;
                             item.TemporaryDurationMs = RightTemporaryDurationMs;
                             item.SmoothingMs = RightSmoothingMs;
+                            item.CenterDeadzoneSmoothing = RightCenterDeadzoneSmoothing;
                             item.AntiSnapbackStrength = RightAntiSnapbackStrength;
                             item.AntiSnapbackWindowMs = RightAntiSnapbackWindowMs;
                             item.JitterAmount = RightJitterAmount;
@@ -6646,6 +6718,9 @@ namespace PadForge.ViewModels
             nameof(StickConfigItem.InvertY),
             nameof(StickConfigItem.HybridSideAngle),
             nameof(StickConfigItem.HybridExpansionStart),
+            nameof(StickConfigItem.PermanentEdgesEnabled),
+            nameof(StickConfigItem.InnerArmCurve),
+            nameof(StickConfigItem.DiagonalStability),
             nameof(StickConfigItem.OuterWidthX),
             nameof(StickConfigItem.OuterWidthY),
             nameof(StickConfigItem.MaxOutput),
@@ -6655,6 +6730,7 @@ namespace PadForge.ViewModels
             nameof(StickConfigItem.TemporaryWidthY),
             nameof(StickConfigItem.TemporaryDurationMs),
             nameof(StickConfigItem.SmoothingMs),
+            nameof(StickConfigItem.CenterDeadzoneSmoothing),
             nameof(StickConfigItem.AntiSnapbackStrength),
             nameof(StickConfigItem.AntiSnapbackWindowMs),
             nameof(StickConfigItem.JitterAmount),
@@ -6728,6 +6804,9 @@ namespace PadForge.ViewModels
                     right.InvertY = left.InvertY;
                     right.HybridSideAngle = left.HybridSideAngle;
                     right.HybridExpansionStart = left.HybridExpansionStart;
+                    right.PermanentEdgesEnabled = left.PermanentEdgesEnabled;
+                    right.InnerArmCurve = left.InnerArmCurve;
+                    right.DiagonalStability = left.DiagonalStability;
                     right.OuterWidthX = left.OuterWidthX;
                     right.OuterWidthY = left.OuterWidthY;
                     right.MaxOutput = left.MaxOutput;
@@ -6737,6 +6816,7 @@ namespace PadForge.ViewModels
                     right.TemporaryWidthY = left.TemporaryWidthY;
                     right.TemporaryDurationMs = left.TemporaryDurationMs;
                     right.SmoothingMs = left.SmoothingMs;
+                    right.CenterDeadzoneSmoothing = left.CenterDeadzoneSmoothing;
                     right.AntiSnapbackStrength = left.AntiSnapbackStrength;
                     right.AntiSnapbackWindowMs = left.AntiSnapbackWindowMs;
                     right.JitterAmount = left.JitterAmount;
@@ -6799,6 +6879,9 @@ namespace PadForge.ViewModels
                     case nameof(StickConfigItem.InvertY): target.InvertY = source.InvertY; break;
                     case nameof(StickConfigItem.HybridSideAngle): target.HybridSideAngle = source.HybridSideAngle; break;
                     case nameof(StickConfigItem.HybridExpansionStart): target.HybridExpansionStart = source.HybridExpansionStart; break;
+                    case nameof(StickConfigItem.PermanentEdgesEnabled): target.PermanentEdgesEnabled = source.PermanentEdgesEnabled; break;
+                    case nameof(StickConfigItem.InnerArmCurve): target.InnerArmCurve = source.InnerArmCurve; break;
+                    case nameof(StickConfigItem.DiagonalStability): target.DiagonalStability = source.DiagonalStability; break;
                     case nameof(StickConfigItem.OuterWidthX): target.OuterWidthX = source.OuterWidthX; break;
                     case nameof(StickConfigItem.OuterWidthY): target.OuterWidthY = source.OuterWidthY; break;
                     case nameof(StickConfigItem.MaxOutput): target.MaxOutput = source.MaxOutput; break;
@@ -6808,6 +6891,7 @@ namespace PadForge.ViewModels
                     case nameof(StickConfigItem.TemporaryWidthY): target.TemporaryWidthY = source.TemporaryWidthY; break;
                     case nameof(StickConfigItem.TemporaryDurationMs): target.TemporaryDurationMs = source.TemporaryDurationMs; break;
                     case nameof(StickConfigItem.SmoothingMs): target.SmoothingMs = source.SmoothingMs; break;
+                    case nameof(StickConfigItem.CenterDeadzoneSmoothing): target.CenterDeadzoneSmoothing = source.CenterDeadzoneSmoothing; break;
                     case nameof(StickConfigItem.AntiSnapbackStrength): target.AntiSnapbackStrength = source.AntiSnapbackStrength; break;
                     case nameof(StickConfigItem.AntiSnapbackWindowMs): target.AntiSnapbackWindowMs = source.AntiSnapbackWindowMs; break;
                     case nameof(StickConfigItem.JitterAmount): target.JitterAmount = source.JitterAmount; break;
@@ -6864,6 +6948,9 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.HybridExpansionStart):
                             if (item.SupportsOutputShape) LeftHybridExpansionStart = item.HybridExpansionStart;
                             break;
+                        case nameof(StickConfigItem.PermanentEdgesEnabled):
+                            if (item.SupportsOutputShape) LeftPermanentEdgesEnabled = item.PermanentEdgesEnabled;
+                            break;
                         case nameof(StickConfigItem.OuterWidthX):
                             if (item.SupportsOutputShape) LeftOuterWidthX = item.OuterWidthX;
                             break;
@@ -6891,6 +6978,9 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.SmoothingMs):
                             if (item.SupportsOutputShape) LeftSmoothingMs = item.SmoothingMs;
                             break;
+                        case nameof(StickConfigItem.CenterDeadzoneSmoothing):
+                            if (item.SupportsOutputShape) LeftCenterDeadzoneSmoothing = item.CenterDeadzoneSmoothing;
+                            break;
                         case nameof(StickConfigItem.AntiSnapbackStrength):
                             if (item.SupportsOutputShape) LeftAntiSnapbackStrength = item.AntiSnapbackStrength;
                             break;
@@ -6910,6 +7000,12 @@ namespace PadForge.ViewModels
                             if (item.SupportsOutputShape) LeftRadialCurve = item.RadialCurve;
                             break;
                         case nameof(StickConfigItem.DeadZoneShape): LeftDeadZoneShape = (int)item.DeadZoneShape; break;
+                        case nameof(StickConfigItem.InnerArmCurve):
+                            if (item.SupportsOutputShape) LeftInnerArmCurve = item.InnerArmCurve;
+                            break;
+                        case nameof(StickConfigItem.DiagonalStability):
+                            if (item.SupportsOutputShape) LeftDiagonalStability = item.DiagonalStability;
+                            break;
                         case nameof(StickConfigItem.DeadZoneX): LeftDeadZoneX = item.DeadZoneX; break;
                         case nameof(StickConfigItem.DeadZoneY): LeftDeadZoneY = item.DeadZoneY; break;
                         case nameof(StickConfigItem.AntiDeadZoneX): LeftAntiDeadZoneX = item.AntiDeadZoneX; break;
@@ -6956,6 +7052,9 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.HybridExpansionStart):
                             if (item.SupportsOutputShape) RightHybridExpansionStart = item.HybridExpansionStart;
                             break;
+                        case nameof(StickConfigItem.PermanentEdgesEnabled):
+                            if (item.SupportsOutputShape) RightPermanentEdgesEnabled = item.PermanentEdgesEnabled;
+                            break;
                         case nameof(StickConfigItem.OuterWidthX):
                             if (item.SupportsOutputShape) RightOuterWidthX = item.OuterWidthX;
                             break;
@@ -6983,6 +7082,9 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.SmoothingMs):
                             if (item.SupportsOutputShape) RightSmoothingMs = item.SmoothingMs;
                             break;
+                        case nameof(StickConfigItem.CenterDeadzoneSmoothing):
+                            if (item.SupportsOutputShape) RightCenterDeadzoneSmoothing = item.CenterDeadzoneSmoothing;
+                            break;
                         case nameof(StickConfigItem.AntiSnapbackStrength):
                             if (item.SupportsOutputShape) RightAntiSnapbackStrength = item.AntiSnapbackStrength;
                             break;
@@ -7002,6 +7104,12 @@ namespace PadForge.ViewModels
                             if (item.SupportsOutputShape) RightRadialCurve = item.RadialCurve;
                             break;
                         case nameof(StickConfigItem.DeadZoneShape): RightDeadZoneShape = (int)item.DeadZoneShape; break;
+                        case nameof(StickConfigItem.InnerArmCurve):
+                            if (item.SupportsOutputShape) RightInnerArmCurve = item.InnerArmCurve;
+                            break;
+                        case nameof(StickConfigItem.DiagonalStability):
+                            if (item.SupportsOutputShape) RightDiagonalStability = item.DiagonalStability;
+                            break;
                         case nameof(StickConfigItem.DeadZoneX): RightDeadZoneX = item.DeadZoneX; break;
                         case nameof(StickConfigItem.DeadZoneY): RightDeadZoneY = item.DeadZoneY; break;
                         case nameof(StickConfigItem.AntiDeadZoneX): RightAntiDeadZoneX = item.AntiDeadZoneX; break;
@@ -10108,7 +10216,7 @@ namespace PadForge.ViewModels
                 if (item.IsRadialCurve)
                     item.LiveRadialInput = Common.Input.InputManager.GetRadialPreviewInput(x, y,
                         item.DeadZoneX, item.DeadZoneY, item.MaxRangeX, item.MaxRangeY,
-                        item.MaxRangeXNeg, item.MaxRangeYNeg, item.DeadZoneShape);
+                        item.MaxRangeXNeg, item.MaxRangeYNeg, item.DeadZoneShape, item.ActiveInnerArmCurve);
 
                 // Disconnected / pre-runtime preview: the same pure math as
                 // the engine. Temporal cleanup requires a real sample stream.
@@ -10120,10 +10228,12 @@ namespace PadForge.ViewModels
                     Common.Input.InputManager.ApplyPreviewDeadzone(ref x, ref y,
                         item.DeadZoneX, item.DeadZoneY, item.AntiDeadZoneX, item.AntiDeadZoneY,
                         item.Linear, item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
-                        lutX, lutY, item.DeadZoneShape, radialLut);
+                        lutX, lutY, item.DeadZoneShape, radialLut, item.ActiveInnerArmCurve,
+                        item.CenterBlendWidth);
                     Engine.StickOutputTransform.ApplyAxisTuning(ref x, ref y,
                         item.GainX, item.GainY, item.InvertX, item.InvertY);
-                    Engine.StickEdgeTuning.ApplyOuterEdges(ref x, ref y, item.OuterWidthX, item.OuterWidthY);
+                    Engine.StickEdgeTuning.ApplyOuterEdges(ref x, ref y, item.EffectiveOuterWidthX, item.EffectiveOuterWidthY);
+                    Engine.DiagonalStability.Apply(ref x, ref y, item.PreparedDiagonal);
                     Engine.StickOutputTransform.Apply(ref x, ref y, item.OutputShape,
                         item.HybridStrength / 100.0, item.HybridSideAngle, item.HybridExpansionStart / 100.0);
                     Engine.StickEdgeTuning.ApplyMaxOutput(ref x, ref y, item.MaxOutput);

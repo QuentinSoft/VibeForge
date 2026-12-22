@@ -159,10 +159,29 @@ namespace PadForge.Tests
             return profile;
         }
 
+        private static PadSetting WithAdvancedInnerTuning(PadSetting profile)
+        {
+            profile.LeftThumbDeadZoneShape = profile.RightThumbDeadZoneShape =
+                ((int)DeadZoneShape.Hybrid).ToString();
+            profile.LeftThumbInnerArmCurve = profile.RightThumbInnerArmCurve =
+                InnerArmCurve.Default.WithEnabled(true).WithPoint(1, 50, 65).ToStorage();
+            profile.LeftThumbDiagonalStability = profile.RightThumbDiagonalStability =
+                new DiagonalStabilityOptions(true, 57, 38, 9).ToStorage();
+            profile.LeftThumbCenterDeadzoneSmoothing = profile.RightThumbCenterDeadzoneSmoothing = "100";
+            return profile;
+        }
+
         // Two independent, periodically pressed buttons; long enough between
         // presses for both windows to expire, so both execution paths run.
         private static ushort TemporaryBenchmarkButtons(long tick)
             => (ushort)(tick % 256 == 1 ? Gamepad.A : tick % 256 == 65 ? Gamepad.B : 0);
+
+        private static PadSetting OneSidedCleanupProfile() => new()
+        {
+            RightThumbCenterOffsetX = "2.34",
+            RightThumbCenterOffsetY = "-1.23",
+            RightThumbSmoothingMs = "20"
+        };
 
         [Theory]
         [InlineData(0)]
@@ -170,13 +189,22 @@ namespace PadForge.Tests
         [InlineData(2)]
         [InlineData(3)]
         [InlineData(4)]
+        [InlineData(5)]
+        [InlineData(6)]
+        [InlineData(7)]
         public void WarmedTwoStickTuningDoesNotAllocate(int mode)
         {
             // 0: default; 1: hybrid/curve; 2: hybrid with cleanup;
-            // 3: hybrid with temporary edges; 4: hybrid with both stateful features.
-            var profile = mode == 0 ? new PadSetting() : BenchmarkProfile(mode is 2 or 4);
-            if (mode >= 3) WithTemporaryEdges(profile);
-            var cleanup = mode >= 2 ? new InputManager.StickTuningTestSession(profile) : null;
+            // 3: temporary edges; 4: both stateful features; 5: advanced spatial;
+            // 6: advanced spatial plus both stateful features;
+            // 7: one-sided cleanup and cached calibration, opposite stick untouched.
+            bool temporary = mode is 3 or 4 or 6;
+            var profile = mode == 0 ? new PadSetting()
+                : mode == 7 ? OneSidedCleanupProfile()
+                : BenchmarkProfile(mode is 2 or 4 or 6);
+            if (temporary) WithTemporaryEdges(profile);
+            if (mode is 5 or 6) WithAdvancedInnerTuning(profile);
+            var cleanup = mode is 2 or 3 or 4 or 6 or 7 ? new InputManager.StickTuningTestSession(profile) : null;
             long timestamp = 0;
             int hash = 0;
             long[] bytes = AllocationWindow.Clean(() =>
@@ -194,7 +222,7 @@ namespace PadForge.Tests
                     ThumbLX = position, ThumbLY = 1200,
                     ThumbRX = (short)-position, ThumbRY = -1200,
                     LeftTrigger = 30000, RightTrigger = 45000,
-                    Buttons = mode >= 3 ? TemporaryBenchmarkButtons(timestamp) : (ushort)0
+                    Buttons = temporary ? TemporaryBenchmarkButtons(timestamp) : (ushort)0
                 };
                 ++timestamp;
                 if (cleanup != null)
@@ -244,7 +272,12 @@ namespace PadForge.Tests
             long cleanupTimestamp = 0;
             var temporarySession = new InputManager.StickTuningTestSession(WithTemporaryEdges(BenchmarkProfile(cleanup: false)));
             var allSession = new InputManager.StickTuningTestSession(WithTemporaryEdges(BenchmarkProfile(cleanup: true)));
-            long temporaryTimestamp = 0, allTimestamp = 0;
+            var advanced = WithAdvancedInnerTuning(BenchmarkProfile(cleanup: false));
+            var advancedSession = new InputManager.StickTuningTestSession(
+                WithAdvancedInnerTuning(WithTemporaryEdges(BenchmarkProfile(cleanup: true))));
+            var oneSidedSession = new InputManager.StickTuningTestSession(OneSidedCleanupProfile());
+            long oneSidedTimestamp = 0;
+            long temporaryTimestamp = 0, allTimestamp = 0, advancedTimestamp = 0;
             int hash = 0;
             Action[] modes =
             {
@@ -257,7 +290,10 @@ namespace PadForge.Tests
                 () => RunPipeline(tuned),
                 RunCleanupPipeline,
                 () => RunTemporaryPipeline(temporarySession, ref temporaryTimestamp),
-                () => RunTemporaryPipeline(allSession, ref allTimestamp)
+                () => RunTemporaryPipeline(allSession, ref allTimestamp),
+                () => RunPipeline(advanced),
+                () => RunTemporaryPipeline(advancedSession, ref advancedTimestamp),
+                RunOneSidedPipeline
             };
             string[] names = { "DEV009 geometry (one stick)", "DEV010 prepared geometry (one stick)",
                 "Full floor path, clamped to zero (one stick)", "DEV010 zero-floor fast path (one stick)",
@@ -265,7 +301,10 @@ namespace PadForge.Tests
                 "Hybrid cached pipeline (two sticks + triggers)",
                 "Hybrid cached pipeline + cleanup (two sticks + triggers)",
                 "Hybrid cached pipeline + temporary edges (two sticks + triggers)",
-                "Hybrid cached pipeline + cleanup + temporary edges (two sticks + triggers)" };
+                "Hybrid cached pipeline + cleanup + temporary edges (two sticks + triggers)",
+                "Hybrid + advanced inner tuning + diagonal + center smoothing (two sticks + triggers)",
+                "Hybrid + advanced spatial tuning + cleanup + temporary edges (two sticks + triggers)",
+                "One-sided cleanup + cached calibration (two sticks + triggers)" };
             // Warm all paths, then alternate measurement order across windows.
             foreach (var mode in modes) mode();
             var timings = new double[modes.Length, 5];
@@ -337,6 +376,17 @@ namespace PadForge.Tests
                     // Simulate one millisecond between controller samples,
                     // independent of benchmark execution speed.
                     cleanupSession.Apply(ref gp, ++cleanupTimestamp, 1000);
+                    hash = unchecked(hash * 31 + gp.ThumbLX + gp.ThumbRY + gp.LeftTrigger);
+                }
+            }
+
+            void RunOneSidedPipeline()
+            {
+                for (int r = 0; r < repeats; r++)
+                foreach (var sample in samples)
+                {
+                    var gp = sample;
+                    oneSidedSession.Apply(ref gp, ++oneSidedTimestamp, 1000);
                     hash = unchecked(hash * 31 + gp.ThumbLX + gp.ThumbRY + gp.LeftTrigger);
                 }
             }

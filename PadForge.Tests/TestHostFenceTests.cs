@@ -29,7 +29,7 @@ namespace PadForge.Tests
     /// with.</summary>
     internal static class FenceSource
     {
-        internal static readonly string[] Projects = { "PadForge.App", "PadForge.Engine", "PadForge.SteamWorkshop" };
+        internal static readonly string[] Projects = { "PadForge.App", "PadForge.Engine", "PadForge.SteamWorkshop", "PadForge.ConfigImport" };
 
         /// <summary>Where a member's signature starts: at a line's start,
         /// once in the file. Answers the indent with it. A signature that

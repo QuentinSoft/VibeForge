@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using PadForge.Views;
-using SteamKit2.Internal;
+using PublishedFileDetails = PadForge.ConfigImport.WorkshopSearchItem;
 using Xunit;
 
 namespace PadForge.Tests

@@ -72,10 +72,14 @@ namespace PadForge.Common.Input
         private sealed class CompiledStickTuning
         {
             public readonly double CenterOffsetX, CenterOffsetY;
+            public readonly int CenterOffsetRawX, CenterOffsetRawY;
             public readonly double DeadZoneX, DeadZoneY, AntiDeadZoneX, AntiDeadZoneY, Linear;
             public readonly double MaxRangeX, MaxRangeY, MaxRangeXNeg, MaxRangeYNeg;
             public readonly double[] CurveX, CurveY, RadialCurve, Boundary;
             public readonly DeadZoneShape DeadZoneShape;
+            public readonly InnerArmCurve ArmCurve;
+            public readonly PreparedDiagonalStability Diagonal;
+            public readonly double CenterBlendWidth;
             public readonly StickOutputTransform.PreparedShape OutputGeometry;
             public readonly double GainX, GainY;
             public readonly double OuterWidthX, OuterWidthY, MaxOutput;
@@ -88,6 +92,9 @@ namespace PadForge.Common.Input
             {
                 CenterOffsetX = TryParseDoubleStatic(left ? ps.LeftThumbCenterOffsetX : ps.RightThumbCenterOffsetX, 0);
                 CenterOffsetY = TryParseDoubleStatic(left ? ps.LeftThumbCenterOffsetY : ps.RightThumbCenterOffsetY, 0);
+                // Same truncation as ApplyCenterOffset, once per revision.
+                CenterOffsetRawX = (int)(CenterOffsetX / 100.0 * 32768);
+                CenterOffsetRawY = (int)(CenterOffsetY / 100.0 * 32768);
                 Boundary = Common.StickBoundary.GetOrBuild(left ? ps.LeftThumbBoundaryMap : ps.RightThumbBoundaryMap);
 
                 DeadZoneX = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbDeadZoneX : ps.RightThumbDeadZoneX, 0), 0, 100);
@@ -100,6 +107,11 @@ namespace PadForge.Common.Input
                 MaxRangeXNeg = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbMaxRangeXNeg : ps.RightThumbMaxRangeXNeg, MaxRangeX), 0, 100);
                 MaxRangeYNeg = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbMaxRangeYNeg : ps.RightThumbMaxRangeYNeg, MaxRangeY), 0, 100);
                 DeadZoneShape = ParseDeadZoneShape(left ? ps.LeftThumbDeadZoneShape : ps.RightThumbDeadZoneShape);
+                ArmCurve = InnerArmCurve.Parse(left ? ps.LeftThumbInnerArmCurve : ps.RightThumbInnerArmCurve).ActiveFor(DeadZoneShape);
+                Diagonal = new PreparedDiagonalStability(DiagonalStabilityOptions.Parse(left ? ps.LeftThumbDiagonalStability : ps.RightThumbDiagonalStability));
+                CenterBlendWidth = DeadZoneX > 0 || DeadZoneY > 0
+                    ? CenterDeadzoneSmoothing.Band(TryParseDoubleStatic(left ? ps.LeftThumbCenterDeadzoneSmoothing : ps.RightThumbCenterDeadzoneSmoothing, 0))
+                    : 0;
 
                 bool radial = (left ? ps.LeftThumbCurveMode : ps.RightThumbCurveMode) == "1";
                 CurveX = radial ? null : Common.CurveLut.GetOrBuild(left ? ps.LeftThumbSensitivityCurveX : ps.RightThumbSensitivityCurveX);
@@ -126,15 +138,20 @@ namespace PadForge.Common.Input
                     TryParseDoubleStatic(left ? ps.LeftThumbTemporaryWidthY : ps.RightThumbTemporaryWidthY, 0),
                     TryParseIntStatic(left ? ps.LeftThumbTemporaryDurationMs : ps.RightThumbTemporaryDurationMs, 150));
                 Cleanup = ReadStickCleanupOptions(ps, left);
-                OuterWidthX = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbOuterWidthX : ps.RightThumbOuterWidthX, 0), 0, 100);
-                OuterWidthY = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbOuterWidthY : ps.RightThumbOuterWidthY, 0), 0, 100);
+                bool permanentEdgesEnabled = (left ? ps.LeftThumbPermanentEdgesEnabled : ps.RightThumbPermanentEdgesEnabled) != "0";
+                OuterWidthX = permanentEdgesEnabled
+                    ? TemporaryEdgeOptions.ClampWidth(TryParseDoubleStatic(left ? ps.LeftThumbOuterWidthX : ps.RightThumbOuterWidthX, 0))
+                    : 0;
+                OuterWidthY = permanentEdgesEnabled
+                    ? TemporaryEdgeOptions.ClampWidth(TryParseDoubleStatic(left ? ps.LeftThumbOuterWidthY : ps.RightThumbOuterWidthY, 0))
+                    : 0;
                 MaxOutput = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbMaxOutput : ps.RightThumbMaxOutput, 100), 0, 100);
                 DeadzonePassthrough = IsIdentityDeadzone(DeadZoneX, DeadZoneY,
                     AntiDeadZoneX, AntiDeadZoneY, MaxRangeX, MaxRangeY,
                     MaxRangeXNeg, MaxRangeYNeg, CurveX, CurveY, RadialCurve);
                 IsPassthrough = CenterOffsetX == 0 && CenterOffsetY == 0 && Boundary == null
                     && DeadzonePassthrough && !ApplyAxisTuning && !Cleanup.Enabled
-                    && OuterWidthX == 0 && OuterWidthY == 0 && MaxOutput == 100 && !TemporaryEdges.Enabled
+                    && OuterWidthX == 0 && OuterWidthY == 0 && MaxOutput == 100 && !TemporaryEdges.Enabled && !Diagonal.Active
                     && OutputGeometry.Shape == StickOutputShape.Default;
             }
         }

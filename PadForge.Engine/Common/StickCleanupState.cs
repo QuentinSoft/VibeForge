@@ -33,18 +33,35 @@ namespace PadForge.Engine
         private StickSnapbackState _snapback;
         private StickJitterState _jitter;
         private StickSmoothingState _smoothing;
+        private bool _hasActiveHistory;
 
         public void Reset() => this = default;
 
+        // A disabled stick need not clear a large state struct every poll.
+        // Reset once when it transitions out of an active cleanup session.
+        public void ResetIfActive()
+        {
+            if (_hasActiveHistory) Reset();
+        }
+
         public void BeforeDeadzone(ref short x, ref short y, in StickCleanupOptions options,
             long timestamp, long frequency)
-            => _snapback.Apply(ref x, ref y, options.SnapbackStrength,
+        {
+            if (options.SnapbackStrength > 0) _hasActiveHistory = true;
+            _snapback.Apply(ref x, ref y, options.SnapbackStrength,
                 options.SnapbackWindowMs, timestamp, frequency);
+        }
 
         public void AfterGain(ref short x, ref short y, in StickCleanupOptions options,
-            long timestamp, long frequency)
+            long timestamp, long frequency, bool preserveNeutral = false)
         {
+            if (options.SmoothingMs > 0 || options.JitterPercent > 0) _hasActiveHistory = true;
             _jitter.Apply(ref x, ref y, options.JitterPercent, options.JitterAxis, timestamp, frequency);
+            // The opt-in spatial center fade promises exact neutral. When
+            // both axes enter the zero gate, seed the existing temporal
+            // filter at zero instead of reviving a stale nonzero sample.
+            // Legacy temporal smoothing is unchanged with center fade off.
+            if (preserveNeutral && x == 0 && y == 0) _smoothing.Reset();
             _smoothing.Apply(ref x, ref y, options.SmoothingMs, timestamp, frequency);
         }
     }

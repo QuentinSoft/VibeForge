@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
+    <DefineConstants Condition="'$(EnableLegacySteamWorkshop)' == 'true'">$(DefineConstants);LEGACY_STEAM_WORKSHOP</DefineConstants>
     <!-- No live-network tests in this suite. The Steam network paths are
          verified by construction (opt-in-throw) and by a manually-run smoke
          tool under tools/. -->
@@ -18,7 +19,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PadForge.SteamWorkshop\PadForge.SteamWorkshop.csproj" />
+    <ProjectReference Include="..\PadForge.ConfigImport\PadForge.ConfigImport.csproj"
+                      Condition="'$(EnableLegacySteamWorkshop)' != 'true'" />
+    <ProjectReference Include="..\PadForge.SteamWorkshop\PadForge.SteamWorkshop.csproj"
+                      Condition="'$(EnableLegacySteamWorkshop)' == 'true'" />
+    <!-- This test only exercises the retired SteamKit2 protobuf query cache.
+         The remaining parser, translator, local-store, HTTP/cache and gate
+         tests still run against the exact shared code used by VibeForge. -->
+    <Compile Remove="SearchCacheKeyTests.cs" Condition="'$(EnableLegacySteamWorkshop)' != 'true'" />
   </ItemGroup>
 
   <ItemGroup>

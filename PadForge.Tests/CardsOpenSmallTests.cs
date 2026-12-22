@@ -85,10 +85,6 @@ namespace PadForge.Tests
         /// under More holds.</summary>
         public static readonly (string Id, string StateKey, string Hint, string[] UpFront, string[] UnderMore)[] MoreRows =
         {
-            ("Pad_More_Stick", "{Binding MoreStateKey}", "Pad_More_Stick",
-                new[] { "{Binding DeadZoneBoth, Mode=TwoWay}", "PresetNameBoth", "ResetSensitivityBothCommand", "CalibrateCenter_Click", "ResetStickSensitivityCommand" },
-                new[] { "CenterOffsetX", "{Binding DeadZoneShapeIndex, Mode=TwoWay", "{Binding DeadZoneX, Mode=TwoWay}", "AntiDeadZoneY", "{Binding Linear, Mode=TwoWay}", "MomentumGlide",
-                        "PresetNameX", "PresetNameY", "CalibrateBoundaryCommand", "MaxRangeYNeg", "Pad_Steering_Header" }),
             // A trigger's typed range and raw values (the world-class pass).
             ("Pad_More_Trigger", "{Binding MoreStateKey}", "Pad_More_Trigger",
                 new[] { "LowerValue=\"{Binding DeadZone, Mode=TwoWay}\"", "{Binding AntiDeadZone, Mode=TwoWay}", "TriggerPresetCombo",
@@ -282,10 +278,10 @@ namespace PadForge.Tests
             var bound = keys.Where(k => k.StartsWith("{", StringComparison.Ordinal)).ToList();
             var written = keys.Except(bound).ToList();
             Assert.Equal(keys.Count - bound.Count, written.Distinct(StringComparer.Ordinal).Count());
-            // The two bound keys are a stick's and a trigger's, each one per
-            // card, and no stick's key is a trigger's.
-            Assert.Equal(new[] { "{Binding MoreStateKey}", "{Binding MoreStateKey}" }, bound);
-            Assert.Equal(new[] { "Pad_More_Stick", "Pad_More_Trigger" }, parts.Where(p => ((string)p.Attribute("StateKey")).StartsWith("{", StringComparison.Ordinal)).Select(Id));
+            // Stick tuning now uses real tabs; the inherited trigger More row
+            // still remembers its own expansion.
+            Assert.Equal(new[] { "{Binding MoreStateKey}" }, bound);
+            Assert.Equal(new[] { "Pad_More_Trigger" }, parts.Where(p => ((string)p.Attribute("StateKey")).StartsWith("{", StringComparison.Ordinal)).Select(Id));
             Assert.Equal("Pad.Triggers.Trigger0.More", new TriggerConfigItem(0, "Left Trigger").MoreStateKey);
             Assert.Equal("Pad.Triggers.Trigger1.More", new TriggerConfigItem(1, "Right Trigger").MoreStateKey);
             Assert.NotEqual(new StickConfigItem(0, "Left Stick").MoreStateKey, new TriggerConfigItem(0, "Left Trigger").MoreStateKey);

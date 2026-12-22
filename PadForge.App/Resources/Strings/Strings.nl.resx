@@ -7222,8 +7222,39 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="VibeForge_StickTuningHint" xml:space="preserve"><value>Stel de linker- en rechterstick van je virtuele gamepad af.</value></data>
   <data name="VibeForge_ControllerSetup" xml:space="preserve"><value>Controller instellen</value></data>
   <data name="VibeForge_StickTuning" xml:space="preserve"><value>Stickafstelling</value></data>
+  <data name="VibeForge_HelpOuterEdgesSummary" xml:space="preserve"><value>Lijn horizontale en verticale invoer uit bij maximale stickuitslag.</value></data>
+  <data name="VibeForge_HelpOuterEdgesDetails" xml:space="preserve"><value>Permanente breedtes gelden continu wanneer ze zijn ingeschakeld. Een druk op de ingestelde knop kan beide breedtes tijdelijk vervangen voor de gekozen duur. Een hogere breedte vergroot de correctiezone; nul schakelt die as uit. Handig bij het oefenen van rechte zijwaartse invoer en flip cancels.</value></data>
+  <data name="VibeForge_HelpShapeTuningSummary" xml:space="preserve"><value>Pas de breedte en vorm van directionele deadzones aan.</value></data>
+  <data name="VibeForge_HelpShapeTuningDetails" xml:space="preserve"><value>Schakel bij een ondersteunde binnenvorm de aangepaste armvorm in en verplaats de drie punten om de breedte langs de arm aan te passen. 100% behoudt de oorspronkelijke breedte; lagere en hogere waarden versmallen of verbreden de arm. De centrum- en randcurve wijzigen de overgang tussen de punten. Vertical hybrid heeft afzonderlijke uitvoervorminstellingen.</value></data>
+  <data name="VibeForge_HelpResponseCurvesSummary" xml:space="preserve"><value>Bepaal hoeveel stickuitvoer bij een bepaalde invoer hoort.</value></data>
+  <data name="VibeForge_HelpResponseCurvesDetails" xml:space="preserve"><value>De asmodus gebruikt afzonderlijke X- en Y-curves; de radiale modus past de grootte aan met behoud van richting. Kies een voorinstelling voor een vaste respons, of kies Aangepast om de grafiek te bewerken. Een lagere curve geeft minder uitvoer bij dezelfde invoer; een hogere curve geeft meer.</value></data>
+  <data name="VibeForge_HelpDiagonalStabilitySummary" xml:space="preserve"><value>Leid diagonale invoer naar de gewenste doelhoek.</value></data>
+  <data name="VibeForge_HelpDiagonalStabilityDetails" xml:space="preserve"><value>Het bereik bepaalt de beïnvloede hoekzone; de hoek wordt gemeten vanaf de horizontale as (45° geeft gelijke X/Y). Overgangsverzachting mengt de correctie bij de randen van de zone. Exact horizontale en verticale richtingen veranderen niet.</value></data>
+  <data name="VibeForge_HelpSmoothingSummary" xml:space="preserve"><value>Verzacht stickbewegingen of de overgang uit de innerlijke deadzone.</value></data>
+  <data name="VibeForge_HelpSmoothingDetails" xml:space="preserve"><value>Asverzachting filtert beweging over tijd; hogere waarden in milliseconden kunnen vertraging toevoegen. Centrum-deadzoneverzachting verzacht de respons net buiten de innerlijke deadzone zonder tijdfilter. Zet een instelling op nul om deze uit te schakelen.</value></data>
+  <data name="VibeForge_HelpStickCleanupSummary" xml:space="preserve"><value>Verminder ongewenst terugveren en kleine invoerschommelingen.</value></data>
+  <data name="VibeForge_HelpStickCleanupDetails" xml:space="preserve"><value>Anti-snapback vermindert uitslagen in de tegenovergestelde richting na snel loslaten; het tijdvenster beperkt hoelang de correctie kan werken. Jitterfiltering houdt kleine veranderingen op de geselecteerde assen tegen. Begin bij nul en verhoog alleen indien nodig.</value></data>
+  <data name="VibeForge_HelpAdvancedTuningSummary" xml:space="preserve"><value>Verfijn stickkalibratie, asversterking en anti-deadzone.</value></data>
+  <data name="VibeForge_HelpAdvancedTuningDetails" xml:space="preserve"><value>Gebruik centrumcorrecties om een fysieke afwijking van het middelpunt te compenseren en asversterking om elke as afzonderlijk aan te passen. Anti-deadzone verhoogt de eerste uitvoer boven nul. Pas deze instellingen voorzichtig aan en vergelijk de ruwe en verwerkte invoer in de live stickmonitor.</value></data>
   <data name="VibeForge_InnerDeadzone" xml:space="preserve"><value>Binnenste deadzone</value></data>
   <data name="VibeForge_InnerDeadzoneShape" xml:space="preserve"><value>Binnenste vorm</value></data>
+  <data name="VibeForge_InnerArmTuning" xml:space="preserve"><value>Vorm afstellen</value></data>
+  <data name="VibeForge_ShapeTuningUnavailable" xml:space="preserve"><value>Kies een axiale, hellende, hybride of X-vormige binnendeadzone voor arm-afstelling, of Verticaal Hybride als uitvoervorm voor hybride vorminstellingen.</value></data>
+  <data name="VibeForge_OutputTuningUnavailable" xml:space="preserve"><value>Deze instellingen zijn beschikbaar voor virtuele gamepadsticks.</value></data>
+  <data name="VibeForge_InnerArmHint" xml:space="preserve"><value>Pas de breedte van de directionele deadzone-armen aan.</value></data>
+  <data name="VibeForge_InnerArmEnable" xml:space="preserve"><value>Aangepaste armvorm</value></data>
+  <data name="VibeForge_InnerArmHelp" xml:space="preserve"><value>De breedte loopt van 0% tot 200% van de ingestelde X/Y-binnenbreedte; 100% (de middelste lijn) behoudt de oorspronkelijke breedte. Schuine en hybride vormen behouden ook hun normale helling; hybride behoudt het radiale midden. X gebruikt het diagonale assenstelsel. Als je het eerste of laatste punt naar binnen verplaatst, loopt de breedte bij het betreffende uiteinde af naar nul.</value></data>
+  <data name="VibeForge_InnerArmGraphHelp" xml:space="preserve"><value>Versleep een van de drie punten. In de grafiek selecteer je met 1–3 een punt; gebruik de pijltjestoetsen om het te wijzigen of Ctrl + pijltjes voor kleine stappen.</value></data>
+  <data name="VibeForge_InnerArmTravel" xml:space="preserve"><value>Afstand langs arm (%)</value></data>
+  <data name="VibeForge_InnerArmWidth" xml:space="preserve"><value>Breedteschaal (%)</value></data>
+  <data name="VibeForge_InnerArmStart" xml:space="preserve"><value>Begin</value></data>
+  <data name="VibeForge_InnerArmMiddle" xml:space="preserve"><value>Midden</value></data>
+  <data name="VibeForge_InnerArmEnd" xml:space="preserve"><value>Einde</value></data>
+  <data name="VibeForge_InnerArmCenterEase" xml:space="preserve"><value>Middencurve</value></data>
+  <data name="VibeForge_InnerArmEdgeEase" xml:space="preserve"><value>Randcurve</value></data>
+  <data name="VibeForge_InnerArmLink" xml:space="preserve"><value>Curves koppelen</value></data>
+  <data name="VibeForge_InnerArmEaseHelp" xml:space="preserve"><value>De midden- en randcurve lopen van −150% tot +150%. Pas de interpolatie tussen de punten aan. Nul is lineair. Koppel beide zijden om dezelfde curve-aanpassing te gebruiken.</value></data>
+  <data name="VibeForge_InnerArmReset" xml:space="preserve"><value>Armvorm herstellen</value></data>
   <data name="VibeForge_AntiDeadzone" xml:space="preserve"><value>Anti-deadzone</value></data>
   <data name="VibeForge_AdvancedTuning" xml:space="preserve"><value>Geavanceerde afstelling</value></data>
   <data name="VibeForge_AdvancedTuningHint" xml:space="preserve"><value>Middenkalibratie, anti-deadzone, bereik en responscurves</value></data>
@@ -7254,6 +7285,9 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="VibeForge_RadialCurve" xml:space="preserve"><value>Radiale uitslag</value></data>
   <data name="VibeForge_ResponsePreset" xml:space="preserve"><value>Curvevoorinstelling</value></data>
   <data name="VibeForge_CurveFineControl" xml:space="preserve"><value>Fijne controle</value></data>
+  <data name="VibeForge_CurvePrecision" xml:space="preserve"><value>Precisie</value></data>
+  <data name="VibeForge_CurveQuickEdge" xml:space="preserve"><value>Snelle rand</value></data>
+  <data name="VibeForge_CustomCurveHint" xml:space="preserve"><value>Kies Aangepast om punten te verplaatsen. Dubbelklik om een punt toe te voegen; klik met de rechtermuisknop om een punt te verwijderen.</value></data>
   <data name="VibeForge_CurvePrecisionBoost" xml:space="preserve"><value>Precisieboost</value></data>
   <data name="VibeForge_CurveFastEdge" xml:space="preserve"><value>Snelle rand</value></data>
   <data name="VibeForge_CurveQuickResponse" xml:space="preserve"><value>Snelle respons</value></data>
@@ -7267,6 +7301,13 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="VibeForge_DzSquare" xml:space="preserve"><value>Vierkant</value></data>
   <data name="VibeForge_DzDiagonalCross" xml:space="preserve"><value>X-vorm</value></data>
   <data name="VibeForge_OuterEdges" xml:space="preserve"><value>Buitenrand afstellen</value></data>
+  <data name="VibeForge_PermanentEdges" xml:space="preserve"><value>Permanente buitenranden</value></data>
+  <data name="VibeForge_PermanentEdgesEnable" xml:space="preserve"><value>Altijd actief</value></data>
+  <data name="VibeForge_PermanentEdgesHelp" xml:space="preserve"><value>Pas de X/Y-buitenbreedtes continu toe. Schakel dit uit om de opgeslagen waarden te behouden zonder ze toe te passen. Nul schakelt de betreffende as uit.</value></data>
+  <data name="VibeForge_OuterModeAlways" xml:space="preserve"><value>Altijd actief</value></data>
+  <data name="VibeForge_OuterModeTemporary" xml:space="preserve"><value>Alleen via knop</value></data>
+  <data name="VibeForge_OuterModeBoth" xml:space="preserve"><value>Altijd actief + tijdelijke override</value></data>
+  <data name="VibeForge_OuterBaselinePaused" xml:space="preserve"><value>Tijdelijk vervangen</value></data>
   <data name="VibeForge_OuterWidthX" xml:space="preserve"><value>Buitenbreedte X-as</value></data>
   <data name="VibeForge_OuterWidthY" xml:space="preserve"><value>Buitenbreedte Y-as</value></data>
   <data name="VibeForge_MaxOutput" xml:space="preserve"><value>Max. uitvoer</value></data>
@@ -7275,7 +7316,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="VibeForge_MaxOutputHelp" xml:space="preserve"><value>Schaalt de uiteindelijke uitvoer na vormgeving, onafhankelijk van fysieke invoerkalibratie.</value></data>
   <data name="VibeForge_TemporaryEdges" xml:space="preserve"><value>Tijdelijke buitenranden</value></data>
   <data name="VibeForge_TemporaryEdgesEnable" xml:space="preserve"><value>Tijdelijke randen inschakelen</value></data>
-  <data name="VibeForge_TemporaryEdgesHelp" xml:space="preserve"><value>Druk op de toegewezen controllerknop om beide buitenbreedtes tijdelijk te vervangen. Vasthouden herhaalt het effect niet.</value></data>
+  <data name="VibeForge_TemporaryEdgesHelp" xml:space="preserve"><value>Druk op de toegewezen controllerknop om beide buitenbreedtes tijdelijk te vervangen. Na afloop keren de permanente breedtes (of nul als ze uitgeschakeld zijn) terug. Vasthouden herhaalt het effect niet.</value></data>
   <data name="VibeForge_TemporaryEdgesActive" xml:space="preserve"><value>Actief</value></data>
   <data name="VibeForge_TemporaryEdgesReady" xml:space="preserve"><value>Gereed</value></data>
   <data name="VibeForge_TemporaryEdgeButton" xml:space="preserve"><value>Activeringsknop</value></data>
@@ -7295,7 +7336,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Settings_Group_Guide" xml:space="preserve"><value>Rocket League-handleiding</value></data>
   <data name="VibeForge_GuideSetup" xml:space="preserve"><value>Je controller instellen</value></data>
   <data name="VibeForge_GuideBaseline" xml:space="preserve"><value>Behoud je huidige besturing</value></data>
-  <data name="VibeForge_GuideBaselineBody" xml:space="preserve"><value>Noteer vooraf je huidige knopindeling, Controller Deadzone, Dodge Deadzone, Steering Sensitivity en Aerial Sensitivity in Rocket League. Laat die waarden, camera-instellingen en andere spelopties bij de eerste vergelijking ongewijzigd.</value></data>
+  <data name="VibeForge_GuideBaselineBody" xml:space="preserve"><value>Noteer vooraf je huidige knopindeling, Controller Deadzone, Dodge Deadzone, Steering Sensitivity, Aerial Sensitivity en Free Look Deadzone (Controller) in Rocket League. Laat die waarden, camera-instellingen en andere spelopties bij de eerste vergelijking ongewijzigd.</value></data>
   <data name="VibeForge_GuideConnection" xml:space="preserve"><value>Verbinden en starten met Vibing</value></data>
   <data name="VibeForge_GuideConnectionBody" xml:space="preserve"><value>Sluit je fysieke controller aan, bijvoorbeeld een DualSense via USB. Voeg in VibeForge een virtuele Xbox- of PlayStation-controller toe, wijs de fysieke controller eraan toe en schakel de uitvoer in. Start de engine en controleer of de virtuele controller actief is. Open Stick tuning en controleer of bij het bewegen van de echte stick zowel de invoer- als uitvoermarkering beweegt. Volledige VibeForge-tuning en de ingebouwde Rocket League-profielen zijn beschikbaar voor Xbox- en PlayStation-uitvoer.</value></data>
   <data name="VibeForge_GuideHiding" xml:space="preserve"><value>Dubbele invoer voorkomen met HidHide</value></data>
@@ -7319,9 +7360,9 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="VibeForge_GuideMonitor" xml:space="preserve"><value>De live stickmonitor aflezen</value></data>
   <data name="VibeForge_GuideMonitorBody" xml:space="preserve"><value>Selecteer Left Stick of Right Stick. Laat de controller los en controleer of de ruwe invoer schommelt terwijl de uitvoer in het midden blijft. Beweeg de stick langzaam langs beide assen en diagonalen en daarna rond de volledige buitenrand. Vergelijk ruwe invoer met de gevormde uitvoer wanneer je de binnenvorm en X/Y-deadzone wijzigt. Wijzig één instelling tegelijk; laat het koppelen van links en rechts uit tenzij je beide sticks bewust gelijk wilt afstellen.</value></data>
   <data name="VibeForge_GuideGeometry" xml:space="preserve"><value>Buitenvorm en flipbesturing</value></data>
-  <data name="VibeForge_GuideGeometryBody" xml:space="preserve"><value>Default behoudt de ongedwongen buitenvorm; Circle en Square vormen de uitvoergrens om; Vertical hybrid vergroot de reactie aan de verticale randen en behoudt gebogen zijgebieden. De buitenbreedtes van de X- en Y-as beïnvloeden uitlijning dicht bij volledige uitslag. Pas de breedtes en hybride overgang voorzichtig aan, begin met 100% maximale uitvoer en test besturing, aerials, flip cancels, stalls en dubbele sprongen handmatig. Bekijk de monitor in plaats van aan te nemen dat een vorm een techniek garandeert.</value></data>
+  <data name="VibeForge_GuideGeometryBody" xml:space="preserve"><value>Default behoudt de ongedwongen buitenvorm; Circle en Square vormen de uitvoergrens om; Vertical hybrid vergroot de reactie aan de verticale randen en behoudt gebogen zijgebieden. De buitenbreedtes van de X- en Y-as beïnvloeden uitlijning dicht bij volledige uitslag. Permanente en knopgestuurde buitenranden zijn onafhankelijk. De driepuntscurve vormt richtingsgebonden deadzones; optionele diagonale stabiliteit corrigeert hoeken binnen het getoonde bereik. Pas deze instellingen voorzichtig aan, begin met 100% maximale uitvoer en test besturing, aerials, flip cancels, stalls en dubbele sprongen handmatig. Bekijk de monitor in plaats van aan te nemen dat een vorm een techniek garandeert.</value></data>
   <data name="VibeForge_GuideCleanup" xml:space="preserve"><value>Opschoning en reactiesnelheid</value></data>
-  <data name="VibeForge_GuideCleanupBody" xml:space="preserve"><value>Begin met axis smoothing, anti-snapback, jitterfilter en anti-deadzone uit. Voeg alleen de kleinste benodigde hoeveelheid toe bij gemeten ruis of terugveren naar het midden. Smoothing en filtering kunnen de reactiesnelheid wijzigen; anti-deadzone kan kleine bewegingen plotseling vergroten. Kalibreer de fysieke controller en gebruik kalibratie niet om een spelinstelling te compenseren.</value></data>
+  <data name="VibeForge_GuideCleanupBody" xml:space="preserve"><value>Begin met axis smoothing, center deadzone smoothing, anti-snapback, jitterfilter en anti-deadzone uit. Axis smoothing is tijdsafhankelijk; center deadzone smoothing verzacht de respons buiten de binnenste deadzone zonder extra tijdfilter. Voeg alleen toe wat nodig is voor gemeten ruis of een geleidelijke overgang. Anti-deadzone kan kleine bewegingen versterken. Kalibreer de fysieke controller in plaats van een spelinstelling te compenseren.</value></data>
   <data name="VibeForge_GuideTemporary" xml:space="preserve"><value>Tijdelijke buitenranden</value></data>
   <data name="VibeForge_GuideTemporaryBody" xml:space="preserve"><value>Optioneel: stel de toegewezen triggerknop, tijdelijke X/Y-breedtes en duur in. Eén druk vervangt de ingestelde breedtes kort; vasthouden herhaalt het effect niet. De preview toont de inactieve tijdelijke gebieden vervaagd en de actieve uitvoer bij activering. Dit verandert alleen de stickvorm; het drukt niet op springen, voert geen flip uit en wijzigt de spelbesturing niet. Laat het uit totdat het basisprofiel goed aanvoelt.</value></data>
   <data name="VibeForge_GuideTroubleshoot" xml:space="preserve"><value>Problemen oplossen en compatibiliteit</value></data>
@@ -7342,4 +7383,25 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_VibeForgeOpenData" xml:space="preserve"><value>Open Gegevens en privacy</value></data>
   <data name="About_VibeForgeCreditScope" xml:space="preserve"><value>Bevat componenten en referentiemateriaal uit PadForge. De volledige lijst blijft behouden voor bronvermelding; het is geen lijst van ingeschakelde VibeForge-functies.</value></data>
   <data name="About_VibeForgeLicenseHint" xml:space="preserve"><value>Zie het meegeleverde LICENSE.txt-bestand voor de oorspronkelijke copyrightvermeldingen en volledige voorwaarden. Licentie: https://creativecommons.org/licenses/by-nc-sa/4.0/</value></data>
+  <data name="VibeForge_DiagonalStability" xml:space="preserve"><value>Diagonale stabiliteit</value></data>
+  <data name="VibeForge_DiagonalHint" xml:space="preserve"><value>Richtingscorrectie</value></data>
+  <data name="VibeForge_DiagonalEnable" xml:space="preserve"><value>Diagonale stabiliteit inschakelen</value></data>
+  <data name="VibeForge_DiagonalHelp" xml:space="preserve"><value>Stuur invoer naar een gekozen diagonaal in alle vier kwadranten. De stippellijnen tonen de doelrichting en de gekleurde vlakken tonen het bereik na de buitenrandcorrectie. Exact horizontale en verticale richtingen blijven ongewijzigd.</value></data>
+  <data name="VibeForge_DiagonalCoverage" xml:space="preserve"><value>Bereik</value></data>
+  <data name="VibeForge_DiagonalCoverageHelp" xml:space="preserve"><value>Breedte van het hoekgebied als percentage van de beschikbare ruimte naar de dichtstbijzijnde horizontale of verticale richting. 0% heeft geen effect; bij 100% blijft één graad rond de assen ongewijzigd.</value></data>
+  <data name="VibeForge_DiagonalAngle" xml:space="preserve"><value>Doelhoek</value></data>
+  <data name="VibeForge_DiagonalAngleHelp" xml:space="preserve"><value>Graden van horizontaal naar verticaal, gespiegeld in elk kwadrant. Bij 45° zijn X en Y gelijk; lagere hoeken geven meer X.</value></data>
+  <data name="VibeForge_DiagonalSmoothness" xml:space="preserve"><value>Overgangsvloeiendheid</value></data>
+  <data name="VibeForge_DiagonalSmoothnessHelp" xml:space="preserve"><value>Percentage van elke sectorhelft voor de geleidelijke overgang. Bij 0% wordt de hele sector vastgezet op de doelhoek; 100% laat de overgang over de hele sector verlopen. Dit is ruimtelijke correctie, geen tijdfilter.</value></data>
+  <data name="VibeForge_DiagonalReset" xml:space="preserve"><value>Diagonale instellingen herstellen</value></data>
+  <data name="VibeForge_CenterDeadzoneSmoothing" xml:space="preserve"><value>Centrale deadzonevereffening</value></data>
+  <data name="VibeForge_CenterDeadzoneSmoothingHint" xml:space="preserve"><value>Geleidelijke ruimtelijke overgang buiten de binnenste deadzone, geen tijdfilter. Bij 100% is de overgang maximaal 5% van het stickbereik, begrensd door de deadzone en het resterende bereik. Bij 0% blijft de oorspronkelijke respons behouden. Binnen een volledig gesloten zone blijft de uitvoer nul, ook met asvereffening.</value></data>
+  <data name="VibeForge_GuideFreeLook" xml:space="preserve"><value>Free Look Deadzone (Controller)</value></data>
+  <data name="VibeForge_GuideFreeLookBody" xml:space="preserve"><value>Deze instelling hoort bij de free-lookcameramodus, niet bij besturing op de grond, luchtbesturing of dodges. Behoud je huidige cameramodus, knopindeling en Free Look Deadzone wanneer je profielen vergelijkt. Test camerabeweging met de rechter stick apart; ga er niet van uit dat dezelfde drempel geldt voor de klassieke camerabeweging.</value></data>
+  <data name="VibeForge_GuidePreviewLimits" xml:space="preserve"><value>Wat VibeForge kan meten</value></data>
+  <data name="VibeForge_GuidePreviewLimitsBody" xml:space="preserve"><value>De live monitor toont fysieke invoer en VibeForge-uitvoer, niet gemeten spelinvoer. De exacte actuele Rocket League-berekeningen voor deadzones, gevoeligheid, dodges en camerabesturing zijn niet gezamenlijk onafhankelijk geverifieerd. Een berekende spelpreview is bewust weggelaten in plaats van geschatte drempels of hoeken te tonen.</value></data>
+  <data name="VibeForge_GuideOutputVerification" xml:space="preserve"><value>Controleer de werkelijke virtuele Xbox-uitvoer</value></data>
+  <data name="VibeForge_GuideOutputVerificationBody" xml:space="preserve"><value>De draagbare release bevat inspect-vibeforge-xinput.ps1. Voer vanuit die map in PowerShell .\inspect-vibeforge-xinput.ps1 -List uit en zoek de bedoelde virtuele Xbox-controller. Voer voor slot 0 .\inspect-vibeforge-xinput.ps1 -Slot 0 -Stick Left -ExpectedDirection Left -Summary uit en houd links vast na het aftellen. Voor een exacte asrichting moet de loodrechte ruwe as 0 zijn, niet bijna nul. Test de andere richtingen en de rechter stick afzonderlijk. In de broncode staat hetzelfde hulpmiddel onder tools. De inspectie meet alleen Windows XInput; de optionele minimale uitslag en hoektolerantie zijn diagnostische criteria, geen Rocket League-drempels. Het hulpmiddel meet geen spelvertraging en ondersteunt geen native PlayStation-uitvoer.</value></data>
+  <data name="VibeForge_GuideManualComparison" xml:space="preserve"><value>Vergelijk in Free Play</value></data>
+  <data name="VibeForge_GuideManualComparisonBody" xml:space="preserve"><value>Noteer de spelversie, controller en verbinding, virtuele controller, profiel, cameramodus, knopindeling en alle vijf waarden van de controllerinstellingen. Houd ze ongewijzigd voor een basistest. Controleer het midden, kleine uitslagen, volledige asrichtingen en diagonalen; vergelijk daarna handmatig besturing op de grond, luchtbesturing, dodge tegenover dubbele sprong en camerabeweging. Wijzig één waarde tegelijk en noteer observaties afzonderlijk van XInput-metingen. Exacte controlleruitvoer garandeert geen stall of flip cancel; speltoestand en timing zijn ook belangrijk.</value></data>
 </root>

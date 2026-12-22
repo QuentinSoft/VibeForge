@@ -5138,13 +5138,33 @@ namespace PadForge.Services
                 AppendPrecisionStickTokens(parts, true, ps.LeftThumbOutputShape, ps.LeftThumbHybridStrength,
                     ps.LeftThumbAxisGainX, ps.LeftThumbAxisGainY, ps.LeftThumbOutputInvertX,
                     ps.LeftThumbOutputInvertY, ps.LeftThumbHybridSideAngle, ps.LeftThumbHybridExpansionStart,
-                    ps.LeftThumbOuterWidthX, ps.LeftThumbOuterWidthY, ps.LeftThumbMaxOutput);
+                    ps.LeftThumbPermanentEdgesEnabled == "0" ? "0" : ps.LeftThumbOuterWidthX,
+                    ps.LeftThumbPermanentEdgesEnabled == "0" ? "0" : ps.LeftThumbOuterWidthY, ps.LeftThumbMaxOutput);
+                if (ps.LeftThumbInnerArmCurve?.StartsWith("1;1;", StringComparison.Ordinal) == true
+                    && InnerArmCurve.Supports(InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape))
+                    && (TryParseFloatPs(ps.LeftThumbDeadZoneX, 0) > 0 || TryParseFloatPs(ps.LeftThumbDeadZoneY, 0) > 0))
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, Strings.Instance.VibeForge_InnerArmTuning));
+                if (TryParseFloatPs(ps.LeftThumbCenterDeadzoneSmoothing, 0) > 0
+                    && (TryParseFloatPs(ps.LeftThumbDeadZoneX, 0) > 0 || TryParseFloatPs(ps.LeftThumbDeadZoneY, 0) > 0))
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, Strings.Instance.VibeForge_CenterDeadzoneSmoothing));
+                if (DiagonalStabilityOptions.Parse(ps.LeftThumbDiagonalStability).Active)
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, Strings.Instance.VibeForge_DiagonalStability));
                 if (ps.LeftThumbTemporaryEdgesEnabled == "1")
                     AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, Strings.Instance.VibeForge_TemporaryEdges));
                 AppendPrecisionStickTokens(parts, false, ps.RightThumbOutputShape, ps.RightThumbHybridStrength,
                     ps.RightThumbAxisGainX, ps.RightThumbAxisGainY, ps.RightThumbOutputInvertX,
                     ps.RightThumbOutputInvertY, ps.RightThumbHybridSideAngle, ps.RightThumbHybridExpansionStart,
-                    ps.RightThumbOuterWidthX, ps.RightThumbOuterWidthY, ps.RightThumbMaxOutput);
+                    ps.RightThumbPermanentEdgesEnabled == "0" ? "0" : ps.RightThumbOuterWidthX,
+                    ps.RightThumbPermanentEdgesEnabled == "0" ? "0" : ps.RightThumbOuterWidthY, ps.RightThumbMaxOutput);
+                if (ps.RightThumbInnerArmCurve?.StartsWith("1;1;", StringComparison.Ordinal) == true
+                    && InnerArmCurve.Supports(InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape))
+                    && (TryParseFloatPs(ps.RightThumbDeadZoneX, 0) > 0 || TryParseFloatPs(ps.RightThumbDeadZoneY, 0) > 0))
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, Strings.Instance.VibeForge_InnerArmTuning));
+                if (TryParseFloatPs(ps.RightThumbCenterDeadzoneSmoothing, 0) > 0
+                    && (TryParseFloatPs(ps.RightThumbDeadZoneX, 0) > 0 || TryParseFloatPs(ps.RightThumbDeadZoneY, 0) > 0))
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, Strings.Instance.VibeForge_CenterDeadzoneSmoothing));
+                if (DiagonalStabilityOptions.Parse(ps.RightThumbDiagonalStability).Active)
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, Strings.Instance.VibeForge_DiagonalStability));
                 if (ps.RightThumbTemporaryEdgesEnabled == "1")
                     AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, Strings.Instance.VibeForge_TemporaryEdges));
                 AppendRadialCurveToken(parts, true, ps.LeftThumbCurveMode, ps.LeftThumbRadialCurve);
@@ -8000,6 +8020,7 @@ namespace PadForge.Services
             ps.LeftThumbOutputInvertY = padVm.LeftInvertY ? "1" : "0";
             ps.LeftThumbHybridSideAngle = padVm.LeftHybridSideAngle.ToString(ic);
             ps.LeftThumbHybridExpansionStart = padVm.LeftHybridExpansionStart.ToString(ic);
+            ps.LeftThumbPermanentEdgesEnabled = padVm.LeftPermanentEdgesEnabled ? "1" : "0";
             ps.LeftThumbOuterWidthX = padVm.LeftOuterWidthX.ToString(ic);
             ps.LeftThumbOuterWidthY = padVm.LeftOuterWidthY.ToString(ic);
             ps.LeftThumbMaxOutput = padVm.LeftMaxOutput.ToString(ic);
@@ -8009,6 +8030,7 @@ namespace PadForge.Services
             ps.LeftThumbTemporaryWidthY = padVm.LeftTemporaryWidthY.ToString(ic);
             ps.LeftThumbTemporaryDurationMs = padVm.LeftTemporaryDurationMs.ToString(ic);
             ps.LeftThumbSmoothingMs = padVm.LeftSmoothingMs.ToString(ic);
+            ps.LeftThumbCenterDeadzoneSmoothing = padVm.LeftCenterDeadzoneSmoothing.ToString(ic);
             ps.LeftThumbAntiSnapbackStrength = padVm.LeftAntiSnapbackStrength.ToString(ic);
             ps.LeftThumbAntiSnapbackWindowMs = padVm.LeftAntiSnapbackWindowMs.ToString(ic);
             ps.LeftThumbJitterAmount = padVm.LeftJitterAmount.ToString(ic);
@@ -8017,6 +8039,8 @@ namespace PadForge.Services
             ps.LeftThumbRadialCurve = padVm.LeftRadialCurve ?? Common.RadialResponseCurve.Linear;
             ps.LinkStickTuning = padVm.LinkStickTuning ? "1" : "0";
             ps.LeftThumbDeadZoneShape = padVm.LeftDeadZoneShape.ToString();
+            ps.LeftThumbInnerArmCurve = padVm.LeftInnerArmCurve;
+            ps.LeftThumbDiagonalStability = padVm.LeftDiagonalStability;
             ps.RightThumbOutputShape = ((int)padVm.RightOutputShape).ToString(ic);
             ps.RightThumbHybridStrength = padVm.RightHybridStrength.ToString(ic);
             ps.RightThumbAxisGainX = padVm.RightGainX.ToString(ic);
@@ -8025,6 +8049,7 @@ namespace PadForge.Services
             ps.RightThumbOutputInvertY = padVm.RightInvertY ? "1" : "0";
             ps.RightThumbHybridSideAngle = padVm.RightHybridSideAngle.ToString(ic);
             ps.RightThumbHybridExpansionStart = padVm.RightHybridExpansionStart.ToString(ic);
+            ps.RightThumbPermanentEdgesEnabled = padVm.RightPermanentEdgesEnabled ? "1" : "0";
             ps.RightThumbOuterWidthX = padVm.RightOuterWidthX.ToString(ic);
             ps.RightThumbOuterWidthY = padVm.RightOuterWidthY.ToString(ic);
             ps.RightThumbMaxOutput = padVm.RightMaxOutput.ToString(ic);
@@ -8034,6 +8059,7 @@ namespace PadForge.Services
             ps.RightThumbTemporaryWidthY = padVm.RightTemporaryWidthY.ToString(ic);
             ps.RightThumbTemporaryDurationMs = padVm.RightTemporaryDurationMs.ToString(ic);
             ps.RightThumbSmoothingMs = padVm.RightSmoothingMs.ToString(ic);
+            ps.RightThumbCenterDeadzoneSmoothing = padVm.RightCenterDeadzoneSmoothing.ToString(ic);
             ps.RightThumbAntiSnapbackStrength = padVm.RightAntiSnapbackStrength.ToString(ic);
             ps.RightThumbAntiSnapbackWindowMs = padVm.RightAntiSnapbackWindowMs.ToString(ic);
             ps.RightThumbJitterAmount = padVm.RightJitterAmount.ToString(ic);
@@ -8041,6 +8067,8 @@ namespace PadForge.Services
             ps.RightThumbCurveMode = padVm.RightCurveMode.ToString(ic);
             ps.RightThumbRadialCurve = padVm.RightRadialCurve ?? Common.RadialResponseCurve.Linear;
             ps.RightThumbDeadZoneShape = padVm.RightDeadZoneShape.ToString();
+            ps.RightThumbInnerArmCurve = padVm.RightInnerArmCurve;
+            ps.RightThumbDiagonalStability = padVm.RightDiagonalStability;
 
             // Anti-deadzones (per-axis).
             ps.LeftThumbAntiDeadZoneX = padVm.LeftAntiDeadZoneX.ToString(ic);
@@ -8438,6 +8466,7 @@ namespace PadForge.Services
             padVm.LeftInvertY = ps.LeftThumbOutputInvertY == "1";
             padVm.LeftHybridSideAngle = TryParseDouble(ps.LeftThumbHybridSideAngle, 30);
             padVm.LeftHybridExpansionStart = TryParseDouble(ps.LeftThumbHybridExpansionStart, 65);
+            padVm.LeftPermanentEdgesEnabled = ps.LeftThumbPermanentEdgesEnabled != "0";
             padVm.LeftOuterWidthX = TryParseDouble(ps.LeftThumbOuterWidthX, 0);
             padVm.LeftOuterWidthY = TryParseDouble(ps.LeftThumbOuterWidthY, 0);
             padVm.LeftMaxOutput = TryParseDouble(ps.LeftThumbMaxOutput, 100);
@@ -8447,6 +8476,7 @@ namespace PadForge.Services
             padVm.LeftTemporaryWidthY = TryParseDouble(ps.LeftThumbTemporaryWidthY, 0);
             padVm.LeftTemporaryDurationMs = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.LeftThumbTemporaryDurationMs, 150);
             padVm.LeftSmoothingMs = TryParseDouble(ps.LeftThumbSmoothingMs, 0);
+            padVm.LeftCenterDeadzoneSmoothing = TryParseDouble(ps.LeftThumbCenterDeadzoneSmoothing, 0);
             padVm.LeftAntiSnapbackStrength = TryParseDouble(ps.LeftThumbAntiSnapbackStrength, 0);
             padVm.LeftAntiSnapbackWindowMs = TryParseDouble(ps.LeftThumbAntiSnapbackWindowMs, 25);
             padVm.LeftJitterAmount = TryParseDouble(ps.LeftThumbJitterAmount, 0);
@@ -8455,6 +8485,8 @@ namespace PadForge.Services
             padVm.LeftRadialCurve = ps.LeftThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
             padVm.LinkStickTuning = ps.LinkStickTuning == "1";
             padVm.LeftDeadZoneShape = (int)Common.Input.InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape);
+            padVm.LeftInnerArmCurve = ps.LeftThumbInnerArmCurve;
+            padVm.LeftDiagonalStability = ps.LeftThumbDiagonalStability;
             padVm.RightOutputShape = PadForge.Engine.StickOutputTransform.ParseShape(ps.RightThumbOutputShape);
             padVm.RightHybridStrength = TryParseDouble(ps.RightThumbHybridStrength, 100);
             padVm.RightGainX = TryParseDouble(ps.RightThumbAxisGainX, 100);
@@ -8463,6 +8495,7 @@ namespace PadForge.Services
             padVm.RightInvertY = ps.RightThumbOutputInvertY == "1";
             padVm.RightHybridSideAngle = TryParseDouble(ps.RightThumbHybridSideAngle, 30);
             padVm.RightHybridExpansionStart = TryParseDouble(ps.RightThumbHybridExpansionStart, 65);
+            padVm.RightPermanentEdgesEnabled = ps.RightThumbPermanentEdgesEnabled != "0";
             padVm.RightOuterWidthX = TryParseDouble(ps.RightThumbOuterWidthX, 0);
             padVm.RightOuterWidthY = TryParseDouble(ps.RightThumbOuterWidthY, 0);
             padVm.RightMaxOutput = TryParseDouble(ps.RightThumbMaxOutput, 100);
@@ -8472,6 +8505,7 @@ namespace PadForge.Services
             padVm.RightTemporaryWidthY = TryParseDouble(ps.RightThumbTemporaryWidthY, 0);
             padVm.RightTemporaryDurationMs = Common.Input.InputManager.ParseTemporaryEdgeInteger(ps.RightThumbTemporaryDurationMs, 150);
             padVm.RightSmoothingMs = TryParseDouble(ps.RightThumbSmoothingMs, 0);
+            padVm.RightCenterDeadzoneSmoothing = TryParseDouble(ps.RightThumbCenterDeadzoneSmoothing, 0);
             padVm.RightAntiSnapbackStrength = TryParseDouble(ps.RightThumbAntiSnapbackStrength, 0);
             padVm.RightAntiSnapbackWindowMs = TryParseDouble(ps.RightThumbAntiSnapbackWindowMs, 25);
             padVm.RightJitterAmount = TryParseDouble(ps.RightThumbJitterAmount, 0);
@@ -8479,6 +8513,8 @@ namespace PadForge.Services
             padVm.RightCurveMode = ps.RightThumbCurveMode == "1" ? 1 : 0;
             padVm.RightRadialCurve = ps.RightThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
             padVm.RightDeadZoneShape = (int)Common.Input.InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape);
+            padVm.RightInnerArmCurve = ps.RightThumbInnerArmCurve;
+            padVm.RightDiagonalStability = ps.RightThumbDiagonalStability;
             padVm.LeftDeadZoneX = TryParseDouble(ps.LeftThumbDeadZoneX, 0);
             padVm.LeftDeadZoneY = TryParseDouble(ps.LeftThumbDeadZoneY, 0);
             padVm.RightDeadZoneX = TryParseDouble(ps.RightThumbDeadZoneX, 0);

@@ -3509,8 +3509,8 @@ namespace PadForge
             // Populate diagnostic info.
             // With the commit count and hash a dev build is named by, so a
             // report from one says exactly which build it came from (#457).
-            _viewModel.Settings.ApplicationVersion = Services.BuildIdentity.Display;
-            _viewModel.Settings.VersionNumber = Services.BuildIdentity.VersionText(Services.BuildIdentity.Version);
+            _viewModel.Settings.ApplicationVersion = Services.BuildIdentity.VibeForgeDisplay;
+            _viewModel.Settings.VersionNumber = Services.BuildIdentity.VibeForgeReleaseVersion;
             _viewModel.Settings.RuntimeVersion = Environment.Version.ToString();
 
             // Check SDL3.dll availability. The number alone: its row's

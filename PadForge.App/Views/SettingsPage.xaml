@@ -1898,6 +1898,22 @@
                                                    Style="{StaticResource GuideBody}"/>
                                     </StackPanel>
                                 </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideFreeLook, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideFreeLookBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuidePreviewLimits, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuidePreviewLimitsBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource CardBorder}"
@@ -1973,6 +1989,22 @@
                                         <TextBlock Text="{Binding VibeForge_GuideTemporary, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
                                         <TextBlock Text="{Binding VibeForge_GuideTemporaryBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideOutputVerification, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideOutputVerificationBody, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideBody}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <StackPanel Margin="20,14,20,16">
+                                        <TextBlock Text="{Binding VibeForge_GuideManualComparison, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource GuideRowTitle}" AutomationProperties.HeadingLevel="Level3"/>
+                                        <TextBlock Text="{Binding VibeForge_GuideManualComparisonBody, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource GuideBody}"/>
                                     </StackPanel>
                                 </controls:SettingItem>

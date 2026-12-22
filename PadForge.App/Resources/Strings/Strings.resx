@@ -7289,8 +7289,39 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_StickTuningHint" xml:space="preserve"><value>Tune the left and right sticks of your virtual gamepad.</value></data>
   <data name="VibeForge_ControllerSetup" xml:space="preserve"><value>Controller setup</value></data>
   <data name="VibeForge_StickTuning" xml:space="preserve"><value>Stick tuning</value></data>
+  <data name="VibeForge_HelpOuterEdgesSummary" xml:space="preserve"><value>Align horizontal and vertical inputs near full stick travel.</value></data>
+  <data name="VibeForge_HelpOuterEdgesDetails" xml:space="preserve"><value>Permanent widths apply continuously when enabled. A button press can temporarily replace both widths for the chosen duration. Higher widths widen the correction region; zero disables that axis. Useful when practicing clean side inputs and flip cancels.</value></data>
+  <data name="VibeForge_HelpShapeTuningSummary" xml:space="preserve"><value>Customize the width and shape of directional deadzones.</value></data>
+  <data name="VibeForge_HelpShapeTuningDetails" xml:space="preserve"><value>With a supported inner shape, enable Custom arm shape and move the three points to adjust width along the arm. 100% preserves the original width; lower and higher values narrow or widen it. Center and edge curves change the transition between points. Vertical hybrid has separate output-shape controls.</value></data>
+  <data name="VibeForge_HelpResponseCurvesSummary" xml:space="preserve"><value>Control how far the stick output moves for a given input.</value></data>
+  <data name="VibeForge_HelpResponseCurvesDetails" xml:space="preserve"><value>Axis mode uses separate X and Y curves; radial mode adjusts magnitude while retaining direction. Pick a preset for a fixed response, or select Custom to edit the graph. A lower curve produces less output at the same input; a higher curve produces more.</value></data>
+  <data name="VibeForge_HelpDiagonalStabilitySummary" xml:space="preserve"><value>Guide diagonal inputs toward your chosen target angle.</value></data>
+  <data name="VibeForge_HelpDiagonalStabilityDetails" xml:space="preserve"><value>Coverage sets the affected angular region; the angle is measured from horizontal (45° gives equal X/Y). Transition smoothness blends the correction near the region boundaries. Exact horizontal and vertical directions are not changed.</value></data>
+  <data name="VibeForge_HelpSmoothingSummary" xml:space="preserve"><value>Soften stick movement or the transition out of the inner deadzone.</value></data>
+  <data name="VibeForge_HelpSmoothingDetails" xml:space="preserve"><value>Axis smoothing filters movement over time; higher millisecond values can add delay. Center deadzone smoothing softens the response just outside the inner deadzone without a time filter. Set either to zero to disable it.</value></data>
+  <data name="VibeForge_HelpStickCleanupSummary" xml:space="preserve"><value>Reduce unwanted stick rebounds and small input fluctuations.</value></data>
+  <data name="VibeForge_HelpStickCleanupDetails" xml:space="preserve"><value>Anti-snapback reduces opposite-direction rebounds after a quick release; its window limits how long the correction can act. Jitter filtering holds tiny changes on selected axes. Start at zero and increase only as needed.</value></data>
+  <data name="VibeForge_HelpAdvancedTuningSummary" xml:space="preserve"><value>Fine-tune stick calibration, axis gain and anti-deadzone.</value></data>
+  <data name="VibeForge_HelpAdvancedTuningDetails" xml:space="preserve"><value>Use center offsets to compensate for a physical center offset, and axis gain to adjust each axis independently. Anti-deadzone raises the initial nonzero output. Adjust these carefully and compare raw and processed input in the live stick monitor.</value></data>
   <data name="VibeForge_InnerDeadzone" xml:space="preserve"><value>Inner deadzone</value></data>
   <data name="VibeForge_InnerDeadzoneShape" xml:space="preserve"><value>Inner shape</value></data>
+  <data name="VibeForge_InnerArmTuning" xml:space="preserve"><value>Shape tuning</value></data>
+  <data name="VibeForge_ShapeTuningUnavailable" xml:space="preserve"><value>Choose an axial, sloped, hybrid or X-shaped inner deadzone for arm tuning, or Vertical Hybrid output for hybrid shape controls.</value></data>
+  <data name="VibeForge_OutputTuningUnavailable" xml:space="preserve"><value>These settings are available for virtual gamepad sticks.</value></data>
+  <data name="VibeForge_InnerArmHint" xml:space="preserve"><value>Adjust the width of directional deadzone arms.</value></data>
+  <data name="VibeForge_InnerArmEnable" xml:space="preserve"><value>Custom arm shape</value></data>
+  <data name="VibeForge_InnerArmHelp" xml:space="preserve"><value>Width ranges from 0% to 200% of the configured X/Y inner size; 100% (the middle line) keeps the original width. Sloped and hybrid shapes also retain their normal slope; hybrid retains the radial center. X uses the diagonal frame. Moving the first or last point inward tapers its width to zero at the respective travel endpoint.</value></data>
+  <data name="VibeForge_InnerArmGraphHelp" xml:space="preserve"><value>Drag any of the three points. With the graph focused, keys 1–3 select a point; arrows adjust it, Ctrl + arrows fine-tune.</value></data>
+  <data name="VibeForge_InnerArmTravel" xml:space="preserve"><value>Distance along arm (%)</value></data>
+  <data name="VibeForge_InnerArmWidth" xml:space="preserve"><value>Width scale (%)</value></data>
+  <data name="VibeForge_InnerArmStart" xml:space="preserve"><value>Start</value></data>
+  <data name="VibeForge_InnerArmMiddle" xml:space="preserve"><value>Middle</value></data>
+  <data name="VibeForge_InnerArmEnd" xml:space="preserve"><value>End</value></data>
+  <data name="VibeForge_InnerArmCenterEase" xml:space="preserve"><value>Center curve</value></data>
+  <data name="VibeForge_InnerArmEdgeEase" xml:space="preserve"><value>Edge curve</value></data>
+  <data name="VibeForge_InnerArmLink" xml:space="preserve"><value>Link curves</value></data>
+  <data name="VibeForge_InnerArmEaseHelp" xml:space="preserve"><value>The center and edge curves range from −150% to +150%. Adjust interpolation between the points. Zero is linear. Link to keep both sides at the same curve adjustment.</value></data>
+  <data name="VibeForge_InnerArmReset" xml:space="preserve"><value>Reset arm shape</value></data>
   <data name="VibeForge_AntiDeadzone" xml:space="preserve"><value>Anti-deadzone</value></data>
   <data name="VibeForge_AdvancedTuning" xml:space="preserve"><value>Advanced tuning</value></data>
   <data name="VibeForge_AdvancedTuningHint" xml:space="preserve"><value>Center calibration, anti-deadzone, range and response curves</value></data>
@@ -7321,7 +7352,10 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_RadialCurve" xml:space="preserve"><value>Radial magnitude</value></data>
   <data name="VibeForge_ResponsePreset" xml:space="preserve"><value>Curve preset</value></data>
   <data name="VibeForge_CurveFineControl" xml:space="preserve"><value>Fine control</value></data>
-  <data name="VibeForge_CurvePrecisionBoost" xml:space="preserve"><value>Precision boost</value></data>
+  <data name="VibeForge_CurvePrecision" xml:space="preserve"><value>Precision</value></data>
+  <data name="VibeForge_CurveQuickEdge" xml:space="preserve"><value>Quick Edge</value></data>
+  <data name="VibeForge_CustomCurveHint" xml:space="preserve"><value>Choose Custom to move points. Double-click to add a point; right-click to remove one.</value></data>
+  <data name="VibeForge_CurvePrecisionBoost" xml:space="preserve"><value>Precision Boost</value></data>
   <data name="VibeForge_CurveFastEdge" xml:space="preserve"><value>Fast edge</value></data>
   <data name="VibeForge_CurveQuickResponse" xml:space="preserve"><value>Quick response</value></data>
   <data name="VibeForge_RadialCurveMarkerHint" xml:space="preserve"><value>Input marker is estimated from calibrated physical travel, after the inner deadzone. The stick output dot shows the mapped output.</value></data>
@@ -7334,6 +7368,13 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_DzSquare" xml:space="preserve"><value>Square</value></data>
   <data name="VibeForge_DzDiagonalCross" xml:space="preserve"><value>X-shaped</value></data>
   <data name="VibeForge_OuterEdges" xml:space="preserve"><value>Outer edge tuning</value></data>
+  <data name="VibeForge_PermanentEdges" xml:space="preserve"><value>Permanent outer edges</value></data>
+  <data name="VibeForge_PermanentEdgesEnable" xml:space="preserve"><value>Always active</value></data>
+  <data name="VibeForge_PermanentEdgesHelp" xml:space="preserve"><value>Apply the X/Y outer widths continuously. Turn this off to keep the saved widths without applying them. A zero width disables that axis.</value></data>
+  <data name="VibeForge_OuterModeAlways" xml:space="preserve"><value>Always active</value></data>
+  <data name="VibeForge_OuterModeTemporary" xml:space="preserve"><value>Button only</value></data>
+  <data name="VibeForge_OuterModeBoth" xml:space="preserve"><value>Always + button override</value></data>
+  <data name="VibeForge_OuterBaselinePaused" xml:space="preserve"><value>Overridden</value></data>
   <data name="VibeForge_OuterWidthX" xml:space="preserve"><value>X-axis outer width</value></data>
   <data name="VibeForge_OuterWidthY" xml:space="preserve"><value>Y-axis outer width</value></data>
   <data name="VibeForge_MaxOutput" xml:space="preserve"><value>Max output</value></data>
@@ -7342,7 +7383,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_MaxOutputHelp" xml:space="preserve"><value>Scales the final output envelope after shaping, independently of physical input calibration.</value></data>
   <data name="VibeForge_TemporaryEdges" xml:space="preserve"><value>Temporary outer edges</value></data>
   <data name="VibeForge_TemporaryEdgesEnable" xml:space="preserve"><value>Enable temporary edges</value></data>
-  <data name="VibeForge_TemporaryEdgesHelp" xml:space="preserve"><value>Press the mapped controller button to replace both outer widths for the chosen duration. A held button does not repeat the effect.</value></data>
+  <data name="VibeForge_TemporaryEdgesHelp" xml:space="preserve"><value>Press the mapped controller button to replace both outer widths for the chosen duration. The permanent widths (or zero when disabled) return when it expires. A held button does not repeat the effect.</value></data>
   <data name="VibeForge_TemporaryEdgesActive" xml:space="preserve"><value>Active</value></data>
   <data name="VibeForge_TemporaryEdgesReady" xml:space="preserve"><value>Ready</value></data>
   <data name="VibeForge_TemporaryEdgeButton" xml:space="preserve"><value>Trigger button</value></data>
@@ -7362,7 +7403,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Settings_Group_Guide" xml:space="preserve"><value>Rocket League guide</value></data>
   <data name="VibeForge_GuideSetup" xml:space="preserve"><value>Set up your controller</value></data>
   <data name="VibeForge_GuideBaseline" xml:space="preserve"><value>Keep your existing controls</value></data>
-  <data name="VibeForge_GuideBaselineBody" xml:space="preserve"><value>Before starting, note your current Rocket League button bindings, Controller Deadzone, Dodge Deadzone, Steering Sensitivity and Aerial Sensitivity. Keep those values, camera settings and other game options unchanged for the first comparison.</value></data>
+  <data name="VibeForge_GuideBaselineBody" xml:space="preserve"><value>Before starting, note your current Rocket League button bindings, Controller Deadzone, Dodge Deadzone, Steering Sensitivity, Aerial Sensitivity and Free Look Deadzone (Controller). Keep those values, camera settings and other game options unchanged for the first comparison.</value></data>
   <data name="VibeForge_GuideConnection" xml:space="preserve"><value>Connect and start Vibing</value></data>
   <data name="VibeForge_GuideConnectionBody" xml:space="preserve"><value>Connect your physical controller, for example a DualSense over USB. In VibeForge, add an Xbox or PlayStation virtual controller, assign your physical controller to it and enable the output. Start the engine and check that the virtual controller is active. Open its Stick tuning page and confirm that moving the real stick moves both the input and output markers. Full VibeForge tuning and the built-in Rocket League profiles are available for Xbox and PlayStation outputs.</value></data>
   <data name="VibeForge_GuideHiding" xml:space="preserve"><value>Prevent double input with HidHide</value></data>
@@ -7386,9 +7427,9 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_GuideMonitor" xml:space="preserve"><value>Read the live stick monitor</value></data>
   <data name="VibeForge_GuideMonitorBody" xml:space="preserve"><value>Select Left Stick or Right Stick. With your hands off the controller, check whether raw input wanders and output stays centered. Move the stick slowly along both axes and diagonals, then around the full boundary. Compare raw input with shaped output as you adjust Inner shape and the X/Y deadzone. Change only one setting at a time; keep left/right linking off unless you intentionally want both sticks tuned alike.</value></data>
   <data name="VibeForge_GuideGeometry" xml:space="preserve"><value>Outer shape and flip control</value></data>
-  <data name="VibeForge_GuideGeometryBody" xml:space="preserve"><value>Default retains the unforced outer shape; Circle and Square reshape the output envelope; Vertical hybrid extends the vertical-edge response while keeping curved side regions. X-axis and Y-axis outer widths affect alignment near full travel. Adjust the widths and hybrid transition gently, keep Max output at 100% to start, and test steering, aerials, flip cancels, stalls and double jumps manually. Inspect the monitor rather than assuming a shape guarantees a particular mechanic.</value></data>
+  <data name="VibeForge_GuideGeometryBody" xml:space="preserve"><value>Default retains the unforced outer shape; Circle and Square reshape the output envelope; Vertical hybrid extends the vertical-edge response while keeping curved side regions. X-axis and Y-axis outer widths affect alignment near full travel. Permanent and button-triggered outer edges are independent. The three-point inner arm curve shapes directional gates; optional diagonal stability adjusts angles within its shown coverage. Adjust these controls gently, keep Max output at 100% to start, and test steering, aerials, flip cancels, stalls and double jumps manually. Inspect the monitor rather than assuming a shape guarantees a particular mechanic.</value></data>
   <data name="VibeForge_GuideCleanup" xml:space="preserve"><value>Cleanup and responsiveness</value></data>
-  <data name="VibeForge_GuideCleanupBody" xml:space="preserve"><value>Start with axis smoothing, anti-snapback, jitter filtering and anti-deadzone off. Add only the smallest amount needed for measured noise or return-to-center rebound. Smoothing and filtering can change responsiveness; anti-deadzone can make tiny movements jump suddenly. Calibration should be performed for the physical device, not used to compensate for a game setting.</value></data>
+  <data name="VibeForge_GuideCleanupBody" xml:space="preserve"><value>Start with axis smoothing, center deadzone smoothing, anti-snapback, jitter filtering and anti-deadzone off. Axis smoothing is time-based; center deadzone smoothing blends the response outside the inner gate without a second time filter. Add only what is needed for measured noise or a softer transition. Anti-deadzone can amplify small movements. Calibrate the physical controller rather than compensating for a game setting.</value></data>
   <data name="VibeForge_GuideTemporary" xml:space="preserve"><value>Temporary outer edges</value></data>
   <data name="VibeForge_GuideTemporaryBody" xml:space="preserve"><value>Optional: set the mapped trigger button, temporary X/Y widths and duration. One press briefly substitutes the configured widths; holding the button does not repeat the effect. The preview shows the inactive temporary regions in a faded style and shows the active output when triggered. This changes stick shaping only; it does not press jump, execute a flip or change the game’s controls. Leave it disabled until the base profile feels correct.</value></data>
   <data name="VibeForge_GuideTroubleshoot" xml:space="preserve"><value>Troubleshooting and compatibility</value></data>
@@ -7409,4 +7450,25 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="About_VibeForgeOpenData" xml:space="preserve"><value>Open Data &amp; Privacy</value></data>
   <data name="About_VibeForgeCreditScope" xml:space="preserve"><value>Includes components and reference material inherited from PadForge. The full list is retained for attribution; it is not a list of enabled VibeForge features.</value></data>
   <data name="About_VibeForgeLicenseHint" xml:space="preserve"><value>See the bundled LICENSE.txt file for the original copyright notices and full terms. License: https://creativecommons.org/licenses/by-nc-sa/4.0/</value></data>
+  <data name="VibeForge_DiagonalStability" xml:space="preserve"><value>Diagonal stability</value></data>
+  <data name="VibeForge_DiagonalHint" xml:space="preserve"><value>Directional correction</value></data>
+  <data name="VibeForge_DiagonalEnable" xml:space="preserve"><value>Enable diagonal stability</value></data>
+  <data name="VibeForge_DiagonalHelp" xml:space="preserve"><value>Guide input toward a chosen diagonal in all four quadrants. The dashed lines indicate the target; shaded sectors show coverage after outer-edge correction. Exact cardinal directions are unchanged.</value></data>
+  <data name="VibeForge_DiagonalCoverage" xml:space="preserve"><value>Coverage</value></data>
+  <data name="VibeForge_DiagonalCoverageHelp" xml:space="preserve"><value>Width of the affected angular sector as a percentage of the available space toward the nearest cardinal direction. 0% has no effect; even 100% leaves one degree near the cardinals unaffected.</value></data>
+  <data name="VibeForge_DiagonalAngle" xml:space="preserve"><value>Target angle</value></data>
+  <data name="VibeForge_DiagonalAngleHelp" xml:space="preserve"><value>Degrees from horizontal toward vertical, mirrored in each quadrant. 45° is an equal X/Y diagonal; lower angles favor X.</value></data>
+  <data name="VibeForge_DiagonalSmoothness" xml:space="preserve"><value>Transition smoothness</value></data>
+  <data name="VibeForge_DiagonalSmoothnessHelp" xml:space="preserve"><value>Percentage of each sector half used for blending. 0% locks the entire sector to the target; 100% blends across the entire sector. This is spatial correction, not a time filter.</value></data>
+  <data name="VibeForge_DiagonalReset" xml:space="preserve"><value>Reset diagonal settings</value></data>
+  <data name="VibeForge_CenterDeadzoneSmoothing" xml:space="preserve"><value>Center deadzone smoothing</value></data>
+  <data name="VibeForge_CenterDeadzoneSmoothingHint" xml:space="preserve"><value>Spatial fade outside the inner deadzone, not a time filter. 100% uses up to 5% of stick travel; the band is capped by the gate size and remaining travel. 0% retains the original response. Inside a fully closed gate the output stays zero, even with axis smoothing enabled.</value></data>
+  <data name="VibeForge_GuideFreeLook" xml:space="preserve"><value>Free Look Deadzone (Controller)</value></data>
+  <data name="VibeForge_GuideFreeLookBody" xml:space="preserve"><value>This setting belongs to the free-look camera mode, not ground steering, aerial control or dodge detection. Keep your existing camera mode, bindings and Free Look Deadzone when comparing profiles. Test right-stick camera movement separately; do not assume the same threshold applies to classic camera swivel.</value></data>
+  <data name="VibeForge_GuidePreviewLimits" xml:space="preserve"><value>What VibeForge can measure</value></data>
+  <data name="VibeForge_GuidePreviewLimitsBody" xml:space="preserve"><value>The live monitor shows physical input and VibeForge output, not measured game input. The exact current Rocket League calculations for deadzones, sensitivity, dodges and camera controls have not been independently verified together. A calculated game-response preview is intentionally omitted rather than showing guessed thresholds or angles.</value></data>
+  <data name="VibeForge_GuideOutputVerification" xml:space="preserve"><value>Verify the actual virtual Xbox report</value></data>
+  <data name="VibeForge_GuideOutputVerificationBody" xml:space="preserve"><value>The portable release includes inspect-vibeforge-xinput.ps1. From its folder, run .\inspect-vibeforge-xinput.ps1 -List in PowerShell and identify the intended virtual Xbox controller. For slot 0, run .\inspect-vibeforge-xinput.ps1 -Slot 0 -Stick Left -ExpectedDirection Left -Summary and hold left after the countdown. For an exact cardinal direction, the perpendicular raw axis must be 0, not just close to zero. Test the other directions and right stick separately. The source checkout has the same tool under tools. The inspector samples Windows XInput only; its optional minimum magnitude and diagonal angle tolerance are diagnostic criteria, not Rocket League thresholds. It does not measure game latency or support native PlayStation output.</value></data>
+  <data name="VibeForge_GuideManualComparison" xml:space="preserve"><value>Compare in Free Play</value></data>
+  <data name="VibeForge_GuideManualComparisonBody" xml:space="preserve"><value>Record the game version, controller and connection, virtual controller type, profile, camera mode, bindings and all five controller setting values. Keep them unchanged for a baseline test. Check neutral, small deflections, full cardinal directions and diagonals; then manually compare ground steering, aerial control, dodge versus double jump and camera movement. Change one value at a time and record observations separately from XInput captures. Exact controller output does not guarantee a stall or flip cancel; game state and timing also matter.</value></data>
 </root>

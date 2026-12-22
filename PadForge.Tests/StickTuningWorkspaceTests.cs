@@ -126,7 +126,7 @@ namespace PadForge.Tests
             Assert.Equal("{Binding StickConfigs}", (string)selector.Attribute("ItemsSource"));
             Assert.Equal("{Binding SelectedStickConfig, Mode=TwoWay}", (string)selector.Attribute("SelectedItem"));
             Assert.Equal("{Binding SelectedStickConfig}", (string)live.Attribute("Content"));
-            Assert.Equal("{Binding SelectedStickConfig}", (string)settings.Attribute("Content"));
+            Assert.Equal("{Binding SelectedStickConfig}", (string)settings.Attribute("DataContext"));
             Assert.Same(workspace, live.Parent);
             Assert.Same(workspace, scroll.Parent);
             Assert.Equal("0", (string)live.Attribute("Grid.Column"));

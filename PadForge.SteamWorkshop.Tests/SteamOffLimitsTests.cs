@@ -87,6 +87,7 @@ namespace PadForge.SteamWorkshop.Tests
         [Fact]
         public async Task TheSteamClient_ConnectsToNoServer()
         {
+#if LEGACY_STEAM_WORKSHOP
             string source = Read("PadForge.SteamWorkshop/Api/SteamWorkshopClient.cs");
             Assert.Contains("public async Task EnsureLoggedOnAsync(CancellationToken ct = default)\n        {\n"
                 + "            if (SteamHttp.OffLimitsForTest)\n"
@@ -100,6 +101,13 @@ namespace PadForge.SteamWorkshop.Tests
             await using var client = new SteamWorkshopClient(Enabled());
             var refused = await Assert.ThrowsAsync<SteamWorkshopException>(() => client.EnsureLoggedOnAsync());
             Assert.Equal("The test host connects to no Steam server.", refused.Message);
+#else
+            await using var client = new SteamWorkshopClient(Enabled());
+            var refused = await Assert.ThrowsAsync<SteamWorkshopException>(() => client.EnsureLoggedOnAsync());
+            Assert.Equal(SteamWorkshopClient.RetiredMessage, refused.Message);
+            var searchRefused = await Assert.ThrowsAsync<SteamWorkshopException>(() => client.SearchAsync(730));
+            Assert.Equal(SteamWorkshopClient.RetiredMessage, searchRefused.Message);
+#endif
         }
     }
 }

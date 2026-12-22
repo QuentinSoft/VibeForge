@@ -24,6 +24,23 @@ namespace PadForge.Controls
                     FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
                     OnCurveStringChanged));
 
+        public static readonly DependencyProperty IsCurveEditableProperty =
+            DependencyProperty.Register(nameof(IsCurveEditable), typeof(bool), typeof(CurveEditor),
+                new PropertyMetadata(true, OnCurveEditableChanged));
+
+        public bool IsCurveEditable
+        {
+            get => (bool)GetValue(IsCurveEditableProperty);
+            set => SetValue(IsCurveEditableProperty, value);
+        }
+
+        private static void OnCurveEditableChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var editor = (CurveEditor)d;
+            if (!editor.IsCurveEditable) editor.CancelExternalDrag();
+            if (editor.IsLoaded) editor.DrawAll();
+        }
+
         public static readonly DependencyProperty DeadZoneProperty =
             DependencyProperty.Register(nameof(DeadZone), typeof(double), typeof(CurveEditor),
                 new PropertyMetadata(0.0, OnDisplayParamChanged));
@@ -392,6 +409,7 @@ namespace PadForge.Controls
             foreach (var e in _pointEllipses)
                 ChartCanvas.Children.Remove(e);
             _pointEllipses.Clear();
+            if (!IsCurveEditable) return;
 
             _keyIndex = Math.Clamp(_keyIndex, 0, Math.Max(0, _controlPoints.Count - 1));
             int marked = MarkedIndex;
@@ -448,7 +466,7 @@ namespace PadForge.Controls
         private void UpdateDragReadout()
         {
             int marked = MarkedIndex;
-            if (!IsFullWidth || marked < 0 || marked >= _controlPoints.Count)
+            if (!IsCurveEditable || !IsFullWidth || marked < 0 || marked >= _controlPoints.Count)
                 return;
 
             var (cx, cy) = _controlPoints[marked];
@@ -506,6 +524,7 @@ namespace PadForge.Controls
 
         private void Canvas_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (!IsCurveEditable) return;
             var pos = e.GetPosition(ChartCanvas);
             int hit = HitTestPoint(pos);
 
@@ -560,6 +579,7 @@ namespace PadForge.Controls
 
         private void Canvas_MouseMove(object sender, MouseEventArgs e)
         {
+            if (!IsCurveEditable) return;
             // Bounds on BOTH sides, like the UpdateLiveDot sibling above.
             // A lower-bound-only guard let a stale index index past the end.
             if (!_isDragging || _dragIndex < 0 || _dragIndex >= _controlPoints.Count) return;
@@ -606,6 +626,7 @@ namespace PadForge.Controls
 
         private void Canvas_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (!IsCurveEditable) return;
             var pos = e.GetPosition(ChartCanvas);
             int hit = HitTestPoint(pos);
 
@@ -682,6 +703,7 @@ namespace PadForge.Controls
 
         private void PublishPoints()
         {
+            if (!IsCurveEditable) return;
             string serialized = CurveLut.Serialize(_controlPoints);
             if (serialized == CurveString) return;
             _publishingPoints = true;
@@ -846,7 +868,7 @@ namespace PadForge.Controls
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
-            if (e.Handled || _isDragging || e.OriginalSource != this || !IsLoaded)
+            if (!IsCurveEditable || e.Handled || _isDragging || e.OriginalSource != this || !IsLoaded)
                 return;
             string before = PointText;
             double[] lut = CurveLut.GetOrBuild(CurveString);

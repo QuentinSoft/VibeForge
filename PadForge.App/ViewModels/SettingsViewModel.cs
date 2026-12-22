@@ -94,6 +94,9 @@ namespace PadForge.ViewModels
         public IReadOnlyList<LanguageInfo> AvailableLanguages => LanguageCatalog.All;
 
         private CultureInfo _selectedLanguage;
+        // A focused build displays English for an unavailable saved locale
+        // without erasing that preference when other settings are saved.
+        private string _unavailableLanguageCode;
 
         /// <summary>
         /// Currently selected UI language. Persisted as the culture name (e.g. "en-US", "ja").
@@ -114,7 +117,10 @@ namespace PadForge.ViewModels
             set
             {
                 if (SetProperty(ref _selectedLanguage, value) && value != null)
+                {
+                    _unavailableLanguageCode = null;
                     Strings.ChangeCulture(value);
+                }
             }
         }
 
@@ -175,7 +181,7 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Gets the persisted language code (for serialization).</summary>
-        internal string LanguageCode => _selectedLanguage?.Name ?? "";
+        internal string LanguageCode => _unavailableLanguageCode ?? _selectedLanguage?.Name ?? "";
 
         /// <summary>Back to the fresh-install language state: no explicit
         /// selection persisted (LanguageCode saves ""), UI following the
@@ -184,6 +190,7 @@ namespace PadForge.ViewModels
         /// fresh settings document carries. Used by Reset to Defaults.</summary>
         internal void ResetLanguageToSystemDefault()
         {
+            _unavailableLanguageCode = null;
             _selectedLanguage = null;
             // The culture the process started under, before the saved
             // override: the OS display language a fresh install shows, read
@@ -198,6 +205,12 @@ namespace PadForge.ViewModels
             if (!string.IsNullOrEmpty(code))
             {
                 CultureInfo match = LanguageCatalog.Find(code)?.Culture;
+                _unavailableLanguageCode = null;
+                if (match == null && LanguageCatalog.FocusedLocales)
+                {
+                    _unavailableLanguageCode = code;
+                    match = LanguageCatalog.English.Culture;
+                }
                 if (match != null)
                 {
                     _selectedLanguage = match;

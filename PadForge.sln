@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PadForge.App", "PadForge.Ap
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PadForge.Tests", "PadForge.Tests\PadForge.Tests.csproj", "{9F32E6DC-A7C6-4D8A-A1DD-4A5F47B3805B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PadForge.SteamWorkshop", "PadForge.SteamWorkshop\PadForge.SteamWorkshop.csproj", "{437E9DCC-226E-403C-88A7-2D9D91F37A23}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PadForge.ConfigImport", "PadForge.ConfigImport\PadForge.ConfigImport.csproj", "{437E9DCC-226E-403C-88A7-2D9D91F37A23}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PadForge.SteamWorkshop.Tests", "PadForge.SteamWorkshop.Tests\PadForge.SteamWorkshop.Tests.csproj", "{23E6392B-9DFE-4EB5-B48D-CD2D94AE27E0}"
 EndProject

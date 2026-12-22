@@ -1,0 +1,381 @@
+﻿<Project>
+  <!-- Meshes and transparent atlases are packed here rather than left to the
+       single-file bundle, and the reader unpacks them. Artists keep ordinary
+       .obj and .png files in the tree.
+
+       Meshes are ASCII Wavefront text, which the bundle deflates to 49.2 MB
+       and Brotli takes to 32.4 MB.
+
+       An atlas needs one step before Brotli can help. Its pixels are already
+       a deflate stream, and compressing a compressed stream gains about two
+       percent, so the data is inflated and written back with deflate's
+       stored blocks first. That leaves an ordinary PNG carrying raw pixels,
+       which Brotli then takes a third off. Nothing decodes the result except
+       WPF, which receives a normal PNG.
+
+       Packing is the slow part, minutes for the full set at the level that
+       earns the size, so output older than its input is the only thing
+       repacked. Art changes rarely, so this costs one build and then
+       nothing. -->
+  <UsingTask TaskName="PackAssets" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Assets ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <OutputDir ParameterType="System.String" Required="true" />
+      <!-- The dedicated packer targets file is an input. An edit to the
+           app's project files or dependencies must not invalidate art. -->
+      <PackerFile ParameterType="System.String" Required="true" />
+      <Packed ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Diagnostics" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Threading" />
+      <Using Namespace="System.Threading.Tasks" />
+      <Using Namespace="Microsoft.Build.Framework" />
+      <Using Namespace="Microsoft.Build.Utilities" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // BrotliStream is reached by reflection because an inline task
+        // compiles against netstandard, which predates it. The task itself
+        // runs on the SDK's own runtime, where the type is present. Which
+        // assembly holds it has moved between releases, so both names are
+        // tried rather than one being assumed.
+        Type streamType = null, levelType = null;
+        foreach (var candidate in new[] { "System.IO.Compression.Brotli", "System.IO.Compression" })
+        {
+            try
+            {
+                var asm = System.Reflection.Assembly.Load(candidate);
+                streamType = streamType ?? asm.GetType("System.IO.Compression.BrotliStream");
+                levelType = levelType ?? asm.GetType("System.IO.Compression.CompressionLevel");
+            }
+            catch (Exception) { }
+        }
+        if (streamType == null || levelType == null)
+        {
+            // Brotli arrived in .NET Core. An inline task runs inside the
+            // MSBuild process, and Visual Studio's MSBuild runs on .NET
+            // Framework, where the type does not exist at any version. The
+            // old message named the symptom and left the reader guessing.
+            Log.LogError(
+                "The art packer needs Brotli, which the .NET Framework build of MSBuild does not have. "
+                + "This project builds with the .NET SDK: run 'dotnet build' or 'dotnet publish' from the "
+                + "repository root, or set Visual Studio to use the dotnet CLI. Host runtime: "
+                + System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription + ".");
+            return false;
+        }
+        object smallest = Enum.Parse(levelType, "SmallestSize");
+
+        var crcTable = new uint[256];
+        for (uint n = 0; n < 256; n++)
+        {
+            uint c = n;
+            for (int k = 0; k < 8; k++)
+                c = (c & 1) != 0 ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+            crcTable[n] = c;
+        }
+        Func<byte[], uint> crc32 = bytes =>
+        {
+            uint c = 0xFFFFFFFFu;
+            for (int i = 0; i < bytes.Length; i++)
+                c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >> 8);
+            return c ^ 0xFFFFFFFFu;
+        };
+
+        // A PNG whose pixels are stored rather than deflated. Same pixels,
+        // same header, still a PNG that any decoder reads.
+        Func<byte[], byte[]> storePixels = png =>
+        {
+            var pieces = new List<KeyValuePair<string, byte[]>>();
+            var deflated = new MemoryStream();
+            int at = 8;
+            while (at + 8 <= png.Length)
+            {
+                int len = (png[at] << 24) | (png[at + 1] << 16) | (png[at + 2] << 8) | png[at + 3];
+                string kind = Encoding.ASCII.GetString(png, at + 4, 4);
+                if (kind == "IDAT") deflated.Write(png, at + 8, len);
+                else
+                {
+                    var body = new byte[len];
+                    Array.Copy(png, at + 8, body, 0, len);
+                    pieces.Add(new KeyValuePair<string, byte[]>(kind, body));
+                }
+                at += 12 + len;
+            }
+
+            var zlib = deflated.ToArray();
+            byte[] pixels;
+            // Skip the two-byte zlib header and the four-byte Adler trailer.
+            using (var src = new MemoryStream(zlib, 2, zlib.Length - 6))
+            using (var inflate = new DeflateStream(src, CompressionMode.Decompress))
+            using (var grown = new MemoryStream())
+            {
+                inflate.CopyTo(grown);
+                pixels = grown.ToArray();
+            }
+
+            byte[] stored;
+            using (var ms = new MemoryStream())
+            {
+                ms.WriteByte(0x78);
+                ms.WriteByte(0x01);
+                using (var raw = new DeflateStream(ms, CompressionLevel.NoCompression, true))
+                    raw.Write(pixels, 0, pixels.Length);
+                uint a = 1, b = 0;
+                for (int i = 0; i < pixels.Length; i++)
+                {
+                    a = (a + pixels[i]) % 65521;
+                    b = (b + a) % 65521;
+                }
+                uint adler = (b << 16) | a;
+                ms.WriteByte((byte)(adler >> 24));
+                ms.WriteByte((byte)(adler >> 16));
+                ms.WriteByte((byte)(adler >> 8));
+                ms.WriteByte((byte)adler);
+                stored = ms.ToArray();
+            }
+
+            using (var outMs = new MemoryStream())
+            {
+                outMs.Write(png, 0, 8);
+                Action<string, byte[]> emit = (kind, body) =>
+                {
+                    var head = new byte[] { (byte)(body.Length >> 24), (byte)(body.Length >> 16),
+                                            (byte)(body.Length >> 8), (byte)body.Length };
+                    outMs.Write(head, 0, 4);
+                    var tagged = new byte[4 + body.Length];
+                    Encoding.ASCII.GetBytes(kind, 0, 4, tagged, 0);
+                    Array.Copy(body, 0, tagged, 4, body.Length);
+                    outMs.Write(tagged, 0, tagged.Length);
+                    uint c = crc32(tagged);
+                    outMs.Write(new byte[] { (byte)(c >> 24), (byte)(c >> 16),
+                                             (byte)(c >> 8), (byte)c }, 0, 4);
+                };
+                foreach (var piece in pieces)
+                {
+                    if (piece.Key == "IEND") break;
+                    emit(piece.Key, piece.Value);
+                }
+                emit("IDAT", stored);
+                emit("IEND", new byte[0]);
+                return outMs.ToArray();
+            }
+        };
+
+        // An archive whose members are stored rather than deflated. Same
+        // members, same names, still a zip that ZipArchive reads.
+        Func<string, byte[]> storeMembers = source =>
+        {
+            using (var ms = new MemoryStream())
+            {
+                using (var input = new ZipArchive(File.OpenRead(source), ZipArchiveMode.Read))
+                using (var output = new ZipArchive(ms, ZipArchiveMode.Create, true))
+                    foreach (var entry in input.Entries)
+                    {
+                        var copy = output.CreateEntry(entry.FullName, CompressionLevel.NoCompression);
+                        using (var from = entry.Open())
+                        using (var to = copy.Open())
+                            from.CopyTo(to);
+                    }
+                return ms.ToArray();
+            }
+        };
+
+        // Indexed rather than appended: the pack runs in parallel below and
+        // the embedded resource order has to stay what the item list said.
+        var results = new ITaskItem[Assets.Length];
+        // One slot per asset, written only by the iteration that owns it, so
+        // the parallel loop needs no lock to report a failure.
+        var notReplaced = new string[Assets.Length];
+        int written = 0;
+        Directory.CreateDirectory(OutputDir);
+        // A missing packer file used to read as "never changed", which would
+        // quietly switch off the repack-on-packer-edit rule below. It is a
+        // wrong path in the target, so say so.
+        if (!File.Exists(PackerFile))
+        {
+            Log.LogError("The art packer was given a packer file that does not exist: " + PackerFile);
+            return false;
+        }
+        DateTime packerStamp = File.GetLastWriteTimeUtc(PackerFile);
+
+        // One asset per core rather than one at a time. Every iteration reads
+        // its own source and writes its own target, so the only shared state
+        // is the counter and the result slot, and both are made safe below.
+        // Brotli at SmallestSize is the expensive part and it is pure CPU, so
+        // this is the whole difference between a minute and a quarter of an
+        // hour on a machine with cores to spare. The packed bytes are
+        // identical either way.
+        Parallel.For(0, Assets.Length, idx =>
+        {
+            var asset = Assets[idx];
+            string source = asset.GetMetadata("FullPath");
+            // MSBuild prefixes a path segment that starts with a digit, which
+            // is why 3DModels becomes _3DModels. The packed name has to match
+            // what an unpacked resource would have been called.
+            var segments = asset.GetMetadata("RelativeDir")
+                                .Replace('/', '\\').Split(new[] { '\\' },
+                                                          StringSplitOptions.RemoveEmptyEntries);
+            var prefix = new StringBuilder("PadForge.");
+            foreach (var segment in segments)
+            {
+                if (segment.Length > 0 && char.IsDigit(segment[0])) prefix.Append('_');
+                prefix.Append(segment).Append('.');
+            }
+
+            string extension = Path.GetExtension(source).ToLowerInvariant();
+            string packedExtension = extension == ".png" ? ".pngbr"
+                                   : extension == ".zip" ? ".zipbr"
+                                   : ".objbr";
+            string logical = prefix.ToString()
+                           + Path.GetFileNameWithoutExtension(source) + packedExtension;
+            string target = Path.Combine(OutputDir, logical);
+
+            // The packer itself is an input. Comparing only against the
+            // asset's timestamp meant that editing storePixels, storeMembers
+            // or the compression level left every cached output in place, so
+            // an incremental build embedded art produced by an older
+            // algorithm while reporting success.
+            if (!File.Exists(target)
+                || File.GetLastWriteTimeUtc(target) < File.GetLastWriteTimeUtc(source)
+                || File.GetLastWriteTimeUtc(target) < packerStamp)
+            {
+                byte[] body;
+                if (extension == ".png") body = storePixels(File.ReadAllBytes(source));
+                else if (extension == ".zip") body = storeMembers(source);
+                else body = File.ReadAllBytes(source);
+
+                // Written beside the target and moved into place, so a build
+                // that dies mid-pack cannot leave a truncated file whose
+                // timestamp then reads as up to date forever. The staging
+                // name carries the process id, because two builds sharing one
+                // obj folder would otherwise fight over the same temp file.
+                string staging = target + "." + Process.GetCurrentProcess().Id + "." + Thread.CurrentThread.ManagedThreadId + ".tmp";
+                try
+                {
+                    using (var output = File.Create(staging))
+                    using (var brotli = (Stream)Activator.CreateInstance(
+                               streamType, new object[] { output, smallest, false }))
+                        brotli.Write(body, 0, body.Length);
+                }
+                catch
+                {
+                    // A full disk fails here, part way through. The build
+                    // still stops on the exception. It just does not leave
+                    // a truncated .tmp behind for every asset it reached.
+                    try { File.Delete(staging); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                    throw;
+                }
+                // Publish the staged file. WPF runs a second MSBuild pass
+                // through a generated _wpftmp project that shares this same
+                // obj folder, so two passes can pack the same asset at once.
+                // Whoever lands first wins and the loser drops its copy,
+                // because both produced identical bytes from identical input.
+                bool placed = false;
+                try
+                {
+                    // Replace swaps the file in one step, so no reader ever
+                    // finds the target missing. Delete-then-move left a gap
+                    // in which the other pass could.
+                    if (File.Exists(target)) File.Replace(staging, target, null);
+                    else File.Move(staging, target);
+                    placed = true;
+                    Interlocked.Increment(ref written);
+                }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+
+                // A replace that failed used to be assumed harmless: another
+                // pass packed the same asset first, and its file is as good
+                // as this one. That is one way to land here. A target that
+                // is read-only, or held open by another program, is another,
+                // and then the STALE file stayed in place and was embedded
+                // while the build reported success. The two are told apart
+                // by the one thing that defines "as good": the bytes. The
+                // pack is deterministic, so a winner's file equals this one
+                // exactly, and a stale file does not. Timestamps cannot say,
+                // because a winner can land between any two reads of them.
+                if (!placed)
+                {
+                    bool sameBytes = false;
+                    try
+                    {
+                        if (File.Exists(target))
+                        {
+                            byte[] theirs = File.ReadAllBytes(target);
+                            byte[] ours = File.ReadAllBytes(staging);
+                            sameBytes = theirs.Length == ours.Length;
+                            for (int b = 0; sameBytes && b < ours.Length; b++)
+                                sameBytes = theirs[b] == ours[b];
+                        }
+                    }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                    try { File.Delete(staging); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                    if (!sameBytes)
+                    {
+                        notReplaced[idx] = target;
+                        return;
+                    }
+                }
+            }
+
+            var item = new TaskItem(target);
+            item.SetMetadata("LogicalName", logical);
+            results[idx] = item;
+        });
+
+        bool anyNotReplaced = false;
+        foreach (string stale in notReplaced)
+        {
+            if (stale == null) continue;
+            anyNotReplaced = true;
+            Log.LogError("Packed art could not be replaced, so the stale copy would have been embedded: "
+                         + stale + ". Something holds it open, or it is read-only.");
+        }
+        if (anyNotReplaced) return false;
+
+        Packed = results;
+        Log.LogMessage(MessageImportance.High,
+            written == 0
+                ? "Art: " + Assets.Length + " already packed"
+                : "Art: packed " + written + " of " + Assets.Length);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- MarkupCompilePass2 builds a temporary assembly for local type
+       discovery. It does not need the runtime model payload. The main
+       project still embeds every packed mesh/atlas as before. -->
+  <Target Name="EmbedPackedArt" BeforeTargets="PrepareForBuild"
+          Condition="'$(MSBuildProjectName.EndsWith(`_wpftmp`))' != 'True'">
+    <ItemGroup>
+      <ArtSource Include="3DModels\**\*.obj" />
+      <ArtSource Include="3DModels\**\*.png" />
+    </ItemGroup>
+    <!-- Use a stable implementation file, never the transient WPF
+         project or the app csproj. Changing the packer still repacks
+         outdated output, as does changing an individual source asset. -->
+    <PackAssets Assets="@(ArtSource)" OutputDir="$(IntermediateOutputPath)meshes"
+                PackerFile="$(MSBuildProjectDirectory)\Build\PackControllerArt.targets">
+      <Output TaskParameter="Packed" ItemName="CompressedMesh" />
+    </PackAssets>
+    <ItemGroup>
+      <!-- WithCulture is not optional here. Each packed mesh is named for the
+           resource it becomes, so its file name carries dots, and MSBuild
+           reads the segment before the extension as a culture when it matches
+           one. Switch2Pro's GL.obj became PadForge._3DModels.Switch2Pro.GL.objbr,
+           whose GL is Galician, and that one mesh was routed into a satellite
+           assembly and vanished from the pad. -->
+      <EmbeddedResource Include="@(CompressedMesh)">
+        <LogicalName>%(CompressedMesh.LogicalName)</LogicalName>
+        <WithCulture>false</WithCulture>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+</Project>
+

@@ -107,6 +107,7 @@ namespace PadForge.Services
             ps.LeftThumbAxisGainY = Number(p.GainY);
             ps.LeftThumbHybridSideAngle = Number(p.HybridSideAngle);
             ps.LeftThumbHybridExpansionStart = Number(p.HybridExpansionStart);
+            ps.LeftThumbPermanentEdgesEnabled = p.PermanentEdgesEnabled ? "1" : "0";
             ps.LeftThumbOuterWidthX = Number(p.OuterWidthX);
             ps.LeftThumbOuterWidthY = Number(p.OuterWidthY);
             ps.LeftThumbMaxOutput = Number(p.MaxOutput);
@@ -115,12 +116,15 @@ namespace PadForge.Services
             ps.LeftThumbTemporaryWidthY = Number(p.TemporaryWidthY);
             ps.LeftThumbTemporaryDurationMs = Number(p.TemporaryDurationMs);
             ps.LeftThumbSmoothingMs = Number(p.SmoothingMs);
+            ps.LeftThumbCenterDeadzoneSmoothing = Number(p.CenterDeadzoneSmoothing);
             ps.LeftThumbAntiSnapbackStrength = Number(p.AntiSnapbackStrength);
             ps.LeftThumbAntiSnapbackWindowMs = Number(p.AntiSnapbackWindowMs);
             ps.LeftThumbJitterAmount = Number(p.JitterAmount);
             ps.LeftThumbJitterAxis = Number(p.JitterAxis);
             ps.LeftThumbCurveMode = Number(p.CurveMode);
             ps.LeftThumbDeadZoneShape = Number(p.DeadZoneShape);
+            ps.LeftThumbInnerArmCurve = p.InnerArmCurve;
+            ps.LeftThumbDiagonalStability = p.DiagonalStability;
             ps.LeftThumbDeadZoneX = Number(p.DeadZoneX);
             ps.LeftThumbDeadZoneY = Number(p.DeadZoneY);
             ps.LeftThumbAntiDeadZoneX = Number(p.AntiDeadZoneX);
@@ -141,6 +145,7 @@ namespace PadForge.Services
             ps.RightThumbAxisGainY = Number(p.GainY);
             ps.RightThumbHybridSideAngle = Number(p.HybridSideAngle);
             ps.RightThumbHybridExpansionStart = Number(p.HybridExpansionStart);
+            ps.RightThumbPermanentEdgesEnabled = p.PermanentEdgesEnabled ? "1" : "0";
             ps.RightThumbOuterWidthX = Number(p.OuterWidthX);
             ps.RightThumbOuterWidthY = Number(p.OuterWidthY);
             ps.RightThumbMaxOutput = Number(p.MaxOutput);
@@ -149,12 +154,15 @@ namespace PadForge.Services
             ps.RightThumbTemporaryWidthY = Number(p.TemporaryWidthY);
             ps.RightThumbTemporaryDurationMs = Number(p.TemporaryDurationMs);
             ps.RightThumbSmoothingMs = Number(p.SmoothingMs);
+            ps.RightThumbCenterDeadzoneSmoothing = Number(p.CenterDeadzoneSmoothing);
             ps.RightThumbAntiSnapbackStrength = Number(p.AntiSnapbackStrength);
             ps.RightThumbAntiSnapbackWindowMs = Number(p.AntiSnapbackWindowMs);
             ps.RightThumbJitterAmount = Number(p.JitterAmount);
             ps.RightThumbJitterAxis = Number(p.JitterAxis);
             ps.RightThumbCurveMode = Number(p.CurveMode);
             ps.RightThumbDeadZoneShape = Number(p.DeadZoneShape);
+            ps.RightThumbInnerArmCurve = p.InnerArmCurve;
+            ps.RightThumbDiagonalStability = p.DiagonalStability;
             ps.RightThumbDeadZoneX = Number(p.DeadZoneX);
             ps.RightThumbDeadZoneY = Number(p.DeadZoneY);
             ps.RightThumbAntiDeadZoneX = Number(p.AntiDeadZoneX);

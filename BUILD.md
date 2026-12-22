@@ -214,10 +214,17 @@ BouncyCastle.Cryptography 2.7.0                    Remote Link pairing and trans
 System.Security.Cryptography.ProtectedData 10.0.13  DPAPI protection for this PC's Remote Link identity key
 ```
 
-**PadForge.SteamWorkshop.csproj:**
-```
-SteamKit2 3.5.0                                    Anonymous Steam session for Workshop config import
-```
+**PadForge.ConfigImport.csproj:** No additional NuGet packages beyond its
+Engine reference. It compiles the shared controller-config parser and
+translator, without the retired Steam Workshop protocol client.
+The legacy `PadForge.SteamWorkshop.csproj` and SteamKit2 remain available
+only to the standalone upstream tools and opt-in legacy tests, not the
+default VibeForge app/solution build.
+
+The artwork packer is in `PadForge.App/Build/PackControllerArt.targets`.
+Unrelated edits to the app project no longer invalidate packed models, and
+WPF's temporary compilation skips embedding the runtime model payload.
+The initial build after this migration may repack the artwork once.
 
 ## Build
 

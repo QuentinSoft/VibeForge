@@ -5127,6 +5127,12 @@
                                                           Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.65" Opacity="0.7"/>
                                                     <Rectangle Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.8" Fill="Transparent"/>
                                                     <Canvas ClipToBounds="True" Width="200" Height="200" IsHitTestVisible="False">
+                                                        <!-- Angular sectors are measured in the processed stick frame. -->
+                                                        <Path Data="{Binding DiagonalCoverageGeometry}" Fill="{DynamicResource EmberHotBrush}"
+                                                              Stroke="{DynamicResource EmberDeep5ABrush}" StrokeThickness="0.5" Opacity="0.12"/>
+                                                        <Path Data="{Binding DiagonalCoreGeometry}" Fill="{DynamicResource EmberHotBrush}" Opacity="0.09"/>
+                                                        <Path Data="{Binding DiagonalGuideGeometry}" Stroke="{DynamicResource EmberHotBrush}"
+                                                              StrokeThickness="0.85" StrokeDashArray="5 2" Opacity="0.9"/>
                                                         <!-- Configured outer and inner gates have separate visual weights. -->
                                                         <Path Data="{Binding OuterEdgeRegionGeometry}" Fill="{DynamicResource DeadZoneFaintFillBrush}"
                                                               Stroke="{DynamicResource EmberDeep5ABrush}" StrokeThickness="0.45">
@@ -5287,6 +5293,15 @@
                                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         </StackPanel>
                                                         <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center"
+                                                                    Visibility="{Binding HasPermanentEdgeRegion, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Rectangle Width="10" Height="8" Fill="{DynamicResource DeadZoneFaintFillBrush}"
+                                                                       Stroke="{DynamicResource EmberDeep5ABrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="{Binding VibeForge_PermanentEdges, Source={x:Static strings:Strings.Instance}}"
+                                                                       FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,5,0"/>
+                                                            <TextBlock Text="{Binding PermanentEdgesStatus}" FontSize="11"
+                                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center"
                                                                     Visibility="{Binding TemporaryEdgesEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
                                                             <Rectangle Width="10" Height="8" Fill="Transparent" Stroke="{DynamicResource EmberHotBrush}" StrokeDashArray="2 1"
                                                                        Margin="0,0,5,0" VerticalAlignment="Center">
@@ -5294,6 +5309,14 @@
                                                             <TextBlock Text="{Binding VibeForge_TemporaryEdges, Source={x:Static strings:Strings.Instance}}"
                                                                        FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,5,0"/>
                                                             <TextBlock Text="{Binding TemporaryEdgesStatus}" FontSize="11" Foreground="{DynamicResource EmberHotBrush}"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center"
+                                                                    Visibility="{Binding DiagonalStabilityActive, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                            <Rectangle Width="10" Height="8" Fill="{DynamicResource DeadZoneFaintFillBrush}"
+                                                                       Stroke="{DynamicResource EmberHotBrush}" StrokeDashArray="3 1"
+                                                                       Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="{Binding VibeForge_DiagonalStability, Source={x:Static strings:Strings.Instance}}"
+                                                                       FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         </StackPanel>
                                                     </WrapPanel>
                                                     <WrapPanel>
@@ -5390,308 +5413,785 @@
                               AutomationProperties.AutomationId="TabSticks"
                               AutomationProperties.Name="{Binding Pad_Sticks_Header, Source={x:Static strings:Strings.Instance}}">
                     <StackPanel>
-                    <ContentControl x:Name="StickSettingsPane" Content="{Binding SelectedStickConfig}"
-                                    HorizontalContentAlignment="Stretch">
-                        <ContentControl.ContentTemplate>
-                            <DataTemplate DataType="{x:Type vm:StickConfigItem}">
-                                <Border Style="{StaticResource CardBorder}" VerticalAlignment="Top">
-                                <StackPanel>
-                                    <!-- The card's head, as the Sticks board draws it: the stick's mark, its
-                                         name, what its deadzone is set to in tabular figures, and Reset All at
-                                         the head's end. The line of numbers gives way when the card is
-                                         narrow. Its shape name rides a plain converter binding: a Style
-                                         with bound Setters or DataTriggers on a Run inside a template
-                                         recursed to a stack overflow through the error dialog
-                                         (dump-confirmed 2026-07-04). Direct Run.Text bindings are safe. -->
-                                    <DockPanel Margin="0,2,0,4">
-                                        <viewControls:LabeledShapeIcon Shape="Stick" Label="{Binding IconLabel}"
-                                                                       Width="28" Height="28"
-                                                                       VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource HeroCardTitle}" Text="{Binding Title}"
-                                                   ToolTip="{Binding VibeForge_StickTuningHint, Source={x:Static strings:Strings.Instance}}"/>
-                                        <Border DockPanel.Dock="Left" Style="{StaticResource ChipSteel}" Margin="10,0,0,0">
-                                            <TextBlock Text="{Binding Pad_Scope_Device, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ui:Button Command="{Binding ResetAllCommand}" Style="{StaticResource ResetAllButton}"
-                                                Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}" Margin="12,0,0,0"
-                                                ToolTip="{Binding ResetAllToolTip}"/>
-                                        <TextBlock Margin="12,3,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                                   Typography.NumeralAlignment="Tabular" FontSize="12"
-                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"><Run
-                                                Text="{Binding DeadZoneShapeIndex, Mode=OneWay, Converter={StaticResource DzShapeNameConverter}}"/><Run
-                                                Text=" "/><Run
-                                                Text="{Binding DeadZoneX, Mode=OneWay, StringFormat={}{0:0}%}"/><Run
-                                                Text=" / "/><Run
-                                                Text="{Binding DeadZoneY, Mode=OneWay, StringFormat={}{0:0}%}"/></TextBlock>
-                                    </DockPanel>
+                    <Border x:Name="StickSettingsPane" DataContext="{Binding SelectedStickConfig}"
+                            Style="{StaticResource CardBorder}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <DockPanel Margin="0,2,0,4">
+                                <viewControls:LabeledShapeIcon Shape="Stick" Label="{Binding IconLabel}"
+                                                               Width="28" Height="28"
+                                                               VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock DockPanel.Dock="Left" Style="{StaticResource HeroCardTitle}" Text="{Binding Title}"
+                                           ToolTip="{Binding VibeForge_StickTuningHint, Source={x:Static strings:Strings.Instance}}"/>
+                                <Border DockPanel.Dock="Left" Style="{StaticResource ChipSteel}" Margin="10,0,0,0">
+                                    <TextBlock Text="{Binding Pad_Scope_Device, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center"/>
+                                </Border>
+                                <ui:Button Command="{Binding ResetAllCommand}" Style="{StaticResource ResetAllButton}"
+                                        Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}" Margin="12,0,0,0"
+                                        ToolTip="{Binding ResetAllToolTip}"/>
+                                <TextBlock Margin="12,3,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                           Typography.NumeralAlignment="Tabular" FontSize="12"
+                                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"><Run
+                                        Text="{Binding DeadZoneShapeIndex, Mode=OneWay, Converter={StaticResource DzShapeNameConverter}}"/><Run
+                                        Text=" "/><Run
+                                        Text="{Binding DeadZoneX, Mode=OneWay, StringFormat={}{0:0}%}"/><Run
+                                        Text=" / "/><Run
+                                        Text="{Binding DeadZoneY, Mode=OneWay, StringFormat={}{0:0}%}"/></TextBlock>
+                            </DockPanel>
 
-                                    <!-- Settings are independently scrollable; the selected stick drives both panes. -->
-                                    <StackPanel>
-                                            <!-- Up front (#574): one deadzone and one sensitivity preset for the stick. Each sets its X and
-                                                 its Y setting together. The settings for one axis, and everything else, are under More. -->
+                            <!-- Common settings are always open, before every specialized tuning tab. -->
+                            <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <controls:SettingRow Grow="True" MinHeight="44">
+                                    <TextBlock Text="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                    <ComboBox AutomationProperties.AutomationId="StickOutputShapeCombo"
+                                              AutomationProperties.Name="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}"
+                                              SelectedIndex="{Binding OutputShapeIndex, Mode=TwoWay}"
+                                              Width="200" VerticalAlignment="Center">
+                                        <ComboBoxItem Content="{Binding Pad_OutputShapeDefault, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_OutputShapeCircle, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_OutputShapeSquare, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_OutputShapeVerticalHybrid, Source={x:Static strings:Strings.Instance}}"/>
+                                    </ComboBox>
+                                    <reset:SettingResetButton Command="{Binding ResetOutputShapeCommand}" SettingLabel="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingRow>
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding SupportsInnerDeadzone, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{Binding VibeForge_InnerDeadzone, Source={x:Static strings:Strings.Instance}}"
+                                           Style="{StaticResource CardSubsectionTitle}"/>
+                                <controls:SettingRow Grow="True" MinHeight="44">
+                                    <TextBlock Text="{Binding VibeForge_InnerDeadzoneShape, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                    <ComboBox AutomationProperties.AutomationId="DeadZoneShapeCombo"
+                                              SelectedIndex="{Binding DeadZoneShapeIndex, Mode=TwoWay}"
+                                              Width="200" VerticalAlignment="Center">
+                                        <ComboBoxItem Content="{Binding Pad_DZScaledRadial, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_DZRadial, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_DZAxial, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_DZHybrid, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_DZSlopedScaledAxial, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding Pad_DZSlopedAxial, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding VibeForge_DzSquare, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding VibeForge_DzDiagonalCross, Source={x:Static strings:Strings.Instance}}"/>
+                                    </ComboBox>
+                                    <reset:SettingResetButton Command="{Binding ResetDeadZoneShapeCommand}" SettingLabel="{Binding VibeForge_InnerDeadzoneShape, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingRow>
+                            </StackPanel>
+                            <controls:SettingRow Grow="True" MinHeight="44">
+                                <TextBlock Text="{Binding Pad_Sticks_Section_DeadZone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                <Slider AutomationProperties.AutomationId="StickDeadZoneBothSlider"
+                                        Value="{Binding DeadZoneBoth, Mode=TwoWay}"
+                                        Style="{StaticResource DzSlider}"/>
+                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DeadZoneBoth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
+                                         Style="{StaticResource DzValueEdit}"/>
+                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                <ui:Button Command="{Binding ResetDeadZoneBothCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Common_Reset_DeadZone, Source={x:Static strings:Strings.Instance}}"/>
+                            </controls:SettingRow>
+                            <StackPanel Visibility="{Binding SupportsInnerDeadzone, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <controls:SettingRow Grow="True" MinHeight="44">
+                                    <TextBlock Text="{Binding Pad_DeadZoneX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                    <Slider Value="{Binding DeadZoneX, Mode=TwoWay}"
+                                            Style="{StaticResource DzSlider}"/>
+                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DeadZoneX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
+                                             Style="{StaticResource DzValueEdit}"/>
+                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    <TextBox Text="{Binding DeadZoneXDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                             Style="{StaticResource DzDigitEdit}"/>
+                                    <ui:Button Command="{Binding ResetDeadZoneXCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetDeadZoneX, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingRow>
+                                <controls:SettingRow Grow="True" MinHeight="44">
+                                    <TextBlock Text="{Binding Pad_DeadZoneY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                    <Slider Value="{Binding DeadZoneY, Mode=TwoWay}"
+                                            Style="{StaticResource DzSlider}"/>
+                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DeadZoneY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
+                                             Style="{StaticResource DzValueEdit}"/>
+                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    <TextBox Text="{Binding DeadZoneYDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                             Style="{StaticResource DzDigitEdit}"/>
+                                    <ui:Button Command="{Binding ResetDeadZoneYCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetDeadZoneY, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingRow>
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <controls:SettingRow Grow="True" MinHeight="44">
+                                    <TextBlock Text="{Binding VibeForge_MaxOutput, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding VibeForge_MaxOutputHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                    <Slider Value="{Binding MaxOutput, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
+                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding MaxOutput, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    <reset:SettingResetButton Command="{Binding ResetMaxOutputCommand}" SettingLabel="{Binding VibeForge_MaxOutput, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingRow>
+                            </StackPanel>
+                            <controls:SettingRow Grow="True" MinHeight="44">
+                                <TextBlock Text="{Binding Macro_Sensitivity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                <ComboBox AutomationProperties.AutomationId="SensitivityBothCombo"
+                                          Width="160"
+                                          ItemsSource="{Binding CurvePresetChoices}"
+                                          SelectedIndex="{Binding ActiveResponsePresetIndex, Mode=TwoWay}"/>
+                                <ui:Button Command="{Binding ResetActiveResponsePresetCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Common_Reset_Sensitivity, Source={x:Static strings:Strings.Instance}}"/>
+                            </controls:SettingRow>
+                            <controls:SettingRow Grow="True" MinHeight="44"
+                                        Visibility="{Binding IsPointerStick, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{Binding Pad_Stick_Speed, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                <Slider Value="{Binding Sensitivity, Mode=TwoWay}"
+                                        Minimum="0.1" Maximum="5" SmallChange="0.1" LargeChange="0.5"
+                                        Style="{StaticResource DzSlider}"/>
+                                <TextBox Text="{Binding Sensitivity, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.00}}"
+                                         Style="{StaticResource DzValueEdit}"/>
+                                <TextBlock Text="&#215;" Style="{StaticResource DzPercent}"/>
+                                <ui:Button Command="{Binding ResetStickSensitivityCommand}" Style="{StaticResource ResetButton}">
+                                    <ui:Button.ToolTip>
+                                        <MultiBinding Converter="{StaticResource FormatTextConverter}">
+                                            <Binding Path="Pad_Stick_Speed" Source="{x:Static strings:Strings.Instance}"/>
+                                            <Binding Path="Pad_ResetSection_Format" Source="{x:Static strings:Strings.Instance}"/>
+                                        </MultiBinding>
+                                    </ui:Button.ToolTip>
+                                </ui:Button>
+                            </controls:SettingRow>
+
+                            <!-- Real tabs, with one active editor and the live pane outside the scroller. -->
+                            <TabControl x:Name="StickTuningTabs" AutomationProperties.AutomationId="StickTuningTabs"
+                                        AutomationProperties.Name="{Binding VibeForge_StickTuning, Source={x:Static strings:Strings.Instance}}"
+                                        SelectedIndex="0" Margin="0,16,0,0" Padding="0" Background="Transparent">
+                                <TabControl.Resources>
+                                    <!-- A single read-only help header per specialty tab. -->
+                                    <Style x:Key="StickTuningHelpExpander" TargetType="Expander">
+                                        <Setter Property="IsExpanded" Value="False"/>
+                                        <Setter Property="Focusable" Value="False"/>
+                                        <Setter Property="Margin" Value="0,0,0,12"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="HeaderTemplate">
+                                            <Setter.Value>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="12"
+                                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                </DataTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Expander">
+                                                    <Border BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="1"
+                                                            CornerRadius="6" Background="Transparent">
+                                                        <StackPanel>
+                                                            <ToggleButton x:Name="HeaderSite" Cursor="Hand"
+                                                                          HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                                          IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                          AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
+                                                                          Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}">
+                                                                <ToggleButton.Template>
+                                                                    <ControlTemplate TargetType="ToggleButton">
+                                                                        <Border x:Name="HelpHeaderSurface" Background="Transparent"
+                                                                                BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Padding="10,7">
+                                                                            <Grid>
+                                                                                <Grid.ColumnDefinitions>
+                                                                                    <ColumnDefinition Width="Auto"/>
+                                                                                    <ColumnDefinition Width="*"/>
+                                                                                    <ColumnDefinition Width="Auto"/>
+                                                                                </Grid.ColumnDefinitions>
+                                                                                <Path Grid.Column="0" Data="M 7,0 A 7,7 0 1 1 7,14 A 7,7 0 1 1 7,0 M 7,4 L 7,4.7 M 7,6.6 L 7,10.6"
+                                                                                      Stroke="{DynamicResource EmberHotBrush}" StrokeThickness="1.25"
+                                                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                                                      Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                                                                <ContentPresenter Grid.Column="1" ContentSource="Content"
+                                                                                                  HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                                                                                <Path Grid.Column="2" x:Name="HelpChevron" Data="M 0,0 L 4,4 L 8,0"
+                                                                                      Stroke="{DynamicResource TextFillColorSecondaryBrush}" StrokeThickness="1.4"
+                                                                                      Width="10" Height="6" Stretch="Uniform" Margin="10,0,0,0"
+                                                                                      VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"/>
+                                                                            </Grid>
+                                                                        </Border>
+                                                                        <ControlTemplate.Triggers>
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="HelpHeaderSurface" Property="Background" Value="{DynamicResource SteelBandBrush}"/>
+                                                                            </Trigger>
+                                                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                                <Setter TargetName="HelpHeaderSurface" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
+                                                                            </Trigger>
+                                                                            <Trigger Property="IsChecked" Value="True">
+                                                                                <Setter TargetName="HelpChevron" Property="RenderTransform">
+                                                                                    <Setter.Value><RotateTransform Angle="180"/></Setter.Value>
+                                                                                </Setter>
+                                                                            </Trigger>
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </ToggleButton.Template>
+                                                            </ToggleButton>
+                                                            <ContentPresenter x:Name="HelpDetails" ContentSource="Content" Visibility="Collapsed"
+                                                                              HorizontalAlignment="Stretch" Margin="34,0,12,10"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsExpanded" Value="True">
+                                                            <Setter TargetName="HelpDetails" Property="Visibility" Value="Visible"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                    <Style TargetType="TabItem">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <Setter Property="FontSize" Value="13"/>
+                                        <Setter Property="Margin" Value="0,0,6,6"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="TabItem">
+                                                    <Border x:Name="TabSurface" BorderBrush="{DynamicResource SteelLineSoftBrush}"
+                                                            BorderThickness="1" CornerRadius="5" Background="Transparent" Padding="11,8">
+                                                        <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
+                                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="TabSurface" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="TabSurface" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource EmberHotBrush}"/>
+                                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter TargetName="TabSurface" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
+                                                            <Setter TargetName="TabSurface" Property="BorderThickness" Value="2"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </TabControl.Resources>
+                                <TabControl.Template>
+                                    <ControlTemplate TargetType="TabControl">
+                                        <StackPanel>
+                                            <Border BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="0,0,0,1">
+                                                <WrapPanel IsItemsHost="True" KeyboardNavigation.TabNavigation="Once"/>
+                                            </Border>
+                                            <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"
+                                                              HorizontalAlignment="Stretch"/>
+                                        </StackPanel>
+                                    </ControlTemplate>
+                                </TabControl.Template>
+                                <TabItem AutomationProperties.AutomationId="VibeForge_OuterEdges"
+                                         Header="{Binding VibeForge_OuterEdges, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_OuterEdges"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpOuterEdgesSummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpOuterEdgesSummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpOuterEdgesDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
+                                        <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding VibeForge_PermanentEdges, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
+                                            <TextBlock Text="{Binding OuterEdgeModeText}" Foreground="{DynamicResource EmberHotBrush}"
+                                                       FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <CheckBox AutomationProperties.AutomationId="PermanentEdgesToggle"
+                                                      IsChecked="{Binding PermanentEdgesEnabled, Mode=TwoWay}"
+                                                      Content="{Binding VibeForge_PermanentEdgesEnable, Source={x:Static strings:Strings.Instance}}"
+                                                      ToolTip="{Binding VibeForge_PermanentEdgesHelp, Source={x:Static strings:Strings.Instance}}"
+                                                      Margin="0,4,0,4"/>
+                                            <StackPanel IsEnabled="{Binding PermanentEdgesEnabled}">
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_OuterWidthX, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding VibeForge_OuterWidthXHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <Slider Value="{Binding OuterWidthX, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
+                                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding OuterWidthX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    <reset:SettingResetButton Command="{Binding ResetOuterWidthXCommand}" SettingLabel="{Binding VibeForge_OuterWidthX, Source={x:Static strings:Strings.Instance}}"/>
+                                                </controls:SettingRow>
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_OuterWidthY, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding VibeForge_OuterWidthYHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <Slider Value="{Binding OuterWidthY, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
+                                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding OuterWidthY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    <reset:SettingResetButton Command="{Binding ResetOuterWidthYCommand}" SettingLabel="{Binding VibeForge_OuterWidthY, Source={x:Static strings:Strings.Instance}}"/>
+                                                </controls:SettingRow>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding VibeForge_TemporaryEdges, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
                                             <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding Pad_Sticks_Section_DeadZone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzFirstLabel}"/>
-                                                <Slider AutomationProperties.AutomationId="StickDeadZoneBothSlider"
-                                                        Value="{Binding DeadZoneBoth, Mode=TwoWay}"
+                                                <CheckBox AutomationProperties.AutomationId="TemporaryEdgesToggle"
+                                                          IsChecked="{Binding TemporaryEdgesEnabled, Mode=TwoWay}"
+                                                          Content="{Binding VibeForge_TemporaryEdgesEnable, Source={x:Static strings:Strings.Instance}}"
+                                                          ToolTip="{Binding VibeForge_TemporaryEdgesHelp, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Text="{Binding TemporaryEdgesStatus}" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource EmberHotBrush}"/>
+                                            </controls:SettingRow>
+                                            <StackPanel IsEnabled="{Binding TemporaryEdgesEnabled}">
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_TemporaryEdgeButton, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <ComboBox AutomationProperties.AutomationId="TemporaryEdgeButtonCombo"
+                                                              SelectedIndex="{Binding TemporaryEdgeButton, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
+                                                        <ComboBoxItem Content="Cross / A"/>
+                                                        <ComboBoxItem Content="Circle / B"/>
+                                                        <ComboBoxItem Content="Square / X"/>
+                                                        <ComboBoxItem Content="Triangle / Y"/>
+                                                        <ComboBoxItem Content="L1 / LB"/>
+                                                        <ComboBoxItem Content="R1 / RB"/>
+                                                        <ComboBoxItem Content="L3 / LS"/>
+                                                        <ComboBoxItem Content="R3 / RS"/>
+                                                        <ComboBoxItem Content="D-pad ↑"/>
+                                                        <ComboBoxItem Content="D-pad ↓"/>
+                                                        <ComboBoxItem Content="D-pad ←"/>
+                                                        <ComboBoxItem Content="D-pad →"/>
+                                                        <ComboBoxItem Content="L2 / LT"/>
+                                                        <ComboBoxItem Content="R2 / RT"/>
+                                                        <ComboBoxItem Content="Create / View"/>
+                                                        <ComboBoxItem Content="Options / Menu"/>
+                                                    </ComboBox>
+                                                </controls:SettingRow>
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_TemporaryWidthX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <Slider Value="{Binding TemporaryWidthX, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
+                                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding TemporaryWidthX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    <reset:SettingResetButton Command="{Binding ResetTemporaryWidthXCommand}" SettingLabel="{Binding VibeForge_TemporaryWidthX, Source={x:Static strings:Strings.Instance}}"/>
+                                                </controls:SettingRow>
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_TemporaryWidthY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <Slider Value="{Binding TemporaryWidthY, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
+                                                    <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding TemporaryWidthY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    <reset:SettingResetButton Command="{Binding ResetTemporaryWidthYCommand}" SettingLabel="{Binding VibeForge_TemporaryWidthY, Source={x:Static strings:Strings.Instance}}"/>
+                                                </controls:SettingRow>
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_TemporaryDurationMs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <Slider Value="{Binding TemporaryDurationMs, Mode=TwoWay}" Minimum="10" Maximum="1000"
+                                                            TickFrequency="10" IsSnapToTickEnabled="True" Style="{StaticResource DzSlider}"/>
+                                                    <TextBox Width="72" Text="{Binding TemporaryDurationMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
+                                                    <reset:SettingResetButton Command="{Binding ResetTemporaryDurationMsCommand}" SettingLabel="{Binding VibeForge_TemporaryDurationMs, Source={x:Static strings:Strings.Instance}}"/>
+                                                </controls:SettingRow>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding VibeForge_OutputTuningUnavailable, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap" Margin="0,8,0,4">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource CardDescription}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding SupportsOutputShape}" Value="False">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </TabItem>
+                                <TabItem AutomationProperties.AutomationId="VibeForge_InnerArmTuning"
+                                         Header="{Binding VibeForge_InnerArmTuning, Source={x:Static strings:Strings.Instance}}"
+                                         ToolTip="{Binding VibeForge_InnerArmHint, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_ShapeTuning"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpShapeTuningSummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpShapeTuningSummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpShapeTuningDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
+                                        <StackPanel Visibility="{Binding SupportsInnerArmTuning, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding VibeForge_InnerDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
+                                            <StackPanel>
+                                                <CheckBox IsChecked="{Binding InnerArmEnabled, Mode=TwoWay}" Margin="0,4,0,8"
+                                                          AutomationProperties.AutomationId="InnerArmEnable"
+                                                          Content="{Binding VibeForge_InnerArmEnable, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Style="{StaticResource CardDescription}" TextWrapping="Wrap" Margin="0,0,0,8"
+                                                           Text="{Binding VibeForge_InnerArmHelp, Source={x:Static strings:Strings.Instance}}"/>
+                                                <StackPanel IsEnabled="{Binding InnerArmEnabled}">
+                                                    <TextBlock Text="{Binding VibeForge_InnerArmWidth, Source={x:Static strings:Strings.Instance}}"
+                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11"/>
+                                                    <controls:InnerArmCurveEditor Height="154" MinWidth="100"
+                                                                                  AutomationProperties.AutomationId="InnerArmCurveGraph"
+                                                                                  AutomationProperties.Name="{Binding VibeForge_InnerArmTuning, Source={x:Static strings:Strings.Instance}}"
+                                                                                  Curve="{Binding InnerArmCurve, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                                  ToolTip="{Binding VibeForge_InnerArmGraphHelp, Source={x:Static strings:Strings.Instance}}"/>
+                                                    <TextBlock Text="{Binding VibeForge_InnerArmTravel, Source={x:Static strings:Strings.Instance}}"
+                                                               HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                    <Grid Margin="0,8,0,8">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Grid.Column="1" Text="{Binding VibeForge_InnerArmTravel, Source={x:Static strings:Strings.Instance}}" FontSize="11"
+                                                                   MaxWidth="100" TextWrapping="Wrap" Margin="4,0,4,4"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding VibeForge_InnerArmWidth, Source={x:Static strings:Strings.Instance}}" FontSize="11"
+                                                                   MaxWidth="100" TextWrapping="Wrap" Margin="4,0,4,4"/>
+                                                        <TextBlock Grid.Row="1" Text="{Binding VibeForge_InnerArmStart, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center"/>
+                                                        <TextBox Grid.Row="1" Grid.Column="1" Width="72" Margin="4,2" common:PercentEdit.MaxDecimals="2"
+                                                                 AutomationProperties.AutomationId="InnerArmStartPosition"
+                                                                 Text="{Binding InnerArmStartPosition, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBox Grid.Row="1" Grid.Column="2" Width="72" Margin="4,2" common:PercentEdit.MaxDecimals="2"
+                                                                 AutomationProperties.AutomationId="InnerArmStartWidth"
+                                                                 Text="{Binding InnerArmStartWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Grid.Row="2" Text="{Binding VibeForge_InnerArmMiddle, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center"/>
+                                                        <TextBox Grid.Row="2" Grid.Column="1" Width="72" Margin="4,2" common:PercentEdit.MaxDecimals="2"
+                                                                 AutomationProperties.AutomationId="InnerArmMidPosition"
+                                                                 Text="{Binding InnerArmMidPosition, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBox Grid.Row="2" Grid.Column="2" Width="72" Margin="4,2" common:PercentEdit.MaxDecimals="2"
+                                                                 AutomationProperties.AutomationId="InnerArmMidWidth"
+                                                                 Text="{Binding InnerArmMidWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Grid.Row="3" Text="{Binding VibeForge_InnerArmEnd, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center"/>
+                                                        <TextBox Grid.Row="3" Grid.Column="1" Width="72" Margin="4,2" common:PercentEdit.MaxDecimals="2"
+                                                                 AutomationProperties.AutomationId="InnerArmEndPosition"
+                                                                 Text="{Binding InnerArmEndPosition, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBox Grid.Row="3" Grid.Column="2" Width="72" Margin="4,2" common:PercentEdit.MaxDecimals="2"
+                                                                 AutomationProperties.AutomationId="InnerArmEndWidth"
+                                                                 Text="{Binding InnerArmEndWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                    </Grid>
+                                                    <CheckBox IsChecked="{Binding InnerArmLinked, Mode=TwoWay}"
+                                                              Content="{Binding VibeForge_InnerArmLink, Source={x:Static strings:Strings.Instance}}"
+                                                              ToolTip="{Binding VibeForge_InnerArmEaseHelp, Source={x:Static strings:Strings.Instance}}" Margin="0,4,0,4"/>
+                                                    <controls:SettingRow Grow="True" MinHeight="44">
+                                                        <TextBlock Text="{Binding VibeForge_InnerArmCenterEase, Source={x:Static strings:Strings.Instance}}"
+                                                                   ToolTip="{Binding VibeForge_InnerArmEaseHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                        <Slider Value="{Binding InnerArmCenterEase, Mode=TwoWay}" Minimum="-150" Maximum="150" Style="{StaticResource OffsetSlider}" TickFrequency="1"/>
+                                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2"
+                                                                 Text="{Binding InnerArmCenterEase, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    </controls:SettingRow>
+                                                    <controls:SettingRow Grow="True" MinHeight="44">
+                                                        <TextBlock Text="{Binding VibeForge_InnerArmEdgeEase, Source={x:Static strings:Strings.Instance}}"
+                                                                   ToolTip="{Binding VibeForge_InnerArmEaseHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                        <Slider Value="{Binding InnerArmEdgeEase, Mode=TwoWay}" Minimum="-150" Maximum="150" Style="{StaticResource OffsetSlider}" TickFrequency="1"/>
+                                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2"
+                                                                 Text="{Binding InnerArmEdgeEase, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    </controls:SettingRow>
+                                                    <ui:Button Content="{Binding VibeForge_InnerArmReset, Source={x:Static strings:Strings.Instance}}"
+                                                               Command="{Binding ResetInnerArmCurveCommand}" HorizontalAlignment="Right" Margin="0,4,0,0"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
+                                            <controls:SettingRow Grow="True" MinHeight="44"
+                                                                 Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="{Binding Pad_OutputHybridStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding HybridStrength, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DeadZoneBoth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding HybridStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <ui:Button Command="{Binding ResetDeadZoneBothCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Common_Reset_DeadZone, Source={x:Static strings:Strings.Instance}}"/>
+                                                <reset:SettingResetButton Command="{Binding ResetHybridStrengthCommand}" SettingLabel="{Binding Pad_OutputHybridStrength, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding Macro_Sensitivity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzFirstLabel}"/>
-                                                <ComboBox AutomationProperties.AutomationId="SensitivityBothCombo"
-                                                          Width="160"
-                                                          ItemsSource="{Binding CurvePresetChoices}"
-                                                          SelectedItem="{Binding PresetNameBoth, Mode=OneWay}"
-                                                          SelectionChanged="StickPresetBoth_SelectionChanged"
-                                                          Tag="{Binding}"/>
-                                                <ui:Button Command="{Binding ResetSensitivityBothCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Common_Reset_Sensitivity, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <!-- Speed multiplier: pointer sticks ONLY (keyboard-and-mouse
-                                                 stick 0 = mouse movement, stick 1 = scroll wheel). Those are
-                                                 rate outputs, so a multiplier is the right instrument. It is
-                                                 deliberately absent on a gamepad stick, where the deadzone
-                                                 stage has already mapped full deflection to full scale and the
-                                                 per-axis curves below own the shaping (owner ruling
-                                                 2026-07-27). -->
                                             <controls:SettingRow Grow="True" MinHeight="44"
-                                                        Visibility="{Binding IsPointerStick, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                <TextBlock Text="{Binding Pad_Stick_Speed, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzFirstLabel}"/>
-                                                <Slider Value="{Binding Sensitivity, Mode=TwoWay}"
-                                                        Minimum="0.1" Maximum="5" SmallChange="0.1" LargeChange="0.5"
-                                                        Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding Sensitivity, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.00}}"
-                                                         Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="&#215;" Style="{StaticResource DzPercent}"/>
-                                                <ui:Button Command="{Binding ResetStickSensitivityCommand}" Style="{StaticResource ResetButton}">
-                                                    <ui:Button.ToolTip>
-                                                        <MultiBinding Converter="{StaticResource FormatTextConverter}">
-                                                            <Binding Path="Pad_Stick_Speed" Source="{x:Static strings:Strings.Instance}"/>
-                                                            <Binding Path="Pad_ResetSection_Format" Source="{x:Static strings:Strings.Instance}"/>
-                                                        </MultiBinding>
-                                                    </ui:Button.ToolTip>
-                                                </ui:Button>
+                                                                 Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="{Binding VibeForge_HybridSideAngle, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding HybridSideAngle, Mode=TwoWay}" Minimum="0" Maximum="44" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" Text="{Binding HybridSideAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
+                                                <reset:SettingResetButton Command="{Binding ResetHybridSideAngleCommand}" SettingLabel="{Binding VibeForge_HybridSideAngle, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding Pad_Stick_Center, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzFirstLabel}"/>
-                                            <Button Click="CalibrateCenter_Click"
-                                                    Padding="14,0" VerticalAlignment="Center">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                                                        <Setter Property="Content" Value="{Binding Pad_CalibrateCenter, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsCalibrating}" Value="True">
-                                                                <Setter Property="IsEnabled" Value="False"/>
-                                                                <Setter Property="Content" Value="{Binding Pad_Sampling, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                            </Button>
+                                            <controls:SettingRow Grow="True" MinHeight="44"
+                                                                 Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="{Binding VibeForge_HybridExpansionStart, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding HybridExpansionStart, Mode=TwoWay}" Minimum="0" Maximum="95" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding HybridExpansionStart, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                <reset:SettingResetButton Command="{Binding ResetHybridExpansionStartCommand}" SettingLabel="{Binding VibeForge_HybridExpansionStart, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
                                         </StackPanel>
-                                        <!-- The stick's live view, in the well every part's live view has:
-                                             the radar, and beside it its legend and what it reads for each
-                                             axis, before PadForge's pipeline and after it. The readings take
-                                             the room the radar leaves, to 440, so the well is used from edge
-                                             to edge as a trigger's is. In a well too narrow for both, they
-                                             stand under the radar. -->
-                                    <StackPanel Margin="0,8,0,0"
-                                                Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox AutomationProperties.AutomationId="StickOutputShapeCombo"
-                                                      AutomationProperties.Name="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}"
-                                                      SelectedIndex="{Binding OutputShapeIndex, Mode=TwoWay}"
-                                                      Width="200" VerticalAlignment="Center">
-                                                <ComboBoxItem Content="{Binding Pad_OutputShapeDefault, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_OutputShapeCircle, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_OutputShapeSquare, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_OutputShapeVerticalHybrid, Source={x:Static strings:Strings.Instance}}"/>
-                                            </ComboBox>
-                                            <reset:SettingResetButton Command="{Binding ResetOutputShapeCommand}" SettingLabel="{Binding Pad_OutputShape, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44"
-                                                             Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
-                                            <TextBlock Text="{Binding Pad_OutputHybridStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding HybridStrength, Mode=TwoWay}"
-                                                    Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding HybridStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
-                                                     Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetHybridStrengthCommand}" SettingLabel="{Binding Pad_OutputHybridStrength, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44"
-                                                             Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
-                                            <TextBlock Text="{Binding VibeForge_HybridSideAngle, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding HybridSideAngle, Mode=TwoWay}" Minimum="0" Maximum="44" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" Text="{Binding HybridSideAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetHybridSideAngleCommand}" SettingLabel="{Binding VibeForge_HybridSideAngle, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44"
-                                                             Visibility="{Binding IsHybridOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
-                                            <TextBlock Text="{Binding VibeForge_HybridExpansionStart, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding HybridExpansionStart, Mode=TwoWay}" Minimum="0" Maximum="95" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding HybridExpansionStart, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetHybridExpansionStartCommand}" SettingLabel="{Binding VibeForge_HybridExpansionStart, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <TextBlock Text="{Binding VibeForge_OuterEdges, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding VibeForge_OuterWidthX, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding VibeForge_OuterWidthXHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding OuterWidthX, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding OuterWidthX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetOuterWidthXCommand}" SettingLabel="{Binding VibeForge_OuterWidthX, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding VibeForge_OuterWidthY, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding VibeForge_OuterWidthYHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding OuterWidthY, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding OuterWidthY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetOuterWidthYCommand}" SettingLabel="{Binding VibeForge_OuterWidthY, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <TextBlock Text="{Binding VibeForge_TemporaryEdges, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <CheckBox IsChecked="{Binding TemporaryEdgesEnabled, Mode=TwoWay}"
-                                                      Content="{Binding VibeForge_TemporaryEdgesEnable, Source={x:Static strings:Strings.Instance}}"
-                                                      ToolTip="{Binding VibeForge_TemporaryEdgesHelp, Source={x:Static strings:Strings.Instance}}"/>
-                                            <TextBlock Text="{Binding TemporaryEdgesStatus}" VerticalAlignment="Center"
-                                                       Foreground="{DynamicResource EmberHotBrush}"/>
-                                        </controls:SettingRow>
-                                        <StackPanel IsEnabled="{Binding TemporaryEdgesEnabled}">
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_TemporaryEdgeButton, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <ComboBox AutomationProperties.AutomationId="TemporaryEdgeButtonCombo"
-                                                          SelectedIndex="{Binding TemporaryEdgeButton, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
-                                                    <ComboBoxItem Content="Cross / A"/>
-                                                    <ComboBoxItem Content="Circle / B"/>
-                                                    <ComboBoxItem Content="Square / X"/>
-                                                    <ComboBoxItem Content="Triangle / Y"/>
-                                                    <ComboBoxItem Content="L1 / LB"/>
-                                                    <ComboBoxItem Content="R1 / RB"/>
-                                                    <ComboBoxItem Content="L3 / LS"/>
-                                                    <ComboBoxItem Content="R3 / RS"/>
-                                                    <ComboBoxItem Content="D-pad ↑"/>
-                                                    <ComboBoxItem Content="D-pad ↓"/>
-                                                    <ComboBoxItem Content="D-pad ←"/>
-                                                    <ComboBoxItem Content="D-pad →"/>
-                                                    <ComboBoxItem Content="L2 / LT"/>
-                                                    <ComboBoxItem Content="R2 / RT"/>
-                                                    <ComboBoxItem Content="Create / View"/>
-                                                    <ComboBoxItem Content="Options / Menu"/>
+                                        <TextBlock Text="{Binding VibeForge_ShapeTuningUnavailable, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap" Margin="0,8,0,4">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource CardDescription}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding SupportsInnerArmTuning}" Value="False"/>
+                                                                <Condition Binding="{Binding IsHybridOutputShape}" Value="False"/>
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </TabItem>
+                                <TabItem AutomationProperties.AutomationId="VibeForge_ResponseCurves"
+                                         Header="{Binding VibeForge_ResponseCurves, Source={x:Static strings:Strings.Instance}}"
+                                         ToolTip="{Binding VibeForge_ResponseCurvesHint, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_ResponseCurves"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpResponseCurvesSummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpResponseCurvesSummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpResponseCurvesDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
+                                        <StackPanel>
+                                            <controls:SettingRow Grow="True" MinHeight="44"
+                                                                 Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="{Binding VibeForge_CurveMode, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <ComboBox SelectedIndex="{Binding CurveMode, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
+                                                    <ComboBoxItem Content="{Binding VibeForge_AxisCurves, Source={x:Static strings:Strings.Instance}}"/>
+                                                    <ComboBoxItem Content="{Binding VibeForge_RadialCurve, Source={x:Static strings:Strings.Instance}}"/>
                                                 </ComboBox>
                                             </controls:SettingRow>
+                                            <TextBlock Text="{Binding VibeForge_CustomCurveHint, Source={x:Static strings:Strings.Instance}}"
+                                                       Style="{StaticResource CardDescription}"/>
+                                            <!-- A curve for each axis: its preset, then its chart at the column's width. Dashed steel
+                                                 reference diagonal, ember drag readout and the live RAW dot ride inside the control
+                                                 (#175 competitor item 4). -->
+                                            <controls:TileGridPanel MinItemWidth="320" Gap="24" MaxColumns="2"
+                                                                    Visibility="{Binding IsAxisCurve, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <StackPanel>
                                             <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_TemporaryWidthX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <Slider Value="{Binding TemporaryWidthX, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding TemporaryWidthX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetTemporaryWidthXCommand}" SettingLabel="{Binding VibeForge_TemporaryWidthX, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Text="{Binding Pad_SensitivityX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <!-- Instance binding, NOT x:Static: an x:Static ItemsSource never
+                                                     refreshes on a live language change. -->
+                                                <ComboBox AutomationProperties.AutomationId="SensitivityXCombo"
+                                                          Width="120"
+                                                          ItemsSource="{Binding CurvePresetChoices}"
+                                                          SelectedIndex="{Binding ResponsePresetIndexX, Mode=TwoWay}"/>
+                                                <ui:Button Command="{Binding ResetSensitivityXCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetSensitivityX, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
+                                            <TextBlock Text="{Binding Pad_XAxis, Source={x:Static strings:Strings.Instance}}"
+                                                       TextAlignment="Center"
+                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                       FontSize="12" Margin="0,4,0,2"/>
+                                            <controls:CurveEditor
+                                                CurveString="{Binding EditableSensitivityCurveX, Mode=TwoWay}"
+                                                IsCurveEditable="{Binding CanEditCurveX}"
+                                                DeadZone="{Binding DeadZoneX}"
+                                                MaxRange="{Binding MaxRangeX}"
+                                                MaxRangeNeg="{Binding MaxRangeXNeg}"
+                                                LiveInput="{Binding LiveInputX}"
+                                                IsSigned="True" IsFullWidth="True" ChartHeight="150" MaxWidth="560"
+                                                Margin="0,0,0,8"/>
+                                                </StackPanel>
+                                                <StackPanel>
                                             <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_TemporaryWidthY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <Slider Value="{Binding TemporaryWidthY, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding TemporaryWidthY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetTemporaryWidthYCommand}" SettingLabel="{Binding VibeForge_TemporaryWidthY, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Text="{Binding Pad_SensitivityY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <ComboBox Width="120"
+                                                          ItemsSource="{Binding CurvePresetChoices}"
+                                                          SelectedIndex="{Binding ResponsePresetIndexY, Mode=TwoWay}"/>
+                                                <ui:Button Command="{Binding ResetSensitivityYCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetSensitivityY, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_TemporaryDurationMs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <Slider Value="{Binding TemporaryDurationMs, Mode=TwoWay}" Minimum="10" Maximum="1000"
-                                                        TickFrequency="10" IsSnapToTickEnabled="True" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" Text="{Binding TemporaryDurationMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetTemporaryDurationMsCommand}" SettingLabel="{Binding VibeForge_TemporaryDurationMs, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
+                                            <TextBlock Text="{Binding Pad_YAxis, Source={x:Static strings:Strings.Instance}}"
+                                                       TextAlignment="Center"
+                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                       FontSize="12" Margin="0,0,0,2"/>
+                                            <controls:CurveEditor
+                                                CurveString="{Binding EditableSensitivityCurveY, Mode=TwoWay}"
+                                                IsCurveEditable="{Binding CanEditCurveY}"
+                                                DeadZone="{Binding DeadZoneY}"
+                                                MaxRange="{Binding MaxRangeYNeg}"
+                                                MaxRangeNeg="{Binding MaxRangeY}"
+                                                LiveInput="{Binding LiveInputY}"
+                                                IsSigned="True" IsFullWidth="True" ChartHeight="150" MaxWidth="560"/>
+                                                </StackPanel>
+                                            </controls:TileGridPanel>
+                                            <StackPanel Visibility="{Binding IsRadialCurve, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <controls:SettingRow Grow="True" MinHeight="44">
+                                                    <TextBlock Text="{Binding VibeForge_ResponsePreset, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                    <ComboBox AutomationProperties.AutomationId="VibeForge_RadialPresetCombo"
+                                                              ItemsSource="{Binding CurvePresetChoices}"
+                                                              SelectedIndex="{Binding RadialPresetIndex, Mode=TwoWay}" Width="200" VerticalAlignment="Center"/>
+                                                    <reset:SettingResetButton Command="{Binding ResetRadialCurveCommand}" SettingLabel="{Binding VibeForge_RadialCurve, Source={x:Static strings:Strings.Instance}}"/>
+                                                </controls:SettingRow>
+                                                <controls:CurveEditor CurveString="{Binding EditableRadialCurve, Mode=TwoWay}"
+                                                                      IsCurveEditable="{Binding CanEditRadialCurve}"
+                                                                      DeadZone="0" MaxRange="100"
+                                                                      LiveInput="{Binding LiveRadialInput}"
+                                                                      IsSigned="False" IsFullWidth="True" ChartHeight="180"
+                                                                      HorizontalAlignment="Stretch"/>
+                                                <TextBlock Text="{Binding VibeForge_RadialCurveMarkerHint, Source={x:Static strings:Strings.Instance}}"
+                                                           Style="{StaticResource CardDescription}" Margin="0,6,0,0"/>
+                                            </StackPanel>
                                         </StackPanel>
                                     </StackPanel>
-                                    <StackPanel Margin="0,8,0,0"
-                                                Visibility="{Binding SupportsInnerDeadzone, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <!-- Inner geometry applies to both gamepad and raw-HID sticks. -->
-                                        <TextBlock Text="{Binding VibeForge_InnerDeadzone, Source={x:Static strings:Strings.Instance}}"
-                                                   Style="{StaticResource CardSubsectionTitle}"/>
+                                </TabItem>
+                                <TabItem AutomationProperties.AutomationId="VibeForge_DiagonalStability"
+                                         Header="{Binding VibeForge_DiagonalStability, Source={x:Static strings:Strings.Instance}}"
+                                         ToolTip="{Binding VibeForge_DiagonalHint, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_DiagonalStability"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpDiagonalStabilitySummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpDiagonalStabilitySummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpDiagonalStabilityDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
+                                        <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <StackPanel>
+                                                <CheckBox IsChecked="{Binding DiagonalStabilityEnabled, Mode=TwoWay}" Margin="0,4,0,8"
+                                                          AutomationProperties.AutomationId="DiagonalStabilityToggle"
+                                                          Content="{Binding VibeForge_DiagonalEnable, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Style="{StaticResource CardDescription}" TextWrapping="Wrap" Margin="0,0,0,8"
+                                                           Text="{Binding VibeForge_DiagonalHelp, Source={x:Static strings:Strings.Instance}}"/>
+                                                <StackPanel IsEnabled="{Binding DiagonalStabilityEnabled}">
+                                                    <controls:SettingRow Grow="True" MinHeight="44">
+                                                        <TextBlock Text="{Binding VibeForge_DiagonalCoverage, Source={x:Static strings:Strings.Instance}}"
+                                                                   ToolTip="{Binding VibeForge_DiagonalCoverageHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                        <Slider Value="{Binding DiagonalCoverage, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2" AutomationProperties.AutomationId="DiagonalCoverage"
+                                                                 Text="{Binding DiagonalCoverage, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    </controls:SettingRow>
+                                                    <controls:SettingRow Grow="True" MinHeight="44">
+                                                        <TextBlock Text="{Binding VibeForge_DiagonalAngle, Source={x:Static strings:Strings.Instance}}"
+                                                                   ToolTip="{Binding VibeForge_DiagonalAngleHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                        <Slider Value="{Binding DiagonalAngle, Mode=TwoWay}" Minimum="5" Maximum="85" Style="{StaticResource DzSlider}"/>
+                                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2" AutomationProperties.AutomationId="DiagonalAngle"
+                                                                 Text="{Binding DiagonalAngle, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
+                                                    </controls:SettingRow>
+                                                    <controls:SettingRow Grow="True" MinHeight="44">
+                                                        <TextBlock Text="{Binding VibeForge_DiagonalSmoothness, Source={x:Static strings:Strings.Instance}}"
+                                                                   ToolTip="{Binding VibeForge_DiagonalSmoothnessHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                        <Slider Value="{Binding DiagonalSmoothness, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                                        <TextBox Width="72" common:PercentEdit.MaxDecimals="2" AutomationProperties.AutomationId="DiagonalSmoothness"
+                                                                 Text="{Binding DiagonalSmoothness, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                    </controls:SettingRow>
+                                                </StackPanel>
+                                                <ui:Button Content="{Binding VibeForge_DiagonalReset, Source={x:Static strings:Strings.Instance}}"
+                                                           Command="{Binding ResetDiagonalStabilityCommand}" HorizontalAlignment="Right" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding VibeForge_OutputTuningUnavailable, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap" Margin="0,8,0,4">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource CardDescription}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding SupportsOutputShape}" Value="False">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </TabItem>
+                                <TabItem AutomationProperties.AutomationId="VibeForge_Smoothing"
+                                         Header="{Binding Pad_Pointer_Smoothing, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_Smoothing"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpSmoothingSummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpSmoothingSummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpSmoothingDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
                                         <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding VibeForge_InnerDeadzoneShape, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox AutomationProperties.AutomationId="DeadZoneShapeCombo"
-                                                      SelectedIndex="{Binding DeadZoneShapeIndex, Mode=TwoWay}"
-                                                      Width="200" VerticalAlignment="Center">
-                                                <ComboBoxItem Content="{Binding Pad_DZScaledRadial, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_DZRadial, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_DZAxial, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_DZHybrid, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_DZSlopedScaledAxial, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding Pad_DZSlopedAxial, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding VibeForge_DzSquare, Source={x:Static strings:Strings.Instance}}"/>
-                                                <ComboBoxItem Content="{Binding VibeForge_DzDiagonalCross, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock Text="{Binding VibeForge_SmoothingMs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                                       ToolTip="{Binding VibeForge_SmoothingMsHint, Source={x:Static strings:Strings.Instance}}"/>
+                                            <Slider Value="{Binding SmoothingMs, Mode=TwoWay}" Minimum="0" Maximum="50" Style="{StaticResource DzSlider}"/>
+                                            <TextBox Width="72" Text="{Binding SmoothingMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetSmoothingMsCommand}" SettingLabel="{Binding VibeForge_SmoothingMs, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                        <controls:SettingRow Grow="True" MinHeight="44"
+                                                             Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding VibeForge_CenterDeadzoneSmoothing, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                                       ToolTip="{Binding VibeForge_CenterDeadzoneSmoothingHint, Source={x:Static strings:Strings.Instance}}"/>
+                                            <Slider Value="{Binding CenterDeadzoneSmoothing, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" AutomationProperties.AutomationId="CenterDeadzoneSmoothing"
+                                                     Text="{Binding CenterDeadzoneSmoothing, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetCenterDeadzoneSmoothingCommand}" SettingLabel="{Binding VibeForge_CenterDeadzoneSmoothing, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                    </StackPanel>
+                                </TabItem>
+                                <TabItem AutomationProperties.AutomationId="VibeForge_StickCleanup"
+                                         Header="{Binding VibeForge_StickCleanup, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_StickCleanup"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpStickCleanupSummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpStickCleanupSummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpStickCleanupDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
+                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                            <TextBlock Text="{Binding VibeForge_SnapbackStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                                       ToolTip="{Binding VibeForge_SnapbackStrengthHint, Source={x:Static strings:Strings.Instance}}"/>
+                                            <Slider Value="{Binding AntiSnapbackStrength, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding AntiSnapbackStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetAntiSnapbackStrengthCommand}" SettingLabel="{Binding VibeForge_SnapbackStrength, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                            <TextBlock Text="{Binding VibeForge_SnapbackWindow, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                                       ToolTip="{Binding VibeForge_SnapbackWindowHint, Source={x:Static strings:Strings.Instance}}"/>
+                                            <Slider Value="{Binding AntiSnapbackWindowMs, Mode=TwoWay}" Minimum="5" Maximum="50" Style="{StaticResource DzSlider}"/>
+                                            <TextBox Width="72" Text="{Binding AntiSnapbackWindowMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetAntiSnapbackWindowMsCommand}" SettingLabel="{Binding VibeForge_SnapbackWindow, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                            <TextBlock Text="{Binding VibeForge_JitterAmount, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                                       ToolTip="{Binding VibeForge_JitterAmountHint, Source={x:Static strings:Strings.Instance}}"/>
+                                            <Slider Value="{Binding JitterAmount, Mode=TwoWay}" Minimum="0" Maximum="5" Style="{StaticResource DzSlider}"/>
+                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding JitterAmount, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetJitterAmountCommand}" SettingLabel="{Binding VibeForge_JitterAmount, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                            <TextBlock Text="{Binding VibeForge_JitterAxis, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                            <ComboBox SelectedIndex="{Binding JitterAxis, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
+                                                <ComboBoxItem Content="X"/>
+                                                <ComboBoxItem Content="Y"/>
+                                                <ComboBoxItem Content="XY"/>
                                             </ComboBox>
-                                            <reset:SettingResetButton Command="{Binding ResetDeadZoneShapeCommand}" SettingLabel="{Binding VibeForge_InnerDeadzoneShape, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding Pad_DeadZoneX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding DeadZoneX, Mode=TwoWay}"
-                                                    Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DeadZoneX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
-                                                     Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <TextBox Text="{Binding DeadZoneXDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                                                     Style="{StaticResource DzDigitEdit}"/>
-                                            <ui:Button Command="{Binding ResetDeadZoneXCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetDeadZoneX, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding Pad_DeadZoneY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding DeadZoneY, Mode=TwoWay}"
-                                                    Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DeadZoneY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}"
-                                                     Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <TextBox Text="{Binding DeadZoneYDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                                                     Style="{StaticResource DzDigitEdit}"/>
-                                            <ui:Button Command="{Binding ResetDeadZoneYCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetDeadZoneY, Source={x:Static strings:Strings.Instance}}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetJitterAxisCommand}" SettingLabel="{Binding VibeForge_JitterAxis, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
                                     </StackPanel>
-                                    <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                </TabItem>
+                                <TabItem AutomationProperties.AutomationId="Pad_More_Stick"
+                                         Header="{Binding VibeForge_AdvancedTuning, Source={x:Static strings:Strings.Instance}}">
+                                    <StackPanel Margin="0,8,0,0">
+                                        <Expander Style="{StaticResource StickTuningHelpExpander}"
+                                                  AutomationProperties.AutomationId="StickTuningHelp_AdvancedTuning"
+                                                  AutomationProperties.Name="{Binding VibeForge_HelpAdvancedTuningSummary, Source={x:Static strings:Strings.Instance}}"
+                                                  Header="{Binding VibeForge_HelpAdvancedTuningSummary, Source={x:Static strings:Strings.Instance}}">
+                                            <TextBlock Text="{Binding VibeForge_HelpAdvancedTuningDetails, Source={x:Static strings:Strings.Instance}}"
+                                                       TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Expander>
                                         <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding VibeForge_MaxOutput, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding VibeForge_MaxOutputHelp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding MaxOutput, Mode=TwoWay}" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding MaxOutput, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetMaxOutputCommand}" SettingLabel="{Binding VibeForge_MaxOutput, Source={x:Static strings:Strings.Instance}}"/>
+                                        <TextBlock Text="{Binding Pad_Stick_Center, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                        <Button Click="CalibrateCenter_Click"
+                                                Padding="14,0" VerticalAlignment="Center">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                    <Setter Property="Content" Value="{Binding Pad_CalibrateCenter, Source={x:Static strings:Strings.Instance}}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsCalibrating}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                            <Setter Property="Content" Value="{Binding Pad_Sampling, Source={x:Static strings:Strings.Instance}}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
                                         </controls:SettingRow>
-                                        <TextBlock Text="{Binding VibeForge_AxisSensitivity, Source={x:Static strings:Strings.Instance}}"
-                                                   Style="{StaticResource CardSubsectionTitle}"/>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding VibeForge_GainX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding GainX, Mode=TwoWay}" Minimum="0" Maximum="200" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding GainX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetGainXCommand}" SettingLabel="{Binding VibeForge_GainX, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
-                                            <TextBlock Text="{Binding VibeForge_GainY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <Slider Value="{Binding GainY, Mode=TwoWay}" Minimum="0" Maximum="200" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding GainY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                            <reset:SettingResetButton Command="{Binding ResetGainYCommand}" SettingLabel="{Binding VibeForge_GainY, Source={x:Static strings:Strings.Instance}}"/>
-                                        </controls:SettingRow>
-                                        <WrapPanel Margin="0,4,0,8">
-                                            <CheckBox IsChecked="{Binding InvertX, Mode=TwoWay}" Margin="0,0,24,0"
-                                                      Content="{Binding VibeForge_InvertX, Source={x:Static strings:Strings.Instance}}"/>
-                                            <CheckBox IsChecked="{Binding InvertY, Mode=TwoWay}"
-                                                      Content="{Binding VibeForge_InvertY, Source={x:Static strings:Strings.Instance}}"/>
-                                        </WrapPanel>
-                                    </StackPanel>
-                                    <!-- More (#574): the settings fewer people change, opened in place. Each stick remembers
-                                         its own. The row follows the card's two columns, so it runs the card's width. Open, it
-                                         holds two columns of groups, or one where the card is narrow, then a curve for each axis,
-                                         each under its preset. -->
-                                    <controls:MoreRow StateKey="{Binding MoreStateKey}"
-                                                      AutomationProperties.AutomationId="Pad_More_Stick"
-                                                      Header="{Binding VibeForge_AdvancedTuning, Source={x:Static strings:Strings.Instance}}"
-                                                      Hint="{Binding VibeForge_AdvancedTuningHint, Source={x:Static strings:Strings.Instance}}">
+                                        <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding VibeForge_AxisSensitivity, Source={x:Static strings:Strings.Instance}}"
+                                                       Style="{StaticResource CardSubsectionTitle}"/>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="{Binding VibeForge_GainX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding GainX, Mode=TwoWay}" Minimum="0" Maximum="200" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding GainX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                <reset:SettingResetButton Command="{Binding ResetGainXCommand}" SettingLabel="{Binding VibeForge_GainX, Source={x:Static strings:Strings.Instance}}"/>
+                                            </controls:SettingRow>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="{Binding VibeForge_GainY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding GainY, Mode=TwoWay}" Minimum="0" Maximum="200" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding GainY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                <reset:SettingResetButton Command="{Binding ResetGainYCommand}" SettingLabel="{Binding VibeForge_GainY, Source={x:Static strings:Strings.Instance}}"/>
+                                            </controls:SettingRow>
+                                            <WrapPanel Margin="0,4,0,8">
+                                                <CheckBox IsChecked="{Binding InvertX, Mode=TwoWay}" Margin="0,0,24,0"
+                                                          Content="{Binding VibeForge_InvertX, Source={x:Static strings:Strings.Instance}}"/>
+                                                <CheckBox IsChecked="{Binding InvertY, Mode=TwoWay}"
+                                                          Content="{Binding VibeForge_InvertY, Source={x:Static strings:Strings.Instance}}"/>
+                                            </WrapPanel>
+                                        </StackPanel>
                                         <StackPanel>
                                             <controls:TileGridPanel MinItemWidth="400" Gap="24" MaxColumns="2">
                                                 <StackPanel>
@@ -5889,155 +6389,11 @@
                                                 </StackPanel>
                                             </controls:TileGridPanel>
                                         </StackPanel>
-                                    </controls:MoreRow>
-                                    <controls:MoreRow StateKey="{Binding CurveStateKey}"
-                                                      AutomationProperties.AutomationId="VibeForge_ResponseCurves"
-                                                      Header="{Binding VibeForge_ResponseCurves, Source={x:Static strings:Strings.Instance}}"
-                                                      Hint="{Binding VibeForge_ResponseCurvesHint, Source={x:Static strings:Strings.Instance}}">
-                                        <StackPanel>
-                                            <controls:SettingRow Grow="True" MinHeight="44"
-                                                                 Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                <TextBlock Text="{Binding VibeForge_CurveMode, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <ComboBox SelectedIndex="{Binding CurveMode, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
-                                                    <ComboBoxItem Content="{Binding VibeForge_AxisCurves, Source={x:Static strings:Strings.Instance}}"/>
-                                                    <ComboBoxItem Content="{Binding VibeForge_RadialCurve, Source={x:Static strings:Strings.Instance}}"/>
-                                                </ComboBox>
-                                            </controls:SettingRow>
-                                            <TextBlock Text="{Binding Pad_SensitivityCurveHint, Source={x:Static strings:Strings.Instance}}"
-                                                       Style="{StaticResource CardDescription}"/>
-                                            <!-- A curve for each axis: its preset, then its chart at the column's width. Dashed steel
-                                                 reference diagonal, ember drag readout and the live RAW dot ride inside the control
-                                                 (#175 competitor item 4). -->
-                                            <controls:TileGridPanel MinItemWidth="320" Gap="24" MaxColumns="2"
-                                                                    Visibility="{Binding IsAxisCurve, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                <StackPanel>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding Pad_SensitivityX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <!-- Instance binding, NOT x:Static: an x:Static ItemsSource never
-                                                     refreshes on a live language change. -->
-                                                <ComboBox AutomationProperties.AutomationId="SensitivityXCombo"
-                                                          Width="120"
-                                                          ItemsSource="{Binding CurvePresetChoices}"
-                                                          SelectedItem="{Binding PresetNameX, Mode=OneWay}"
-                                                          SelectionChanged="StickPresetX_SelectionChanged"
-                                                          Tag="{Binding}"/>
-                                                <ui:Button Command="{Binding ResetSensitivityXCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetSensitivityX, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <TextBlock Text="{Binding Pad_XAxis, Source={x:Static strings:Strings.Instance}}"
-                                                       TextAlignment="Center"
-                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                                       FontSize="12" Margin="0,4,0,2"/>
-                                            <controls:CurveEditor
-                                                CurveString="{Binding SensitivityCurveX, Mode=TwoWay}"
-                                                DeadZone="{Binding DeadZoneX}"
-                                                MaxRange="{Binding MaxRangeX}"
-                                                MaxRangeNeg="{Binding MaxRangeXNeg}"
-                                                LiveInput="{Binding LiveInputX}"
-                                                IsSigned="True" IsFullWidth="True" ChartHeight="150" MaxWidth="560"
-                                                Margin="0,0,0,8"/>
-                                                </StackPanel>
-                                                <StackPanel>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding Pad_SensitivityY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <ComboBox Width="120"
-                                                          ItemsSource="{Binding CurvePresetChoices}"
-                                                          SelectedItem="{Binding PresetNameY, Mode=OneWay}"
-                                                          SelectionChanged="StickPresetY_SelectionChanged"
-                                                          Tag="{Binding}"/>
-                                                <ui:Button Command="{Binding ResetSensitivityYCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetSensitivityY, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <TextBlock Text="{Binding Pad_YAxis, Source={x:Static strings:Strings.Instance}}"
-                                                       TextAlignment="Center"
-                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                                       FontSize="12" Margin="0,0,0,2"/>
-                                            <controls:CurveEditor
-                                                CurveString="{Binding SensitivityCurveY, Mode=TwoWay}"
-                                                DeadZone="{Binding DeadZoneY}"
-                                                MaxRange="{Binding MaxRangeYNeg}"
-                                                MaxRangeNeg="{Binding MaxRangeY}"
-                                                LiveInput="{Binding LiveInputY}"
-                                                IsSigned="True" IsFullWidth="True" ChartHeight="150" MaxWidth="560"/>
-                                                </StackPanel>
-                                            </controls:TileGridPanel>
-                                            <StackPanel Visibility="{Binding IsRadialCurve, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                <controls:SettingRow Grow="True" MinHeight="44">
-                                                    <TextBlock Text="{Binding VibeForge_ResponsePreset, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                    <ComboBox AutomationProperties.AutomationId="VibeForge_RadialPresetCombo"
-                                                              SelectedIndex="{Binding RadialPresetIndex, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
-                                                        <ComboBoxItem Content="{Binding Curve_Linear, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <ComboBoxItem Content="{Binding VibeForge_CurveFineControl, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <ComboBoxItem Content="{Binding VibeForge_CurvePrecisionBoost, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <ComboBoxItem Content="{Binding VibeForge_CurveFastEdge, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <ComboBoxItem Content="{Binding Curve_SCurve, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <ComboBoxItem Content="{Binding VibeForge_CurveQuickResponse, Source={x:Static strings:Strings.Instance}}"/>
-                                                        <ComboBoxItem Content="{Binding Curve_Custom, Source={x:Static strings:Strings.Instance}}" IsEnabled="False"/>
-                                                    </ComboBox>
-                                                    <reset:SettingResetButton Command="{Binding ResetRadialCurveCommand}" SettingLabel="{Binding VibeForge_RadialCurve, Source={x:Static strings:Strings.Instance}}"/>
-                                                </controls:SettingRow>
-                                                <controls:CurveEditor CurveString="{Binding RadialCurve, Mode=TwoWay}"
-                                                                      DeadZone="0" MaxRange="100"
-                                                                      LiveInput="{Binding LiveRadialInput}"
-                                                                      IsSigned="False" IsFullWidth="True" ChartHeight="180"
-                                                                      HorizontalAlignment="Stretch"/>
-                                                <TextBlock Text="{Binding VibeForge_RadialCurveMarkerHint, Source={x:Static strings:Strings.Instance}}"
-                                                           Style="{StaticResource CardDescription}" Margin="0,6,0,0"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </controls:MoreRow>
-                                    <controls:MoreRow StateKey="{Binding CleanupStateKey}"
-                                                      AutomationProperties.AutomationId="VibeForge_StickCleanup"
-                                                      Header="{Binding VibeForge_StickCleanup, Source={x:Static strings:Strings.Instance}}"
-                                                      Hint="{Binding VibeForge_StickCleanupHint, Source={x:Static strings:Strings.Instance}}">
-                                        <StackPanel>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_SmoothingMs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
-                                                           ToolTip="{Binding VibeForge_SmoothingMsHint, Source={x:Static strings:Strings.Instance}}"/>
-                                                <Slider Value="{Binding SmoothingMs, Mode=TwoWay}" Minimum="0" Maximum="50" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" Text="{Binding SmoothingMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetSmoothingMsCommand}" SettingLabel="{Binding VibeForge_SmoothingMs, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_SnapbackStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
-                                                           ToolTip="{Binding VibeForge_SnapbackStrengthHint, Source={x:Static strings:Strings.Instance}}"/>
-                                                <Slider Value="{Binding AntiSnapbackStrength, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding AntiSnapbackStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetAntiSnapbackStrengthCommand}" SettingLabel="{Binding VibeForge_SnapbackStrength, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_SnapbackWindow, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
-                                                           ToolTip="{Binding VibeForge_SnapbackWindowHint, Source={x:Static strings:Strings.Instance}}"/>
-                                                <Slider Value="{Binding AntiSnapbackWindowMs, Mode=TwoWay}" Minimum="5" Maximum="50" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" Text="{Binding AntiSnapbackWindowMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetAntiSnapbackWindowMsCommand}" SettingLabel="{Binding VibeForge_SnapbackWindow, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_JitterAmount, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
-                                                           ToolTip="{Binding VibeForge_JitterAmountHint, Source={x:Static strings:Strings.Instance}}"/>
-                                                <Slider Value="{Binding JitterAmount, Mode=TwoWay}" Minimum="0" Maximum="5" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding JitterAmount, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <reset:SettingResetButton Command="{Binding ResetJitterAmountCommand}" SettingLabel="{Binding VibeForge_JitterAmount, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                            <controls:SettingRow Grow="True" MinHeight="44">
-                                                <TextBlock Text="{Binding VibeForge_JitterAxis, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <ComboBox SelectedIndex="{Binding JitterAxis, Mode=TwoWay}" Width="200" VerticalAlignment="Center">
-                                                    <ComboBoxItem Content="X"/>
-                                                    <ComboBoxItem Content="Y"/>
-                                                    <ComboBoxItem Content="XY"/>
-                                                </ComboBox>
-                                                <reset:SettingResetButton Command="{Binding ResetJitterAxisCommand}" SettingLabel="{Binding VibeForge_JitterAxis, Source={x:Static strings:Strings.Instance}}"/>
-                                            </controls:SettingRow>
-                                        </StackPanel>
-                                    </controls:MoreRow>
-
-                                </StackPanel>
-                                </Border>
-                            </DataTemplate>
-                        </ContentControl.ContentTemplate>
-                    </ContentControl>
+                                    </StackPanel>
+                                </TabItem>
+                            </TabControl>
+                        </StackPanel>
+                    </Border>
 
                     <!-- Both Sticks (the sections pass of #574): the features both sticks
                          share, Steering Lock Feedback and Flick Stick, in a card named for

@@ -84,6 +84,17 @@ namespace PadForge.Common
         /// English, the text of Strings.resx.</summary>
         internal const string EnglishTag = "en-US";
 
+        // Keep this allowlist in sync with the focused resource items in
+        // PadForge.App.csproj. No probe of missing satellite DLLs is needed.
+#if VIBEFORGE_FOCUSED_LOCALES
+        internal static bool FocusedLocales => true;
+#else
+        internal static bool FocusedLocales => false;
+#endif
+
+        internal static bool IsFocusedLanguage(string tag) =>
+            tag == EnglishTag || tag == "en-GB" || tag == "nl";
+
         /// <summary>The script code of the Aurebesh alphabet in the table, Qaaa:
         /// ISO 15924 has no code for Aurebesh and leaves Qaaa to Qabx to private
         /// use.</summary>
@@ -131,7 +142,7 @@ namespace PadForge.Common
         /// set to nb-NO read English rather than Norwegian, and en-AU
         /// American English while the picker said British English.</summary>
         internal static CultureInfo InterfaceCulture(CultureInfo culture)
-            => Resolve(culture)?.Culture ?? culture;
+            => Resolve(culture)?.Culture ?? (FocusedLocales ? English.Culture : culture);
 
         /// <summary>The regions whose English follows British conventions:
         /// those CLDR gives the parent en-001, directly or through en-150,
@@ -214,6 +225,7 @@ namespace PadForge.Common
                 {
                     if (line.Length == 0 || line[0] == '#') continue;
                     string[] cells = line.Split('\t');
+                    if (FocusedLocales && !IsFocusedLanguage(cells[0])) continue;
                     rows.Add(new LanguageInfo(cells[0], cells[1], cells[2], cells[3] == "rtl", cells[5] == "full", cells[4]));
                 }
             }

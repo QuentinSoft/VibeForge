@@ -1,10 +1,18 @@
 [CmdletBinding()]
 param(
     [ValidateSet('win-x64', 'win-arm64')]
-    [string]$Runtime = 'win-x64'
+    [string]$Runtime = 'win-x64',
+    [switch]$FocusedLocalization,
+    [switch]$OptimalZipCompression
 )
 
 $ErrorActionPreference = 'Stop'
+if ($env:OS -ne 'Windows_NT') { throw 'VibeForge packaging requires Windows.' }
+if (Get-Process -Name VibeForge,PadForge -ErrorAction SilentlyContinue) {
+    throw 'Exit VibeForge completely, including its tray process, before publishing.'
+}
+$localeProperty = '-p:VibeForgeFocusedLocales=' + $FocusedLocalization.IsPresent.ToString().ToLowerInvariant()
+$totalClock = [System.Diagnostics.Stopwatch]::StartNew()
 $repo = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repo 'PadForge.App\PadForge.App.csproj'
 $output = Join-Path $repo 'publish_output'
@@ -55,7 +63,9 @@ try {
     New-Item -ItemType Directory -Path $publish -Force | Out-Null
     # Keep the existing assembly name so WPF pack URIs, native drivers,
     # serializers and the development/test projects stay compatible.
-    & dotnet publish $project -c Release -r $Runtime -o $publish
+    $publishClock = [System.Diagnostics.Stopwatch]::StartNew()
+    & dotnet publish $project -c Release -r $Runtime -o $publish $localeProperty
+    $publishClock.Stop()
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)." }
 
     $source = Join-Path $publish 'PadForge.exe'
@@ -68,6 +78,8 @@ try {
     Assert-LauncherArchitecture -Path $source -ExpectedRuntime $Runtime
     Rename-Item -LiteralPath $source -NewName 'VibeForge.exe'
     Copy-Item -LiteralPath (Join-Path $repo 'LICENSE') -Destination (Join-Path $publish 'LICENSE.txt')
+    # Optional, read-only Windows controller-report diagnostics; no extra binaries.
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'inspect-vibeforge-xinput.ps1') -Destination (Join-Path $publish 'inspect-vibeforge-xinput.ps1')
 
     New-Item -ItemType Directory -Path $output -Force | Out-Null
     $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff')
@@ -77,7 +89,17 @@ try {
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archiveOwned = $true
-    [System.IO.Compression.ZipFile]::CreateFromDirectory($publish, $archive)
+    # The executable bundle already uses compression. Default to the fast
+    # outer ZIP pass; retain an explicit size-first option for comparison.
+    $compression = if ($OptimalZipCompression) {
+        [System.IO.Compression.CompressionLevel]::Optimal
+    } else {
+        [System.IO.Compression.CompressionLevel]::Fastest
+    }
+    $zipClock = [System.Diagnostics.Stopwatch]::StartNew()
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($publish, $archive, $compression, $false)
+    $zipClock.Stop()
+    $verifyClock = [System.Diagnostics.Stopwatch]::StartNew()
     $zip = [System.IO.Compression.ZipFile]::OpenRead($archive)
     try {
         $launcher = $zip.GetEntry('VibeForge.exe')
@@ -85,8 +107,9 @@ try {
         if ($null -eq $launcher -or $null -eq $license -or $null -ne $zip.GetEntry('PadForge.exe')) {
             throw 'Package validation failed: missing launcher or license, or unexpected upstream launcher.'
         }
-        foreach ($file in @('VibeForge.exe', 'LICENSE.txt')) {
+        foreach ($file in @('VibeForge.exe', 'LICENSE.txt', 'inspect-vibeforge-xinput.ps1')) {
             $entry = $zip.GetEntry($file)
+            if ($null -eq $entry) { throw "Package validation failed: missing $file." }
             $staged = Join-Path $publish $file
             if ($entry.Length -le 0 -or $entry.Length -ne (Get-Item -LiteralPath $staged).Length -or
                 (Get-ZipEntryHash $entry) -ne (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash) {
@@ -104,7 +127,14 @@ try {
     $checksum = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
     "$checksum  $([System.IO.Path]::GetFileName($archive))" | Set-Content -LiteralPath $checksumPath -Encoding Ascii
     Write-Host "Portable release: $archive"
+    $verifyClock.Stop()
+    $totalClock.Stop()
     Write-Host "SHA-256: $checksumPath"
+    Write-Host ('Publish: {0:F2} s; ZIP ({1}): {2:F2} s; validation/hash: {3:F2} s; total: {4:F2} s' -f
+        $publishClock.Elapsed.TotalSeconds, $compression, $zipClock.Elapsed.TotalSeconds,
+        $verifyClock.Elapsed.TotalSeconds, $totalClock.Elapsed.TotalSeconds)
+    Write-Host ('Package: {0:F2} MiB ({1} bytes); focused localization: {2}' -f
+        ((Get-Item -LiteralPath $archive).Length / 1MB), (Get-Item -LiteralPath $archive).Length, $FocusedLocalization.IsPresent)
 }
 catch {
     # Never leave a partial package or checksum that could be mistaken for a release.

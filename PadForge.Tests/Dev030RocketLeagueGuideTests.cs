@@ -42,7 +42,7 @@ namespace PadForge.Tests
             var cards = group.Elements().Where(e => e.Name.LocalName == "Border").ToArray();
             Assert.Equal(5, cards.Length);
             Assert.All(cards, card => Assert.Contains(card.Attributes(), a => a.Name.LocalName == "SettingSearch.Card"));
-            Assert.Equal(new[] { 3, 4, 4, 4, 4 },
+            Assert.Equal(new[] { 3, 6, 4, 6, 4 },
                 cards.Select(c => c.Descendants().Count(e => e.Name.LocalName == "SettingItem")).ToArray());
 
             var rows = group.Descendants().Where(e => e.Name.LocalName == "SettingItem");
@@ -70,7 +70,7 @@ namespace PadForge.Tests
                 .Concat(Named(page, "GroupGuide").Attributes())
                 .Select(a => Regex.Match(a.Value, @"^\{Binding (\w+), Source=\{x:Static strings:Strings.Instance\}\}$"))
                 .Where(m => m.Success).Select(m => m.Groups[1].Value).Distinct().ToArray();
-            Assert.Equal(44, bindings.Length);
+            Assert.Equal(52, bindings.Length);
             foreach (string key in bindings)
             {
                 Assert.False(string.IsNullOrWhiteSpace(Resource("Strings.resx", key)), key);
@@ -128,6 +128,25 @@ namespace PadForge.Tests
             Assert.Contains("not verified pro-player configurations", Resource("Strings.resx", "VibeForge_GuideSaveBody"));
             Assert.Contains("manual or persistent cloaks", Resource("Strings.resx", "VibeForge_GuideRestoreBody"));
             Assert.Contains("stop using the remapper", Resource("Strings.resx", "VibeForge_GuideCompatibilityBody"));
+        }
+
+        [Fact]
+        public void GuideDistinguishesControllerReportsFromUnverifiedGameCalculations()
+        {
+            string limits = Resource("Strings.resx", "VibeForge_GuidePreviewLimitsBody");
+            Assert.Contains("not measured game input", limits);
+            Assert.Contains("intentionally omitted", limits);
+            Assert.Contains("free-look camera mode", Resource("Strings.resx", "VibeForge_GuideFreeLookBody"));
+            string diagnostic = Resource("Strings.resx", "VibeForge_GuideOutputVerificationBody");
+            Assert.Contains("perpendicular raw axis must be 0", diagnostic);
+            Assert.Contains("not Rocket League thresholds", diagnostic);
+            Assert.Contains("native PlayStation", diagnostic);
+            Assert.Contains("game version", Resource("Strings.resx", "VibeForge_GuideManualComparisonBody"));
+            var package = ExtrasPageTests.RepoText("tools", "package-vibeforge.ps1");
+            var validate = ExtrasPageTests.RepoText("tools", "validate-vibeforge.ps1");
+            Assert.Contains("inspect-vibeforge-xinput.ps1", package);
+            Assert.Contains("inspect-vibeforge-xinput.ps1", validate);
+            Assert.Contains("-SelfTest", validate);
         }
     }
 }

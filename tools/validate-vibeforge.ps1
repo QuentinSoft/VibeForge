@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [switch]$NoBuild,
-    [switch]$SkipBenchmark
+    [switch]$SkipBenchmark,
+    [switch]$FocusedLocalization
 )
 
 $ErrorActionPreference = 'Stop'
@@ -9,6 +10,11 @@ if ($env:OS -ne 'Windows_NT') {
     throw 'VibeForge validation requires Windows and the .NET 10 SDK.'
 }
 
+if (Get-Process -Name VibeForge,PadForge -ErrorAction SilentlyContinue) {
+    throw 'Exit VibeForge completely, including its tray process, before validation.'
+}
+$validationClock = [System.Diagnostics.Stopwatch]::StartNew()
+$localeMode = $FocusedLocalization.IsPresent.ToString().ToLowerInvariant()
 $repo = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repo 'PadForge.Tests\PadForge.Tests.csproj'
 $stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff')
@@ -46,6 +52,15 @@ $classes = @(
     'Dev030RocketLeagueGuideTests',
     'Dev031AboutPageTests',
     'Dev032ReleaseRegressionTests',
+    'Dev034BuildGraphTests',
+    'Dev035OuterEdgeModeTests',
+    'Dev036InnerArmCurveTests',
+    'Dev037DiagonalStabilityTests',
+    'Dev038CenterDeadzoneSmoothingTests',
+    'Dev040OptimizationTests',
+    'Dev041TuningTabsTests',
+    'Dev042CurveEditingTests',
+    'Dev043TuningTabHelpTests',
     'AutomaticHidHideTests',
     'VibeForgeLocalOnlyTests',
     'StickTuningWorkspaceTests',
@@ -74,6 +89,7 @@ $filter = (($classes + $cases) | ForEach-Object { "FullyQualifiedName~$_" }) -jo
 
 $testArgs = @(
     'test', $project, '-c', 'Release',
+    "-p:VibeForgeFocusedLocales=$localeMode",
     '--filter', $filter,
     '--results-directory', $results,
     '--logger', 'trx;LogFileName=vibeforge.trx',
@@ -85,9 +101,11 @@ if ($NoBuild) {
 
 $oldBench = [Environment]::GetEnvironmentVariable('VIBEFORGE_BENCH', 'Process')
 $oldEap = $ErrorActionPreference
+$oldLocaleMode = [Environment]::GetEnvironmentVariable('VIBEFORGE_EXPECT_FOCUSED_LOCALES', 'Process')
 $exitCode = 1
 
 try {
+    $env:VIBEFORGE_EXPECT_FOCUSED_LOCALES = $localeMode
     if ($SkipBenchmark) {
         $env:VIBEFORGE_BENCH = '0'
     } else {
@@ -106,13 +124,27 @@ try {
 finally {
     $ErrorActionPreference = $oldEap
     [Environment]::SetEnvironmentVariable('VIBEFORGE_BENCH', $oldBench, 'Process')
+    [Environment]::SetEnvironmentVariable('VIBEFORGE_EXPECT_FOCUSED_LOCALES', $oldLocaleMode, 'Process')
 }
 
+# Validate the read-only inspector's math and exact-axis checks using
+# synthetic samples; no XInput DLL, virtual device, or game is required.
+$dotnetExitCode = $exitCode
+$diagnosticStatus = 'passed'
+try {
+    & (Join-Path $PSScriptRoot 'inspect-vibeforge-xinput.ps1') -SelfTest
+}
+catch {
+    $diagnosticStatus = "failed: $($_.Exception.Message)"
+    $exitCode = 1
+}
 $summary = @(
-    'VibeForge DEV032 - release validation'
-    "dotnet exit code: $exitCode"
+    'VibeForge - release validation'
+    "XInput diagnostic self-test: $diagnosticStatus"
+    "dotnet exit code: $dotnetExitCode"
     "Benchmark requested: $(-not $SkipBenchmark)"
     "Build requested: $(-not $NoBuild)"
+    "Focused localization: $localeMode"
 )
 if (Test-Path -LiteralPath $trx -PathType Leaf) {
     try {
@@ -171,7 +203,10 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
                 'Hybrid cached pipeline (two sticks + triggers)',
                 'Hybrid cached pipeline + cleanup (two sticks + triggers)',
                 'Hybrid cached pipeline + temporary edges (two sticks + triggers)',
-                'Hybrid cached pipeline + cleanup + temporary edges (two sticks + triggers)'
+                'Hybrid cached pipeline + cleanup + temporary edges (two sticks + triggers)',
+                'Hybrid + advanced inner tuning + diagonal + center smoothing (two sticks + triggers)',
+                'Hybrid + advanced spatial tuning + cleanup + temporary edges (two sticks + triggers)',
+                'One-sided cleanup + cached calibration (two sticks + triggers)'
             )
             $benchLines = @(
                 $result.SelectNodes("//*[local-name()='StdOut']") |
@@ -204,6 +239,8 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
     $exitCode = 1
 }
 $summary += ''
+$validationClock.Stop()
+$summary += ("Validation elapsed: {0:F2} s" -f $validationClock.Elapsed.TotalSeconds)
 $summary += "Validation exit code: $exitCode"
 $summary | Set-Content -LiteralPath $summaryPath -Encoding UTF8
 $summary | ForEach-Object { Write-Host $_ }

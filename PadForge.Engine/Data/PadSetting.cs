@@ -202,10 +202,34 @@ namespace PadForge.Engine.Data
         /// <summary>Left stick deadzone shape (DeadZoneShape enum). Default 2 = ScaledRadial.</summary>
         private string _leftThumbDeadZoneShape = "2";
         [XmlElement] public string LeftThumbDeadZoneShape { get => _leftThumbDeadZoneShape; set => SetGamepadTuning(ref _leftThumbDeadZoneShape, value); }
+        private string _leftThumbInnerArmCurve = "";
+        [XmlElement] public string LeftThumbInnerArmCurve
+        {
+            get => _leftThumbInnerArmCurve;
+            set => SetGamepadTuning(ref _leftThumbInnerArmCurve, InnerArmCurve.Parse(value).ToStorage());
+        }
+        private string _leftThumbDiagonalStability = "";
+        [XmlElement] public string LeftThumbDiagonalStability
+        {
+            get => _leftThumbDiagonalStability;
+            set => SetGamepadTuning(ref _leftThumbDiagonalStability, DiagonalStabilityOptions.Parse(value).ToStorage());
+        }
 
         /// <summary>Right stick deadzone shape (DeadZoneShape enum). Default 2 = ScaledRadial.</summary>
         private string _rightThumbDeadZoneShape = "2";
         [XmlElement] public string RightThumbDeadZoneShape { get => _rightThumbDeadZoneShape; set => SetGamepadTuning(ref _rightThumbDeadZoneShape, value); }
+        private string _rightThumbInnerArmCurve = "";
+        [XmlElement] public string RightThumbInnerArmCurve
+        {
+            get => _rightThumbInnerArmCurve;
+            set => SetGamepadTuning(ref _rightThumbInnerArmCurve, InnerArmCurve.Parse(value).ToStorage());
+        }
+        private string _rightThumbDiagonalStability = "";
+        [XmlElement] public string RightThumbDiagonalStability
+        {
+            get => _rightThumbDiagonalStability;
+            set => SetGamepadTuning(ref _rightThumbDiagonalStability, DiagonalStabilityOptions.Parse(value).ToStorage());
+        }
 
         // Output boundary is independent of the inner deadzone shape.
         private string _leftThumbOutputShape = "0";
@@ -244,6 +268,9 @@ namespace PadForge.Engine.Data
         [XmlElement] public string LeftThumbTemporaryDurationMs { get => _leftThumbTemporaryDurationMs; set => SetGamepadTuning(ref _leftThumbTemporaryDurationMs, value); }
         private string _leftThumbOuterWidthY = "0";
         [XmlElement] public string LeftThumbOuterWidthY { get => _leftThumbOuterWidthY; set => SetGamepadTuning(ref _leftThumbOuterWidthY, value); }
+        // Missing in v1.0 profiles: permanent outer edges stay enabled by default.
+        private string _leftThumbPermanentEdgesEnabled = "1";
+        [XmlElement] public string LeftThumbPermanentEdgesEnabled { get => _leftThumbPermanentEdgesEnabled; set => SetGamepadTuning(ref _leftThumbPermanentEdgesEnabled, value == "0" ? "0" : "1"); }
         private string _leftThumbOuterWidthX = "0";
         [XmlElement] public string LeftThumbOuterWidthX { get => _leftThumbOuterWidthX; set => SetGamepadTuning(ref _leftThumbOuterWidthX, value); }
         private string _rightThumbAxisGainX = "100";
@@ -272,6 +299,9 @@ namespace PadForge.Engine.Data
         [XmlElement] public string RightThumbTemporaryDurationMs { get => _rightThumbTemporaryDurationMs; set => SetGamepadTuning(ref _rightThumbTemporaryDurationMs, value); }
         private string _rightThumbOuterWidthY = "0";
         [XmlElement] public string RightThumbOuterWidthY { get => _rightThumbOuterWidthY; set => SetGamepadTuning(ref _rightThumbOuterWidthY, value); }
+        // Missing in v1.0 profiles: permanent outer edges stay enabled by default.
+        private string _rightThumbPermanentEdgesEnabled = "1";
+        [XmlElement] public string RightThumbPermanentEdgesEnabled { get => _rightThumbPermanentEdgesEnabled; set => SetGamepadTuning(ref _rightThumbPermanentEdgesEnabled, value == "0" ? "0" : "1"); }
         private string _rightThumbOuterWidthX = "0";
         [XmlElement] public string RightThumbOuterWidthX { get => _rightThumbOuterWidthX; set => SetGamepadTuning(ref _rightThumbOuterWidthX, value); }
         [XmlElement] public string LinkStickTuning { get; set; } = "0";
@@ -279,6 +309,8 @@ namespace PadForge.Engine.Data
         // Time-based stick cleanup (off by default).
         private string _leftThumbSmoothingMs = "0";
         [XmlElement] public string LeftThumbSmoothingMs { get => _leftThumbSmoothingMs; set => SetGamepadTuning(ref _leftThumbSmoothingMs, value); }
+        private string _leftThumbCenterDeadzoneSmoothing = "0";
+        [XmlElement] public string LeftThumbCenterDeadzoneSmoothing { get => _leftThumbCenterDeadzoneSmoothing; set => SetGamepadTuning(ref _leftThumbCenterDeadzoneSmoothing, CenterDeadzoneSmoothing.Canonicalize(value)); }
         private string _leftThumbAntiSnapbackStrength = "0";
         [XmlElement] public string LeftThumbAntiSnapbackStrength { get => _leftThumbAntiSnapbackStrength; set => SetGamepadTuning(ref _leftThumbAntiSnapbackStrength, value); }
         private string _leftThumbAntiSnapbackWindowMs = "25";
@@ -289,6 +321,8 @@ namespace PadForge.Engine.Data
         [XmlElement] public string LeftThumbJitterAxis { get => _leftThumbJitterAxis; set => SetGamepadTuning(ref _leftThumbJitterAxis, value); }
         private string _rightThumbSmoothingMs = "0";
         [XmlElement] public string RightThumbSmoothingMs { get => _rightThumbSmoothingMs; set => SetGamepadTuning(ref _rightThumbSmoothingMs, value); }
+        private string _rightThumbCenterDeadzoneSmoothing = "0";
+        [XmlElement] public string RightThumbCenterDeadzoneSmoothing { get => _rightThumbCenterDeadzoneSmoothing; set => SetGamepadTuning(ref _rightThumbCenterDeadzoneSmoothing, CenterDeadzoneSmoothing.Canonicalize(value)); }
         private string _rightThumbAntiSnapbackStrength = "0";
         [XmlElement] public string RightThumbAntiSnapbackStrength { get => _rightThumbAntiSnapbackStrength; set => SetGamepadTuning(ref _rightThumbAntiSnapbackStrength, value); }
         private string _rightThumbAntiSnapbackWindowMs = "25";
@@ -1803,6 +1837,20 @@ namespace PadForge.Engine.Data
             sb.Append(RightThumbDeadZoneY); sb.Append('|');
             sb.Append(LeftThumbDeadZoneShape); sb.Append('|');
             sb.Append(RightThumbDeadZoneShape); sb.Append('|');
+            // DEV036: missing/neutral settings do not alter any old checksum.
+            if (!string.IsNullOrEmpty(LeftThumbInnerArmCurve) || !string.IsNullOrEmpty(RightThumbInnerArmCurve))
+            {
+                sb.Append("STICK_ARM_CURVE_V1|");
+                sb.Append(LeftThumbInnerArmCurve).Append('|');
+                sb.Append(RightThumbInnerArmCurve).Append('|');
+            }
+
+            if (!string.IsNullOrEmpty(LeftThumbDiagonalStability) || !string.IsNullOrEmpty(RightThumbDiagonalStability))
+            {
+                sb.Append("STICK_DIAGONAL_V1|");
+                sb.Append(LeftThumbDiagonalStability).Append('|');
+                sb.Append(RightThumbDiagonalStability).Append('|');
+            }
 
             // Keep the legacy checksum byte-for-byte identical for default settings.
             // Include the complete new setting set when any value is non-default.
@@ -1862,6 +1910,13 @@ namespace PadForge.Engine.Data
                 sb.Append(string.IsNullOrEmpty(RightThumbOuterWidthY) ? "0" : RightThumbOuterWidthY).Append('|');
                 sb.Append(string.IsNullOrEmpty(RightThumbMaxOutput) ? "100" : RightThumbMaxOutput).Append('|');
             }
+            // DEV035: only explicit disabling changes existing profile checksums.
+            if (LeftThumbPermanentEdgesEnabled == "0" || RightThumbPermanentEdgesEnabled == "0")
+            {
+                sb.Append("STICK_PERMANENT_EDGES_V1|");
+                sb.Append(LeftThumbPermanentEdgesEnabled == "0" ? "0" : "1").Append('|');
+                sb.Append(RightThumbPermanentEdgesEnabled == "0" ? "0" : "1").Append('|');
+            }
             // DEV025: old profile checksums are unchanged at neutral defaults.
             if ((!string.IsNullOrEmpty(LeftThumbTemporaryEdgesEnabled) && LeftThumbTemporaryEdgesEnabled != "0")
                 || (!string.IsNullOrEmpty(LeftThumbTemporaryEdgeButton) && LeftThumbTemporaryEdgeButton != "0")
@@ -1909,6 +1964,13 @@ namespace PadForge.Engine.Data
                 sb.Append(string.IsNullOrEmpty(RightThumbAntiSnapbackWindowMs) ? "25" : RightThumbAntiSnapbackWindowMs).Append('|');
                 sb.Append(string.IsNullOrEmpty(RightThumbJitterAmount) ? "0" : RightThumbJitterAmount).Append('|');
                 sb.Append(string.IsNullOrEmpty(RightThumbJitterAxis) ? "2" : RightThumbJitterAxis).Append('|');
+            }
+            // The new spatial smoother must not change any legacy profile hash.
+            if (LeftThumbCenterDeadzoneSmoothing != "0" || RightThumbCenterDeadzoneSmoothing != "0")
+            {
+                sb.Append("STICK_CENTER_SMOOTH_V1|");
+                sb.Append(LeftThumbCenterDeadzoneSmoothing).Append('|');
+                sb.Append(RightThumbCenterDeadzoneSmoothing).Append('|');
             }
             // Keep historical profile hashes for the default response mode.
             string radialLeft = string.IsNullOrEmpty(LeftThumbRadialCurve) || LeftThumbRadialCurve == "0"
@@ -2708,6 +2770,8 @@ namespace PadForge.Engine.Data
             nameof(LeftThumbDeadZoneX), nameof(LeftThumbDeadZoneY),
             nameof(RightThumbDeadZoneX), nameof(RightThumbDeadZoneY),
             nameof(LeftThumbDeadZoneShape), nameof(RightThumbDeadZoneShape),
+            nameof(LeftThumbInnerArmCurve), nameof(RightThumbInnerArmCurve),
+            nameof(LeftThumbDiagonalStability), nameof(RightThumbDiagonalStability),
             nameof(LeftThumbOutputShape), nameof(RightThumbOutputShape),
             nameof(LeftThumbHybridStrength), nameof(RightThumbHybridStrength),
             nameof(LeftThumbAxisGainX), nameof(RightThumbAxisGainX),
@@ -2716,6 +2780,7 @@ namespace PadForge.Engine.Data
             nameof(LeftThumbOutputInvertY), nameof(RightThumbOutputInvertY),
             nameof(LeftThumbHybridSideAngle), nameof(RightThumbHybridSideAngle),
             nameof(LeftThumbHybridExpansionStart), nameof(RightThumbHybridExpansionStart),
+            nameof(LeftThumbPermanentEdgesEnabled), nameof(RightThumbPermanentEdgesEnabled),
             nameof(LeftThumbOuterWidthX), nameof(RightThumbOuterWidthX),
             nameof(LeftThumbOuterWidthY), nameof(RightThumbOuterWidthY),
             nameof(LeftThumbMaxOutput), nameof(RightThumbMaxOutput),
@@ -2726,6 +2791,7 @@ namespace PadForge.Engine.Data
             nameof(LeftThumbTemporaryDurationMs), nameof(RightThumbTemporaryDurationMs),
             nameof(LinkStickTuning),
             nameof(LeftThumbSmoothingMs), nameof(RightThumbSmoothingMs),
+            nameof(LeftThumbCenterDeadzoneSmoothing), nameof(RightThumbCenterDeadzoneSmoothing),
             nameof(LeftThumbAntiSnapbackStrength), nameof(RightThumbAntiSnapbackStrength),
             nameof(LeftThumbAntiSnapbackWindowMs), nameof(RightThumbAntiSnapbackWindowMs),
             nameof(LeftThumbJitterAmount), nameof(RightThumbJitterAmount),

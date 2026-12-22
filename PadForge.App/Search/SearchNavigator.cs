@@ -302,6 +302,16 @@ namespace PadForge.Search
             var opened = new System.Collections.Generic.List<FoldPart>();
             for (var at = SearchLocator.Up(target); at != null && at != stop; at = SearchLocator.Up(at))
             {
+                // The selected-stick editor has real tabs. Their contents remain
+                // in the logical tree, so Search can locate a setting even while
+                // another tuning tab is selected. Reveal only this nested strip,
+                // never a controller's main section or an unrelated tab control.
+                if (at is TabItem tab &&
+                    (tab.Parent as TabControl ?? ItemsControl.ItemsControlFromItemContainer(tab) as TabControl) is TabControl tabs &&
+                    AutomationProperties.GetAutomationId(tabs) == "StickTuningTabs")
+                {
+                    if (!tab.IsSelected) tabs.SelectedItem = tab;
+                }
                 if (at is FoldPart fold && !fold.IsExpanded)
                 {
                     fold.IsExpanded = true;

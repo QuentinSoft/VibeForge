@@ -19,7 +19,7 @@ namespace PadForge.ViewModels
     public class StickConfigItem : FiniteObservableObject
     {
         public static string[] CurvePresetNames { get; private set; } =
-            Common.CurveLut.BuildPresetDisplayNames();
+            StickResponsePresets.Names();
 
         // Culture-stamped rebuild, no handler-order dependence: the previous
         // static-ctor lambda landed in CultureChanged's weak list (compiler
@@ -35,11 +35,11 @@ namespace PadForge.ViewModels
             string culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
             if (culture == s_presetCulture) return;
             s_presetCulture = culture;
-            CurvePresetNames = Common.CurveLut.BuildPresetDisplayNames();
+            CurvePresetNames = StickResponsePresets.Names();
         }
 
-        public string PresetNameX => Common.CurveLut.MatchPreset(SensitivityCurveX);
-        public string PresetNameY => Common.CurveLut.MatchPreset(SensitivityCurveY);
+        public string PresetNameX => CurvePresetNames[ResponsePresetIndexX];
+        public string PresetNameY => CurvePresetNames[ResponsePresetIndexY];
 
         public string Title { get; }
         public int Index { get; }
@@ -147,15 +147,46 @@ namespace PadForge.ViewModels
 
         /// <summary>The preset both axes follow, or Custom when the two
         /// curves differ or follow none.</summary>
-        public string PresetNameBoth
-            => Common.CurveLut.Normalize(_sensitivityCurveX) == Common.CurveLut.Normalize(_sensitivityCurveY)
-                ? PresetNameX
-                : Resources.Strings.Strings.Instance.Curve_Custom;
+        public string PresetNameBoth => CurvePresetNames[ResponsePresetIndexBoth];
+
+        public int ResponsePresetIndexBoth
+        {
+            get => ResponsePresetIndexX == ResponsePresetIndexY
+                ? ResponsePresetIndexX : StickResponsePresets.CustomIndex;
+            set
+            {
+                if (value is < 0 or > StickResponsePresets.CustomIndex) return;
+                ResponsePresetIndexX = value;
+                ResponsePresetIndexY = value;
+            }
+        }
+
+        // The common preset at the top follows the currently active response
+        // mode. It must not silently change inactive axis curves in radial mode.
+        public int ActiveResponsePresetIndex
+        {
+            get => IsRadialCurve ? RadialPresetIndex : ResponsePresetIndexBoth;
+            set
+            {
+                if (IsRadialCurve) RadialPresetIndex = value;
+                else ResponsePresetIndexBoth = value;
+            }
+        }
+
+        private ICommand _resetActiveResponsePresetCommand;
+        public ICommand ResetActiveResponsePresetCommand => _resetActiveResponsePresetCommand ??=
+            new RelayCommand(() =>
+            {
+                if (IsRadialCurve) ResetRadialCurveCommand.Execute(null);
+                else ResetSensitivityBothCommand.Execute(null);
+            });
 
         private void RaiseSensitivityBoth()
         {
             OnPropertyChanged(nameof(SensitivityCurveBoth));
             OnPropertyChanged(nameof(PresetNameBoth));
+            OnPropertyChanged(nameof(ResponsePresetIndexBoth));
+            OnPropertyChanged(nameof(ActiveResponsePresetIndex));
         }
 
         /// <summary>The key this stick's More row is stored under, so each
@@ -225,18 +256,80 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _sensitivity, Math.Clamp(value, 0.1, 5.0));
         }
 
-        private string _sensitivityCurveX = "0,0;1,1";
+        private string _sensitivityCurveX = StickResponsePresets.Linear;
+        private string _sensitivityCurveY = StickResponsePresets.Linear;
+        // An explicitly selected Custom remains editable even before its
+        // points differ from the last preset. Only the curve data is saved.
+        private bool _customCurveX, _customCurveY, _customRadialCurve;
+
         public string SensitivityCurveX
         {
             get => _sensitivityCurveX;
-            set { if (SetProperty(ref _sensitivityCurveX, value ?? "0,0;1,1")) { RebuildCurvePoints(); OnPropertyChanged(nameof(PresetNameX)); RaiseSensitivityBoth(); } }
+            set => SetAxisCurve(true, value, false);
         }
 
-        private string _sensitivityCurveY = "0,0;1,1";
         public string SensitivityCurveY
         {
             get => _sensitivityCurveY;
-            set { if (SetProperty(ref _sensitivityCurveY, value ?? "0,0;1,1")) { RebuildCurvePoints(); OnPropertyChanged(nameof(PresetNameY)); RaiseSensitivityBoth(); } }
+            set => SetAxisCurve(false, value, false);
+        }
+
+        // Separate editor bindings prevent a drag from relocking the editor
+        // if a point briefly coincides with a preset. External/profile writes
+        // still recognize the actual saved curve.
+        public string EditableSensitivityCurveX
+        {
+            get => SensitivityCurveX;
+            set { if (CanEditCurveX) SetAxisCurve(true, value, true); }
+        }
+
+        public string EditableSensitivityCurveY
+        {
+            get => SensitivityCurveY;
+            set { if (CanEditCurveY) SetAxisCurve(false, value, true); }
+        }
+
+        public int ResponsePresetIndexX
+        {
+            get => _customCurveX ? StickResponsePresets.CustomIndex : StickResponsePresets.Match(SensitivityCurveX);
+            set
+            {
+                if (value is < 0 or > StickResponsePresets.CustomIndex || value == ResponsePresetIndexX) return;
+                SetAxisCurve(true, StickResponsePresets.ForSelection(value, SensitivityCurveX),
+                    value == StickResponsePresets.CustomIndex);
+            }
+        }
+
+        public int ResponsePresetIndexY
+        {
+            get => _customCurveY ? StickResponsePresets.CustomIndex : StickResponsePresets.Match(SensitivityCurveY);
+            set
+            {
+                if (value is < 0 or > StickResponsePresets.CustomIndex || value == ResponsePresetIndexY) return;
+                SetAxisCurve(false, StickResponsePresets.ForSelection(value, SensitivityCurveY),
+                    value == StickResponsePresets.CustomIndex);
+            }
+        }
+
+        public bool CanEditCurveX => ResponsePresetIndexX == StickResponsePresets.CustomIndex;
+        public bool CanEditCurveY => ResponsePresetIndexY == StickResponsePresets.CustomIndex;
+
+        private void SetAxisCurve(bool x, string value, bool custom)
+        {
+            value ??= StickResponsePresets.Linear;
+            bool previous = x ? _customCurveX : _customCurveY;
+            if (x) _customCurveX = custom;
+            else _customCurveY = custom;
+            bool changed = x
+                ? SetProperty(ref _sensitivityCurveX, value, nameof(SensitivityCurveX))
+                : SetProperty(ref _sensitivityCurveY, value, nameof(SensitivityCurveY));
+            if (!changed && previous == custom) return;
+            if (changed) RebuildCurvePoints();
+            OnPropertyChanged(x ? nameof(EditableSensitivityCurveX) : nameof(EditableSensitivityCurveY));
+            OnPropertyChanged(x ? nameof(ResponsePresetIndexX) : nameof(ResponsePresetIndexY));
+            OnPropertyChanged(x ? nameof(CanEditCurveX) : nameof(CanEditCurveY));
+            OnPropertyChanged(x ? nameof(PresetNameX) : nameof(PresetNameY));
+            RaiseSensitivityBoth();
         }
 
         public string CurveStateKey => MoreStateKey + ".ResponseCurve";
@@ -252,6 +345,7 @@ namespace PadForge.ViewModels
                 {
                     OnPropertyChanged(nameof(IsRadialCurve));
                     OnPropertyChanged(nameof(IsAxisCurve));
+                    OnPropertyChanged(nameof(ActiveResponsePresetIndex));
                 }
             }
         }
@@ -263,21 +357,39 @@ namespace PadForge.ViewModels
         public string RadialCurve
         {
             get => _radialCurve;
-            set
-            {
-                if (SetProperty(ref _radialCurve, string.IsNullOrEmpty(value) ? RadialResponseCurve.Linear : value))
-                    OnPropertyChanged(nameof(RadialPresetIndex));
-            }
+            set => SetRadialCurve(value, false);
+        }
+
+        public string EditableRadialCurve
+        {
+            get => RadialCurve;
+            set { if (CanEditRadialCurve) SetRadialCurve(value, true); }
         }
 
         public int RadialPresetIndex
         {
-            get => RadialResponseCurve.Match(RadialCurve);
+            get => _customRadialCurve ? StickResponsePresets.CustomIndex : StickResponsePresets.Match(RadialCurve);
             set
             {
-                if (value >= 0 && value < RadialResponseCurve.Presets.Length && value != RadialPresetIndex)
-                    RadialCurve = RadialResponseCurve.Presets[value];
+                if (value is < 0 or > StickResponsePresets.CustomIndex || value == RadialPresetIndex) return;
+                SetRadialCurve(StickResponsePresets.ForSelection(value, RadialCurve),
+                    value == StickResponsePresets.CustomIndex);
             }
+        }
+
+        public bool CanEditRadialCurve => RadialPresetIndex == StickResponsePresets.CustomIndex;
+
+        private void SetRadialCurve(string value, bool custom)
+        {
+            bool previous = _customRadialCurve;
+            _customRadialCurve = custom;
+            bool changed = SetProperty(ref _radialCurve,
+                string.IsNullOrEmpty(value) ? RadialResponseCurve.Linear : value, nameof(RadialCurve));
+            if (!changed && previous == custom) return;
+            OnPropertyChanged(nameof(EditableRadialCurve));
+            OnPropertyChanged(nameof(RadialPresetIndex));
+            OnPropertyChanged(nameof(CanEditRadialCurve));
+            OnPropertyChanged(nameof(ActiveResponsePresetIndex));
         }
 
         private double _liveRadialInput;
@@ -484,6 +596,43 @@ namespace PadForge.ViewModels
         public ICommand ResetHybridExpansionStartCommand => _resetHybridExpansionStartCommand ??=
             new RelayCommand(() => HybridExpansionStart = 65);
 
+        private bool _permanentEdgesEnabled = true;
+        public bool PermanentEdgesEnabled
+        {
+            get => _permanentEdgesEnabled;
+            set
+            {
+                if (SetProperty(ref _permanentEdgesEnabled, value))
+                {
+                    TemporaryEdgesActive = false;
+                    OnPropertyChanged(nameof(OuterEdgeModeText));
+                    OnPropertyChanged(nameof(HasPermanentEdgeRegion));
+                    OnPropertyChanged(nameof(OuterEdgeRegionGeometry));
+                    RebuildOutputBoundary();
+                }
+            }
+        }
+
+        // Two independent switches implement all four modes. Widths remain
+        // stored even when a group is disabled. Active override replaces both.
+        public double EffectiveOuterWidthX => TemporaryEdgesActive ? TemporaryWidthX : PermanentEdgesEnabled ? OuterWidthX : 0;
+        public double EffectiveOuterWidthY => TemporaryEdgesActive ? TemporaryWidthY : PermanentEdgesEnabled ? OuterWidthY : 0;
+
+        public bool HasPermanentEdgeRegion => SupportsOutputShape && PermanentEdgesEnabled
+            && (OuterWidthX > 0 || OuterWidthY > 0);
+
+        public string PermanentEdgesStatus => TemporaryEdgesActive
+            ? Resources.Strings.Strings.Instance.VibeForge_OuterBaselinePaused
+            : Resources.Strings.Strings.Instance.VibeForge_TemporaryEdgesActive;
+
+        public string OuterEdgeModeText => PermanentEdgesEnabled
+            ? TemporaryEdgesEnabled
+                ? Resources.Strings.Strings.Instance.VibeForge_OuterModeBoth
+                : Resources.Strings.Strings.Instance.VibeForge_OuterModeAlways
+            : TemporaryEdgesEnabled
+                ? Resources.Strings.Strings.Instance.VibeForge_OuterModeTemporary
+                : Resources.Strings.Strings.Instance.Common_Off;
+
         private double _outerWidthX = 0;
         public double OuterWidthX
         {
@@ -493,6 +642,7 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _outerWidthX, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0))
                 {
                     RebuildOutputBoundary();
+                    OnPropertyChanged(nameof(HasPermanentEdgeRegion));
                     OnPropertyChanged(nameof(OuterEdgeRegionGeometry));
                 }
             }
@@ -510,6 +660,7 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _outerWidthY, double.IsFinite(value) ? Math.Clamp(value, 0, 100) : 0))
                 {
                     RebuildOutputBoundary();
+                    OnPropertyChanged(nameof(HasPermanentEdgeRegion));
                     OnPropertyChanged(nameof(OuterEdgeRegionGeometry));
                 }
             }
@@ -543,6 +694,7 @@ namespace PadForge.ViewModels
                     TemporaryEdgesActive = false;
                     OnPropertyChanged(nameof(TemporaryEdgeRegionGeometry));
                     OnPropertyChanged(nameof(TemporaryEdgesStatus));
+                    OnPropertyChanged(nameof(OuterEdgeModeText));
                 }
             }
         }
@@ -607,6 +759,7 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _temporaryEdgesActive, value && TemporaryEdgesEnabled && SupportsOutputShape))
                 {
                     OnPropertyChanged(nameof(TemporaryEdgesStatus));
+                    OnPropertyChanged(nameof(PermanentEdgesStatus));
                     RebuildOutputBoundary();
                 }
             }
@@ -635,6 +788,20 @@ namespace PadForge.ViewModels
         private ICommand _resetSmoothingMsCommand;
         public ICommand ResetSmoothingMsCommand => _resetSmoothingMsCommand ??=
             new RelayCommand(() => SmoothingMs = 0);
+
+        private double _centerDeadzoneSmoothing;
+        public double CenterDeadzoneSmoothing
+        {
+            get => _centerDeadzoneSmoothing;
+            set => SetProperty(ref _centerDeadzoneSmoothing, Engine.CenterDeadzoneSmoothing.ClampPercent(value));
+        }
+
+        internal double CenterBlendWidth => SupportsOutputShape && (DeadZoneX > 0 || DeadZoneY > 0)
+            ? Engine.CenterDeadzoneSmoothing.Band(CenterDeadzoneSmoothing) : 0;
+
+        private ICommand _resetCenterDeadzoneSmoothingCommand;
+        public ICommand ResetCenterDeadzoneSmoothingCommand => _resetCenterDeadzoneSmoothingCommand ??=
+            new RelayCommand(() => CenterDeadzoneSmoothing = 0);
 
         private double _antiSnapbackStrength = 0;
         public double AntiSnapbackStrength
@@ -704,9 +871,9 @@ namespace PadForge.ViewModels
         // Rebuild only when a tuning setting changes, never in the per-frame preview.
         private void RebuildOutputBoundary()
         {
-            double widthX = TemporaryEdgesActive ? TemporaryWidthX : OuterWidthX;
-            double widthY = TemporaryEdgesActive ? TemporaryWidthY : OuterWidthY;
-            bool show = SupportsOutputShape && (OutputShape != StickOutputShape.Default || MaxOutput != 100 || widthX != 0 || widthY != 0);
+            double widthX = EffectiveOuterWidthX;
+            double widthY = EffectiveOuterWidthY;
+            bool show = SupportsOutputShape && (OutputShape != StickOutputShape.Default || MaxOutput != 100 || widthX != 0 || widthY != 0 || DiagonalStabilityActive);
             var points = new PointCollection(show ? BoundarySamples : 0);
             if (show)
             {
@@ -716,6 +883,7 @@ namespace PadForge.ViewModels
                 {
                     double x = direction.X, y = direction.Y;
                     Engine.StickEdgeTuning.ApplyOuterEdgesNormalized(ref x, ref y, widthX, widthY);
+                    Engine.DiagonalStability.ApplyNormalized(ref x, ref y, in _preparedDiagonal);
                     Engine.StickOutputTransform.ApplyNormalized(ref x, ref y, in geometry);
                     Engine.StickEdgeTuning.ApplyMaxOutputNormalized(ref x, ref y, MaxOutput);
                     points.Add(new Point(100 + x * 100, 100 - y * 100));
@@ -731,6 +899,165 @@ namespace PadForge.ViewModels
         public ICommand ResetHybridStrengthCommand => _resetHybridStrengthCommand ??=
             new RelayCommand(() => HybridStrength = 100);
 
+        private Engine.DiagonalStabilityOptions _diagonalSettings = Engine.DiagonalStabilityOptions.Default;
+        private Engine.PreparedDiagonalStability _preparedDiagonal;
+        private string _diagonalStability = "";
+        private Geometry _diagonalCoverageGeometry = Geometry.Empty, _diagonalCoreGeometry = Geometry.Empty,
+            _diagonalGuideGeometry = Geometry.Empty;
+
+        public string DiagonalStability
+        {
+            get => _diagonalStability;
+            set
+            {
+                var options = Engine.DiagonalStabilityOptions.Parse(value);
+                string canonical = options.ToStorage();
+                if (canonical == _diagonalStability) return;
+                _diagonalSettings = options;
+                _preparedDiagonal = SupportsOutputShape ? new Engine.PreparedDiagonalStability(options) : default;
+                (_diagonalCoverageGeometry, _diagonalCoreGeometry, _diagonalGuideGeometry) =
+                    DiagonalStabilityRegions.Create(in _preparedDiagonal);
+                if (SetProperty(ref _diagonalStability, canonical))
+                {
+                    OnPropertyChanged(nameof(DiagonalStabilityEnabled));
+                    OnPropertyChanged(nameof(DiagonalCoverage));
+                    OnPropertyChanged(nameof(DiagonalAngle));
+                    OnPropertyChanged(nameof(DiagonalSmoothness));
+                    OnPropertyChanged(nameof(DiagonalStabilityActive));
+                    OnPropertyChanged(nameof(DiagonalCoverageGeometry));
+                    OnPropertyChanged(nameof(DiagonalCoreGeometry));
+                    OnPropertyChanged(nameof(DiagonalGuideGeometry));
+                    RebuildOutputBoundary();
+                }
+            }
+        }
+
+        public string DiagonalStabilityStateKey => MoreStateKey + ".DiagonalStability";
+        public bool DiagonalStabilityActive => SupportsOutputShape && _preparedDiagonal.Active;
+        internal Engine.PreparedDiagonalStability PreparedDiagonal => _preparedDiagonal;
+        public Geometry DiagonalCoverageGeometry => _diagonalCoverageGeometry;
+        public Geometry DiagonalCoreGeometry => _diagonalCoreGeometry;
+        public Geometry DiagonalGuideGeometry => _diagonalGuideGeometry;
+
+        public bool DiagonalStabilityEnabled
+        {
+            get => _diagonalSettings.Enabled;
+            set => DiagonalStability = new Engine.DiagonalStabilityOptions(value, DiagonalCoverage, DiagonalAngle, DiagonalSmoothness).ToStorage();
+        }
+
+        public double DiagonalCoverage
+        {
+            get => _diagonalSettings.Coverage;
+            set => DiagonalStability = new Engine.DiagonalStabilityOptions(DiagonalStabilityEnabled, value, DiagonalAngle, DiagonalSmoothness).ToStorage();
+        }
+
+        public double DiagonalAngle
+        {
+            get => _diagonalSettings.Angle;
+            set => DiagonalStability = new Engine.DiagonalStabilityOptions(DiagonalStabilityEnabled, DiagonalCoverage, value, DiagonalSmoothness).ToStorage();
+        }
+
+        public double DiagonalSmoothness
+        {
+            get => _diagonalSettings.Smoothness;
+            set => DiagonalStability = new Engine.DiagonalStabilityOptions(DiagonalStabilityEnabled, DiagonalCoverage, DiagonalAngle, value).ToStorage();
+        }
+
+        private ICommand _resetDiagonalStabilityCommand;
+        public ICommand ResetDiagonalStabilityCommand => _resetDiagonalStabilityCommand ??=
+            new RelayCommand(() => DiagonalStability = "");
+
+        private Engine.InnerArmCurve _innerArmSettings = Engine.InnerArmCurve.Default;
+        private string _innerArmCurve = "";
+
+        // Store a whole validated curve at once so dragging a point or linking
+        // bends never exposes an invalid intermediate state to the poller.
+        public string InnerArmCurve
+        {
+            get => _innerArmCurve;
+            set
+            {
+                var curve = Engine.InnerArmCurve.Parse(value);
+                string canonical = curve.ToStorage();
+                if (_innerArmCurve == canonical) return;
+                _innerArmSettings = curve;
+                if (SetProperty(ref _innerArmCurve, canonical))
+                {
+                    InvalidateMonitorRegions();
+                    OnPropertyChanged(nameof(InnerArmEnabled));
+                    OnPropertyChanged(nameof(InnerArmLinked));
+                    OnPropertyChanged(nameof(InnerArmCenterEase));
+                    OnPropertyChanged(nameof(InnerArmEdgeEase));
+                    OnPropertyChanged(nameof(InnerArmStartPosition));
+                    OnPropertyChanged(nameof(InnerArmStartWidth));
+                    OnPropertyChanged(nameof(InnerArmMidPosition));
+                    OnPropertyChanged(nameof(InnerArmMidWidth));
+                    OnPropertyChanged(nameof(InnerArmEndPosition));
+                    OnPropertyChanged(nameof(InnerArmEndWidth));
+                }
+            }
+        }
+
+        public string InnerArmStateKey => MoreStateKey + ".InnerArm";
+        public bool SupportsInnerArmTuning => SupportsOutputShape && Engine.InnerArmCurve.Supports(DeadZoneShape);
+        internal Engine.InnerArmCurve ActiveInnerArmCurve => SupportsInnerArmTuning ? _innerArmSettings.ActiveFor(DeadZoneShape) : null;
+
+        public bool InnerArmEnabled
+        {
+            get => _innerArmSettings.Enabled;
+            set => InnerArmCurve = _innerArmSettings.WithEnabled(value).ToStorage();
+        }
+
+        public bool InnerArmLinked
+        {
+            get => _innerArmSettings.Linked;
+            set => InnerArmCurve = _innerArmSettings.WithLinked(value).ToStorage();
+        }
+        public double InnerArmCenterEase
+        {
+            get => _innerArmSettings.CenterEase;
+            set => InnerArmCurve = _innerArmSettings.WithEase(true, value).ToStorage();
+        }
+        public double InnerArmEdgeEase
+        {
+            get => _innerArmSettings.EdgeEase;
+            set => InnerArmCurve = _innerArmSettings.WithEase(false, value).ToStorage();
+        }
+        public double InnerArmStartPosition
+        {
+            get => _innerArmSettings.StartX;
+            set => InnerArmCurve = _innerArmSettings.WithPoint(0, value, _innerArmSettings.StartY).ToStorage();
+        }
+        public double InnerArmStartWidth
+        {
+            get => _innerArmSettings.StartY;
+            set => InnerArmCurve = _innerArmSettings.WithPoint(0, _innerArmSettings.StartX, value).ToStorage();
+        }
+        public double InnerArmMidPosition
+        {
+            get => _innerArmSettings.MidX;
+            set => InnerArmCurve = _innerArmSettings.WithPoint(1, value, _innerArmSettings.MidY).ToStorage();
+        }
+        public double InnerArmMidWidth
+        {
+            get => _innerArmSettings.MidY;
+            set => InnerArmCurve = _innerArmSettings.WithPoint(1, _innerArmSettings.MidX, value).ToStorage();
+        }
+        public double InnerArmEndPosition
+        {
+            get => _innerArmSettings.EndX;
+            set => InnerArmCurve = _innerArmSettings.WithPoint(2, value, _innerArmSettings.EndY).ToStorage();
+        }
+        public double InnerArmEndWidth
+        {
+            get => _innerArmSettings.EndY;
+            set => InnerArmCurve = _innerArmSettings.WithPoint(2, _innerArmSettings.EndX, value).ToStorage();
+        }
+
+        private ICommand _resetInnerArmCurveCommand;
+        public ICommand ResetInnerArmCurveCommand => _resetInnerArmCurveCommand ??=
+            new RelayCommand(() => InnerArmCurve = Engine.InnerArmCurve.Default.WithEnabled(InnerArmEnabled).ToStorage());
+
         private DeadZoneShape _deadZoneShape = DeadZoneShape.ScaledRadial;
         public DeadZoneShape DeadZoneShape
         {
@@ -740,6 +1067,7 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _deadZoneShape, value))
                 {
                     OnPropertyChanged(nameof(DeadZoneShapeIndex));
+                    OnPropertyChanged(nameof(SupportsInnerArmTuning));
                     OnPropertyChanged(nameof(IsAxialShape));
                     OnPropertyChanged(nameof(IsSquareInnerShape));
                     OnPropertyChanged(nameof(IsDiagonalCrossShape));
@@ -868,7 +1196,7 @@ namespace PadForge.ViewModels
 
         private StickMonitorRegions _monitorRegions;
         private StickMonitorRegions MonitorRegions =>
-            _monitorRegions ??= StickMonitorRegions.Create(DeadZoneShape, DeadZoneX, DeadZoneY);
+            _monitorRegions ??= StickMonitorRegions.Create(DeadZoneShape, DeadZoneX, DeadZoneY, ActiveInnerArmCurve);
 
         public Geometry MonitorCenterGate => MonitorRegions.CenterGate;
         public Geometry MonitorDirectionalGate => MonitorRegions.DirectionalGate;
@@ -902,7 +1230,7 @@ namespace PadForge.ViewModels
 
         // Faint overlay for the pre-output-shape cardinal tuning region.
         public Geometry OuterEdgeRegionGeometry =>
-            SupportsOutputShape ? BuildEdgeRegion(OuterWidthX, OuterWidthY) : Geometry.Empty;
+            HasPermanentEdgeRegion ? BuildEdgeRegion(OuterWidthX, OuterWidthY) : Geometry.Empty;
 
         // A separate ghost outline is visible before activation, without
         // altering the live output or the normal edge geometry.
@@ -1118,8 +1446,15 @@ namespace PadForge.ViewModels
         private void OnCultureChanged()
         {
             OnPropertyChanged(nameof(TemporaryEdgesStatus));
+            OnPropertyChanged(nameof(PermanentEdgesStatus));
+            OnPropertyChanged(nameof(OuterEdgeModeText));
             EnsurePresetsCultureCurrent();
             OnPropertyChanged(nameof(CurvePresetChoices));
+            OnPropertyChanged(nameof(ResponsePresetIndexX));
+            OnPropertyChanged(nameof(ResponsePresetIndexY));
+            OnPropertyChanged(nameof(ResponsePresetIndexBoth));
+            OnPropertyChanged(nameof(RadialPresetIndex));
+            OnPropertyChanged(nameof(ActiveResponsePresetIndex));
             OnPropertyChanged(nameof(PresetNameX));
             OnPropertyChanged(nameof(PresetNameY));
             OnPropertyChanged(nameof(PresetNameBoth));
@@ -1210,8 +1545,10 @@ namespace PadForge.ViewModels
         public ICommand ResetAllCommand => _resetAllCommand ??= new RelayCommand(() =>
         {
             DeadZoneShape = DeadZoneShape.ScaledRadial;
+            InnerArmCurve = "";
             if (SupportsOutputShape)
             {
+                DiagonalStability = "";
                 OutputShape = StickOutputShape.Default;
                 HybridStrength = 100;
                 GainX = 100;
@@ -1220,6 +1557,7 @@ namespace PadForge.ViewModels
                 InvertY = false;
                 HybridSideAngle = 30;
                 HybridExpansionStart = 65;
+                PermanentEdgesEnabled = true;
                 OuterWidthX = 0;
                 OuterWidthY = 0;
                 MaxOutput = 100;
@@ -1228,6 +1566,7 @@ namespace PadForge.ViewModels
                 TemporaryWidthX = TemporaryWidthY = 0;
                 TemporaryDurationMs = Engine.TemporaryEdgeOptions.DefaultDurationMs;
                 SmoothingMs = 0;
+                CenterDeadzoneSmoothing = 0;
                 AntiSnapbackStrength = 0;
                 AntiSnapbackWindowMs = 25;
                 JitterAmount = 0;

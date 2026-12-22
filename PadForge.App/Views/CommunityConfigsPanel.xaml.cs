@@ -24,9 +24,9 @@ using PadForge.SteamWorkshop.Model;
 using PadForge.SteamWorkshop.Translation;
 using PadForge.SteamWorkshop.Vdf;
 using PadForge.ViewModels;
-using EPublishedFileQueryType = SteamKit2.EPublishedFileQueryType;
-using SkPublishedFileDetails = SteamKit2.Internal.PublishedFileDetails;
-using SkQueryFilesResponse = SteamKit2.Internal.CPublishedFile_QueryFiles_Response;
+using EPublishedFileQueryType = PadForge.ConfigImport.WorkshopSort;
+using SkPublishedFileDetails = PadForge.ConfigImport.WorkshopSearchItem;
+using SkQueryFilesResponse = PadForge.ConfigImport.WorkshopSearchPage;
 using VirtualControllerType = PadForge.Engine.VirtualControllerType;
 
 namespace PadForge.Views

@@ -616,10 +616,24 @@ namespace PadForge.Common.Input
         private static void ApplyCompiledStick(ref short x, ref short y,
             CompiledStickTuning tuning, StickCleanupRuntime cleanup, bool left, long timestamp, long frequency, bool temporaryActive)
         {
-            if (cleanup == null && tuning.IsPassthrough) return;
+            if (tuning.IsPassthrough)
+            {
+                // A stateful assignment can have one untouched stick. It
+                // must still discard history when live edits disable cleanup.
+                if (cleanup != null)
+                {
+                    if (left) cleanup.Left.ResetIfActive();
+                    else cleanup.Right.ResetIfActive();
+                }
+                return;
+            }
 
-            CalibrateStickInput(ref x, ref y, tuning.CenterOffsetX, tuning.CenterOffsetY, tuning.Boundary);
-            if (cleanup != null)
+            if (tuning.CenterOffsetRawX != 0)
+                x = (short)System.Math.Clamp(x + tuning.CenterOffsetRawX, short.MinValue, short.MaxValue);
+            if (tuning.CenterOffsetRawY != 0)
+                y = (short)System.Math.Clamp(y + tuning.CenterOffsetRawY, short.MinValue, short.MaxValue);
+            if (tuning.Boundary != null) Common.StickBoundary.Reshape(ref x, ref y, tuning.Boundary);
+            if (cleanup != null && tuning.Cleanup.Enabled)
             {
                 if (left)
                     cleanup.Left.BeforeDeadzone(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
@@ -627,11 +641,17 @@ namespace PadForge.Common.Input
                     cleanup.Right.BeforeDeadzone(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
             }
 
+            else if (cleanup != null)
+            {
+                if (left) cleanup.Left.ResetIfActive();
+                else cleanup.Right.ResetIfActive();
+            }
+
             if (!tuning.DeadzonePassthrough)
                 ApplyDeadZone(ref x, ref y, tuning.DeadZoneX, tuning.DeadZoneY,
                     tuning.AntiDeadZoneX, tuning.AntiDeadZoneY, tuning.Linear,
                     tuning.MaxRangeX, tuning.MaxRangeY, tuning.MaxRangeXNeg, tuning.MaxRangeYNeg,
-                    tuning.CurveX, tuning.CurveY, tuning.DeadZoneShape, tuning.RadialCurve);
+                    tuning.CurveX, tuning.CurveY, tuning.DeadZoneShape, tuning.RadialCurve, tuning.ArmCurve, tuning.CenterBlendWidth);
 
             ApplyStickOutputTuning(ref x, ref y, tuning, cleanup, left, timestamp, frequency, temporaryActive);
         }
@@ -653,18 +673,20 @@ namespace PadForge.Common.Input
 
             // Filter in the calibrated, gain-adjusted domain. Shape the final
             // vector afterwards so temporal smoothing cannot exceed its boundary.
-            if (cleanup != null)
+            if (cleanup != null && tuning.Cleanup.Enabled)
             {
                 if (left)
-                    cleanup.Left.AfterGain(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
+                    cleanup.Left.AfterGain(ref x, ref y, in tuning.Cleanup, timestamp, frequency, tuning.CenterBlendWidth > 0);
                 else
-                    cleanup.Right.AfterGain(ref x, ref y, in tuning.Cleanup, timestamp, frequency);
+                    cleanup.Right.AfterGain(ref x, ref y, in tuning.Cleanup, timestamp, frequency, tuning.CenterBlendWidth > 0);
             }
 
             double widthX = temporaryActive ? tuning.TemporaryEdges.WidthX : tuning.OuterWidthX;
             double widthY = temporaryActive ? tuning.TemporaryEdges.WidthY : tuning.OuterWidthY;
             if (widthX != 0 || widthY != 0)
                 StickEdgeTuning.ApplyOuterEdges(ref x, ref y, widthX, widthY);
+            if (tuning.Diagonal.Active)
+                DiagonalStability.Apply(ref x, ref y, in tuning.Diagonal);
             StickOutputTransform.Apply(ref x, ref y, in tuning.OutputGeometry);
             if (tuning.MaxOutput != 100)
                 StickEdgeTuning.ApplyMaxOutput(ref x, ref y, tuning.MaxOutput);
@@ -2143,12 +2165,30 @@ namespace PadForge.Common.Input
             double maxRangeX, double maxRangeY,
             double maxRangeXNeg, double maxRangeYNeg,
             double[] lutX, double[] lutY,
-            DeadZoneShape shape, double[] radialLut = null)
+            DeadZoneShape shape, double[] radialLut = null, InnerArmCurve armCurve = null, double centerBlendWidth = 0)
         {
             if ((axisX == 0 && axisY == 0)
                 || IsIdentityDeadzone(deadZoneX, deadZoneY, antiDeadZoneX, antiDeadZoneY,
                     maxRangeX, maxRangeY, maxRangeXNeg, maxRangeYNeg, lutX, lutY, radialLut))
                 return;
+
+            // Preserve the existing axial scalar and radial-response paths:
+            // only their thresholds change. Evaluate both from the raw pair
+            // before either axis is modified.
+            if (shape == DeadZoneShape.Axial && armCurve != null)
+            {
+                deadZoneX *= armCurve.Evaluate(Math.Abs(NormalizeDeadzoneAxis(axisY)));
+                deadZoneY *= armCurve.Evaluate(Math.Abs(NormalizeDeadzoneAxis(axisX)));
+            }
+
+            double axialWeightX = 1, axialWeightY = 1;
+            if (shape == DeadZoneShape.Axial && centerBlendWidth > 0)
+            {
+                axialWeightX = CenterDeadzoneSmoothing.AxialWeight(Math.Abs(NormalizeDeadzoneAxis(axisX)),
+                    deadZoneX / 100, Math.Clamp((axisX >= 0 ? maxRangeX : maxRangeXNeg) / 100, 0, 1), centerBlendWidth);
+                axialWeightY = CenterDeadzoneSmoothing.AxialWeight(Math.Abs(NormalizeDeadzoneAxis(axisY)),
+                    deadZoneY / 100, Math.Clamp((axisY >= 0 ? maxRangeY : maxRangeYNeg) / 100, 0, 1), centerBlendWidth);
+            }
 
             // Axial with a non-linear radial response uses the same independent
             // deadzone/range gates, then curves the pair before scalar anti-DZ.
@@ -2158,16 +2198,16 @@ namespace PadForge.Common.Input
                 double axialX = RemapAxialForRadialCurve(axisX, deadZoneX, maxRangeX, maxRangeXNeg);
                 double axialY = RemapAxialForRadialCurve(axisY, deadZoneY, maxRangeY, maxRangeYNeg);
                 Common.RadialResponseCurve.Apply(ref axialX, ref axialY, radialLut);
-                axisX = ApplyPostDeadZone(axialX, Math.Sign(axisX), antiDeadZoneX, linear, axialX);
-                axisY = ApplyPostDeadZone(axialY, Math.Sign(axisY), antiDeadZoneY, linear, axialY);
+                axisX = ApplyPostDeadZone(axialX, Math.Sign(axisX), antiDeadZoneX, linear, axialX, axialWeightX);
+                axisY = ApplyPostDeadZone(axialY, Math.Sign(axisY), antiDeadZoneY, linear, axialY, axialWeightY);
                 return;
             }
 
             // Axial: existing independent per-axis behavior.
             if (shape == DeadZoneShape.Axial)
             {
-                axisX = ApplySingleDeadZone(axisX, deadZoneX, antiDeadZoneX, linear, maxRangeX, maxRangeXNeg, lutX);
-                axisY = ApplySingleDeadZone(axisY, deadZoneY, antiDeadZoneY, linear, maxRangeY, maxRangeYNeg, lutY);
+                axisX = ApplySingleDeadZone(axisX, deadZoneX, antiDeadZoneX, linear, maxRangeX, maxRangeXNeg, lutX, axialWeightX);
+                axisY = ApplySingleDeadZone(axisY, deadZoneY, antiDeadZoneY, linear, maxRangeY, maxRangeYNeg, lutY, axialWeightY);
                 return;
             }
 
@@ -2184,7 +2224,15 @@ namespace PadForge.Common.Input
             if (mrYn <= dzYn) mrYn = Math.Min(dzYn + 0.01, 1.0);
 
             ComputeShapedDeadzone(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
-                shape, out double remX, out double remY, out signX, out signY);
+                shape, out double remX, out double remY, out signX, out signY, armCurve);
+
+            // Fade the post-curve response, not the pre-curve magnitude:
+            // a nonzero curve origin or anti-deadzone floor must not undo
+            // the soft transition. Zero smoothing does not evaluate weights.
+            double blendX = 1, blendY = 1;
+            if (centerBlendWidth > 0 && (remX > 0 || remY > 0))
+                CenterDeadzoneSmoothing.ComputeWeights(nx, ny, dzXn, dzYn, mrXn, mrYn,
+                    shape, armCurve, centerBlendWidth, out blendX, out blendY);
 
             // ── Post-DZ pipeline: curve → pair-radial anti-DZ → linear → output ──
             // The curves apply per axis, then the anti-deadzone floors the
@@ -2217,8 +2265,8 @@ namespace PadForge.Common.Input
             if ((antiDeadZoneX == 0 && antiDeadZoneY == 0 || linear >= 100)
                 && double.IsFinite(dzXn) && double.IsFinite(dzYn))
             {
-                axisX = ApplyPostDeadZone(remLutX, signX, 0, linear, 0);
-                axisY = ApplyPostDeadZone(remLutY, signY, 0, linear, 0);
+                axisX = ApplyPostDeadZone(remLutX, signX, 0, linear, 0, blendX);
+                axisY = ApplyPostDeadZone(remLutY, signY, 0, linear, 0, blendY);
                 return;
             }
 
@@ -2248,8 +2296,8 @@ namespace PadForge.Common.Input
                 double gy = ny / Math.Max(dzYn, dzEps);
                 rampFactor = Math.Min(1.0, Math.Sqrt(gx * gx + gy * gy));
             }
-            axisX = ApplyPostDeadZone(remLutX, signX, antiDeadZoneX * rampFactor, linear, pairMag);
-            axisY = ApplyPostDeadZone(remLutY, signY, antiDeadZoneY * rampFactor, linear, pairMag);
+            axisX = ApplyPostDeadZone(remLutX, signX, antiDeadZoneX * rampFactor, linear, pairMag, blendX);
+            axisY = ApplyPostDeadZone(remLutY, signY, antiDeadZoneY * rampFactor, linear, pairMag, blendY);
         }
 
         private static double NormalizeDeadzoneAxis(short value)
@@ -2257,7 +2305,7 @@ namespace PadForge.Common.Input
 
         private static void ComputeShapedDeadzone(double nx, double ny, double magX, double magY,
             double dzXn, double dzYn, double mrXn, double mrYn, DeadZoneShape shape,
-            out double remX, out double remY, out double signX, out double signY)
+            out double remX, out double remY, out double signX, out double signY, InnerArmCurve armCurve = null)
         {
             signX = Math.Sign(nx);
             signY = Math.Sign(ny);
@@ -2273,21 +2321,27 @@ namespace PadForge.Common.Input
                     break;
                 case DeadZoneShape.SlopedAxial:
                     ComputeSloped(magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        rescale: false, out remX, out remY);
+                        rescale: false, out remX, out remY, armCurve);
                     break;
                 case DeadZoneShape.SlopedScaledAxial:
                     ComputeSloped(magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        rescale: true, out remX, out remY);
+                        rescale: true, out remX, out remY, armCurve);
                     break;
                 case DeadZoneShape.Hybrid:
                     ComputeHybrid(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
-                        out remX, out remY, out _, out _);
+                        out remX, out remY, out _, out _, armCurve);
                     break;
                 case DeadZoneShape.Square:
                     StickEdgeTuning.ComputeSquare(nx, ny, dzXn, dzYn, mrXn, mrYn,
                         out remX, out remY);
                     break;
                 case DeadZoneShape.DiagonalCross:
+                    if (armCurve != null)
+                    {
+                        // Runtime and monitor use the same half-sum/difference frame.
+                        dzXn *= armCurve.Evaluate(Math.Abs((ny - nx) * 0.5));
+                        dzYn *= armCurve.Evaluate(Math.Abs((nx + ny) * 0.5));
+                    }
                     StickEdgeTuning.ComputeDiagonalCross(nx, ny, dzXn, dzYn, mrXn, mrYn,
                         out remX, out remY, out signX, out signY);
                     break;
@@ -2302,12 +2356,19 @@ namespace PadForge.Common.Input
         // deadzone/range geometry as the output pipeline.
         internal static double GetRadialPreviewInput(short x, short y,
             double deadZoneX, double deadZoneY, double maxRangeX, double maxRangeY,
-            double maxRangeXNeg, double maxRangeYNeg, DeadZoneShape shape)
+            double maxRangeXNeg, double maxRangeYNeg, DeadZoneShape shape, InnerArmCurve armCurve = null)
         {
             if (shape == DeadZoneShape.Axial)
+            {
+                if (armCurve != null)
+                {
+                    deadZoneX *= armCurve.Evaluate(Math.Abs(NormalizeDeadzoneAxis(y)));
+                    deadZoneY *= armCurve.Evaluate(Math.Abs(NormalizeDeadzoneAxis(x)));
+                }
                 return Common.RadialResponseCurve.Magnitude(
                     RemapAxialForRadialCurve(x, deadZoneX, maxRangeX, maxRangeXNeg),
                     RemapAxialForRadialCurve(y, deadZoneY, maxRangeY, maxRangeYNeg));
+            }
             double nx = NormalizeDeadzoneAxis(x), ny = NormalizeDeadzoneAxis(y);
             double dzX = deadZoneX / 100.0, dzY = deadZoneY / 100.0;
             double mrX = (nx >= 0 ? maxRangeX : maxRangeXNeg) / 100.0;
@@ -2315,16 +2376,17 @@ namespace PadForge.Common.Input
             if (mrX <= dzX) mrX = Math.Min(dzX + 0.01, 1.0);
             if (mrY <= dzY) mrY = Math.Min(dzY + 0.01, 1.0);
             ComputeShapedDeadzone(nx, ny, Math.Abs(nx), Math.Abs(ny), dzX, dzY, mrX, mrY,
-                shape, out double remX, out double remY, out _, out _);
+                shape, out double remX, out double remY, out _, out _, armCurve);
             return Common.RadialResponseCurve.Magnitude(remX, remY);
         }
 
         internal static void ApplyPreviewDeadzone(ref short x, ref short y,
             double dzX, double dzY, double antiX, double antiY, double linear,
             double maxX, double maxY, double maxXNeg, double maxYNeg,
-            double[] lutX, double[] lutY, DeadZoneShape shape, double[] radialLut)
+            double[] lutX, double[] lutY, DeadZoneShape shape, double[] radialLut, InnerArmCurve armCurve = null,
+            double centerBlendWidth = 0)
             => ApplyDeadZone(ref x, ref y, dzX, dzY, antiX, antiY, linear,
-                maxX, maxY, maxXNeg, maxYNeg, lutX, lutY, shape, radialLut);
+                maxX, maxY, maxXNeg, maxYNeg, lutX, lutY, shape, radialLut, armCurve, centerBlendWidth);
 
         // Axial inner gate/range remap without curve or anti-deadzone.
         private static double RemapAxialForRadialCurve(short value, double deadZone,
@@ -2346,7 +2408,7 @@ namespace PadForge.Common.Input
         /// ±1, pairMag is the post-curve magnitude of the (X, Y) pair.
         /// </summary>
         private static short ApplyPostDeadZone(double remapped, double sign,
-            double antiDeadZone, double linear, double pairMag)
+            double antiDeadZone, double linear, double pairMag, double blend = 1)
         {
             // No deflection means no output, anti-deadzone or not. The
             // shaped paths hand back remapped == 0 for a stick inside its
@@ -2357,12 +2419,12 @@ namespace PadForge.Common.Input
             // oscillated between the two at rest. ApplySingleDeadZone, the
             // Axial sibling of this pipeline, returns 0 inside the deadzone
             // unconditionally; this now matches it.
-            if (remapped <= 0 || !double.IsFinite(remapped))
+            if (remapped <= 0 || !double.IsFinite(remapped) || blend <= 0)
                 return 0;
             // Do not blend an already-identical value with itself. Besides
             // saving work, that multiplication could move a sample by 1 LSB.
             if (antiDeadZone <= 0 || linear >= 100)
-                return QuantizeDeadzoneOutput(remapped, sign);
+                return QuantizeDeadzoneOutput(blend >= 1 ? remapped : remapped * blend, sign);
 
             // Clamped: the field is parsed from persisted text with no upper
             // bound, and a value past 100 would make the radial branch's
@@ -2391,7 +2453,7 @@ namespace PadForge.Common.Input
                 output = remapped * linearFactor + floored * (1.0 - linearFactor);
             }
 
-            return QuantizeDeadzoneOutput(output, sign);
+            return QuantizeDeadzoneOutput(blend >= 1 ? output : output * blend, sign);
         }
 
         private static short QuantizeDeadzoneOutput(double output, double sign)
@@ -2481,8 +2543,13 @@ namespace PadForge.Common.Input
         /// </summary>
         internal static void ComputeSloped(double magX, double magY,
             double dzXn, double dzYn, double mrXn, double mrYn,
-            bool rescale, out double remX, out double remY)
+            bool rescale, out double remX, out double remY, InnerArmCurve armCurve = null)
         {
+            if (armCurve != null)
+            {
+                dzXn *= armCurve.Evaluate(magY);
+                dzYn *= armCurve.Evaluate(magX);
+            }
             // Effective DZ: when other axis is large, DZ grows → easier cardinal lock.
             // When both are small (near center), DZ shrinks → less center filtering.
             double effDzX = dzXn * magY;
@@ -2515,7 +2582,7 @@ namespace PadForge.Common.Input
         internal static void ComputeHybrid(double nx, double ny,
             double magX, double magY,
             double dzXn, double dzYn, double mrXn, double mrYn,
-            out double remX, out double remY, out double signX, out double signY)
+            out double remX, out double remY, out double signX, out double signY, InnerArmCurve armCurve = null)
         {
             // Stage 1: Scaled Radial
             ComputeRadial(nx, ny, magX, magY, dzXn, dzYn, mrXn, mrYn,
@@ -2525,6 +2592,14 @@ namespace PadForge.Common.Input
             // Signs are from the original input.
             signX = Math.Sign(nx);
             signY = Math.Sign(ny);
+            // Evaluate the envelope in calibrated input space to match the
+            // plotted arms. Scaled radial preserves the ray, so the resulting
+            // sloped gate has the same angular boundary in both frames.
+            if (armCurve != null)
+            {
+                dzXn *= armCurve.Evaluate(magY);
+                dzYn *= armCurve.Evaluate(magX);
+            }
             ComputeSloped(srX, srY, dzXn, dzYn, 1.0, 1.0,
                 rescale: true, out remX, out remY);
         }
@@ -2562,7 +2637,7 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Applies deadzone processing to a single axis.
         /// </summary>
-        private static short ApplySingleDeadZone(short value, double deadZone, double antiDeadZone, double linear, double maxRangePos = 100, double maxRangeNeg = 100, double[] lut = null)
+        private static short ApplySingleDeadZone(short value, double deadZone, double antiDeadZone, double linear, double maxRangePos = 100, double maxRangeNeg = 100, double[] lut = null, double blend = 1)
         {
             if (deadZone <= 0 && antiDeadZone <= 0 && maxRangePos >= 100 && maxRangeNeg >= 100 && lut == null)
                 return value;
@@ -2572,7 +2647,7 @@ namespace PadForge.Common.Input
             double remapped = RemapAxialForRadialCurve(value, deadZone, maxRangePos, maxRangeNeg);
             if (remapped <= 0) return 0;
             if (lut != null) remapped = Common.CurveLut.Lookup(lut, remapped);
-            return ApplyPostDeadZone(remapped, Math.Sign(value), antiDeadZone, linear, remapped);
+            return ApplyPostDeadZone(remapped, Math.Sign(value), antiDeadZone, linear, remapped, blend);
         }
 
         /// <summary>

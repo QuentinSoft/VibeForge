@@ -78,6 +78,7 @@ namespace PadForge.Views
         private void Tab_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is not FrameworkElement { Tag: string tag } || !Enum.TryParse(tag, out GetProfilesTab tab)) return;
+            if (tab == GetProfilesTab.Community) return; // Retired, including programmatic selection.
             _tab = tab;
             if (IsLoaded) ShowTab(tab);
         }

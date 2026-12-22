@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using SteamKit2.Internal;
+using PublishedFileDetails = PadForge.ConfigImport.WorkshopSearchItem;
 
 namespace PadForge.Views
 {

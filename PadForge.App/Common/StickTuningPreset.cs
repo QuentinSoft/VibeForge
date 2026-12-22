@@ -18,6 +18,8 @@ namespace PadForge.Common
         public const long MaxFileBytes = 65536;
         public int Version { get; set; }
         public int DeadZoneShape { get; set; } = (int)PadForge.Engine.Data.DeadZoneShape.ScaledRadial;
+        public string InnerArmCurve { get; set; } = "";
+        public string DiagonalStability { get; set; } = "";
         public int OutputShape { get; set; }
         public int CurveMode { get; set; }
         public int JitterAxis { get; set; } = 2;
@@ -34,6 +36,7 @@ namespace PadForge.Common
         public double HybridStrength { get; set; } = 100;
         public double HybridSideAngle { get; set; } = 30;
         public double HybridExpansionStart { get; set; } = 65;
+        public bool PermanentEdgesEnabled { get; set; } = true;
         public double OuterWidthX { get; set; } = 0;
         public double OuterWidthY { get; set; } = 0;
         public double MaxOutput { get; set; } = 100;
@@ -45,6 +48,7 @@ namespace PadForge.Common
         public double GainX { get; set; } = 100;
         public double GainY { get; set; } = 100;
         public double SmoothingMs { get; set; } = 0;
+        public double CenterDeadzoneSmoothing { get; set; } = 0;
         public double AntiSnapbackStrength { get; set; } = 0;
         public double AntiSnapbackWindowMs { get; set; } = 25;
         public double JitterAmount { get; set; } = 0;
@@ -63,6 +67,8 @@ namespace PadForge.Common
             {
                 Version = CurrentVersion,
                 DeadZoneShape = (int)item.DeadZoneShape,
+                InnerArmCurve = item.InnerArmCurve,
+                DiagonalStability = item.DiagonalStability,
                 OutputShape = (int)item.OutputShape,
                 CurveMode = item.CurveMode,
                 JitterAxis = item.JitterAxis,
@@ -79,6 +85,7 @@ namespace PadForge.Common
                 HybridStrength = item.HybridStrength,
                 HybridSideAngle = item.HybridSideAngle,
                 HybridExpansionStart = item.HybridExpansionStart,
+                PermanentEdgesEnabled = item.PermanentEdgesEnabled,
                 OuterWidthX = item.OuterWidthX,
                 OuterWidthY = item.OuterWidthY,
                 MaxOutput = item.MaxOutput,
@@ -90,6 +97,7 @@ namespace PadForge.Common
                 GainX = item.GainX,
                 GainY = item.GainY,
                 SmoothingMs = item.SmoothingMs,
+                CenterDeadzoneSmoothing = item.CenterDeadzoneSmoothing,
                 AntiSnapbackStrength = item.AntiSnapbackStrength,
                 AntiSnapbackWindowMs = item.AntiSnapbackWindowMs,
                 JitterAmount = item.JitterAmount,
@@ -121,9 +129,14 @@ namespace PadForge.Common
             RequireRange(GainX, 0, 200, nameof(GainX));
             RequireRange(GainY, 0, 200, nameof(GainY));
             RequireRange(SmoothingMs, 0, 50, nameof(SmoothingMs));
+            RequireRange(CenterDeadzoneSmoothing, 0, 100, nameof(CenterDeadzoneSmoothing));
             RequireRange(AntiSnapbackStrength, 0, 100, nameof(AntiSnapbackStrength));
             RequireRange(AntiSnapbackWindowMs, 5, 50, nameof(AntiSnapbackWindowMs));
             RequireRange(JitterAmount, 0, 5, nameof(JitterAmount));
+            if (!PadForge.Engine.InnerArmCurve.TryParse(InnerArmCurve, out _))
+                throw new InvalidDataException("Invalid inner deadzone arm curve.");
+            if (!PadForge.Engine.DiagonalStabilityOptions.TryParse(DiagonalStability, out _))
+                throw new InvalidDataException("Invalid diagonal stability settings.");
             ValidateCurve(SensitivityCurveX);
             ValidateCurve(SensitivityCurveY);
             ValidateCurve(RadialCurve);
@@ -166,6 +179,8 @@ namespace PadForge.Common
             ArgumentNullException.ThrowIfNull(item);
             Validate();
             item.DeadZoneShape = (PadForge.Engine.Data.DeadZoneShape)DeadZoneShape;
+            item.InnerArmCurve = InnerArmCurve;
+            item.DiagonalStability = DiagonalStability;
             item.OutputShape = (StickOutputShape)OutputShape;
             item.CurveMode = CurveMode;
             item.JitterAxis = JitterAxis;
@@ -182,6 +197,7 @@ namespace PadForge.Common
             item.HybridStrength = HybridStrength;
             item.HybridSideAngle = HybridSideAngle;
             item.HybridExpansionStart = HybridExpansionStart;
+            item.PermanentEdgesEnabled = PermanentEdgesEnabled;
             item.OuterWidthX = OuterWidthX;
             item.OuterWidthY = OuterWidthY;
             item.MaxOutput = MaxOutput;
@@ -193,6 +209,7 @@ namespace PadForge.Common
             item.GainX = GainX;
             item.GainY = GainY;
             item.SmoothingMs = SmoothingMs;
+            item.CenterDeadzoneSmoothing = CenterDeadzoneSmoothing;
             item.AntiSnapbackStrength = AntiSnapbackStrength;
             item.AntiSnapbackWindowMs = AntiSnapbackWindowMs;
             item.JitterAmount = JitterAmount;
