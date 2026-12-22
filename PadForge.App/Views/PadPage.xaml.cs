@@ -6631,6 +6631,45 @@ namespace PadForge.Views
         // during container recycling the two rebind in separate passes, and
         // between them a binding-driven SelectionChanged pairs the new row's
         // preset name with the old row's item.
+        private void SaveStickDiagnostic_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement { DataContext: StickConfigItem item } || !item.SupportsOutputShape)
+                return;
+            var words = Strings.Instance;
+            if (item.MonitorSampleTimestamp == 0)
+            {
+                MessageBox.Show(Window.GetWindow(this), words.VibeForge_StickDiagnosticNoSample,
+                    words.VibeForge_SaveStickDiagnostic, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            try
+            {
+                // Capture before the dialog steals focus or the stick is
+                // released. The file is local, with no profile/device names.
+                string json = StickMonitorDiagnostic.Capture(item);
+                string direction = Math.Abs((int)item.HardwareRawX) >= Math.Abs((int)item.HardwareRawY)
+                    ? (item.HardwareRawX < 0 ? "left" : "right")
+                    : (item.HardwareRawY < 0 ? "down" : "up");
+                var dialog = new Microsoft.Win32.SaveFileDialog
+                {
+                    FileName = "stick-diagnostic-" + direction + ".json",
+                    Filter = words.VibeForge_StickDiagnosticFileFilter,
+                    DefaultExt = ".json",
+                    AddExtension = true,
+                    OverwritePrompt = true
+                };
+                if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
+                System.IO.File.WriteAllText(dialog.FileName, json);
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException
+                or System.IO.InvalidDataException or System.Text.Json.JsonException or ArgumentException or InvalidOperationException)
+            {
+                MessageBox.Show(Window.GetWindow(this), string.Format(words.VibeForge_StickDiagnosticError, ex.Message),
+                    words.VibeForge_SaveStickDiagnostic, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void SaveStickTuningPreset_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not FrameworkElement { DataContext: StickConfigItem item } || !item.SupportsOutputShape)

@@ -10143,6 +10143,9 @@ namespace PadForge.ViewModels
                 // show, and dragged the input dot around with the offset sliders.
                 StickConfigs[0].HardwareRawX = gp.ThumbLX;
                 StickConfigs[0].HardwareRawY = gp.ThumbLY;
+                if (StickConfigs[0].SupportsOutputShape)
+                    StickConfigs[0].RecordMonitorSources(actualOutput?.ThumbLX, actualOutput?.ThumbLY,
+                        combinedStickOutput?.ThumbLX, combinedStickOutput?.ThumbLY);
                 StickConfigs[0].RawPosX = StickConfigs[0].SupportsOutputShape ? StickPlotPosition(gp.ThumbLX) : DeviceThumbLX;
                 StickConfigs[0].RawPosY = StickConfigs[0].SupportsOutputShape ? 1.0 - StickPlotPosition(gp.ThumbLY) : DeviceThumbLY;
                 UpdateStickCurveDots(StickConfigs[0], StickConfigs[0].RawPosX, StickConfigs[0].RawPosY);
@@ -10173,6 +10176,9 @@ namespace PadForge.ViewModels
                 // Raw dot: no offset, same as the left stick above.
                 StickConfigs[1].HardwareRawX = gp.ThumbRX;
                 StickConfigs[1].HardwareRawY = gp.ThumbRY;
+                if (StickConfigs[1].SupportsOutputShape)
+                    StickConfigs[1].RecordMonitorSources(actualOutput?.ThumbRX, actualOutput?.ThumbRY,
+                        combinedStickOutput?.ThumbRX, combinedStickOutput?.ThumbRY);
                 StickConfigs[1].RawPosX = StickConfigs[1].SupportsOutputShape ? StickPlotPosition(gp.ThumbRX) : DeviceThumbRX;
                 StickConfigs[1].RawPosY = StickConfigs[1].SupportsOutputShape ? 1.0 - StickPlotPosition(gp.ThumbRY) : DeviceThumbRY;
                 UpdateStickCurveDots(StickConfigs[1], StickConfigs[1].RawPosX, StickConfigs[1].RawPosY);

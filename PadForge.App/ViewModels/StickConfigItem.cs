@@ -1359,6 +1359,21 @@ namespace PadForge.ViewModels
         /// <summary>Unprocessed hardware value for calibration (not affected by offset/deadzone).</summary>
         public short HardwareRawY { get; set; }
 
+        // Diagnostic observation only. Never used as an input to tuning.
+        // Set alongside HardwareRawX/Y on the UI update path.
+        internal StickDiagnosticAxes? MonitorDeviceCommand { get; private set; }
+        internal StickDiagnosticAxes? MonitorCombinedCommand { get; private set; }
+        internal long MonitorSampleTimestamp { get; private set; }
+
+        internal void RecordMonitorSources(short? deviceX, short? deviceY, short? combinedX, short? combinedY)
+        {
+            MonitorDeviceCommand = deviceX.HasValue && deviceY.HasValue
+                ? new StickDiagnosticAxes(deviceX.Value, deviceY.Value) : null;
+            MonitorCombinedCommand = combinedX.HasValue && combinedY.HasValue
+                ? new StickDiagnosticAxes(combinedX.Value, combinedY.Value) : null;
+            MonitorSampleTimestamp = System.Diagnostics.Stopwatch.GetTimestamp();
+        }
+
         /// <summary>Raw axis index for X in RawHidState.Axes (custom Extended only, -1 for gamepad).</summary>
         public int AxisXIndex { get; }
 

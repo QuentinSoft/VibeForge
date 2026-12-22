@@ -5277,6 +5277,11 @@
                                             <TextBlock Text="{Binding VibeForge_MonitorNormalized, Source={x:Static strings:Strings.Instance}}"
                                                        TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                        Margin="0,0,0,8"/>
+                                            <ui:Button Content="{Binding VibeForge_SaveStickDiagnostic, Source={x:Static strings:Strings.Instance}}"
+                                                       ToolTip="{Binding VibeForge_SaveStickDiagnosticHint, Source={x:Static strings:Strings.Instance}}"
+                                                       AutomationProperties.AutomationId="SaveStickDiagnostic"
+                                                       Click="SaveStickDiagnostic_Click" HorizontalAlignment="Left" Margin="0,0,0,8"
+                                                       Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                             <Border BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
                                                 <StackPanel>
                                                     <WrapPanel Margin="0,0,0,6">

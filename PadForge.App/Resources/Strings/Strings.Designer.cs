@@ -3523,6 +3523,11 @@ public class Strings : INotifyPropertyChanged
     public string VibeForge_TemporaryWidthY => Get("VibeForge_TemporaryWidthY");
     public string VibeForge_TemporaryDurationMs => Get("VibeForge_TemporaryDurationMs");
     public string VibeForge_StickMonitor => Get("VibeForge_StickMonitor");
+    public string VibeForge_SaveStickDiagnostic => Get("VibeForge_SaveStickDiagnostic");
+    public string VibeForge_SaveStickDiagnosticHint => Get("VibeForge_SaveStickDiagnosticHint");
+    public string VibeForge_StickDiagnosticNoSample => Get("VibeForge_StickDiagnosticNoSample");
+    public string VibeForge_StickDiagnosticFileFilter => Get("VibeForge_StickDiagnosticFileFilter");
+    public string VibeForge_StickDiagnosticError => Get("VibeForge_StickDiagnosticError");
     public string VibeForge_MonitorNormalized => Get("VibeForge_MonitorNormalized");
     public string VibeForge_MonitorCenter => Get("VibeForge_MonitorCenter");
     public string VibeForge_MonitorDirectional => Get("VibeForge_MonitorDirectional");

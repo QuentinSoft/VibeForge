@@ -10,9 +10,9 @@ VibeForge is an independent, controller-focused fork of [PadForge](https://githu
 
 ## Features
 
-- Independent left- and right-stick tuning with a live raw-input and processed-output monitor.
+- Independent left- and right-stick tuning with a live raw-input and processed-output monitor and a local diagnostic sample exporter.
 - Inner deadzones, outer boundaries, axis-specific tuning, and circle, square, and vertical hybrid output shapes.
-- Linear and custom response curves, axis sensitivity, inversion, and anti-deadzone.
+- Six response curve presets, editable custom curves, axis sensitivity, inversion, and anti-deadzone.
 - Optional axis smoothing, spatial center-deadzone smoothing, jitter filtering, and anti-snapback.
 - Advanced three-point inner deadzone arm shaping and configurable diagonal stability.
 - Independent permanent outer-edge settings and temporary overrides activated by a selected controller button, with configurable duration and a preview in the monitor.
@@ -77,7 +77,7 @@ On Windows, install the .NET 10 SDK (see [global.json](global.json)) and use Pow
 
 The script runs the focused VibeForge validation suite and managed tuning benchmarks before packaging the release. Successful packages and SHA-256 files are written to `publish_output/`. The managed microbenchmarks measure the tuning pipeline, not controller-to-game latency.
 
-The About page shows the VibeForge public version (1.1.0 for this release); inherited assembly identity is retained for compatibility.
+The About page shows the VibeForge public version (1.1.1 for this release); inherited assembly identity is retained for compatibility.
 
 The default release retains the inherited language set. For the optional smaller build with US/UK English and Dutch only, use:
 

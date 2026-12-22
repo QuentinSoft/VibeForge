@@ -61,6 +61,8 @@ $classes = @(
     'Dev041TuningTabsTests',
     'Dev042CurveEditingTests',
     'Dev043TuningTabHelpTests',
+    'Dev044StickCalculationAuditTests',
+    'Dev045StickMonitorDiagnosticTests',
     'AutomaticHidHideTests',
     'VibeForgeLocalOnlyTests',
     'StickTuningWorkspaceTests',

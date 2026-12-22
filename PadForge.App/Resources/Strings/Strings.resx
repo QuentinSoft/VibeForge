@@ -7391,6 +7391,11 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_TemporaryWidthY" xml:space="preserve"><value>Temporary Y width</value></data>
   <data name="VibeForge_TemporaryDurationMs" xml:space="preserve"><value>Duration</value></data>
   <data name="VibeForge_StickMonitor" xml:space="preserve"><value>Live stick monitor</value></data>
+  <data name="VibeForge_SaveStickDiagnostic" xml:space="preserve"><value>Save diagnostic sample</value></data>
+  <data name="VibeForge_SaveStickDiagnosticHint" xml:space="preserve"><value>Hold the stick at the problem position and click to save its raw input, calibration, tuning and output. No device or profile names are included.</value></data>
+  <data name="VibeForge_StickDiagnosticNoSample" xml:space="preserve"><value>No live stick sample has been received yet. Connect the controller and move the stick before capturing.</value></data>
+  <data name="VibeForge_StickDiagnosticFileFilter" xml:space="preserve"><value>Stick diagnostic (*.json)|*.json</value></data>
+  <data name="VibeForge_StickDiagnosticError" xml:space="preserve"><value>Could not save the stick diagnostic: {0}</value></data>
   <data name="VibeForge_MonitorNormalized" xml:space="preserve"><value>Signed coordinates (−1 to +1). Active gamepad output is the combined engine command before report encoding. Hover for integer values.</value></data>
   <data name="VibeForge_MonitorCenter" xml:space="preserve"><value>Center deadzone</value></data>
   <data name="VibeForge_MonitorDirectional" xml:space="preserve"><value>Directional / outer zones</value></data>
