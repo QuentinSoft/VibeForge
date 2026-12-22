@@ -10231,6 +10231,7 @@ namespace PadForge.ViewModels
                     var lutX = item.IsRadialCurve ? null : Common.CurveLut.GetOrBuild(item.SensitivityCurveX);
                     var lutY = item.IsRadialCurve ? null : Common.CurveLut.GetOrBuild(item.SensitivityCurveY);
                     var radialLut = item.IsRadialCurve ? Common.RadialResponseCurve.GetLut(item.RadialCurve) : null;
+                    short edgeInputX = x, edgeInputY = y;
                     Common.Input.InputManager.ApplyPreviewDeadzone(ref x, ref y,
                         item.DeadZoneX, item.DeadZoneY, item.AntiDeadZoneX, item.AntiDeadZoneY,
                         item.Linear, item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
@@ -10238,10 +10239,16 @@ namespace PadForge.ViewModels
                         item.CenterBlendWidth);
                     Engine.StickOutputTransform.ApplyAxisTuning(ref x, ref y,
                         item.GainX, item.GainY, item.InvertX, item.InvertY);
-                    Engine.StickEdgeTuning.ApplyOuterEdges(ref x, ref y, item.EffectiveOuterWidthX, item.EffectiveOuterWidthY);
-                    Engine.DiagonalStability.Apply(ref x, ref y, item.PreparedDiagonal);
-                    Engine.StickOutputTransform.Apply(ref x, ref y, item.OutputShape,
-                        item.HybridStrength / 100.0, item.HybridSideAngle, item.HybridExpansionStart / 100.0);
+                    bool edgeLocked = Engine.StickEdgeTuning.TryApplyOuterEdgeContact(ref x, ref y,
+                        edgeInputX, edgeInputY, item.EffectiveOuterWidthX, item.EffectiveOuterWidthY,
+                        item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
+                        item.InvertX, item.InvertY);
+                    if (!edgeLocked)
+                    {
+                        Engine.DiagonalStability.Apply(ref x, ref y, item.PreparedDiagonal);
+                        Engine.StickOutputTransform.Apply(ref x, ref y, item.OutputShape,
+                            item.HybridStrength / 100.0, item.HybridSideAngle, item.HybridExpansionStart / 100.0);
+                    }
                     Engine.StickEdgeTuning.ApplyMaxOutput(ref x, ref y, item.MaxOutput);
                 }
             }

@@ -633,6 +633,9 @@ namespace PadForge.Common.Input
             if (tuning.CenterOffsetRawY != 0)
                 y = (short)System.Math.Clamp(y + tuning.CenterOffsetRawY, short.MinValue, short.MaxValue);
             if (tuning.Boundary != null) Common.StickBoundary.Reshape(ref x, ref y, tuning.Boundary);
+            // Capture physical rim contact before any inner gate, curve or
+            // temporal filter can shorten or rotate the calibrated vector.
+            short edgeInputX = x, edgeInputY = y;
             if (cleanup != null && tuning.Cleanup.Enabled)
             {
                 if (left)
@@ -653,7 +656,8 @@ namespace PadForge.Common.Input
                     tuning.MaxRangeX, tuning.MaxRangeY, tuning.MaxRangeXNeg, tuning.MaxRangeYNeg,
                     tuning.CurveX, tuning.CurveY, tuning.DeadZoneShape, tuning.RadialCurve, tuning.ArmCurve, tuning.CenterBlendWidth);
 
-            ApplyStickOutputTuning(ref x, ref y, tuning, cleanup, left, timestamp, frequency, temporaryActive);
+            ApplyStickOutputTuning(ref x, ref y, tuning, cleanup, left, timestamp, frequency, temporaryActive,
+                edgeInputX, edgeInputY);
         }
 
         internal static void CalibrateStickInput(ref short x, ref short y,
@@ -665,7 +669,8 @@ namespace PadForge.Common.Input
         }
 
         private static void ApplyStickOutputTuning(ref short x, ref short y,
-            CompiledStickTuning tuning, StickCleanupRuntime cleanup, bool left, long timestamp, long frequency, bool temporaryActive)
+            CompiledStickTuning tuning, StickCleanupRuntime cleanup, bool left, long timestamp, long frequency, bool temporaryActive,
+            short edgeInputX, short edgeInputY)
         {
             if (tuning.ApplyAxisTuning)
                 StickOutputTransform.ApplyAxisTuning(ref x, ref y,
@@ -683,11 +688,18 @@ namespace PadForge.Common.Input
 
             double widthX = temporaryActive ? tuning.TemporaryEdges.WidthX : tuning.OuterWidthX;
             double widthY = temporaryActive ? tuning.TemporaryEdges.WidthY : tuning.OuterWidthY;
-            if (widthX != 0 || widthY != 0)
-                StickEdgeTuning.ApplyOuterEdges(ref x, ref y, widthX, widthY);
-            if (tuning.Diagonal.Active)
-                DiagonalStability.Apply(ref x, ref y, in tuning.Diagonal);
-            StickOutputTransform.Apply(ref x, ref y, in tuning.OutputGeometry);
+            bool edgeLocked = (widthX != 0 || widthY != 0)
+                && StickEdgeTuning.TryApplyOuterEdgeContact(ref x, ref y, edgeInputX, edgeInputY,
+                    widthX, widthY, tuning.MaxRangeX, tuning.MaxRangeY,
+                    tuning.MaxRangeXNeg, tuning.MaxRangeYNeg, tuning.InvertX, tuning.InvertY);
+            if (!edgeLocked)
+            {
+                if (tuning.Diagonal.Active)
+                    DiagonalStability.Apply(ref x, ref y, in tuning.Diagonal);
+                StickOutputTransform.Apply(ref x, ref y, in tuning.OutputGeometry);
+            }
+            // A successful edge lock is final directionally. Only the explicit
+            // maximum-output cap can reduce its magnitude.
             if (tuning.MaxOutput != 100)
                 StickEdgeTuning.ApplyMaxOutput(ref x, ref y, tuning.MaxOutput);
         }

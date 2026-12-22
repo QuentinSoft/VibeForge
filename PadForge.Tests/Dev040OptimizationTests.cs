@@ -132,8 +132,8 @@ namespace PadForge.Tests
         [Fact]
         public void VibeForgePublicVersionIsSeparateFromInheritedIdentity()
         {
-            Assert.Equal("1.1.1", BuildIdentity.VibeForgeReleaseVersion);
-            Assert.StartsWith("1.1.1", BuildIdentity.VibeForgeDisplay);
+            Assert.Equal("1.1.2", BuildIdentity.VibeForgeReleaseVersion);
+            Assert.StartsWith("1.1.2", BuildIdentity.VibeForgeDisplay);
             var window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
             Assert.Contains("Services.BuildIdentity.VibeForgeReleaseVersion", window);
             Assert.Contains("Services.BuildIdentity.VibeForgeDisplay", window);

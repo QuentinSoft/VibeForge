@@ -47,12 +47,17 @@ namespace PadForge.ViewModels
 
             StickOutputTransform.ApplyAxisTuning(ref x, ref y, item.GainX, item.GainY, item.InvertX, item.InvertY);
             var afterGain = new StickDiagnosticAxes(x, y);
-            StickEdgeTuning.ApplyOuterEdges(ref x, ref y, item.EffectiveOuterWidthX, item.EffectiveOuterWidthY);
+            bool edgeLocked = StickEdgeTuning.TryApplyOuterEdgeContact(ref x, ref y,
+                calibrated.X, calibrated.Y, item.EffectiveOuterWidthX, item.EffectiveOuterWidthY,
+                item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
+                item.InvertX, item.InvertY);
             var afterEdges = new StickDiagnosticAxes(x, y);
-            DiagonalStability.Apply(ref x, ref y, item.PreparedDiagonal);
+            if (!edgeLocked)
+                DiagonalStability.Apply(ref x, ref y, item.PreparedDiagonal);
             var afterDiagonal = new StickDiagnosticAxes(x, y);
-            StickOutputTransform.Apply(ref x, ref y, item.OutputShape,
-                item.HybridStrength / 100.0, item.HybridSideAngle, item.HybridExpansionStart / 100.0);
+            if (!edgeLocked)
+                StickOutputTransform.Apply(ref x, ref y, item.OutputShape,
+                    item.HybridStrength / 100.0, item.HybridSideAngle, item.HybridExpansionStart / 100.0);
             var afterGeometry = new StickDiagnosticAxes(x, y);
             StickEdgeTuning.ApplyMaxOutput(ref x, ref y, item.MaxOutput);
 
@@ -85,6 +90,7 @@ namespace PadForge.ViewModels
                     AfterCalibration = calibrated,
                     AfterDeadzoneAndResponseCurve = afterDeadzone,
                     AfterGain = afterGain,
+                    OuterEdgeContactLocked = edgeLocked,
                     AfterOuterEdges = afterEdges,
                     AfterDiagonalStability = afterDiagonal,
                     AfterOutputShape = afterGeometry,

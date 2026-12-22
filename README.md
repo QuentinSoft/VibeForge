@@ -15,12 +15,14 @@ VibeForge is an independent, controller-focused fork of [PadForge](https://githu
 - Six response curve presets, editable custom curves, axis sensitivity, inversion, and anti-deadzone.
 - Optional axis smoothing, spatial center-deadzone smoothing, jitter filtering, and anti-snapback.
 - Advanced three-point inner deadzone arm shaping and configurable diagonal stability.
-- Independent permanent outer-edge settings and temporary overrides activated by a selected controller button, with configurable duration and a preview in the monitor.
+- Independent permanent outer-edge settings and timed button overrides, which lock qualifying full-travel inputs to exact cardinal directions without changing interior inputs. Both modes use the same inward-fading monitor guides.
 - Local profiles for switching between different tuning configurations, plus built-in Rocket League starting profiles.
 - Xbox and PlayStation virtual controller output with HIDMaestro, and optional automatic physical-controller hiding through HidHide to help prevent double input.
 - A built-in offline Rocket League setup and tuning guide.
 
 Full precision tuning is designed for Xbox and PlayStation virtual outputs. Actual controller, driver and game compatibility may vary.
+
+Outer-edge correction uses the calibrated input rim before inner-deadzone and response-curve processing. A qualifying contact overrides subsequent directional shaping; the configured maximum output still limits magnitude. Calibrate the physical stick boundary if it does not reach the full-travel rim.
 
 ## Download and setup
 
@@ -77,7 +79,7 @@ On Windows, install the .NET 10 SDK (see [global.json](global.json)) and use Pow
 
 The script runs the focused VibeForge validation suite and managed tuning benchmarks before packaging the release. Successful packages and SHA-256 files are written to `publish_output/`. The managed microbenchmarks measure the tuning pipeline, not controller-to-game latency.
 
-The About page shows the VibeForge public version (1.1.1 for this release); inherited assembly identity is retained for compatibility.
+The About page shows the VibeForge public version (1.1.2 for this release); inherited assembly identity is retained for compatibility.
 
 The default release retains the inherited language set. For the optional smaller build with US/UK English and Dutch only, use:
 

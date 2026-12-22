@@ -5127,21 +5127,53 @@
                                                           Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.65" Opacity="0.7"/>
                                                     <Rectangle Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.8" Fill="Transparent"/>
                                                     <Canvas ClipToBounds="True" Width="200" Height="200" IsHitTestVisible="False">
+                                                        <Canvas.Resources>
+                                                            <!-- Visual guide only: fully transparent near neutral, progressively
+                                                                 clearer toward the circular full-travel border. Use the same
+                                                                 fixed plot coordinates for both modes and independent widths. -->
+                                                            <RadialGradientBrush x:Key="OuterEdgeGuideFade" MappingMode="Absolute"
+                                                                                 Center="100,100" GradientOrigin="100,100"
+                                                                                 RadiusX="100" RadiusY="100">
+                                                                <GradientStop Color="#00000000" Offset="0"/>
+                                                                <GradientStop Color="#00000000" Offset="0.16"/>
+                                                                <GradientStop Color="#23000000" Offset="0.42"/>
+                                                                <GradientStop Color="#87000000" Offset="0.73"/>
+                                                                <GradientStop Color="#FF000000" Offset="1"/>
+                                                            </RadialGradientBrush>
+                                                        </Canvas.Resources>
                                                         <!-- Angular sectors are measured in the processed stick frame. -->
                                                         <Path Data="{Binding DiagonalCoverageGeometry}" Fill="{DynamicResource EmberHotBrush}"
                                                               Stroke="{DynamicResource EmberDeep5ABrush}" StrokeThickness="0.5" Opacity="0.12"/>
                                                         <Path Data="{Binding DiagonalCoreGeometry}" Fill="{DynamicResource EmberHotBrush}" Opacity="0.09"/>
                                                         <Path Data="{Binding DiagonalGuideGeometry}" Stroke="{DynamicResource EmberHotBrush}"
                                                               StrokeThickness="0.85" StrokeDashArray="5 2" Opacity="0.9"/>
-                                                        <!-- Configured outer and inner gates have separate visual weights. -->
-                                                        <Path Data="{Binding OuterEdgeRegionGeometry}" Fill="{DynamicResource DeadZoneFaintFillBrush}"
-                                                              Stroke="{DynamicResource EmberDeep5ABrush}" StrokeThickness="0.45">
+                                                        <!-- Permanent and temporary outer guides use identical fills and fades.
+                                                             During an override, show only the temporary guide, not the replaced widths. -->
+                                                        <Path Data="{Binding OuterEdgeRegionGeometry}" Fill="{DynamicResource DeadZoneFillBrush}"
+                                                              Width="200" Height="200" Stretch="None"
+                                                              OpacityMask="{StaticResource OuterEdgeGuideFade}">
                                                             <Path.Style>
                                                                 <Style TargetType="Path">
                                                                     <Setter Property="Opacity" Value="1"/>
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding TemporaryEdgesActive}" Value="True">
-                                                                            <Setter Property="Opacity" Value="0.3"/>
+                                                                            <Setter Property="Opacity" Value="0"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Path.Style>
+                                                        </Path>
+                                                        <Path Data="{Binding TemporaryEdgeRegionGeometry}" Fill="{DynamicResource DeadZoneFillBrush}"
+                                                              Width="200" Height="200" Stretch="None"
+                                                              OpacityMask="{StaticResource OuterEdgeGuideFade}">
+                                                            <Path.Style>
+                                                                <Style TargetType="Path">
+                                                                    <!-- Faint filled preview while armed; same appearance as permanent
+                                                                         edges when active. Only opacity changes, never layout. -->
+                                                                    <Setter Property="Opacity" Value="0.45"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding TemporaryEdgesActive}" Value="True">
+                                                                            <Setter Property="Opacity" Value="1"/>
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
@@ -5151,22 +5183,6 @@
                                                               Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.45"/>
                                                         <Path Data="{Binding MonitorCenterGate}" Fill="{DynamicResource DeadZoneFillBrush}"
                                                               Stroke="{DynamicResource EmberDeep8CBrush}" StrokeThickness="0.8"/>
-                                                        <Path Data="{Binding TemporaryEdgeRegionGeometry}" StrokeThickness="0.9" StrokeDashArray="2.5 2">
-                                                            <Path.Style>
-                                                                <Style TargetType="Path">
-                                                                    <Setter Property="Stroke" Value="{DynamicResource EmberDeep5ABrush}"/>
-                                                                    <Setter Property="Fill" Value="Transparent"/>
-                                                                    <Setter Property="Opacity" Value="0.8"/>
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding TemporaryEdgesActive}" Value="True">
-                                                                            <Setter Property="Stroke" Value="{DynamicResource EmberHotBrush}"/>
-                                                                            <Setter Property="Fill" Value="{DynamicResource DeadZoneFaintFillBrush}"/>
-                                                                            <Setter Property="Opacity" Value="1"/>
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </Path.Style>
-                                                        </Path>
                                                         <!-- Calibration and processed target are different guides. -->
                                                         <Polygon Points="{Binding BoundaryPolygonPoints}" Fill="Transparent" Stroke="{DynamicResource ColdInput59Brush}"
                                                                  StrokeThickness="0.65" StrokeDashArray="1 2"/>
@@ -5284,7 +5300,9 @@
                                                        Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                             <Border BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
                                                 <StackPanel>
-                                                    <WrapPanel Margin="0,0,0,6">
+                                                    <!-- Configuration-only legend: never bind live trigger status to
+                                                         wrapping text, visibility, or size below the star-sized plot. -->
+                                                    <WrapPanel Margin="0,0,0,6" AutomationProperties.AutomationId="StickMonitorLegend">
                                                         <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center">
                                                             <Rectangle Width="10" Height="8" Fill="{DynamicResource DeadZoneFillBrush}" Stroke="{DynamicResource EmberDeep8CBrush}"
                                                                        Margin="0,0,5,0" VerticalAlignment="Center"/>
@@ -5299,21 +5317,17 @@
                                                         </StackPanel>
                                                         <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center"
                                                                     Visibility="{Binding HasPermanentEdgeRegion, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                            <Rectangle Width="10" Height="8" Fill="{DynamicResource DeadZoneFaintFillBrush}"
-                                                                       Stroke="{DynamicResource EmberDeep5ABrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                            <Rectangle Width="10" Height="8" Fill="{DynamicResource DeadZoneFillBrush}"
+                                                                       Margin="0,0,5,0" VerticalAlignment="Center"/>
                                                             <TextBlock Text="{Binding VibeForge_PermanentEdges, Source={x:Static strings:Strings.Instance}}"
-                                                                       FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,5,0"/>
-                                                            <TextBlock Text="{Binding PermanentEdgesStatus}" FontSize="11"
-                                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                       FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         </StackPanel>
                                                         <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center"
                                                                     Visibility="{Binding TemporaryEdgesEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                            <Rectangle Width="10" Height="8" Fill="Transparent" Stroke="{DynamicResource EmberHotBrush}" StrokeDashArray="2 1"
-                                                                       Margin="0,0,5,0" VerticalAlignment="Center">
-                                                            </Rectangle>
+                                                            <Rectangle Width="10" Height="8" Fill="{DynamicResource DeadZoneFillBrush}" Opacity="0.45"
+                                                                       Margin="0,0,5,0" VerticalAlignment="Center"/>
                                                             <TextBlock Text="{Binding VibeForge_TemporaryEdges, Source={x:Static strings:Strings.Instance}}"
-                                                                       FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,5,0"/>
-                                                            <TextBlock Text="{Binding TemporaryEdgesStatus}" FontSize="11" Foreground="{DynamicResource EmberHotBrush}"/>
+                                                                       FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         </StackPanel>
                                                         <StackPanel Orientation="Horizontal" Margin="0,0,12,4" VerticalAlignment="Center"
                                                                     Visibility="{Binding DiagonalStabilityActive, Converter={StaticResource BoolToVisibilityConverter}}">

@@ -63,52 +63,132 @@ namespace PadForge.Engine
         }
 
         /// <summary>
-        /// Near full travel, softly rotate toward the dominant cardinal axis
-        /// inside its configurable angular region. Width zero is an exact
-        /// no-op. The two widths never compete; the diagonal is unchanged.
-        /// Preserve radial magnitude while rotating, within the output box.
+        /// Standalone transform for a vector already in the full-travel frame.
+        /// The live pipeline uses TryApplyOuterEdgeContact to preserve rim contact
+        /// before inner-deadzone processing. Here, correction occurs when the vector
+        /// reaches the unit-circle border (or lies past it). Within the chosen
+        /// cardinal sector, the entire perpendicular component becomes zero.
+        /// No radial ramp, angular blending, or state retained on release.
+        /// Width denotes minor/major ratio; zero disables that axis. Exact
+        /// equal-component diagonals never choose an arbitrary cardinal.
         /// </summary>
         public static void ApplyOuterEdgesNormalized(ref double x, ref double y,
             double widthX, double widthY)
         {
-            double ax = Math.Abs(x), ay = Math.Abs(y);
-            bool horizontal = ax >= ay;
-            double major = horizontal ? ax : ay, minor = horizontal ? ay : ax;
-            double width = Unit(horizontal ? widthX : widthY, 0);
-            if (width <= 0 || minor <= 0 || major <= 0) return;
-            double ratio = minor / major;
-            if (ratio >= width) return;
-            double squared = ax * ax + ay * ay;
-            if (squared <= 0.65 * 0.65) return;
-            double radius = Math.Sqrt(squared);
-            double angular = 1 - SmoothStep((ratio / width - 0.5) * 2);
-            double radial = SmoothStep((radius - 0.65) / 0.35);
-            double weight = angular * radial;
-            if (weight <= 0) return;
-            minor *= 1 - weight;
-            double scale = radius / Math.Sqrt(major * major + minor * minor);
-            major = Math.Min(1, major * scale);
-            minor = Math.Min(1, minor * scale);
+            if (!TryOuterEdge(x, y, widthX, widthY, false, out bool horizontal)) return;
             if (horizontal)
             {
-                x = Math.CopySign(major, x);
-                y = Math.CopySign(minor, y);
+                x = Math.CopySign(1.0, x);
+                y = 0;
             }
             else
             {
-                x = Math.CopySign(minor, x);
-                y = Math.CopySign(major, y);
+                x = 0;
+                y = Math.CopySign(1.0, y);
             }
         }
 
         public static void ApplyOuterEdges(ref short x, ref short y, double widthX, double widthY)
         {
             if (widthX <= 0 && widthY <= 0) return;
-            double nx = Normalize(x), ny = Normalize(y), ox = nx, oy = ny;
-            ApplyOuterEdgesNormalized(ref nx, ref ny, widthX, widthY);
-            // Do not requantize unchanged samples.
-            if (nx != ox) x = Quantize(nx);
-            if (ny != oy) y = Quantize(ny);
+            double nx = Normalize(x), ny = Normalize(y);
+            if (!TryOuterEdge(nx, ny, widthX, widthY, true, out bool horizontal)) return;
+            // Write the signed endpoints directly: no float/short roundtrip,
+            // no residual perpendicular input, and no asymmetric +/-32767.
+            if (horizontal)
+            {
+                x = x < 0 ? short.MinValue : short.MaxValue;
+                y = 0;
+            }
+            else
+            {
+                y = y < 0 ? short.MinValue : short.MaxValue;
+                x = 0;
+            }
+        }
+
+        /// <summary>
+        /// Final cardinal lock using the calibrated, pre-inner-deadzone input.
+        /// Inner gates, response curves, gains and output geometry can move a
+        /// rim sample inside the unit circle or change its direction. They must
+        /// not decide whether the original stick contacted the rim.
+        /// Max travel is sign-specific; inversion is applied only to the
+        /// selected output direction. On success the caller skips subsequent
+        /// directional shaping, but still applies the configured max output.
+        /// </summary>
+        public static bool TryApplyOuterEdgeContact(ref short x, ref short y,
+            short inputX, short inputY, double widthX, double widthY,
+            double maxX, double maxY, double maxXNeg, double maxYNeg,
+            bool invertX, bool invertY)
+        {
+            if (widthX <= 0 && widthY <= 0) return false;
+
+            // Normalize to the calibrated travel range before testing the
+            // circular input rim that the output-shape transform projects
+            // onto its chosen envelope. Select the physical direction's
+            // range BEFORE applying output inversion.
+            double rangeX = Math.Max(.01, Unit(inputX >= 0 ? maxX : maxXNeg, 100));
+            double rangeY = Math.Max(.01, Unit(inputY >= 0 ? maxY : maxYNeg, 100));
+            double ax = Math.Abs(Normalize(inputX)) / rangeX;
+            double ay = Math.Abs(Normalize(inputY)) / rangeY;
+            if (ax == ay) return false; // neutral and exact diagonals
+
+            bool horizontal = ax > ay;
+            double major = horizontal ? ax : ay, minor = horizontal ? ay : ax;
+            double width = Unit(horizontal ? widthX : widthY, 0);
+            if (width <= 0 || minor > major * width + Epsilon) return false;
+
+            if (ax * ax + ay * ay < 1 - Epsilon)
+            {
+                // A report cell can straddle the mathematical rim. This
+                // is at most one axis count, scaled by the configured range;
+                // do not introduce a percent-wide activation band. Already
+                // cardinal samples strictly inside the rim stay unchanged.
+                if (minor == 0) return false;
+                const double count = 1.0 / 32768.0;
+                double upperX = ax + count / rangeX;
+                double upperY = ay + count / rangeY;
+                if (upperX * upperX + upperY * upperY < 1 - Epsilon) return false;
+            }
+
+            if (horizontal)
+            {
+                x = ((inputX < 0) ^ invertX) ? short.MinValue : short.MaxValue;
+                y = 0;
+            }
+            else
+            {
+                x = 0;
+                y = ((inputY < 0) ^ invertY) ? short.MinValue : short.MaxValue;
+            }
+            return true;
+        }
+
+        private static bool TryOuterEdge(double x, double y,
+            double widthX, double widthY, bool quantized, out bool horizontal)
+        {
+            double ax = Math.Abs(x), ay = Math.Abs(y);
+            horizontal = ax > ay;
+            if (!double.IsFinite(ax) || !double.IsFinite(ay) || ax == ay) return false;
+            double major = horizontal ? ax : ay, minor = horizontal ? ay : ax;
+            // Already cardinal (or neutral) must remain bit-for-bit unchanged,
+            // including partial travel and values one count short of full.
+            if (minor == 0) return false;
+            double width = Unit(horizontal ? widthX : widthY, 0);
+            // Include the configured sector boundary; never act on the diagonal.
+            if (width <= 0 || minor > major * width + Epsilon) return false;
+
+            // Floating-point preview inputs use an exact radius check with only
+            // arithmetic roundoff tolerance. The runtime receives signed 16-bit
+            // values which the earlier stages may truncate. An actual unit-circle
+            // point can therefore be up to one raw count inside on each axis.
+            // Test the upper end of that quantization cell, not a percent-wide
+            // activation band. Exact cardinal partial samples are excluded above.
+            if (ax * ax + ay * ay >= 1 - Epsilon) return true;
+            if (!quantized) return false;
+            const double count = 1.0 / 32768.0;
+            double upperX = Math.Min(1, ax + count), upperY = Math.Min(1, ay + count);
+            return upperX * upperX + upperY * upperY >= 1 - Epsilon;
         }
 
         /// <summary>Scale the entire final envelope, preserving direction
@@ -133,14 +213,7 @@ namespace PadForge.Engine
 
         private static double Unit(double percent, double fallback)
             => Math.Clamp(double.IsFinite(percent) ? percent : fallback, 0, 100) / 100;
-        private static double SmoothStep(double t)
-        {
-            t = Math.Clamp(t, 0, 1);
-            return t * t * (3 - 2 * t);
-        }
         private static double Normalize(short value)
             => value == short.MaxValue ? 1 : value / 32768.0;
-        private static short Quantize(double value)
-            => (short)Math.Clamp(Math.Round(value * 32768.0), short.MinValue, short.MaxValue);
     }
 }

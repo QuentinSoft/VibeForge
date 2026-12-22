@@ -882,7 +882,9 @@ namespace PadForge.ViewModels
                 foreach (var direction in BoundaryDirections)
                 {
                     double x = direction.X, y = direction.Y;
-                    Engine.StickEdgeTuning.ApplyOuterEdgesNormalized(ref x, ref y, widthX, widthY);
+                    // Draw the envelope reached before the edge lock, not a
+                    // polygon joining discontinuous snapped outputs. The filled
+                    // cardinal sectors already indicate the lock directions.
                     Engine.DiagonalStability.ApplyNormalized(ref x, ref y, in _preparedDiagonal);
                     Engine.StickOutputTransform.ApplyNormalized(ref x, ref y, in geometry);
                     Engine.StickEdgeTuning.ApplyMaxOutputNormalized(ref x, ref y, MaxOutput);
@@ -1228,12 +1230,13 @@ namespace PadForge.ViewModels
             }
         }
 
-        // Faint overlay for the pre-output-shape cardinal tuning region.
+        // Angular guide for the pre-output-shape cardinal sector (not an inner gate).
         public Geometry OuterEdgeRegionGeometry =>
             HasPermanentEdgeRegion ? BuildEdgeRegion(OuterWidthX, OuterWidthY) : Geometry.Empty;
 
-        // A separate ghost outline is visible before activation, without
-        // altering the live output or the normal edge geometry.
+        // Same angular geometry as permanent outer edges. The monitor draws
+        // a faint filled preview while armed and the full fill during activation;
+        // the preview itself never changes the live output.
         public Geometry TemporaryEdgeRegionGeometry =>
             SupportsOutputShape && TemporaryEdgesEnabled
                 ? BuildEdgeRegion(TemporaryWidthX, TemporaryWidthY) : Geometry.Empty;
@@ -1252,10 +1255,11 @@ namespace PadForge.ViewModels
                 AddDzWedge(wedges, 100, 100, 100 - wy, 0, 100 + wy, 0);
                 AddDzWedge(wedges, 100, 100, 100 + wy, 200, 100 - wy, 200);
             }
-            var region = new CombinedGeometry(GeometryCombineMode.Exclude, wedges,
-                new EllipseGeometry(new Point(100, 100), 65, 65));
-            region.Freeze();
-            return region;
+            // The wedge shows the configured angular sector all the way to
+            // the center. The plot fades it inward as a visual direction guide;
+            // runtime correction starts only at the calibrated full-travel rim.
+            wedges.Freeze();
+            return wedges;
         }
 
         private static void AddDzWedge(PathGeometry geo,

@@ -58,7 +58,7 @@ namespace PadForge.Services
 
         // VibeForge's public version is independent of the inherited
         // assembly identity, which remains stable for internal compatibility.
-        internal const string VibeForgeReleaseVersion = "1.1.1";
+        internal const string VibeForgeReleaseVersion = "1.1.2";
 
         internal static string VibeForgeDisplay =>
             BuildNumber > 0 && Commit.Length > 0

@@ -86,20 +86,21 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void WidthTransitionPreservesDirectionAndTravelWithoutJump()
+        public void FullTravelSectorLocksToCardinalAndOutsideSectorIsUnchanged()
         {
-            double previousMinor = 0;
-            for (int i = 0; i <= 500; i++)
+            // DEV048 explicitly replaces the former angular/radial ramp.
+            // A contact within (including on) the width boundary is exact;
+            // immediately outside the sector, the original point is retained.
+            for (int i = 0; i <= 800; i++)
             {
                 double ratio = i / 1000.0;
                 double x = 1 / Math.Sqrt(1 + ratio * ratio), y = x * ratio;
+                var original = (x, y);
                 StickEdgeTuning.ApplyOuterEdgesNormalized(ref x, ref y, 50, 0);
-                Assert.InRange(x, 0, 1);
-                Assert.InRange(y, 0, 1);
-                Assert.Equal(1d, Math.Sqrt(x * x + y * y), 10);
-                Assert.True(y >= previousMinor - 1e-10);
-                Assert.InRange(y - previousMinor, -1e-10, .01);
-                previousMinor = y;
+                if (ratio <= .5)
+                    Assert.Equal((1d, 0d), (x, y));
+                else
+                    Assert.Equal(original, (x, y));
             }
         }
 
@@ -150,11 +151,13 @@ namespace PadForge.Tests
             {
                 short x = (short)random.Next(-32768, 32768);
                 short y = (short)random.Next(-32768, 32768);
+                short rawX = x, rawY = y;
                 var output = new Gamepad { ThumbLX = x, ThumbLY = y };
                 InputManager.ApplyPadSettingTuningForTest(ref output, ps);
                 InputManager.ApplyPreviewDeadzone(ref x, ref y, 10, 20, 0, 0, 0,
                     100, 100, 100, 100, null, null, shape, null);
-                StickEdgeTuning.ApplyOuterEdges(ref x, ref y, 35, 20);
+                StickEdgeTuning.TryApplyOuterEdgeContact(ref x, ref y, rawX, rawY, 35, 20,
+                    100, 100, 100, 100, false, false);
                 StickEdgeTuning.ApplyMaxOutput(ref x, ref y, 76);
                 Assert.Equal(x, output.ThumbLX);
                 Assert.Equal(y, output.ThumbLY);
