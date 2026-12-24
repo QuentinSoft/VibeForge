@@ -286,7 +286,7 @@ namespace PadForge.Tests
             var service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             Assert.Contains("Gamepad? combinedStickOutput = _inputManager.IsRunning", service);
             Assert.Contains("is VirtualControllerType.Xbox or VirtualControllerType.PlayStation", service);
-            Assert.Contains("edgeMask, combinedStickOutput);", service);
+            Assert.Contains("edgeMask, combinedStickOutput, monitorOnly: monitorOnly);", service);
         }
 
         [Fact]
