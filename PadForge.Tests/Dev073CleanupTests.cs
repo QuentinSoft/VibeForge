@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -57,6 +58,26 @@ namespace PadForge.Tests
         }
 
         [Fact]
+        public void StickMonitorGuidesDoNotReuseRasterCacheAcrossStickSelection()
+        {
+            XNamespace xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
+            var page = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml"));
+            var live = Assert.Single(page.Descendants(), e => (string)e.Attribute(xaml + "Name") == "StickLivePane");
+            Assert.Equal("{Binding SelectedStickConfig}", (string)live.Attribute("Content"));
+            var plot = Assert.Single(live.Descendants(), e => (string)e.Attribute("AutomationProperties.AutomationId") == "StickMonitorPlot");
+            Assert.Contains(plot.Descendants(), e => (string)e.Attribute("Data") == "{Binding DiagonalCoverageGeometry}");
+            Assert.Contains(plot.Descendants(), e => (string)e.Attribute("Data") == "{Binding OuterEdgeRegionGeometry}");
+            Assert.Contains(plot.Descendants(), e => (string)e.Attribute("Data") == "{Binding TemporaryEdgeRegionGeometry}");
+            // The plot and its ancestors must not rasterize the changing guide bindings.
+            Assert.DoesNotContain(plot.DescendantsAndSelf(), e =>
+                e.Attribute("CacheMode") != null || e.Name.LocalName.EndsWith(".CacheMode") ||
+                e.Name.LocalName == "BitmapCache");
+            Assert.DoesNotContain(plot.Ancestors(), e =>
+                e.Attribute("CacheMode") != null ||
+                System.Linq.Enumerable.Any(e.Elements(), child => child.Name.LocalName.EndsWith(".CacheMode")));
+        }
+
+        [Fact]
         public void UiKeepsOneVibingToggleAndOneProfileSwitchSettingWithoutHistory()
         {
             string shell = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml");
@@ -69,7 +90,6 @@ namespace PadForge.Tests
             Assert.DoesNotContain("EnableAutoProfileSwitching", profiles);
             Assert.Contains("IsChecked=\"{Binding EnableAutoProfileSwitching, Mode=TwoWay}\"", settings);
             Assert.DoesNotContain("StickProfileTools", pad);
-            Assert.Contains("BitmapCache RenderAtScale", pad);
         }
     }
 }

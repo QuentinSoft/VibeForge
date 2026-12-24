@@ -5152,9 +5152,8 @@
                                                     <Rectangle Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.8" Fill="Transparent"/>
                                                     <Canvas ClipToBounds="True" Width="200" Height="200" IsHitTestVisible="False"
                                                             Visibility="{Binding IsChecked, ElementName=StickMonitorGuideLayer, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                        <Canvas.CacheMode>
-                                                            <BitmapCache RenderAtScale="2"/>
-                                                        </Canvas.CacheMode>
+                                                        <!-- Keep changing stick guides vector-rendered. A bitmap cache can
+                                                             retain the previous stick until another live frame redraws it. -->
                                                         <Canvas.Resources>
                                                             <!-- Visual guide only: fully transparent near neutral, progressively
                                                                  clearer toward the circular full-travel border. Use the same
