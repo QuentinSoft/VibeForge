@@ -92,7 +92,9 @@ namespace PadForge.Common.Input
         public static ProfileData PendingDefaultSnapshot { get; set; }
 
         /// <summary>Whether auto-switching profiles based on foreground application is enabled.</summary>
-        public static bool EnableAutoProfileSwitching { get; set; }
+        public static bool EnableAutoProfileSwitching { get; set; } = true;
+        public static bool AutoProfileOnLaunch { get; set; } = true;
+        public static bool AutoVibingOnGameLaunch { get; set; }
 
         /// <summary>Whether Automation is on (#600): outside programs reach
         /// PadForge through its pipes, as the old External Control switch of

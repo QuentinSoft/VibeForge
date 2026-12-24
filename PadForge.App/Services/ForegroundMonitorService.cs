@@ -67,8 +67,19 @@ namespace PadForge.Services
         /// Checks the foreground window process against all profile executable paths.
         /// Only fires <see cref="ProfileSwitchRequired"/> when the matched profile changes.
         /// </summary>
+        private bool _launchMode;
         public void CheckForegroundWindow()
         {
+            if (SettingsManager.AutoProfileOnLaunch)
+            {
+                _launchMode = true;
+                return;
+            }
+            if (_launchMode)
+            {
+                _launchMode = false;
+                InvalidateCache();
+            }
             if (!SettingsManager.EnableAutoProfileSwitching)
                 return;
 

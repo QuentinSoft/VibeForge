@@ -54,6 +54,7 @@ namespace PadForge.Common
             public double PeakMag;   // normalized 0..1 OUT deflection
             public double AgeMs;
             public bool HasPeak;
+            public double LastX = double.NaN, LastY = double.NaN;
             public long LastTimestamp;
         }
 
@@ -88,7 +89,7 @@ namespace PadForge.Common
             };
             void RefreshTimer()
             {
-                if (canvas.IsLoaded && canvas.IsVisible)
+                if (canvas.IsLoaded && canvas.IsVisible && !AmbientMotionProbe.Instance.IsWindowMinimized && !AmbientMotionProbe.Instance.IsWindowHidden)
                 {
                     if (!state.Timer.IsEnabled)
                     {
@@ -96,12 +97,36 @@ namespace PadForge.Common
                         state.Timer.Start();
                     }
                 }
-                else state.Timer.Stop();
+                else
+                {
+                    if (state.Timer.IsEnabled) Reset(canvas, state);
+                    state.Timer.Stop();
+                }
             }
-            canvas.Loaded += (_, _) => RefreshTimer();
+            bool observing = false;
+            EventHandler onRenderability = (_, _) => RefreshTimer();
+            void Attach()
+            {
+                if (!observing)
+                {
+                    AmbientMotionProbe.Instance.RenderabilityChanged += onRenderability;
+                    observing = true;
+                }
+                RefreshTimer();
+            }
+            canvas.Loaded += (_, _) => Attach();
             canvas.IsVisibleChanged += (_, _) => RefreshTimer();
-            canvas.Unloaded += (_, _) => state.Timer.Stop();
-            RefreshTimer();
+            canvas.Unloaded += (_, _) =>
+            {
+                if (observing)
+                {
+                    AmbientMotionProbe.Instance.RenderabilityChanged -= onRenderability;
+                    observing = false;
+                }
+                state.Timer.Stop();
+                Reset(canvas, state);
+            };
+            if (canvas.IsLoaded) Attach();
             // A look put on while the plot shows gives the tick its tone.
             PadForge.Common.Themes.ThemeTokens.Follow(canvas, () => state.Tick.Stroke = PadForge.Common.Themes.ThemeLook.TrailBrush);
             // Stick config change = template rebind: forget the old stick's peak.
@@ -124,11 +149,18 @@ namespace PadForge.Common
                 s.PeakMag = mag;
                 s.AgeMs = 0;
                 s.HasPeak = true;
-                double angle = Math.Atan2(dy, dx); // y-down frame matches the plot
-                s.Tick.X1 = Center + TickInner * Math.Cos(angle);
-                s.Tick.Y1 = Center + TickInner * Math.Sin(angle);
-                s.Tick.X2 = Center + TickOuter * Math.Cos(angle);
-                s.Tick.Y2 = Center + TickOuter * Math.Sin(angle);
+                if (s.LastX != dx || s.LastY != dy)
+                {
+                    s.LastX = dx; s.LastY = dy;
+                    // Unit vector directly, no atan/cos/sin, and no new layout
+                    // work on a stationary hold.
+                    double length = Math.Sqrt(dx * dx + dy * dy);
+                    double ux = dx / length, uy = dy / length;
+                    s.Tick.X1 = Center + TickInner * ux;
+                    s.Tick.Y1 = Center + TickInner * uy;
+                    s.Tick.X2 = Center + TickOuter * ux;
+                    s.Tick.Y2 = Center + TickOuter * uy;
+                }
                 s.Tick.Opacity = 1;
                 WriteReadout(canvas, s.PeakMag);
                 return;
@@ -177,7 +209,7 @@ namespace PadForge.Common
             if (GetReadout(canvas) is TextBlock tb)
             {
                 int pct = Math.Clamp((int)Math.Round(mag * 100), 0, 100);
-                tb.Text = s_pctStrings[pct];
+                if (tb.Text != s_pctStrings[pct]) tb.Text = s_pctStrings[pct];
             }
         }
     }

@@ -5071,6 +5071,14 @@
                                   Content="{Binding VibeForge_LinkSticks, Source={x:Static strings:Strings.Instance}}"
                                   ToolTip="{Binding VibeForge_LinkSticksHint, Source={x:Static strings:Strings.Instance}}"
                                   Margin="0,0,16,0"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <RadioButton x:Name="StickBasicMode" Content="Basic" GroupName="VibeForgeStickEditorMode"
+                                         IsChecked="True" ToolTip="Show common settings. Expert settings remain applied."
+                                         AutomationProperties.AutomationId="StickBasicMode" Margin="0,0,10,0"/>
+                            <RadioButton x:Name="StickExpertMode" Content="Expert" GroupName="VibeForgeStickEditorMode"
+                                         IsChecked="False" ToolTip="Show all tuning sections"
+                                         AutomationProperties.AutomationId="StickExpertMode"/>
+                        </StackPanel>
                         <!-- Import/export the selected stick here, outside the scrolling settings. -->
                         <WrapPanel DataContext="{Binding SelectedStickConfig}"
                                    VerticalAlignment="Center"
@@ -5114,8 +5122,24 @@
                                                            FontSize="7" Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                 <TextBlock Text="+X" HorizontalAlignment="Right" VerticalAlignment="Center"
                                                            FontSize="7" Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                                <Grid Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Setter Property="ClipToBounds" Value="True"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Value, ElementName=StickMonitorZoom}" Value="1">
+                                                                    <Setter Property="ClipToBounds" Value="False"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
                                                 <Grid Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                       AutomationProperties.AutomationId="StickMonitorPlot">
+                                                    <Grid.RenderTransform>
+                                                        <ScaleTransform CenterX="100" CenterY="100"
+                                                                        ScaleX="{Binding Value, ElementName=StickMonitorZoom, FallbackValue=1}"
+                                                                        ScaleY="{Binding Value, ElementName=StickMonitorZoom, FallbackValue=1}"/>
+                                                    </Grid.RenderTransform>
                                                     <!-- Subtle grid, plot frame, and two radial references. -->
                                                     <Path Data="M 50,0 L 50,200 M 150,0 L 150,200 M 0,50 L 200,50 M 0,150 L 200,150"
                                                           Stroke="{DynamicResource RadarGridBrush}" StrokeThickness="0.55"/>
@@ -5126,7 +5150,11 @@
                                                     <Path Data="M 100,0 L 100,200 M 0,100 L 200,100"
                                                           Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.65" Opacity="0.7"/>
                                                     <Rectangle Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.8" Fill="Transparent"/>
-                                                    <Canvas ClipToBounds="True" Width="200" Height="200" IsHitTestVisible="False">
+                                                    <Canvas ClipToBounds="True" Width="200" Height="200" IsHitTestVisible="False"
+                                                            Visibility="{Binding IsChecked, ElementName=StickMonitorGuideLayer, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                        <Canvas.CacheMode>
+                                                            <BitmapCache RenderAtScale="2"/>
+                                                        </Canvas.CacheMode>
                                                         <Canvas.Resources>
                                                             <!-- Visual guide only: fully transparent near neutral, progressively
                                                                  clearer toward the circular full-travel border. Use the same
@@ -5220,10 +5248,22 @@
                                                     </Canvas>
                                                     <!-- Optional motion history and always-available peak hold. -->
                                                     <Canvas Width="200" Height="200" ClipToBounds="True" IsHitTestVisible="False"
-                                                            common:StickTrailBehavior.IsEnabled="{Binding IsChecked, ElementName=StickMonitorTrailToggle}"/>
+                                                            common:StickTrailBehavior.IsEnabled="{Binding IsChecked, ElementName=StickMonitorTrailToggle}"
+                                                            common:StickTrailBehavior.ShowRaw="{Binding IsChecked, ElementName=StickMonitorRawLayer}"
+                                                            common:StickTrailBehavior.ShowOutput="{Binding IsChecked, ElementName=StickMonitorOutputLayer}"/>
                                                     <Canvas Width="200" Height="200" IsHitTestVisible="False"
                                                             common:StickPeakHoldBehavior.IsEnabled="True"
-                                                            common:StickPeakHoldBehavior.Readout="{Binding ElementName=PeakReadout}"/>
+                                                            common:StickPeakHoldBehavior.Readout="{Binding ElementName=PeakReadout}">
+                                                        <Canvas.Style>
+                                                            <Style TargetType="Canvas">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsChecked, ElementName=StickMonitorOutputLayer}" Value="False">
+                                                                        <Setter Property="Opacity" Value="0"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Canvas.Style>
+                                                    </Canvas>
                                                     <Canvas Width="200" Height="200" IsHitTestVisible="False">
                                                         <!-- Exact marker centers, including ±1. The translation
                                                              offsets the marker without clamping its center inward. -->
@@ -5231,22 +5271,56 @@
                                                               Y1="{Binding RawPosY, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
                                                               X2="{Binding LiveX, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
                                                               Y2="{Binding LiveY, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
-                                                              Stroke="{DynamicResource ColdInput59Brush}" StrokeThickness="0.7" StrokeDashArray="1 2"/>
+                                                              Stroke="{DynamicResource ColdInput59Brush}" StrokeThickness="0.7" StrokeDashArray="1 2">
+                                                            <Line.Style>
+                                                                <Style TargetType="Line">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Style.Triggers>
+                                                                        <MultiDataTrigger>
+                                                                            <MultiDataTrigger.Conditions>
+                                                                                <Condition Binding="{Binding IsChecked, ElementName=StickMonitorRawLayer}" Value="True"/>
+                                                                                <Condition Binding="{Binding IsChecked, ElementName=StickMonitorOutputLayer}" Value="True"/>
+                                                                            </MultiDataTrigger.Conditions>
+                                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                                        </MultiDataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Line.Style>
+                                                        </Line>
                                                         <Ellipse Width="11" Height="11" Fill="Transparent"
                                                                  Stroke="{DynamicResource ColdInputBrush}" StrokeThickness="1.1"
-                                                                 Canvas.Left="{Binding RawPosX, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
-                                                                 Canvas.Top="{Binding RawPosY, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
+                                                                 Canvas.Left="-5.5" Canvas.Top="-5.5"
+                                                                 Visibility="{Binding IsChecked, ElementName=StickMonitorRawLayer, Converter={StaticResource BoolToVisibilityConverter}}"
                                                                  AutomationProperties.AutomationId="StickMonitorRawMarker">
-                                                            <Ellipse.RenderTransform><TranslateTransform X="-5.5" Y="-5.5"/></Ellipse.RenderTransform>
+                                                            <Ellipse.RenderTransform>
+                                                                <TranslateTransform X="{Binding RawPosX, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
+                                                                                    Y="{Binding RawPosY, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"/>
+                                                            </Ellipse.RenderTransform>
                                                         </Ellipse>
                                                         <Ellipse Width="6" Height="6" Fill="{DynamicResource EmberHotBrush}"
                                                                  Stroke="{DynamicResource EmberDeepBrush}" StrokeThickness="0.65"
-                                                                 Canvas.Left="{Binding LiveX, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
-                                                                 Canvas.Top="{Binding LiveY, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
+                                                                 Canvas.Left="-3" Canvas.Top="-3"
+                                                                 Visibility="{Binding IsChecked, ElementName=StickMonitorOutputLayer, Converter={StaticResource BoolToVisibilityConverter}}"
                                                                  AutomationProperties.AutomationId="StickMonitorOutputMarker">
-                                                            <Ellipse.RenderTransform><TranslateTransform X="-3" Y="-3"/></Ellipse.RenderTransform>
+                                                            <Ellipse.RenderTransform>
+                                                                <TranslateTransform X="{Binding LiveX, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"
+                                                                                    Y="{Binding LiveY, Converter={StaticResource NormToCanvasConverter}, ConverterParameter='200,0'}"/>
+                                                            </Ellipse.RenderTransform>
                                                         </Ellipse>
                                                     </Canvas>
+                                                </Grid>
+                                                    <!-- Remains fixed when the plot is magnified. -->
+                                                    <Rectangle Stroke="{DynamicResource SteelLineBrush}" StrokeThickness="0.8" Fill="Transparent" IsHitTestVisible="False">
+                                                        <Rectangle.Style>
+                                                            <Style TargetType="Rectangle">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Value, ElementName=StickMonitorZoom}" Value="1">
+                                                                        <Setter Property="Opacity" Value="0"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Rectangle.Style>
+                                                    </Rectangle>
                                                 </Grid>
                                             </Grid>
                                         </Viewbox>
@@ -5257,6 +5331,7 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                     <ColumnDefinition Width="*"/>
                                                     <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*" MinWidth="58"/>
                                                 </Grid.ColumnDefinitions>
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="Auto"/>
@@ -5267,28 +5342,37 @@
                                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                 <TextBlock Grid.Column="2" Text="Y" TextAlignment="Right" FontSize="12"
                                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                                <TextBlock Grid.Column="3" Text="Angle" TextAlignment="Right" FontSize="12"
+                                                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                           ToolTip="Right = 0°, up = +90°, left = ±180°, down = −90°. Near the center, angle is undefined."/>
                                                 <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,8,2">
                                                     <Ellipse Width="9" Height="9" Stroke="{DynamicResource ColdInputBrush}" StrokeThickness="1.5"
                                                              Margin="0,0,6,0" VerticalAlignment="Center"/>
                                                     <TextBlock Text="{Binding Instr_Raw, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource ColdBrush}"/>
                                                 </StackPanel>
                                                 <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,6,0,2" TextAlignment="Right"
-                                                           Typography.NumeralAlignment="Tabular" FontSize="15" Foreground="{DynamicResource ColdBrush}"
+                                                           Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource ColdBrush}"
                                                            Text="{Binding MonitorInputX}" ToolTip="{Binding InDisplayX, Mode=OneWay}"/>
                                                 <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,6,0,2" TextAlignment="Right"
-                                                           Typography.NumeralAlignment="Tabular" FontSize="15" Foreground="{DynamicResource ColdBrush}"
+                                                           Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource ColdBrush}"
                                                            Text="{Binding MonitorInputY}" ToolTip="{Binding InDisplayY, Mode=OneWay}"/>
+                                                <TextBlock Grid.Row="1" Grid.Column="3" Margin="0,6,0,2" TextAlignment="Right"
+                                                           Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource ColdBrush}"
+                                                           Text="{Binding MonitorInputAngle}" AutomationProperties.AutomationId="StickMonitorRawAngle"/>
                                                 <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,4,8,0">
                                                     <Ellipse Width="7" Height="7" Fill="{DynamicResource EmberHotBrush}"
                                                              Margin="1,0,7,0" VerticalAlignment="Center"/>
                                                     <TextBlock Text="{Binding Instr_Out, Source={x:Static strings:Strings.Instance}}" Foreground="{DynamicResource EmberHotBrush}"/>
                                                 </StackPanel>
                                                 <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,4,0,0" TextAlignment="Right"
-                                                           Typography.NumeralAlignment="Tabular" FontSize="15" Foreground="{DynamicResource EmberHotBrush}"
+                                                           Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource EmberHotBrush}"
                                                            Text="{Binding MonitorOutputX}" ToolTip="{Binding OutDisplayX, Mode=OneWay}"/>
                                                 <TextBlock Grid.Row="2" Grid.Column="2" Margin="0,4,0,0" TextAlignment="Right"
-                                                           Typography.NumeralAlignment="Tabular" FontSize="15" Foreground="{DynamicResource EmberHotBrush}"
+                                                           Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource EmberHotBrush}"
                                                            Text="{Binding MonitorOutputY}" ToolTip="{Binding OutDisplayY, Mode=OneWay}"/>
+                                                <TextBlock Grid.Row="2" Grid.Column="3" Margin="0,4,0,0" TextAlignment="Right"
+                                                           Typography.NumeralAlignment="Tabular" FontSize="13" Foreground="{DynamicResource EmberHotBrush}"
+                                                           Text="{Binding MonitorOutputAngle}" AutomationProperties.AutomationId="StickMonitorOutputAngle"/>
                                             </Grid>
                                             <TextBlock Text="{Binding VibeForge_MonitorNormalized, Source={x:Static strings:Strings.Instance}}"
                                                        TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
@@ -5338,6 +5422,28 @@
                                                                        FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         </StackPanel>
                                                     </WrapPanel>
+                                                    <Expander Header="Display options" Margin="0,0,0,4">
+                                                        <StackPanel Margin="0,6,0,0">
+                                                    <WrapPanel Margin="0,0,0,4">
+                                                        <CheckBox x:Name="StickMonitorRawLayer" Content="Raw" IsChecked="True"
+                                                                  FontSize="12" Margin="0,0,12,4" ToolTip="Show physical input marker and its trail"/>
+                                                        <CheckBox x:Name="StickMonitorOutputLayer" Content="Output" IsChecked="True"
+                                                                  FontSize="12" Margin="0,0,12,4" ToolTip="Show processed output marker, peak tick and trail"/>
+                                                        <CheckBox x:Name="StickMonitorGuideLayer" Content="Tuning guides" IsChecked="True"
+                                                                  FontSize="12" Margin="0,0,12,4" ToolTip="Show deadzones, boundaries and stability guides"/>
+                                                    </WrapPanel>
+                                                    <WrapPanel Margin="0,0,0,4">
+                                                        <TextBlock Text="Zoom" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12"/>
+                                                        <Slider x:Name="StickMonitorZoom" Minimum="1" Maximum="4" Value="1"
+                                                                TickFrequency="1" IsSnapToTickEnabled="True" Width="96"
+                                                                VerticalAlignment="Center" Margin="0,0,8,0"
+                                                                AutomationProperties.Name="Monitor zoom"
+                                                                ToolTip="Magnify the center only; positions outside the viewport are clipped. Readouts stay full range."/>
+                                                        <TextBlock Text="{Binding Value, ElementName=StickMonitorZoom, StringFormat={}{0:0}×}" FontSize="12"
+                                                                   Width="30" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                                    </WrapPanel>
+                                                        </StackPanel>
+                                                    </Expander>
                                                     <WrapPanel>
                                                         <CheckBox x:Name="StickMonitorTrailToggle" IsChecked="False"
                                                                   Content="{Binding VibeForge_MonitorTrail, Source={x:Static strings:Strings.Instance}}"
@@ -5493,7 +5599,20 @@
                                     <reset:SettingResetButton Command="{Binding ResetDeadZoneShapeCommand}" SettingLabel="{Binding VibeForge_InnerDeadzoneShape, Source={x:Static strings:Strings.Instance}}"/>
                                 </controls:SettingRow>
                             </StackPanel>
-                            <controls:SettingRow Grow="True" MinHeight="44">
+                            <TextBlock Text="Independent directional widths are active. Edit them in Shape tuning."
+                                       TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,6,0,4">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SharedDeadzoneEnabled}" Value="False">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <controls:SettingRow Grow="True" MinHeight="44" IsEnabled="{Binding SharedDeadzoneEnabled}">
                                 <TextBlock Text="{Binding Pad_Sticks_Section_DeadZone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                 <Slider AutomationProperties.AutomationId="StickDeadZoneBothSlider"
                                         Value="{Binding DeadZoneBoth, Mode=TwoWay}"
@@ -5504,7 +5623,7 @@
                                 <ui:Button Command="{Binding ResetDeadZoneBothCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Common_Reset_DeadZone, Source={x:Static strings:Strings.Instance}}"/>
                             </controls:SettingRow>
                             <StackPanel Visibility="{Binding SupportsInnerDeadzone, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <controls:SettingRow Grow="True" MinHeight="44">
+                                <controls:SettingRow Grow="True" MinHeight="44" IsEnabled="{Binding SharedDeadzoneEnabled}">
                                     <TextBlock Text="{Binding Pad_DeadZoneX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                     <Slider Value="{Binding DeadZoneX, Mode=TwoWay}"
                                             Style="{StaticResource DzSlider}"/>
@@ -5515,7 +5634,7 @@
                                              Style="{StaticResource DzDigitEdit}"/>
                                     <ui:Button Command="{Binding ResetDeadZoneXCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetDeadZoneX, Source={x:Static strings:Strings.Instance}}"/>
                                 </controls:SettingRow>
-                                <controls:SettingRow Grow="True" MinHeight="44">
+                                <controls:SettingRow Grow="True" MinHeight="44" IsEnabled="{Binding SharedDeadzoneEnabled}">
                                     <TextBlock Text="{Binding Pad_DeadZoneY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                     <Slider Value="{Binding DeadZoneY, Mode=TwoWay}"
                                             Style="{StaticResource DzSlider}"/>
@@ -5563,40 +5682,51 @@
                                 </ui:Button>
                             </controls:SettingRow>
 
+                            <Border Margin="0,14,0,0" Padding="10" CornerRadius="6"
+                                    BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="1"
+                                    Visibility="{Binding IsChecked, ElementName=StickBasicMode, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding HiddenAdvancedSummary}" TextWrapping="Wrap" FontSize="13"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               AutomationProperties.AutomationId="BasicExpertSummary"/>
+                                    <ui:Button Content="Inspect expert settings" HorizontalAlignment="Left" Margin="0,8,0,0"
+                                               Click="ShowExpertTuning_Click" AutomationProperties.AutomationId="InspectExpertTuning"/>
+                                </StackPanel>
+                            </Border>
                             <!-- Real tabs, with one active editor and the live pane outside the scroller. -->
                             <TabControl x:Name="StickTuningTabs" AutomationProperties.AutomationId="StickTuningTabs"
                                         AutomationProperties.Name="{Binding VibeForge_StickTuning, Source={x:Static strings:Strings.Instance}}"
-                                        SelectedIndex="0" Margin="0,16,0,0" Padding="0" Background="Transparent">
+                                        SelectedIndex="0" Margin="0,16,0,0" Padding="0" Background="Transparent"
+                                        Visibility="{Binding IsChecked, ElementName=StickExpertMode, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TabControl.Resources>
                                     <!-- A single read-only help header per specialty tab. -->
                                     <Style x:Key="StickTuningHelpExpander" TargetType="Expander">
                                         <Setter Property="IsExpanded" Value="False"/>
                                         <Setter Property="Focusable" Value="False"/>
-                                        <Setter Property="Margin" Value="0,0,0,12"/>
+                                        <Setter Property="Margin" Value="0,0,0,8"/>
                                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                                         <Setter Property="HeaderTemplate">
                                             <Setter.Value>
                                                 <DataTemplate>
                                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="12"
-                                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                 </DataTemplate>
                                             </Setter.Value>
                                         </Setter>
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="Expander">
-                                                    <Border BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="1"
-                                                            CornerRadius="6" Background="Transparent">
+                                                    <Border Background="Transparent">
                                                         <StackPanel>
                                                             <ToggleButton x:Name="HeaderSite" Cursor="Hand"
-                                                                          HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                                          HorizontalAlignment="Left" HorizontalContentAlignment="Left"
                                                                           IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                                                           AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                                                                           Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}">
                                                                 <ToggleButton.Template>
                                                                     <ControlTemplate TargetType="ToggleButton">
                                                                         <Border x:Name="HelpHeaderSurface" Background="Transparent"
-                                                                                BorderBrush="Transparent" BorderThickness="1" CornerRadius="5" Padding="10,7">
+                                                                                BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="2,4">
                                                                             <Grid>
                                                                                 <Grid.ColumnDefinitions>
                                                                                     <ColumnDefinition Width="Auto"/>
@@ -5802,6 +5932,36 @@
                                             <TextBlock Text="{Binding VibeForge_HelpShapeTuningDetails, Source={x:Static strings:Strings.Instance}}"
                                                        TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                         </Expander>
+                                        <StackPanel Visibility="{Binding SupportsDirectionalDeadzone, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,0,12">
+                                            <CheckBox Content="Independent directional deadzones" IsChecked="{Binding DirectionalEnabled, Mode=TwoWay}" Margin="0,4,0,8"/>
+                                            <TextBlock Style="{StaticResource CardDescription}" TextWrapping="Wrap" Text="Set separate inner widths for left, right, up and down. When enabled these replace the shared X/Y widths; the diagonal-cross shape keeps its own rotated widths."/>
+                                            <StackPanel IsEnabled="{Binding DirectionalEnabled}">
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Left" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding DirectionalLeft, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DirectionalLeft, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Right" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding DirectionalRight, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DirectionalRight, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Up" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding DirectionalUp, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DirectionalUp, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Down" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding DirectionalDown, Mode=TwoWay}" Minimum="0" Maximum="100" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" common:PercentEdit.MaxDecimals="2" Text="{Binding DirectionalDown, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource PercentEditConverter}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            </StackPanel>
+                                        </StackPanel>
                                         <StackPanel Visibility="{Binding SupportsInnerArmTuning, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock Text="{Binding VibeForge_InnerDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource CardSubsectionTitle}"/>
                                             <StackPanel>
@@ -6095,7 +6255,7 @@
                                             <TextBlock Text="{Binding VibeForge_HelpSmoothingDetails, Source={x:Static strings:Strings.Instance}}"
                                                        TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                         </Expander>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" MinHeight="44" IsEnabled="{Binding FixedSmoothingEnabled}">
                                             <TextBlock Text="{Binding VibeForge_SmoothingMs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding VibeForge_SmoothingMsHint, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding SmoothingMs, Mode=TwoWay}" Minimum="0" Maximum="50" Style="{StaticResource DzSlider}"/>
@@ -6103,6 +6263,30 @@
                                             <TextBlock Text="ms" Style="{StaticResource DzPercent}"/>
                                             <reset:SettingResetButton Command="{Binding ResetSmoothingMsCommand}" SettingLabel="{Binding VibeForge_SmoothingMs, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
+                                        <StackPanel Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,8,0,8">
+                                            <CheckBox IsChecked="{Binding AdaptiveEnabled, Mode=TwoWay}" Content="Adaptive smoothing (One Euro)" Margin="0,4,0,8"/>
+                                            <TextBlock Style="{StaticResource CardDescription}" TextWrapping="Wrap" Text="Smooths slow movements more than fast movements. Replaces fixed axis smoothing while enabled; exact zero and full-scale axes bypass history. Optional smoothing can still add delay."/>
+                                            <StackPanel IsEnabled="{Binding AdaptiveEnabled}">
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Minimum cutoff" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding AdaptiveMinCutoff, Mode=TwoWay}" Minimum="0.1" Maximum="40" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" Text="{Binding AdaptiveMinCutoff, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="Hz" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Speed response" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding AdaptiveBeta, Mode=TwoWay}" Minimum="0" Maximum="10" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" Text="{Binding AdaptiveBeta, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            <controls:SettingRow Grow="True" MinHeight="44">
+                                                <TextBlock Text="Speed cutoff" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding AdaptiveDerivativeCutoff, Mode=TwoWay}" Minimum="0.1" Maximum="20" Style="{StaticResource DzSlider}"/>
+                                                <TextBox Width="72" Text="{Binding AdaptiveDerivativeCutoff, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBlock Text="Hz" Style="{StaticResource DzPercent}"/>
+                                            </controls:SettingRow>
+                                            </StackPanel>
+                                        </StackPanel>
                                         <controls:SettingRow Grow="True" MinHeight="44"
                                                              Visibility="{Binding SupportsOutputShape, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock Text="{Binding VibeForge_CenterDeadzoneSmoothing, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"

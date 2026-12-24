@@ -46,6 +46,7 @@ namespace PadForge.Services
         // ─────────────────────────────────────────────
 
         private readonly MainViewModel _mainVm;
+
         private string _settingsFilePath;
         private DispatcherTimer _autoSaveTimer;
         private readonly List<UserProfileData> _userProfiles = new();
@@ -197,6 +198,7 @@ namespace PadForge.Services
             if (_profilesCompactedOnLoad) { _profilesCompactedOnLoad = false; MarkDirty(); }
             if (_accessCodeUnsavedOnLoad) { _accessCodeUnsavedOnLoad = false; MarkDirty(); }
             if (_peripheralSwitchesMigratedOnLoad) { _peripheralSwitchesMigratedOnLoad = false; MarkDirty(); }
+            if (_gameLaunchDefaultsMigratedOnLoad) { _gameLaunchDefaultsMigratedOnLoad = false; MarkDirty(); }
             if (_ds3PressureFilledOnLoad) { _ds3PressureFilledOnLoad = false; MarkDirty(); }
             if (_controllerDatabaseChangedOnLoad) { _controllerDatabaseChangedOnLoad = false; MarkDirty(); }
         }
@@ -2750,8 +2752,14 @@ namespace PadForge.Services
             vm.UsioLayout = PadForge.Common.Input.InputManager.NormalizeUsioLayout(appSettings.UsioLayout);
             PadForge.Common.Input.InputManager.ApplyUsioLayout(vm.UsioLayout, reopen: false);
             vm.SetLanguageFromCode(appSettings.Language);
-            vm.EnableAutoProfileSwitching = appSettings.EnableAutoProfileSwitching;
-            SettingsManager.EnableAutoProfileSwitching = appSettings.EnableAutoProfileSwitching;
+            // Migrate old opt-in / foreground-only configurations once. Thereafter
+            // respect the saved switch, including an explicit opt-out.
+            bool gameSwitching = appSettings.GameSwitchingEnabledForLoad;
+            if (!appSettings.GameLaunchDefaultsApplied || !appSettings.AutoProfileOnLaunch)
+                _gameLaunchDefaultsMigratedOnLoad = true;
+            vm.AutoProfileOnLaunch = SettingsManager.AutoProfileOnLaunch = true;
+            vm.EnableAutoProfileSwitching = SettingsManager.EnableAutoProfileSwitching = gameSwitching;
+            vm.AutoVibingOnGameLaunch = SettingsManager.AutoVibingOnGameLaunch = appSettings.AutoVibingOnGameLaunch;
             // Automation (#600): the level first, so the switch turns the
             // host on at the level the file holds.
             var automationLevel = Automation.AutomationLevels.FromSaved(appSettings.AutomationLevel);
@@ -4257,6 +4265,8 @@ namespace PadForge.Services
                 padVm.LinkStickTuning = ps.LinkStickTuning == "1";
                 padVm.LeftDeadZoneShape = (int)InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape);
                 padVm.LeftInnerArmCurve = ps.LeftThumbInnerArmCurve;
+                padVm.LeftDirectionalDeadzone = ps.LeftThumbDirectionalDeadzone;
+                padVm.LeftAdaptiveSmoothing = ps.LeftThumbAdaptiveSmoothing;
                 padVm.LeftDiagonalStability = ps.LeftThumbDiagonalStability;
                 padVm.LeftDeadZoneX = TryParseDouble(ps.LeftThumbDeadZoneX, 0);
                 padVm.LeftDeadZoneY = TryParseDouble(ps.LeftThumbDeadZoneY, 0);
@@ -4287,6 +4297,8 @@ namespace PadForge.Services
                 padVm.RightRadialCurve = ps.RightThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
                 padVm.RightDeadZoneShape = (int)InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape);
                 padVm.RightInnerArmCurve = ps.RightThumbInnerArmCurve;
+                padVm.RightDirectionalDeadzone = ps.RightThumbDirectionalDeadzone;
+                padVm.RightAdaptiveSmoothing = ps.RightThumbAdaptiveSmoothing;
                 padVm.RightDiagonalStability = ps.RightThumbDiagonalStability;
                 padVm.RightDeadZoneX = TryParseDouble(ps.RightThumbDeadZoneX, 0);
                 padVm.RightDeadZoneY = TryParseDouble(ps.RightThumbDeadZoneY, 0);
@@ -5100,6 +5112,7 @@ namespace PadForge.Services
         /// assignments (#494), re-armed after the same post-load clear so the
         /// migration reaches disk once instead of running at every launch.</summary>
         private bool _peripheralSwitchesMigratedOnLoad;
+        private bool _gameLaunchDefaultsMigratedOnLoad;
 
         /// <summary>Set when the load filled the pressure rows of plain
         /// DualShock 3 slots (<see cref="DualShock3PressureFill"/>), re-armed
@@ -5417,6 +5430,8 @@ namespace PadForge.Services
                 .ToArray();
             // Sync the ViewModel toggle to the static state.
             SettingsManager.EnableAutoProfileSwitching = vm.EnableAutoProfileSwitching;
+            SettingsManager.AutoProfileOnLaunch = vm.AutoProfileOnLaunch;
+            SettingsManager.AutoVibingOnGameLaunch = vm.AutoVibingOnGameLaunch;
             SettingsManager.EnableAutomation = _mainVm.Dashboard.EnableAutomation;
             SettingsManager.AutomationLevel = _mainVm.Dashboard.AutomationLevel;
             SettingsManager.EnablePlugins = _mainVm.Dashboard.EnablePlugins;
@@ -5583,6 +5598,9 @@ namespace PadForge.Services
                 ThemeFiles = themeFiles.Length > 0 ? themeFiles : null,
                 Language = vm.LanguageCode,
                 EnableAutoProfileSwitching = vm.EnableAutoProfileSwitching,
+                AutoProfileOnLaunch = true,
+                GameLaunchDefaultsApplied = true,
+                AutoVibingOnGameLaunch = vm.AutoVibingOnGameLaunch,
                 EnableAutomation = _mainVm.Dashboard.EnableAutomation,
                 AutomationLevel = (int)_mainVm.Dashboard.AutomationLevel,
                 EnablePlugins = _mainVm.Dashboard.EnablePlugins,
@@ -6310,6 +6328,7 @@ namespace PadForge.Services
 
                     var ps = us.GetPadSetting();
                     if (ps == null) continue;
+                    using var tuningEdit = InputManager.BeginGamepadTuningEdit(ps);
 
                     // Write force feedback settings.
                     ps.ForceOverall = padVm.ForceOverallGain.ToString();
@@ -6470,6 +6489,8 @@ namespace PadForge.Services
                     ps.LinkStickTuning = padVm.LinkStickTuning ? "1" : "0";
                     ps.LeftThumbDeadZoneShape = padVm.LeftDeadZoneShape.ToString();
                     ps.LeftThumbInnerArmCurve = padVm.LeftInnerArmCurve;
+                    ps.LeftThumbDirectionalDeadzone = padVm.LeftDirectionalDeadzone;
+                    ps.LeftThumbAdaptiveSmoothing = padVm.LeftAdaptiveSmoothing;
                     ps.LeftThumbDiagonalStability = padVm.LeftDiagonalStability;
                     ps.LeftThumbDeadZoneX = padVm.LeftDeadZoneX.ToString(ic);
                     ps.LeftThumbDeadZoneY = padVm.LeftDeadZoneY.ToString(ic);
@@ -6500,6 +6521,8 @@ namespace PadForge.Services
                     ps.RightThumbRadialCurve = padVm.RightRadialCurve ?? Common.RadialResponseCurve.Linear;
                     ps.RightThumbDeadZoneShape = padVm.RightDeadZoneShape.ToString();
                     ps.RightThumbInnerArmCurve = padVm.RightInnerArmCurve;
+                    ps.RightThumbDirectionalDeadzone = padVm.RightDirectionalDeadzone;
+                    ps.RightThumbAdaptiveSmoothing = padVm.RightAdaptiveSmoothing;
                     ps.RightThumbDiagonalStability = padVm.RightDiagonalStability;
                     ps.RightThumbDeadZoneX = padVm.RightDeadZoneX.ToString(ic);
                     ps.RightThumbDeadZoneY = padVm.RightDeadZoneY.ToString(ic);
@@ -6772,7 +6795,10 @@ namespace PadForge.Services
 
             // 4. Profiles: back to the single built-in Default entry.
             var settingsVm = _mainVm.Settings;
-            SettingsManager.EnableAutoProfileSwitching = false;
+            settingsVm.EnableAutoProfileSwitching = settingsVm.AutoProfileOnLaunch = true;
+            settingsVm.AutoVibingOnGameLaunch = false;
+            SettingsManager.EnableAutoProfileSwitching = SettingsManager.AutoProfileOnLaunch = true;
+            SettingsManager.AutoVibingOnGameLaunch = false;
             SettingsManager.EnableAutomation = false;
             SettingsManager.AutomationLevel = Automation.AutomationLevel.Commands;
             SettingsManager.EnablePlugins = false;
@@ -6832,6 +6858,7 @@ namespace PadForge.Services
             if (_profilesCompactedOnLoad) { _profilesCompactedOnLoad = false; MarkDirty(); }
             if (_accessCodeUnsavedOnLoad) { _accessCodeUnsavedOnLoad = false; MarkDirty(); }
             if (_peripheralSwitchesMigratedOnLoad) { _peripheralSwitchesMigratedOnLoad = false; MarkDirty(); }
+            if (_gameLaunchDefaultsMigratedOnLoad) { _gameLaunchDefaultsMigratedOnLoad = false; MarkDirty(); }
             if (_ds3PressureFilledOnLoad) { _ds3PressureFilledOnLoad = false; MarkDirty(); }
             if (_controllerDatabaseChangedOnLoad) { _controllerDatabaseChangedOnLoad = false; MarkDirty(); }
         }
@@ -8231,7 +8258,11 @@ namespace PadForge.Services
         public string Language { get; set; } = "";
 
         [XmlElement]
-        public bool EnableAutoProfileSwitching { get; set; }
+        public bool EnableAutoProfileSwitching { get; set; } = true;
+        public bool AutoProfileOnLaunch { get; set; } = true;
+        public bool GameLaunchDefaultsApplied { get; set; }
+        internal bool GameSwitchingEnabledForLoad => !GameLaunchDefaultsApplied || EnableAutoProfileSwitching;
+        public bool AutoVibingOnGameLaunch { get; set; }
 
         /// <summary>Automation's switch (#600): outside programs reach
         /// PadForge through its pipes. Default false. A file from before it

@@ -83,6 +83,8 @@ namespace PadForge.Common.Input
             // The slots whose rows may be reused on this pass
             // (InputManager.SlotQuiet.cs).
             PrepareSlotSkips(snapshotCount);
+            var stickTrace = StickTraceCapture.Current;
+            if (stickTrace != null && stickTrace.IsCollecting) _slotSkip[stickTrace.Slot] = false;
             KeepCleanupSlotsActive(snapshotCount);
             if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.SlotSkips);
 
@@ -158,6 +160,7 @@ namespace PadForge.Common.Input
                             us.InstanceGuidString, slotIndex, out rawMapped, cleanup);
                     }
                     us.RawMappedState = rawMapped;
+                    stickTrace?.Append(us, ud, ps, rawMapped, us.OutputState);
                     int temporaryMask = cleanup?.TemporaryEdgeMask ?? 0;
                     if (us.TemporaryEdgeActiveMask != temporaryMask) us.TemporaryEdgeActiveMask = temporaryMask;
                     if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsGamepad);
@@ -332,6 +335,8 @@ namespace PadForge.Common.Input
 
         private static bool HasStickCleanup(PadSetting ps)
             => ps != null && (CleanupSettingOn(ps.LeftThumbSmoothingMs)
+                || ps.LeftThumbAdaptiveSmoothing.StartsWith("1;1;", StringComparison.Ordinal)
+                || ps.RightThumbAdaptiveSmoothing.StartsWith("1;1;", StringComparison.Ordinal)
                 || CleanupSettingOn(ps.RightThumbSmoothingMs)
                 || CleanupSettingOn(ps.LeftThumbAntiSnapbackStrength)
                 || CleanupSettingOn(ps.RightThumbAntiSnapbackStrength)
@@ -377,7 +382,8 @@ namespace PadForge.Common.Input
                 TryParseDoubleStatic(left ? ps.LeftThumbAntiSnapbackStrength : ps.RightThumbAntiSnapbackStrength, 0),
                 TryParseDoubleStatic(left ? ps.LeftThumbAntiSnapbackWindowMs : ps.RightThumbAntiSnapbackWindowMs, 25),
                 TryParseDoubleStatic(left ? ps.LeftThumbJitterAmount : ps.RightThumbJitterAmount, 0),
-                TryParseIntStatic(left ? ps.LeftThumbJitterAxis : ps.RightThumbJitterAxis, 2));
+                TryParseIntStatic(left ? ps.LeftThumbJitterAxis : ps.RightThumbJitterAxis, 2),
+                AdaptiveSmoothingOptions.Parse(left ? ps.LeftThumbAdaptiveSmoothing : ps.RightThumbAdaptiveSmoothing));
 
         private StickCleanupRuntime GetStickCleanup(UserSetting us, PadSetting ps, int slot)
         {
@@ -654,7 +660,7 @@ namespace PadForge.Common.Input
                 ApplyDeadZone(ref x, ref y, tuning.DeadZoneX, tuning.DeadZoneY,
                     tuning.AntiDeadZoneX, tuning.AntiDeadZoneY, tuning.Linear,
                     tuning.MaxRangeX, tuning.MaxRangeY, tuning.MaxRangeXNeg, tuning.MaxRangeYNeg,
-                    tuning.CurveX, tuning.CurveY, tuning.DeadZoneShape, tuning.RadialCurve, tuning.ArmCurve, tuning.CenterBlendWidth);
+                    tuning.CurveX, tuning.CurveY, tuning.DeadZoneShape, tuning.RadialCurve, tuning.ArmCurve, tuning.CenterBlendWidth, tuning.DirectionalDeadzone);
 
             ApplyStickOutputTuning(ref x, ref y, tuning, cleanup, left, timestamp, frequency, temporaryActive,
                 edgeInputX, edgeInputY);
@@ -2177,8 +2183,9 @@ namespace PadForge.Common.Input
             double maxRangeX, double maxRangeY,
             double maxRangeXNeg, double maxRangeYNeg,
             double[] lutX, double[] lutY,
-            DeadZoneShape shape, double[] radialLut = null, InnerArmCurve armCurve = null, double centerBlendWidth = 0)
+            DeadZoneShape shape, double[] radialLut = null, InnerArmCurve armCurve = null, double centerBlendWidth = 0, DirectionalDeadzoneOptions directional = default)
         {
+            directional.Resolve(shape, axisX, axisY, ref deadZoneX, ref deadZoneY);
             if ((axisX == 0 && axisY == 0)
                 || IsIdentityDeadzone(deadZoneX, deadZoneY, antiDeadZoneX, antiDeadZoneY,
                     maxRangeX, maxRangeY, maxRangeXNeg, maxRangeYNeg, lutX, lutY, radialLut))
@@ -2368,8 +2375,9 @@ namespace PadForge.Common.Input
         // deadzone/range geometry as the output pipeline.
         internal static double GetRadialPreviewInput(short x, short y,
             double deadZoneX, double deadZoneY, double maxRangeX, double maxRangeY,
-            double maxRangeXNeg, double maxRangeYNeg, DeadZoneShape shape, InnerArmCurve armCurve = null)
+            double maxRangeXNeg, double maxRangeYNeg, DeadZoneShape shape, InnerArmCurve armCurve = null, DirectionalDeadzoneOptions directional = default)
         {
+            directional.Resolve(shape, x, y, ref deadZoneX, ref deadZoneY);
             if (shape == DeadZoneShape.Axial)
             {
                 if (armCurve != null)
@@ -2396,9 +2404,9 @@ namespace PadForge.Common.Input
             double dzX, double dzY, double antiX, double antiY, double linear,
             double maxX, double maxY, double maxXNeg, double maxYNeg,
             double[] lutX, double[] lutY, DeadZoneShape shape, double[] radialLut, InnerArmCurve armCurve = null,
-            double centerBlendWidth = 0)
+            double centerBlendWidth = 0, DirectionalDeadzoneOptions directional = default)
             => ApplyDeadZone(ref x, ref y, dzX, dzY, antiX, antiY, linear,
-                maxX, maxY, maxXNeg, maxYNeg, lutX, lutY, shape, radialLut, armCurve, centerBlendWidth);
+                maxX, maxY, maxXNeg, maxYNeg, lutX, lutY, shape, radialLut, armCurve, centerBlendWidth, directional);
 
         // Axial inner gate/range remap without curve or anti-deadzone.
         private static double RemapAxialForRadialCurve(short value, double deadZone,

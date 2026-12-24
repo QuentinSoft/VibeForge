@@ -20,6 +20,7 @@ namespace PadForge.Tests
     [Collection("SettingsManagerStatics")]
     public class SettingsViewModelProfilesTests : IDisposable
     {
+        private readonly bool _savedAutoSwitching = SettingsManager.EnableAutoProfileSwitching;
         private readonly string _savedActiveProfileId = SettingsManager.ActiveProfileId;
         private readonly List<ProfileData> _savedProfiles = SettingsManager.Profiles;
         private readonly DeviceCollection _savedDevices = SettingsManager.UserDevices;
@@ -33,6 +34,7 @@ namespace PadForge.Tests
 
         public void Dispose()
         {
+            SettingsManager.EnableAutoProfileSwitching = _savedAutoSwitching;
             SettingsManager.ActiveProfileId = _savedActiveProfileId;
             SettingsManager.Profiles = _savedProfiles;
             SettingsManager.UserDevices = _savedDevices;
@@ -318,7 +320,7 @@ namespace PadForge.Tests
         public void SwitchingByGame_ReachesEveryCard_AndCardsAddedLater()
         {
             var (vm, builtIn, active, idle) = Arrange();
-            Assert.All(new[] { builtIn, active, idle }, i => Assert.False(i.SwitchesByGame));
+            Assert.All(new[] { builtIn, active, idle }, i => Assert.True(i.SwitchesByGame));
             vm.EnableAutoProfileSwitching = true;
             Assert.All(new[] { builtIn, active, idle }, i => Assert.True(i.SwitchesByGame));
             var later = new ProfileListItem { Id = "p3", Name = "Later" };

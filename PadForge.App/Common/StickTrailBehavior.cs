@@ -31,6 +31,25 @@ namespace PadForge.Common
         public static void SetIsEnabled(DependencyObject obj, bool value) => obj.SetValue(IsEnabledProperty, value);
         public static bool GetIsEnabled(DependencyObject obj) => (bool)obj.GetValue(IsEnabledProperty);
 
+        public static readonly DependencyProperty ShowRawProperty =
+            DependencyProperty.RegisterAttached("ShowRaw", typeof(bool), typeof(StickTrailBehavior),
+                new PropertyMetadata(true, OnLayerChanged));
+        public static void SetShowRaw(DependencyObject obj, bool value) => obj.SetValue(ShowRawProperty, value);
+        public static bool GetShowRaw(DependencyObject obj) => (bool)obj.GetValue(ShowRawProperty);
+
+        public static readonly DependencyProperty ShowOutputProperty =
+            DependencyProperty.RegisterAttached("ShowOutput", typeof(bool), typeof(StickTrailBehavior),
+                new PropertyMetadata(true, OnLayerChanged));
+        public static void SetShowOutput(DependencyObject obj, bool value) => obj.SetValue(ShowOutputProperty, value);
+        public static bool GetShowOutput(DependencyObject obj) => (bool)obj.GetValue(ShowOutputProperty);
+
+        private static void OnLayerChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is not Canvas canvas || canvas.GetValue(StateProperty) is not TrailState state) return;
+            if (!(bool)e.NewValue) ResetSignal(e.Property == ShowRawProperty ? state.Raw : state.Out);
+            RefreshTimer(canvas, state);
+        }
+
         private static readonly DependencyProperty StateProperty =
             DependencyProperty.RegisterAttached("State", typeof(TrailState), typeof(StickTrailBehavior),
                 new PropertyMetadata(null));
@@ -134,11 +153,33 @@ namespace PadForge.Common
                     }
                     return;
                 }
-                StepSignal(state.Raw, stick.RawPosX, stick.RawPosY, elapsedMs);
-                StepSignal(state.Out, stick.LiveX, stick.LiveY, elapsedMs);
+                if (GetShowRaw(canvas)) StepSignal(state.Raw, stick.RawPosX, stick.RawPosY, elapsedMs);
+                if (GetShowOutput(canvas)) StepSignal(state.Out, stick.LiveX, stick.LiveY, elapsedMs);
             };
-            canvas.Loaded += (_, _) => RefreshTimer(canvas, state);
-            canvas.Unloaded += (_, _) => Stop(state);
+            // The element remains IsVisible while minimized. Stop the
+            // actual timer (not just drawing) until the window can render.
+            bool observing = false;
+            EventHandler onRenderability = (_, _) => RefreshTimer(canvas, state);
+            void Attach()
+            {
+                if (!observing)
+                {
+                    AmbientMotionProbe.Instance.RenderabilityChanged += onRenderability;
+                    observing = true;
+                }
+                RefreshTimer(canvas, state);
+            }
+            canvas.Loaded += (_, _) => Attach();
+            canvas.Unloaded += (_, _) =>
+            {
+                if (observing)
+                {
+                    AmbientMotionProbe.Instance.RenderabilityChanged -= onRenderability;
+                    observing = false;
+                }
+                Stop(state);
+            };
+            if (canvas.IsLoaded) Attach();
             canvas.IsVisibleChanged += (_, _) => RefreshTimer(canvas, state);
             canvas.DataContextChanged += (_, _) =>
             {
@@ -150,7 +191,8 @@ namespace PadForge.Common
 
         private static void RefreshTimer(Canvas canvas, TrailState state)
         {
-            if (!GetIsEnabled(canvas) || !canvas.IsLoaded || !canvas.IsVisible || !SystemParameters.ClientAreaAnimation)
+            if (!GetIsEnabled(canvas) || !canvas.IsLoaded || !canvas.IsVisible || !SystemParameters.ClientAreaAnimation ||
+                AmbientMotionProbe.Instance.IsWindowMinimized || (!GetShowRaw(canvas) && !GetShowOutput(canvas)))
             {
                 Stop(state);
                 return;

@@ -218,6 +218,143 @@ namespace PadForge.Common
         /// </summary>
         private static readonly HashSet<string> _managedDeviceIds = new(StringComparer.OrdinalIgnoreCase);
         private static readonly object _lock = new();
+        private static bool _ownershipLoaded;
+        private static bool _activatedCloaking;
+        private static bool _ownershipDirty;
+        // Tests use an isolated temporary journal only when explicitly requested.
+        internal static string OwnershipJournalPathForTests;
+
+        private static string OwnershipJournalPath => OwnershipJournalPathForTests ?? (SeamsOnlyForTest || IoSeam != null
+            ? null : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "VibeForge", "hidhide-ownership-v1.txt"));
+
+        private const string OwnershipHeader = "VibeForge.HidHideOwnership.v1";
+
+        // The journal is written BEFORE attempting a blacklist addition. A
+        // process killed between the driver SET and readback can still release
+        // that exact instance next launch. Never adopt the shared blacklist.
+        private static bool LoadOwnershipLocked()
+        {
+            if (_ownershipLoaded) return true;
+            try
+            {
+                string path = OwnershipJournalPath;
+                if (path != null && File.Exists(path))
+                {
+                    var lines = File.ReadAllLines(path);
+                    if (lines.Length < 2 || lines[0] != OwnershipHeader ||
+                        (lines[1] != "0" && lines[1] != "1"))
+                        throw new IOException("Unrecognized HidHide ownership journal format.");
+                    var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    for (int i = 2; i < lines.Length; i++)
+                    {
+                        if (!IsDeviceNodeId(lines[i]) || lines[i].IndexOf('\0') >= 0)
+                            throw new IOException("Invalid HidHide instance in ownership journal.");
+                        ids.Add(lines[i]);
+                    }
+                    _managedDeviceIds.UnionWith(ids);
+                    _activatedCloaking = lines[1] == "1";
+                }
+                _ownershipLoaded = true;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE: could not read ownership journal: " + ex.Message);
+                return false;
+            }
+        }
+
+        private static bool SaveOwnershipLocked()
+        {
+            if (!_ownershipDirty) return true;
+            string temp = null;
+            try
+            {
+                string path = OwnershipJournalPath;
+                if (path != null)
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(path));
+                    temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                    using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    {
+                        using (var writer = new StreamWriter(stream, new UTF8Encoding(false), 1024, leaveOpen: true))
+                        {
+                            writer.WriteLine(OwnershipHeader);
+                            writer.WriteLine(_activatedCloaking ? "1" : "0");
+                            foreach (var id in _managedDeviceIds) writer.WriteLine(id);
+                        }
+                        stream.Flush(flushToDisk: true);
+                    }
+                    File.Move(temp, path, overwrite: true);
+                    temp = null;
+                }
+                _ownershipDirty = false;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE: could not save ownership journal: " + ex.Message);
+                return false;
+            }
+            finally { if (temp != null) try { File.Delete(temp); } catch { } }
+        }
+
+        // Only a successful driver read can retire ownership. An acknowledged
+        // SET is not proof: a dropped write must remain eligible for retry.
+        private static bool ReconcileOwnershipLocked(List<string> actual)
+        {
+            if (actual == null) return false;
+            var present = new HashSet<string>(actual, StringComparer.OrdinalIgnoreCase);
+            if (_managedDeviceIds.RemoveWhere(id => !present.Contains(id)) != 0)
+                _ownershipDirty = true;
+            return SaveOwnershipLocked();
+        }
+
+        // The global switch is shared. Only activate a previously inactive
+        // driver when every blacklisted entry is ours; never activate someone
+        // else's inactive list. Journal the transition before setting it.
+        internal static bool ActivateOwnedCloaking()
+        {
+            lock (_lock)
+            {
+                if (!LoadOwnershipLocked() || !TryGetActive(out bool active)) return false;
+                if (active) return true;
+                var list = GetBlacklist();
+                if (list == null || list.Count == 0 || list.Exists(id => !_managedDeviceIds.Contains(id)))
+                    return false;
+                _activatedCloaking = true;
+                _ownershipDirty = true;
+                if (!SaveOwnershipLocked())
+                {
+                    _activatedCloaking = false; // no SET was attempted
+                    _ownershipDirty = true;
+                    return false;
+                }
+                SetActive(true);
+                return TryGetActive(out active) && active;
+            }
+        }
+
+        private static bool ReleaseOwnedCloakingLocked(List<string> actual)
+        {
+            if (!_activatedCloaking || _managedDeviceIds.Count != 0) return true;
+            if (actual == null) return false;
+            if (actual.Count == 0)
+            {
+                if (!TryGetActive(out bool active)) return false;
+                if (active)
+                {
+                    SetActive(false);
+                    if (!TryGetActive(out active) || active) return false;
+                }
+            }
+            // Another application now has entries; leave the shared switch
+            // alone. Do not retain authority to disable it on a later launch.
+            _activatedCloaking = false;
+            _ownershipDirty = true;
+            return SaveOwnershipLocked();
+        }
 
         /// <summary>One thread of this process talks to the control device at
         /// a time. Every open here asks for no sharing, so two threads opening
@@ -339,7 +476,13 @@ namespace PadForge.Common
         /// alone.</summary>
         internal static void ResetManagedForTests()
         {
-            lock (_lock) _managedDeviceIds.Clear();
+            lock (_lock)
+            {
+                _managedDeviceIds.Clear();
+                _ownershipLoaded = false;
+                _ownershipDirty = false;
+                _activatedCloaking = false;
+            }
         }
 
         /// <summary>Whether the id is in the managed set, the blacklist
@@ -963,7 +1106,11 @@ namespace PadForge.Common
 
         internal static bool HasManagedDevices
         {
-            get { lock (_lock) return _managedDeviceIds.Count != 0; }
+            get
+            {
+                lock (_lock)
+                    return !LoadOwnershipLocked() || _managedDeviceIds.Count != 0 || _activatedCloaking || _ownershipDirty;
+            }
         }
 
         /// <summary>
@@ -974,19 +1121,37 @@ namespace PadForge.Common
         {
             lock (_lock)
             {
-                if (_managedDeviceIds.Count == 0) return;
-
+                if (!LoadOwnershipLocked()) return;
+                if (_managedDeviceIds.Count == 0 && !_activatedCloaking)
+                {
+                    SaveOwnershipLocked();
+                    return;
+                }
                 var list = GetBlacklist();
-                // Bail on a failed read. Writing back what we could not read
-                // would clear the user's whole blacklist.
                 if (list == null) return;
-                list.RemoveAll(id => _managedDeviceIds.Contains(id));
-                // A refused write leaves our entries in the driver, and they
-                // stay ours to remove on the next call. The engine-start
-                // stale-cloak sweep clears whatever a crash leaves behind.
-                if (SetBlacklist(list))
-                    _managedDeviceIds.Clear();
+                if (list.RemoveAll(id => _managedDeviceIds.Contains(id)) > 0)
+                {
+                    SetBlacklist(list);
+                    list = GetBlacklist();
+                }
+                if (!ReconcileOwnershipLocked(list)) return;
+                ReleaseOwnedCloakingLocked(list);
             }
+        }
+
+        // Used at app launch, engine stop and final application shutdown.
+        // Retry transient exclusive-driver failures without ever clearing
+        // unrelated entries or retaining the UI's stopped state indefinitely.
+        internal static bool ReleaseOwnedDevicesWithRetry(int attempts = 3)
+        {
+            for (int i = 0; i < attempts; i++)
+            {
+                RemoveManagedDevices();
+                if (!HasManagedDevices) return true;
+                if (i + 1 < attempts) System.Threading.Thread.Sleep(60);
+            }
+            PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE: owned entries could not be fully released; retained the recovery journal for the next retry or launch.");
+            return false;
         }
 
         /// <summary>Removes these of PadForge's entries and leaves its others,
@@ -998,6 +1163,7 @@ namespace PadForge.Common
         {
             lock (_lock)
             {
+                if (!LoadOwnershipLocked()) return false;
                 var drop = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var id in ids ?? Array.Empty<string>())
                     if (!string.IsNullOrEmpty(id) && _managedDeviceIds.Contains(id)) drop.Add(id);
@@ -1005,10 +1171,13 @@ namespace PadForge.Common
                 var list = GetBlacklist();
                 // A failed read is never written back, as in RemoveManagedDevices.
                 if (list == null) return false;
-                list.RemoveAll(id => drop.Contains(id));
-                if (!SetBlacklist(list)) return false;
-                foreach (var id in drop) _managedDeviceIds.Remove(id);
-                return true;
+                if (list.RemoveAll(id => drop.Contains(id)) > 0)
+                {
+                    SetBlacklist(list);
+                    list = GetBlacklist();
+                }
+                if (!ReconcileOwnershipLocked(list)) return false;
+                return ReleaseOwnedCloakingLocked(list) && !drop.Overlaps(_managedDeviceIds);
             }
         }
 
@@ -1037,8 +1206,15 @@ namespace PadForge.Common
                     removed.Clear();
                     return false;
                 }
-                foreach (var id in drop) _managedDeviceIds.Remove(id);
-                return true;
+                var actual = GetBlacklist();
+                if (!ReconcileOwnershipLocked(actual))
+                {
+                    removed.Clear();
+                    return false;
+                }
+                var stillPresent = new HashSet<string>(actual, StringComparer.OrdinalIgnoreCase);
+                removed.RemoveAll(stillPresent.Contains);
+                return !drop.Overlaps(stillPresent) && ReleaseOwnedCloakingLocked(actual);
             }
         }
 
@@ -1090,6 +1266,7 @@ namespace PadForge.Common
             heldBack = new List<string>();
             lock (_lock)
             {
+                if (!LoadOwnershipLocked()) return false;
                 var list = GetBlacklist();
                 // Bail on a failed read. This method's own contract is
                 // "never clears the entire blacklist", and a failed read
@@ -1100,7 +1277,7 @@ namespace PadForge.Common
                 foreach (var id in desiredIds)
                 {
                     if (string.IsNullOrEmpty(id) || present.Contains(id)) continue;
-                    if (allowAdditions) added.Add(id);
+                    if (allowAdditions && IsDeviceNodeId(id) && id.IndexOfAny(new[] { '\r', '\n', '\0' }) < 0) added.Add(id);
                     else heldBack.Add(id);
                 }
                 foreach (var id in _managedDeviceIds)
@@ -1114,16 +1291,29 @@ namespace PadForge.Common
                     foreach (var id in removed)
                         list.RemoveAll(x => string.Equals(x, id, StringComparison.OrdinalIgnoreCase));
                     list.AddRange(added);
-                    // A refused write leaves the driver's list as it was, so
-                    // the managed set stays as it was too: the next apply
-                    // diffs against the driver again and retries.
-                    if (!SetBlacklist(list)) return false;
+                    // Persist the union before the driver write. Do not add a
+                    // new cloak if we cannot retain ownership across a crash.
+                    foreach (var id in added)
+                        if (_managedDeviceIds.Add(id)) _ownershipDirty = true;
+                    if (added.Count > 0 && !SaveOwnershipLocked())
+                    {
+                        ReconcileOwnershipLocked(new List<string>(present));
+                        added.Clear();
+                        removed.Clear();
+                        return false;
+                    }
+                    bool accepted = SetBlacklist(list);
+                    var actual = GetBlacklist();
+                    if (!ReconcileOwnershipLocked(actual)) return false;
+                    if (!accepted || actual == null) return false;
+                    var confirmed = new HashSet<string>(actual, StringComparer.OrdinalIgnoreCase);
+                    bool complete = added.TrueForAll(confirmed.Contains) && !removed.Exists(confirmed.Contains);
+                    added.RemoveAll(id => !confirmed.Contains(id));
+                    removed.RemoveAll(confirmed.Contains);
+                    return ReleaseOwnedCloakingLocked(actual) && complete;
                 }
 
-                _managedDeviceIds.RemoveWhere(id => !desiredIds.Contains(id) || !present.Contains(id));
-                foreach (var id in added)
-                    _managedDeviceIds.Add(id);
-                return true;
+                return ReconcileOwnershipLocked(list) && ReleaseOwnedCloakingLocked(list);
             }
         }
 

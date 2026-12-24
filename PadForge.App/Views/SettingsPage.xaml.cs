@@ -286,6 +286,26 @@ namespace PadForge.Views
         private void TestBatteryNotify_Click(object sender, RoutedEventArgs e)
             => InputService?.TestBatteryNotification();
 
+        private ControllerDiagnosticsWindow _controllerDiagnosticsWindow;
+
+        private void OpenControllerDiagnostics_Click(object sender, RoutedEventArgs e)
+        {
+            if (_controllerDiagnosticsWindow != null)
+            {
+                if (_controllerDiagnosticsWindow.WindowState == WindowState.Minimized)
+                    _controllerDiagnosticsWindow.WindowState = WindowState.Normal;
+                _controllerDiagnosticsWindow.Activate();
+                return;
+            }
+            var window = new ControllerDiagnosticsWindow(InputService)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            _controllerDiagnosticsWindow = window;
+            window.Closed += (_, _) => _controllerDiagnosticsWindow = null;
+            window.Show();
+        }
+
         // Diagnostics (#303, #600): Save a Snapshot… takes the state as it
         // stands and the engine's recent events as a recording with no events
         // of its own, which opens in Read Your Recording when it is finished.

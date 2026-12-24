@@ -383,6 +383,9 @@ namespace PadForge
             // a real change only, never while the file loads. The save it
             // leads to raises no message unless a setting changed too.
             CardFoldState.Changed += (_, _) => _settingsService.MarkViewStateDirty();
+            // Recover only known VibeForge-owned entries after a crash, even
+            // if the user never starts Vibing in this launch.
+            HidHideController.ReleaseOwnedDevicesWithRetry();
             _inputService = new InputService(_viewModel) { SettingsService = _settingsService };
             // The Touch Controller's Arrange (#599), on the screen the pad
             // is played on.
@@ -405,18 +408,9 @@ namespace PadForge
             InitializeProblemRecorder();
             ProfilesPageView.InputService = _inputService;
             ProfilesPageView.OnShortcutsChanged = SaveProfileShortcuts;
-            // The External Control card says what Automation allows, which
-            // the Extras view model holds, and its button opens Automation's
-            // page (#600).
-            ProfilesPageView.BindAutomationState(_viewModel.Dashboard);
-            ProfilesPageView.OpenAutomationRequested += (s, e) => OpenExtra("Automation");
             // Drop-zone import (#175): dropped profile files run the same
             // consumer as Get Profiles' Import a File.
             ProfilesPageView.ImportProfileFile = ImportProfileFromFile;
-            // A starter's tile on the page adds its profile as Get
-            // Profiles' Save Profile does, and the message line says so.
-            ProfilesPageView.AddStarter = info => _viewModel.StatusText = string.Format(
-                Strings.Instance.Status_StarterImported_Format, AddWorkshopProfile(info.Build(), false));
             _inputService.ToggleMainWindow = () => Dispatcher.Invoke(() =>
             {
                 var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
@@ -645,9 +639,14 @@ namespace PadForge
                      or nameof(SettingsViewModel.NovintFalconEnabled)
                      or nameof(SettingsViewModel.Use2DControllerView)
                      or nameof(SettingsViewModel.EnableAutoProfileSwitching)
+                     or nameof(SettingsViewModel.AutoProfileOnLaunch)
+                     or nameof(SettingsViewModel.AutoVibingOnGameLaunch)
                      or nameof(SettingsViewModel.EnableCommunityConfigLookup)
                      or nameof(SettingsViewModel.ShowLegacyWorkshopConfigs))
                     _settingsService.MarkDirty();
+                if (e.PropertyName is nameof(SettingsViewModel.EnableAutoProfileSwitching)
+                    or nameof(SettingsViewModel.AutoProfileOnLaunch))
+                    RefreshGameProfileMonitor();
                 // The Home cards and the Devices page's panel show a
                 // controller as its page does, so a switch between the 3D
                 // view and the 2D one gives them the other picture now.
@@ -2743,6 +2742,7 @@ namespace PadForge
             _controllerDatabaseController = new Services.ControllerDatabaseController(_viewModel, _settingsService.MarkDirty,
                 () => _inputService?.RefreshDeviceList());
             _controllerDatabaseController.Start();
+            StartGameProfileMonitor();
         }
 
         private Services.UpdateController _updateController;
@@ -3660,6 +3660,7 @@ namespace PadForge
             }
 
             _shutdownStarted = true;
+            _gameProfileTimer?.Stop();
 
             try
             {
@@ -7541,6 +7542,7 @@ namespace PadForge
                 _viewModel.Settings.ActiveProfileInfo = newName;
             _settingsService.MarkDirty();
             _viewModel.StatusText = string.Format(Strings.Instance.Status_ProfileUpdated_Format, newName);
+            RefreshGameProfileMonitor();
         }
 
         private PadForge.Common.Themes.SteamGameArt _steamArt;

@@ -131,7 +131,9 @@ namespace PadForge.Tests
 
             int tick = service.IndexOf("private void UiTimer_Tick(object sender, EventArgs e)", StringComparison.Ordinal);
             string body = service.Substring(tick, service.IndexOf("\n        }\n", tick, StringComparison.Ordinal) - tick);
-            Assert.Matches(new Regex(@"bool skipPadVmMirrors = DisplayMirrorsSuspended\(\);\n\s+if \(!skipPadVmMirrors\)\n\s+UpdatePadMirrors\(\);"), body);
+            Assert.Contains("bool skipPadVmMirrors = DisplayMirrorsSuspended();", body);
+            Assert.Contains("bool refreshVisuals = _displayCadence.ShouldRefresh(", body);
+            Assert.Matches(new Regex(@"if \(refreshVisuals\)\n\s+UpdatePadMirrors\(\);"), body);
             Assert.Contains("UpdatePageLanes();", body);
         }
     }

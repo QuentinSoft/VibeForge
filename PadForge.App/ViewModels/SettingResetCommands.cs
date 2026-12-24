@@ -27,7 +27,7 @@ namespace PadForge.ViewModels
         {
             "Window" => new[] { nameof(MinimizeToTray), nameof(CloseToTray), nameof(AlwaysShowTrayIcon), nameof(StartMinimized), nameof(StartAtLogin) },
             "Updates" => new[] { nameof(CheckForUpdatesAutomatically), nameof(InstallUpdatesAutomatically), nameof(IncludePreReleaseUpdates), nameof(ControllerDatabaseStatus) },
-            "InputEngine" => new[] { nameof(AutoStartEngine), nameof(EnablePollingOnFocusLoss), nameof(PollingRateHz), nameof(HmInactivityDestroyTimeoutSeconds) },
+            "InputEngine" => new[] { nameof(AutoStartEngine), nameof(EnableAutoProfileSwitching), nameof(AutoVibingOnGameLaunch), nameof(EnablePollingOnFocusLoss), nameof(PollingRateHz), nameof(HmInactivityDestroyTimeoutSeconds) },
             "AssignmentPrompts" => new[] { nameof(AssignOfferNewDevice), nameof(AssignOfferEmptySlot), nameof(AssignOfferHome) },
             "BatteryAlerts" => new[] { nameof(BatteryNotifyEnabled), nameof(BatteryNotifyThreshold), nameof(BatteryNotifyVibrate), nameof(BatteryNotifyRepeatMinutes), nameof(BatteryNotifyFull) },
             "Hardware" => new[] { nameof(FlydigiEnhancedProtocol), nameof(GKeysEnabled), nameof(AnalogKeyboardsEnabled), nameof(BlissBoxEnabled), nameof(HandheldButtonsEnabled), nameof(KeyboardScreensEnabled), nameof(NovintFalconEnabled) },
@@ -81,6 +81,7 @@ namespace PadForge.ViewModels
             nameof(ProblemRecordingHideTypedKeys) or
             nameof(ProblemRecordingLeaveOut) or
             nameof(EnableAutoProfileSwitching) or
+            nameof(AutoVibingOnGameLaunch) or
             nameof(IdentityProtectionModeIndex);
 
         private void ResetSetting(string name)
@@ -307,7 +308,12 @@ namespace PadForge.ViewModels
                 }
                 case nameof(EnableAutoProfileSwitching):
                 {
-                    EnableAutoProfileSwitching = false;
+                    EnableAutoProfileSwitching = true;
+                    break;
+                }
+                case nameof(AutoVibingOnGameLaunch):
+                {
+                    AutoVibingOnGameLaunch = false;
                     break;
                 }
                 case nameof(IdentityProtectionModeIndex):

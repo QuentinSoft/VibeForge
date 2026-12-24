@@ -453,7 +453,13 @@ namespace PadForge.Services
         /// Optional reference to the settings service for triggering saves
         /// when cached data (e.g. HidHide instance IDs) is updated.
         /// </summary>
-        public SettingsService SettingsService { set => _settingsService = value; }
+        public SettingsService SettingsService
+        {
+            set
+            {
+                _settingsService = value;
+            }
+        }
 
         /// <summary>Lazy accessor for the gyro calibrator. Auto-creates
         /// the instance with a persist callback that marks settings
@@ -513,8 +519,14 @@ namespace PadForge.Services
         /// overrode. Mirror of the shortcut path in UiTimer_Tick: call
         /// BEFORE the switch, the override id is the pre-switch active id.
         /// </summary>
+        internal long ManualProfileSwitchVersion { get; private set; }
+        private long _engineLifecycleVersion;
+        internal long EngineLifecycleVersion => System.Threading.Interlocked.Read(ref _engineLifecycleVersion);
+        internal void ApplyGameLaunchProfile(string id) => OnAutoProfileSwitchRequired(id);
+
         public void NoteManualProfileSwitch()
         {
+            ManualProfileSwitchVersion++;
             _foregroundMonitor?.SetManualOverride(SettingsManager.ActiveProfileId);
             // The user outranks a script (#366): a manual switch releases any
             // external pin, so the foreground monitor resumes for this session.
@@ -923,6 +935,7 @@ namespace PadForge.Services
                 return; // Already running.
 
             System.Threading.Interlocked.Exchange(ref _stopped, 0);
+            System.Threading.Interlocked.Increment(ref _engineLifecycleVersion);
 
             // Heal any gaps in pad indices left over from saves taken
             // before compaction-on-delete landed. Done before the engine
@@ -2518,6 +2531,7 @@ namespace PadForge.Services
             SettingsManager.PendingDefaultSnapshot ??= SnapshotCurrentProfile();
 
             // Start engine background thread.
+            PrewarmCurrentGamepadTuning();
             _inputManager.Start();
 
             // Start is void and returns without running when the backend fails
@@ -2625,7 +2639,10 @@ namespace PadForge.Services
         public void Stop()
         {
             if (System.Threading.Interlocked.Exchange(ref _stopped, 1) != 0) return;
+            System.Threading.Interlocked.Increment(ref _engineLifecycleVersion);
 
+            try
+            {
             // Re-enable any Bluetooth LE devnodes still inside their #162
             // disconnect window. The delayed re-enable task dies with the
             // process, and a stranded-disabled node leaves the pad unable
@@ -2799,12 +2816,8 @@ namespace PadForge.Services
                 // their followers hear it.
                 DetachAutomationFromEngine();
                 _inputManager.Dispose();
-                if (HidHideController.HasManagedDevices)
-                {
-                    try { HidHideController.RemoveManagedDevices(); } catch { }
-                    if (HidHideController.HasManagedDevices)
-                        PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE: could not release all VibeForge-owned entries on Stop. Check the HidHide Configuration Client.");
-                }
+                // Stop also has a final ownership cleanup even if engine
+                // teardown throws. No new controller hide can pass _stopped.
                 // The problem recorder reads no stopped engine's slots: a
                 // slot's type or preset changed while stopped would come out
                 // as the engine had it at the stop.
@@ -2971,6 +2984,14 @@ namespace PadForge.Services
                 }
                 _mainVm.Devices.RefreshCounts();
             });
+            }
+            finally
+            {
+                // The normal release above ran before virtual teardown.
+                // Verify again after teardown, including on an exception.
+                try { HidHideController.ReleaseOwnedDevicesWithRetry(); }
+                catch (Exception ex) { PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE stop cleanup: " + ex.Message); }
+            }
         }
 
         /// <summary>
@@ -3067,6 +3088,8 @@ namespace PadForge.Services
             => _mainVm?.Settings != null
                && !_mainVm.Settings.EnablePollingOnFocusLoss
                && !IsPadForgeForeground();
+
+        private readonly DisplayCadenceGate _displayCadence = new();
 
         /// <summary>The controllers' display mirrors stop: the window is
         /// minimized, or "Continue polling when window loses focus" is off
@@ -3264,72 +3287,7 @@ namespace PadForge.Services
                 // 30 Hz). Mirrors the UpdateMappingLiveValues gate.
                 if (IsPadPageVisible && _mainVm.SelectedPadIndex == i)
                 {
-                if (_inputManager.SlotControllerTypes[i] == VirtualControllerType.KeyboardMouse)
-                {
-                    // Feed PRE-deadzone KBM values so ProcessStickForPreview applies the
-                    // full pipeline once (center offset → deadzone → curves) with correct
-                    // jump-to-boundary visual behavior.
-                    var kbm = _inputManager.CombinedKbmRawStates[i];
-                    var synth = new Gamepad();
-                    synth.ThumbLX = kbm.PreDzMouseDeltaX;
-                    synth.ThumbLY = kbm.PreDzMouseDeltaY;
-                    synth.ThumbRY = kbm.PreDzScrollDelta;
-                    padVm.UpdateDeviceState(synth);
-                }
-                else
-                {
-                    var selected = padVm.SelectedMappedDevice;
-                    if (selected != null && selected.InstanceGuid != Guid.Empty)
-                    {
-                        var us = SettingsManager.FindSettingByInstanceGuidAndSlot(selected.InstanceGuid, i);
-                        if (_inputManager.SlotRawHidSurface[i] && us != null)
-                            padVm.UpdateFromRawDeviceState(us.RawHidOutputState);
-                        else
-                        {
-                            // Per-device Sticks/Triggers preview reads the
-                            // PHYSICAL device's raw stick/trigger axes, NOT
-                            // the post-MappingSet intermediate. Multi-device
-                            // slots use MappingSet rows whose sources are
-                            // bound to a specific InstanceGuid, so a row
-                            // sourcing from Device A produces zero output
-                            // when Device B's UserSetting is evaluated —
-                            // which is correct for output mapping but wrong
-                            // for a per-device input preview. Reading
-                            // ud.InputState directly shows each physical
-                            // device's actual stick/trigger position.
-                            var physical = BuildPerDeviceSticksFromInputState(selected.InstanceGuid, us);
-                            int edgeMask = _inputManager.IsRunning && selected.IsOnline ? us?.TemporaryEdgeActiveMask ?? 0 : 0;
-                            // The selected assignment is not necessarily the final
-                            // combined slot: other assignments and later mapping
-                            // layers can contribute to it. Keep raw input and
-                            // trigger previews per device, but show the combined
-                            // engine stick command for an active gamepad slot.
-                            Gamepad? combinedStickOutput = _inputManager.IsRunning
-                                && (_inputManager.SlotControllerTypes[i] is VirtualControllerType.Xbox or VirtualControllerType.PlayStation)
-                                ? gp : null;
-                            padVm.UpdateDeviceState(physical, selected.IsOnline ? us?.OutputState : default(Gamepad),
-                                edgeMask, combinedStickOutput);
-                        }
-                    }
-                    else if (_inputManager.SlotRawHidSurface[i])
-                    {
-                        // No device selected: fall back to combined for the
-                        // Sticks and Triggers groups so they aren't stuck on stale
-                        // per-device data from a previous selection.
-                        padVm.UpdateFromRawDeviceState(_inputManager.CombinedRawHidStates[i]);
-                    }
-                    else
-                    {
-                        int edgeMask = 0;
-                        if (_inputManager.IsRunning && (padVm.LeftTemporaryEdgesEnabled || padVm.RightTemporaryEdgesEnabled))
-                        {
-                            lock (SettingsManager.UserSettings.SyncRoot)
-                                foreach (var assignment in SettingsManager.UserSettings.Items)
-                                    if (assignment.MapTo == i) edgeMask |= assignment.TemporaryEdgeActiveMask;
-                        }
-                        padVm.UpdateDeviceState(gp, gp, edgeMask);
-                    }
-                }
+                    UpdateSelectedDevicePreview(i, padVm, gp);
 
                 // Push live gyro rate + calibration label so the
                 // Gyro group readouts track the selected (device, slot).
@@ -3363,6 +3321,93 @@ namespace PadForge.Services
             }
         }
 
+        private void UpdateSelectedDevicePreview(int i, PadViewModel padVm, Gamepad gp, bool monitorOnly = false)
+        {
+                if (_inputManager.SlotControllerTypes[i] == VirtualControllerType.KeyboardMouse)
+                {
+                    // Feed PRE-deadzone KBM values so ProcessStickForPreview applies the
+                    // full pipeline once (center offset → deadzone → curves) with correct
+                    // jump-to-boundary visual behavior.
+                    var kbm = _inputManager.CombinedKbmRawStates[i];
+                    var synth = new Gamepad();
+                    synth.ThumbLX = kbm.PreDzMouseDeltaX;
+                    synth.ThumbLY = kbm.PreDzMouseDeltaY;
+                    synth.ThumbRY = kbm.PreDzScrollDelta;
+                    padVm.UpdateDeviceState(synth);
+                }
+                else
+                {
+                    var selected = padVm.SelectedMappedDevice;
+                    if (selected != null && selected.InstanceGuid != Guid.Empty)
+                    {
+                        var us = SettingsManager.FindSettingByInstanceGuidAndSlot(selected.InstanceGuid, i);
+                        if (_inputManager.SlotRawHidSurface[i] && us != null)
+                            padVm.UpdateFromRawDeviceState(us.RawHidOutputState);
+                        else
+                        {
+                            // Per-device Sticks/Triggers preview reads the
+                            // PHYSICAL device's raw stick/trigger axes, NOT
+                            // the post-MappingSet intermediate. Multi-device
+                            // slots use MappingSet rows whose sources are
+                            // bound to a specific InstanceGuid, so a row
+                            // sourcing from Device A produces zero output
+                            // when Device B's UserSetting is evaluated —
+                            // which is correct for output mapping but wrong
+                            // for a per-device input preview. Reading
+                            // ud.InputState directly shows each physical
+                            // device's actual stick/trigger position.
+                            var physical = BuildPerDeviceSticksFromInputState(selected.InstanceGuid, us, includeTriggers: !monitorOnly);
+                            int edgeMask = _inputManager.IsRunning && selected.IsOnline ? us?.TemporaryEdgeActiveMask ?? 0 : 0;
+                            // The selected assignment is not necessarily the final
+                            // combined slot: other assignments and later mapping
+                            // layers can contribute to it. Keep raw input and
+                            // trigger previews per device, but show the combined
+                            // engine stick command for an active gamepad slot.
+                            Gamepad? combinedStickOutput = _inputManager.IsRunning
+                                && (_inputManager.SlotControllerTypes[i] is VirtualControllerType.Xbox or VirtualControllerType.PlayStation)
+                                ? gp : null;
+                            padVm.UpdateDeviceState(physical, selected.IsOnline ? us?.OutputState : default(Gamepad),
+                                edgeMask, combinedStickOutput, monitorOnly: monitorOnly);
+                        }
+                    }
+                    else if (_inputManager.SlotRawHidSurface[i])
+                    {
+                        // No device selected: fall back to combined for the
+                        // Sticks and Triggers groups so they aren't stuck on stale
+                        // per-device data from a previous selection.
+                        padVm.UpdateFromRawDeviceState(_inputManager.CombinedRawHidStates[i]);
+                    }
+                    else
+                    {
+                        int edgeMask = 0;
+                        if (_inputManager.IsRunning && (padVm.LeftTemporaryEdgesEnabled || padVm.RightTemporaryEdgesEnabled))
+                        {
+                            lock (SettingsManager.UserSettings.SyncRoot)
+                                foreach (var assignment in SettingsManager.UserSettings.Items)
+                                    if (assignment.MapTo == i) edgeMask |= assignment.TemporaryEdgeActiveMask;
+                        }
+                        padVm.UpdateDeviceState(gp, gp, edgeMask, monitorOnly: monitorOnly);
+                    }
+                }
+
+        }
+
+        // Keep only the selected tuning pane live when a game is foreground.
+        // Hidden windows, suspended input and other tabs do no extra work.
+        private void UpdateVisibleStickMonitor()
+        {
+            if (!IsPadPageVisible || _mainVm.SelectedPadIndex is < 0 or >= InputManager.MaxPads) return;
+            int i = _mainVm.SelectedPadIndex;
+            if (i >= _mainVm.Pads.Count || _inputManager.SlotRawHidSurface[i]) return;
+            var pad = _mainVm.Pads[i];
+            if (pad.SelectedConfigTab != 3 ||
+                _inputManager.SlotControllerTypes[i] is not (VirtualControllerType.Xbox or VirtualControllerType.PlayStation)) return;
+            bool suppress = pad.SuppressSettingsDirty;
+            pad.SuppressSettingsDirty = true;
+            try { UpdateSelectedDevicePreview(i, pad, _inputManager.CombinedOutputStates[i], monitorOnly: true); }
+            finally { pad.SuppressSettingsDirty = suppress; }
+        }
+
         /// <summary>The Devices page's live rows and picture, and a Pad
         /// page's mapping rows, each while its page is the one shown, the
         /// window can render and no game in front stops the UI lanes. Page
@@ -3390,6 +3435,7 @@ namespace PadForge.Services
         /// which WPF raises before it renders and lays out again after.</summary>
         private void OnWindowRenderabilityChanged(object sender, EventArgs e)
         {
+            _displayCadence.Reset();
             if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized) return;
             UnparkUiTimer();
             if (_inputManager == null || !_inputManager.IsRunning) return;
@@ -3570,12 +3616,19 @@ namespace PadForge.Services
                 // further down). The window's return runs it once at once
                 // (OnWindowRenderabilityChanged).
                 bool skipPadVmMirrors = DisplayMirrorsSuspended();
-                if (!skipPadVmMirrors)
+                // Keep expensive general mirrors at 5 Hz during gameplay,
+                // while the selected stick monitor remains at the UI cadence.
+                bool refreshVisuals = _displayCadence.ShouldRefresh(Environment.TickCount64,
+                    !skipPadVmMirrors && !PadForge.Common.AmbientMotionProbe.Instance.IsWindowHidden,
+                    PadForge.Common.AmbientMotionProbe.Instance.IsAppActive);
+                if (refreshVisuals)
                     UpdatePadMirrors();
+                else if (!skipPadVmMirrors && !PadForge.Common.AmbientMotionProbe.Instance.IsWindowHidden)
+                    UpdateVisibleStickMonitor();
 
                 UiThreadMeter.Lap(ref lap, "padmirrors");
 
-                UpdateHomeHeld();
+                if (refreshVisuals) UpdateHomeHeld();
 
                 // ── gravity low-pass for Player/World Space gyro ──
                 UpdateGravityEstimates();
@@ -3671,7 +3724,7 @@ namespace PadForge.Services
 
                 // ── The Devices page and a Pad page's mapping rows, each while
                 //    it shows ──
-                UpdatePageLanes();
+                if (refreshVisuals) UpdatePageLanes();
 
                 UiThreadMeter.Lap(ref lap, "pages");
 
@@ -3724,7 +3777,7 @@ namespace PadForge.Services
                 // ── Audio rumble level meters, drawn only, while the window can
                 //    render. The detector's on and off rides
                 //    SyncViewModelToPadSettings above ──
-                if (!PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized)
+                if (refreshVisuals)
                     UpdateAudioMeters();
 
                 UiThreadMeter.Lap(ref lap, "audio");
@@ -3752,7 +3805,7 @@ namespace PadForge.Services
                 if (nowTick - _lastForegroundUiRefreshTick >= 1000)
                 {
                     _lastForegroundUiRefreshTick = nowTick;
-                    if (_foregroundMonitor != null && SettingsManager.EnableAutoProfileSwitching)
+                    if (_foregroundMonitor != null && SettingsManager.EnableAutoProfileSwitching && !SettingsManager.AutoProfileOnLaunch)
                     {
                         // Read here and now: the monitor's own last values stand
                         // still while an external pin holds or no profile exists.
@@ -5140,6 +5193,10 @@ namespace PadForge.Services
                     ps.LeftThumbOutputInvertY, ps.LeftThumbHybridSideAngle, ps.LeftThumbHybridExpansionStart,
                     ps.LeftThumbPermanentEdgesEnabled == "0" ? "0" : ps.LeftThumbOuterWidthX,
                     ps.LeftThumbPermanentEdgesEnabled == "0" ? "0" : ps.LeftThumbOuterWidthY, ps.LeftThumbMaxOutput);
+                if (DirectionalDeadzoneOptions.Parse(ps.LeftThumbDirectionalDeadzone).ActiveFor(InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape)).Enabled)
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, "Directional deadzones"));
+                if (ps.LeftThumbAdaptiveSmoothing?.StartsWith("1;1;", StringComparison.Ordinal) == true)
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_LeftStick, "Adaptive smoothing"));
                 if (ps.LeftThumbInnerArmCurve?.StartsWith("1;1;", StringComparison.Ordinal) == true
                     && InnerArmCurve.Supports(InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape))
                     && (TryParseFloatPs(ps.LeftThumbDeadZoneX, 0) > 0 || TryParseFloatPs(ps.LeftThumbDeadZoneY, 0) > 0))
@@ -5156,6 +5213,10 @@ namespace PadForge.Services
                     ps.RightThumbOutputInvertY, ps.RightThumbHybridSideAngle, ps.RightThumbHybridExpansionStart,
                     ps.RightThumbPermanentEdgesEnabled == "0" ? "0" : ps.RightThumbOuterWidthX,
                     ps.RightThumbPermanentEdgesEnabled == "0" ? "0" : ps.RightThumbOuterWidthY, ps.RightThumbMaxOutput);
+                if (DirectionalDeadzoneOptions.Parse(ps.RightThumbDirectionalDeadzone).ActiveFor(InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape)).Enabled)
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, "Directional deadzones"));
+                if (ps.RightThumbAdaptiveSmoothing?.StartsWith("1;1;", StringComparison.Ordinal) == true)
+                    AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, "Adaptive smoothing"));
                 if (ps.RightThumbInnerArmCurve?.StartsWith("1;1;", StringComparison.Ordinal) == true
                     && InnerArmCurve.Supports(InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape))
                     && (TryParseFloatPs(ps.RightThumbDeadZoneX, 0) > 0 || TryParseFloatPs(ps.RightThumbDeadZoneY, 0) > 0))
@@ -5169,9 +5230,9 @@ namespace PadForge.Services
                     AddToken(parts, StageOn(Strings.Instance.Home_Stage_RightStick, Strings.Instance.VibeForge_TemporaryEdges));
                 AppendRadialCurveToken(parts, true, ps.LeftThumbCurveMode, ps.LeftThumbRadialCurve);
                 AppendRadialCurveToken(parts, false, ps.RightThumbCurveMode, ps.RightThumbRadialCurve);
-                AppendCleanupStickTokens(parts, true, ps.LeftThumbSmoothingMs, ps.LeftThumbAntiSnapbackStrength,
+                AppendCleanupStickTokens(parts, true, ps.LeftThumbAdaptiveSmoothing?.StartsWith("1;1;", StringComparison.Ordinal) == true ? "0" : ps.LeftThumbSmoothingMs, ps.LeftThumbAntiSnapbackStrength,
                     ps.LeftThumbAntiSnapbackWindowMs, ps.LeftThumbJitterAmount, ps.LeftThumbJitterAxis);
-                AppendCleanupStickTokens(parts, false, ps.RightThumbSmoothingMs, ps.RightThumbAntiSnapbackStrength,
+                AppendCleanupStickTokens(parts, false, ps.RightThumbAdaptiveSmoothing?.StartsWith("1;1;", StringComparison.Ordinal) == true ? "0" : ps.RightThumbSmoothingMs, ps.RightThumbAntiSnapbackStrength,
                     ps.RightThumbAntiSnapbackWindowMs, ps.RightThumbJitterAmount, ps.RightThumbJitterAxis);
             }
         }
@@ -7991,6 +8052,9 @@ namespace PadForge.Services
 
             var ps = us.GetPadSetting();
             if (ps == null) return;
+            // Publish one complete prepared tuning snapshot after this UI edit,
+            // not a series of intermediate revisions during a slider drag.
+            using var tuningEdit = InputManager.BeginGamepadTuningEdit(ps);
             if (syncMappings && padVm.MappingsViewLoaded)
                 _settingsService?.PushUiExtraSourcesIntoSlotMappingSets();
 
@@ -8040,6 +8104,8 @@ namespace PadForge.Services
             ps.LinkStickTuning = padVm.LinkStickTuning ? "1" : "0";
             ps.LeftThumbDeadZoneShape = padVm.LeftDeadZoneShape.ToString();
             ps.LeftThumbInnerArmCurve = padVm.LeftInnerArmCurve;
+            ps.LeftThumbDirectionalDeadzone = padVm.LeftDirectionalDeadzone;
+            ps.LeftThumbAdaptiveSmoothing = padVm.LeftAdaptiveSmoothing;
             ps.LeftThumbDiagonalStability = padVm.LeftDiagonalStability;
             ps.RightThumbOutputShape = ((int)padVm.RightOutputShape).ToString(ic);
             ps.RightThumbHybridStrength = padVm.RightHybridStrength.ToString(ic);
@@ -8068,6 +8134,8 @@ namespace PadForge.Services
             ps.RightThumbRadialCurve = padVm.RightRadialCurve ?? Common.RadialResponseCurve.Linear;
             ps.RightThumbDeadZoneShape = padVm.RightDeadZoneShape.ToString();
             ps.RightThumbInnerArmCurve = padVm.RightInnerArmCurve;
+            ps.RightThumbDirectionalDeadzone = padVm.RightDirectionalDeadzone;
+            ps.RightThumbAdaptiveSmoothing = padVm.RightAdaptiveSmoothing;
             ps.RightThumbDiagonalStability = padVm.RightDiagonalStability;
 
             // Anti-deadzones (per-axis).
@@ -8486,6 +8554,8 @@ namespace PadForge.Services
             padVm.LinkStickTuning = ps.LinkStickTuning == "1";
             padVm.LeftDeadZoneShape = (int)Common.Input.InputManager.ParseDeadZoneShape(ps.LeftThumbDeadZoneShape);
             padVm.LeftInnerArmCurve = ps.LeftThumbInnerArmCurve;
+            padVm.LeftDirectionalDeadzone = ps.LeftThumbDirectionalDeadzone;
+            padVm.LeftAdaptiveSmoothing = ps.LeftThumbAdaptiveSmoothing;
             padVm.LeftDiagonalStability = ps.LeftThumbDiagonalStability;
             padVm.RightOutputShape = PadForge.Engine.StickOutputTransform.ParseShape(ps.RightThumbOutputShape);
             padVm.RightHybridStrength = TryParseDouble(ps.RightThumbHybridStrength, 100);
@@ -8514,6 +8584,8 @@ namespace PadForge.Services
             padVm.RightRadialCurve = ps.RightThumbRadialCurve ?? Common.RadialResponseCurve.Linear;
             padVm.RightDeadZoneShape = (int)Common.Input.InputManager.ParseDeadZoneShape(ps.RightThumbDeadZoneShape);
             padVm.RightInnerArmCurve = ps.RightThumbInnerArmCurve;
+            padVm.RightDirectionalDeadzone = ps.RightThumbDirectionalDeadzone;
+            padVm.RightAdaptiveSmoothing = ps.RightThumbAdaptiveSmoothing;
             padVm.RightDiagonalStability = ps.RightThumbDiagonalStability;
             padVm.LeftDeadZoneX = TryParseDouble(ps.LeftThumbDeadZoneX, 0);
             padVm.LeftDeadZoneY = TryParseDouble(ps.LeftThumbDeadZoneY, 0);
@@ -16112,8 +16184,9 @@ namespace PadForge.Services
         /// modifying other applications' persisted blacklist entries.</summary>
         private void ClearCloaksLeftBehind()
         {
-            // The driver list is shared with other remappers. Never clear or
-            // adopt the entire list just because this engine is starting.
+            // The driver list is shared with other remappers. Recover only
+            // VibeForge's journaled entries before applying a fresh policy.
+            HidHideController.ReleaseOwnedDevicesWithRetry();
             _lastAutomaticControllerHides = null;
             _automaticHidHideRetry = false;
             _nextAutomaticControllerHideTick = 0;
@@ -16602,8 +16675,8 @@ namespace PadForge.Services
                 if (cacheUpdated)
                     _settingsService?.MarkDirty();
 
-                if (desiredIds.Count > 0)
-                    HidHideController.SetActive(true);
+                if (synced && desiredIds.Count > 0 && !whitelistTrouble)
+                    HidHideController.ActivateOwnedCloaking();
 
                 // #484: PadForge reads every device it hides, and SDL opens each
                 // HID device again on every enumeration and drops one it cannot
@@ -22384,36 +22457,22 @@ namespace PadForge.Services
         /// </summary>
         private void OnProfileSwitchRequired(string profileId)
         {
-            // If switching to the same profile, skip.
-            if (profileId == SettingsManager.ActiveProfileId)
-                return;
-
-            // Save outgoing profile state before switching.
-            SaveActiveProfileState();
-
-            // Switch to the target profile (or revert to default).
-            // Set ActiveProfileId BEFORE ApplyProfile so that
-            // RefreshActiveProfileTopology updates the correct profile.
+            if (profileId == SettingsManager.ActiveProfileId) return;
+            // Keep the manual and automatic lanes on precisely the same
+            // transition. In particular, reverting with no saved default uses
+            // ApplyDefaultProfile's recovery instead of leaving game mappings active.
             if (profileId != null)
             {
                 var target = FindProfileById(profileId);
-                if (target != null)
-                {
-                    SettingsManager.ActiveProfileId = profileId;
-                    _mainVm.Settings.ActiveProfileInfo = target.Name;
-                    ApplyProfile(target);
-                    ResetRuntimeStateForProfileSwitch();
-                    _mainVm.StatusText = string.Format(Strings.Instance.Status_ProfileSwitched_Format, target.Name);
-                }
+                if (target == null) return;
+                LoadProfile(profileId);
+                _mainVm.Settings.ActiveProfileInfo = target.Name;
+                _mainVm.StatusText = string.Format(Strings.Instance.Status_ProfileSwitched_Format, target.Name);
             }
             else
             {
-                // Revert to default (root) profile using the startup snapshot.
-                SettingsManager.ActiveProfileId = null;
+                RevertToDefaultProfile();
                 _mainVm.Settings.ActiveProfileInfo = Strings.Instance.Profile_Default;
-                if (SettingsManager.PendingDefaultSnapshot is { } byDefault)
-                    ApplyProfile(byDefault);
-                ResetRuntimeStateForProfileSwitch();
                 _mainVm.StatusText = Strings.Instance.Status_ProfileSwitchedDefault;
             }
         }
@@ -23193,6 +23252,10 @@ namespace PadForge.Services
             // already halted. Doing it here, after Stop() disposed the manager,
             // risked a use-after-dispose (round-4 finding), so it lives there.
             try { Stop(); } catch { /* Best effort on shutdown */ }
+            // Stop can have returned early because Vibing was already off.
+            // Retry durable owned-entry recovery even in that exit path.
+            try { HidHideController.ReleaseOwnedDevicesWithRetry(); }
+            catch (Exception ex) { PadForge.Engine.SdlDiagLog.WriteLine("HIDHIDE exit cleanup: " + ex.Message); }
             _controllerRelease.Dispose();
             // The Touch Controller hears nothing more (#599).
             TouchController?.Dispose();
@@ -23220,7 +23283,7 @@ namespace PadForge.Services
         /// stick/trigger position in a multi-device slot.
         /// Stick layout per <see cref="SdlDeviceWrapper.GetGamepadState"/>:
         /// Axis[0]=LX, [1]=LY, [3]=RX, [4]=RY (unsigned 0..65535).</summary>
-        private Gamepad BuildPerDeviceSticksFromInputState(Guid instanceGuid, UserSetting us = null)
+        private Gamepad BuildPerDeviceSticksFromInputState(Guid instanceGuid, UserSetting us = null, bool includeTriggers = true)
         {
             var ud = FindUserDevice(instanceGuid);
             var devState = ud?.InputState;
@@ -23236,7 +23299,7 @@ namespace PadForge.Services
             // re-applies deadzone/curve without double-processing. For default gamepad
             // maps (LeftTrigger="Axis 2", RightTrigger="Axis 5") this is value-identical
             // to the old raw read, so XInput-shaped pads don't change.
-            if (us != null)
+            if (includeTriggers && us != null)
             {
                 // Per-device trigger preview. Evaluate THIS device's own trigger
                 // sources directly rather than reading us.RawMappedState: a

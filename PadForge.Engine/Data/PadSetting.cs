@@ -202,6 +202,12 @@ namespace PadForge.Engine.Data
         /// <summary>Left stick deadzone shape (DeadZoneShape enum). Default 2 = ScaledRadial.</summary>
         private string _leftThumbDeadZoneShape = "2";
         [XmlElement] public string LeftThumbDeadZoneShape { get => _leftThumbDeadZoneShape; set => SetGamepadTuning(ref _leftThumbDeadZoneShape, value); }
+        private string _leftThumbDirectionalDeadzone = "";
+        [XmlElement] public string LeftThumbDirectionalDeadzone { get => _leftThumbDirectionalDeadzone; set => SetGamepadTuning(ref _leftThumbDirectionalDeadzone, DirectionalDeadzoneOptions.Parse(value).ToStorage()); }
+
+        private string _leftThumbAdaptiveSmoothing = "";
+        [XmlElement] public string LeftThumbAdaptiveSmoothing { get => _leftThumbAdaptiveSmoothing; set => SetGamepadTuning(ref _leftThumbAdaptiveSmoothing, AdaptiveSmoothingOptions.Parse(value).ToStorage()); }
+
         private string _leftThumbInnerArmCurve = "";
         [XmlElement] public string LeftThumbInnerArmCurve
         {
@@ -218,6 +224,12 @@ namespace PadForge.Engine.Data
         /// <summary>Right stick deadzone shape (DeadZoneShape enum). Default 2 = ScaledRadial.</summary>
         private string _rightThumbDeadZoneShape = "2";
         [XmlElement] public string RightThumbDeadZoneShape { get => _rightThumbDeadZoneShape; set => SetGamepadTuning(ref _rightThumbDeadZoneShape, value); }
+        private string _rightThumbDirectionalDeadzone = "";
+        [XmlElement] public string RightThumbDirectionalDeadzone { get => _rightThumbDirectionalDeadzone; set => SetGamepadTuning(ref _rightThumbDirectionalDeadzone, DirectionalDeadzoneOptions.Parse(value).ToStorage()); }
+
+        private string _rightThumbAdaptiveSmoothing = "";
+        [XmlElement] public string RightThumbAdaptiveSmoothing { get => _rightThumbAdaptiveSmoothing; set => SetGamepadTuning(ref _rightThumbAdaptiveSmoothing, AdaptiveSmoothingOptions.Parse(value).ToStorage()); }
+
         private string _rightThumbInnerArmCurve = "";
         [XmlElement] public string RightThumbInnerArmCurve
         {
@@ -1838,6 +1850,14 @@ namespace PadForge.Engine.Data
             sb.Append(LeftThumbDeadZoneShape); sb.Append('|');
             sb.Append(RightThumbDeadZoneShape); sb.Append('|');
             // DEV036: missing/neutral settings do not alter any old checksum.
+            if (!string.IsNullOrEmpty(LeftThumbDirectionalDeadzone) || !string.IsNullOrEmpty(RightThumbDirectionalDeadzone))
+            {
+                sb.Append("|DirectionalDeadzone|").Append(LeftThumbDirectionalDeadzone).Append('|').Append(RightThumbDirectionalDeadzone).Append('|');
+            }
+            if (!string.IsNullOrEmpty(LeftThumbAdaptiveSmoothing) || !string.IsNullOrEmpty(RightThumbAdaptiveSmoothing))
+            {
+                sb.Append("|AdaptiveSmoothing|").Append(LeftThumbAdaptiveSmoothing).Append('|').Append(RightThumbAdaptiveSmoothing).Append('|');
+            }
             if (!string.IsNullOrEmpty(LeftThumbInnerArmCurve) || !string.IsNullOrEmpty(RightThumbInnerArmCurve))
             {
                 sb.Append("STICK_ARM_CURVE_V1|");
@@ -2770,6 +2790,8 @@ namespace PadForge.Engine.Data
             nameof(LeftThumbDeadZoneX), nameof(LeftThumbDeadZoneY),
             nameof(RightThumbDeadZoneX), nameof(RightThumbDeadZoneY),
             nameof(LeftThumbDeadZoneShape), nameof(RightThumbDeadZoneShape),
+            nameof(LeftThumbDirectionalDeadzone), nameof(RightThumbDirectionalDeadzone),
+            nameof(LeftThumbAdaptiveSmoothing), nameof(RightThumbAdaptiveSmoothing),
             nameof(LeftThumbInnerArmCurve), nameof(RightThumbInnerArmCurve),
             nameof(LeftThumbDiagonalStability), nameof(RightThumbDiagonalStability),
             nameof(LeftThumbOutputShape), nameof(RightThumbOutputShape),

@@ -130,6 +130,14 @@ namespace PadForge.Views
         private static System.Windows.Media.Imaging.BitmapImage _lightbarDs4FrontMask;
         private static System.Windows.Media.Imaging.BitmapImage _lightbarDs4RearMask;
 
+        internal void ShowExpertTuningForSearch() => StickExpertMode.IsChecked = true;
+
+        private void ShowExpertTuning_Click(object sender, RoutedEventArgs e)
+        {
+            ShowExpertTuningForSearch();
+            StickExpertMode.Focus();
+        }
+
         public PadPage()
         {
             InitializeComponent();

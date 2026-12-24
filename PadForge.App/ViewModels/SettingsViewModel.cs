@@ -2283,7 +2283,7 @@ namespace PadForge.ViewModels
         //  Profiles
         // ─────────────────────────────────────────────
 
-        private bool _enableAutoProfileSwitching;
+        private bool _enableAutoProfileSwitching = true;
 
         /// <summary>Whether auto-profile switching is enabled. Each card's
         /// game line says Loads for while it is on and Set for while it is
@@ -2294,9 +2294,31 @@ namespace PadForge.ViewModels
             set
             {
                 if (!SetProperty(ref _enableAutoProfileSwitching, value)) return;
+                SettingsManager.EnableAutoProfileSwitching = value;
                 foreach (var item in ProfileItems)
                     item.SwitchesByGame = value;
                 OnPropertyChanged(nameof(ShowsInFront));
+            }
+        }
+
+        private bool _autoProfileOnLaunch = true, _autoVibingOnGameLaunch;
+        public bool AutoProfileOnLaunch
+        {
+            get => _autoProfileOnLaunch;
+            set
+            {
+                if (!SetProperty(ref _autoProfileOnLaunch, value)) return;
+                SettingsManager.AutoProfileOnLaunch = value;
+                OnPropertyChanged(nameof(ShowsInFront));
+            }
+        }
+        public bool AutoVibingOnGameLaunch
+        {
+            get => _autoVibingOnGameLaunch;
+            set
+            {
+                if (SetProperty(ref _autoVibingOnGameLaunch, value))
+                    SettingsManager.AutoVibingOnGameLaunch = value;
             }
         }
 
@@ -2314,7 +2336,7 @@ namespace PadForge.ViewModels
         /// <summary>Whether the In front now line shows: switching by game
         /// is on and a program in front has been read. Until one is, the
         /// line would name "-" and say what profile it has.</summary>
-        public bool ShowsInFront => _enableAutoProfileSwitching
+        public bool ShowsInFront => _enableAutoProfileSwitching && !_autoProfileOnLaunch
             && !string.IsNullOrEmpty(_foregroundExeName) && _foregroundExeName != "-";
 
         private bool _isForegroundMatched;

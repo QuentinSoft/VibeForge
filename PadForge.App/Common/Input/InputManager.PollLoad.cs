@@ -98,7 +98,7 @@ namespace PadForge.Common.Input
             }
 
             /// <summary>A part of the pass just ended.</summary>
-            internal void Mark(PollStep step)
+            internal void Mark(PollStep step, Dev053LatencyCapture capture = null, LivePerformanceSession live = null)
             {
                 long now = Stopwatch.GetTimestamp();
                 long bytes = GC.GetAllocatedBytesForCurrentThread();
@@ -107,10 +107,12 @@ namespace PadForge.Common.Input
                 _bytes[(int)step] += bytes - _lastBytes;
                 _last = now;
                 _lastBytes = bytes;
+                capture?.Mark((int)step, now);
+                live?.Mark((int)step, now);
             }
 
             /// <summary>The pass ended with its last part.</summary>
-            internal void EndPass()
+            internal void EndPass(Dev053LatencyCapture capture = null, LivePerformanceSession live = null)
             {
                 _passes++;
                 long work = _last - _passStart;
@@ -119,6 +121,8 @@ namespace PadForge.Common.Input
                 _recordedPasses++;
                 _recordedWork += work;
                 if (work > _recordedLongest) _recordedLongest = work;
+                capture?.EndPass(_last, _lastBytes);
+                live?.EndPass(_last, _lastBytes);
             }
 
             /// <summary>Hands the sums since the last take to a problem

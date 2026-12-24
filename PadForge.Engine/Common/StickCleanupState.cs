@@ -6,18 +6,20 @@ namespace PadForge.Engine
     {
         public readonly double SmoothingMs, SnapbackStrength, SnapbackWindowMs, JitterPercent;
         public readonly int JitterAxis; // 0 = X, 1 = Y, 2 = both
+        public readonly AdaptiveSmoothingOptions Adaptive;
 
         public StickCleanupOptions(double smoothingMs, double snapbackStrength, double snapbackWindowMs,
-            double jitterPercent, int jitterAxis)
+            double jitterPercent, int jitterAxis, AdaptiveSmoothingOptions adaptive = default)
         {
             SmoothingMs = Limit(smoothingMs, 0, 50, 0);
             SnapbackStrength = Limit(snapbackStrength, 0, 100, 0);
             SnapbackWindowMs = Limit(snapbackWindowMs, 5, 50, 25);
             JitterPercent = Limit(jitterPercent, 0, 5, 0);
             JitterAxis = jitterAxis is >= 0 and <= 2 ? jitterAxis : 2;
+            Adaptive = adaptive;
         }
 
-        public bool Enabled => SmoothingMs > 0 || SnapbackStrength > 0 || JitterPercent > 0;
+        public bool Enabled => SmoothingMs > 0 || SnapbackStrength > 0 || JitterPercent > 0 || Adaptive.Enabled;
 
         private static double Limit(double value, double min, double max, double fallback)
             => double.IsFinite(value) ? Math.Clamp(value, min, max) : fallback;
@@ -33,6 +35,7 @@ namespace PadForge.Engine
         private StickSnapbackState _snapback;
         private StickJitterState _jitter;
         private StickSmoothingState _smoothing;
+        private AdaptiveSmoothingState _adaptive;
         private bool _hasActiveHistory;
 
         public void Reset() => this = default;
@@ -55,8 +58,15 @@ namespace PadForge.Engine
         public void AfterGain(ref short x, ref short y, in StickCleanupOptions options,
             long timestamp, long frequency, bool preserveNeutral = false)
         {
-            if (options.SmoothingMs > 0 || options.JitterPercent > 0) _hasActiveHistory = true;
+            if (options.SmoothingMs > 0 || options.JitterPercent > 0 || options.Adaptive.Enabled) _hasActiveHistory = true;
             _jitter.Apply(ref x, ref y, options.JitterPercent, options.JitterAxis, timestamp, frequency);
+            if (options.Adaptive.Enabled)
+            {
+                _smoothing.Reset();
+                _adaptive.Apply(ref x, ref y, options.Adaptive, timestamp, frequency);
+                return;
+            }
+            _adaptive = default;
             // The opt-in spatial center fade promises exact neutral. When
             // both axes enter the zero gate, seed the existing temporal
             // filter at zero instead of reviving a stale nonzero sample.

@@ -16,7 +16,7 @@ namespace PadForge.ViewModels
     /// For gamepad presets (Xbox / PlayStation): index 0 = Left, index 1 = Right.
     /// For custom Extended: index 0..N based on ThumbstickCount.
     /// </summary>
-    public class StickConfigItem : FiniteObservableObject
+    public partial class StickConfigItem : FiniteObservableObject
     {
         public static string[] CurvePresetNames { get; private set; } =
             StickResponsePresets.Names();
@@ -796,7 +796,7 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _centerDeadzoneSmoothing, Engine.CenterDeadzoneSmoothing.ClampPercent(value));
         }
 
-        internal double CenterBlendWidth => SupportsOutputShape && (DeadZoneX > 0 || DeadZoneY > 0)
+        internal double CenterBlendWidth => SupportsOutputShape && (ActiveDirectionalDeadzone.Enabled ? ActiveDirectionalDeadzone.HasWidth : DeadZoneX > 0 || DeadZoneY > 0)
             ? Engine.CenterDeadzoneSmoothing.Band(CenterDeadzoneSmoothing) : 0;
 
         private ICommand _resetCenterDeadzoneSmoothingCommand;
@@ -1000,6 +1000,68 @@ namespace PadForge.ViewModels
             }
         }
 
+        private string _directionalDeadzone = "";
+        private Engine.DirectionalDeadzoneOptions _directionalOptions;
+        public string DirectionalDeadzone
+        {
+            get => _directionalDeadzone;
+            set
+            {
+                var parsed = Engine.DirectionalDeadzoneOptions.Parse(value);
+                if (_directionalDeadzone == parsed.ToStorage()) return;
+                _directionalOptions = parsed;
+                if (SetProperty(ref _directionalDeadzone, parsed.ToStorage()))
+                {
+                    InvalidateMonitorRegions();
+                    OnPropertyChanged(nameof(DeadZoneSteelGeometry));
+                    OnPropertyChanged(nameof(DirectionalEnabled));
+                    OnPropertyChanged(nameof(SharedDeadzoneEnabled));
+                    OnPropertyChanged(nameof(DirectionalLeft)); OnPropertyChanged(nameof(DirectionalRight));
+                    OnPropertyChanged(nameof(DirectionalUp)); OnPropertyChanged(nameof(DirectionalDown));
+                }
+            }
+        }
+        public bool SupportsDirectionalDeadzone => SupportsOutputShape && Engine.DirectionalDeadzoneOptions.Supports(DeadZoneShape);
+        internal Engine.DirectionalDeadzoneOptions ActiveDirectionalDeadzone => SupportsDirectionalDeadzone ? _directionalOptions.ActiveFor(DeadZoneShape) : default;
+        public bool SharedDeadzoneEnabled => !ActiveDirectionalDeadzone.Enabled;
+        public bool DirectionalEnabled
+        {
+            get => _directionalOptions.Enabled;
+            set
+            {
+                var d = _directionalOptions;
+                if (value && string.IsNullOrEmpty(DirectionalDeadzone)) d = new(true, DeadZoneX, DeadZoneX, DeadZoneY, DeadZoneY);
+                DirectionalDeadzone = new Engine.DirectionalDeadzoneOptions(value, d.Left, d.Right, d.Up, d.Down).ToStorage();
+            }
+        }
+        public double DirectionalLeft { get => _directionalOptions.Left; set => DirectionalDeadzone = new Engine.DirectionalDeadzoneOptions(DirectionalEnabled, value, _directionalOptions.Right, _directionalOptions.Up, _directionalOptions.Down).ToStorage(); }
+        public double DirectionalRight { get => _directionalOptions.Right; set => DirectionalDeadzone = new Engine.DirectionalDeadzoneOptions(DirectionalEnabled, _directionalOptions.Left, value, _directionalOptions.Up, _directionalOptions.Down).ToStorage(); }
+        public double DirectionalUp { get => _directionalOptions.Up; set => DirectionalDeadzone = new Engine.DirectionalDeadzoneOptions(DirectionalEnabled, _directionalOptions.Left, _directionalOptions.Right, value, _directionalOptions.Down).ToStorage(); }
+        public double DirectionalDown { get => _directionalOptions.Down; set => DirectionalDeadzone = new Engine.DirectionalDeadzoneOptions(DirectionalEnabled, _directionalOptions.Left, _directionalOptions.Right, _directionalOptions.Up, value).ToStorage(); }
+        private string _adaptiveSmoothing = "";
+        private Engine.AdaptiveSmoothingOptions _adaptiveOptions = Engine.AdaptiveSmoothingOptions.Default;
+        public string AdaptiveSmoothing
+        {
+            get => _adaptiveSmoothing;
+            set
+            {
+                var parsed = Engine.AdaptiveSmoothingOptions.Parse(value);
+                if (_adaptiveSmoothing == parsed.ToStorage()) return;
+                _adaptiveOptions = parsed;
+                if (SetProperty(ref _adaptiveSmoothing, parsed.ToStorage()))
+                {
+                    OnPropertyChanged(nameof(AdaptiveEnabled)); OnPropertyChanged(nameof(FixedSmoothingEnabled));
+                    OnPropertyChanged(nameof(AdaptiveMinCutoff)); OnPropertyChanged(nameof(AdaptiveBeta));
+                    OnPropertyChanged(nameof(AdaptiveDerivativeCutoff));
+                }
+            }
+        }
+        public bool AdaptiveEnabled { get => _adaptiveOptions.Enabled; set => AdaptiveSmoothing = new Engine.AdaptiveSmoothingOptions(value, AdaptiveMinCutoff, AdaptiveBeta, AdaptiveDerivativeCutoff).ToStorage(); }
+        public bool FixedSmoothingEnabled => !AdaptiveEnabled;
+        public double AdaptiveMinCutoff { get => _adaptiveOptions.MinCutoff; set => AdaptiveSmoothing = new Engine.AdaptiveSmoothingOptions(AdaptiveEnabled, value, AdaptiveBeta, AdaptiveDerivativeCutoff).ToStorage(); }
+        public double AdaptiveBeta { get => _adaptiveOptions.Beta; set => AdaptiveSmoothing = new Engine.AdaptiveSmoothingOptions(AdaptiveEnabled, AdaptiveMinCutoff, value, AdaptiveDerivativeCutoff).ToStorage(); }
+        public double AdaptiveDerivativeCutoff { get => _adaptiveOptions.DerivativeCutoff; set => AdaptiveSmoothing = new Engine.AdaptiveSmoothingOptions(AdaptiveEnabled, AdaptiveMinCutoff, AdaptiveBeta, value).ToStorage(); }
+
         public string InnerArmStateKey => MoreStateKey + ".InnerArm";
         public bool SupportsInnerArmTuning => SupportsOutputShape && Engine.InnerArmCurve.Supports(DeadZoneShape);
         internal Engine.InnerArmCurve ActiveInnerArmCurve => SupportsInnerArmTuning ? _innerArmSettings.ActiveFor(DeadZoneShape) : null;
@@ -1070,6 +1132,8 @@ namespace PadForge.ViewModels
                 {
                     OnPropertyChanged(nameof(DeadZoneShapeIndex));
                     OnPropertyChanged(nameof(SupportsInnerArmTuning));
+                    OnPropertyChanged(nameof(SupportsDirectionalDeadzone));
+                    OnPropertyChanged(nameof(SharedDeadzoneEnabled));
                     OnPropertyChanged(nameof(IsAxialShape));
                     OnPropertyChanged(nameof(IsSquareInnerShape));
                     OnPropertyChanged(nameof(IsDiagonalCrossShape));
@@ -1145,6 +1209,12 @@ namespace PadForge.ViewModels
         {
             get
             {
+                if (ActiveDirectionalDeadzone.Enabled)
+                {
+                    var combined = new CombinedGeometry(GeometryCombineMode.Union, MonitorCenterGate, MonitorDirectionalGate);
+                    combined.Freeze();
+                    return combined;
+                }
                 double rx = _deadZoneX;   // DZ% of the 100px plot radius == px
                 double ry = _deadZoneY;
                 Geometry g;
@@ -1198,7 +1268,7 @@ namespace PadForge.ViewModels
 
         private StickMonitorRegions _monitorRegions;
         private StickMonitorRegions MonitorRegions =>
-            _monitorRegions ??= StickMonitorRegions.Create(DeadZoneShape, DeadZoneX, DeadZoneY, ActiveInnerArmCurve);
+            _monitorRegions ??= StickMonitorRegions.Create(DeadZoneShape, DeadZoneX, DeadZoneY, ActiveInnerArmCurve, ActiveDirectionalDeadzone);
 
         public Geometry MonitorCenterGate => MonitorRegions.CenterGate;
         public Geometry MonitorDirectionalGate => MonitorRegions.DirectionalGate;
@@ -1297,14 +1367,14 @@ namespace PadForge.ViewModels
         public short RawX
         {
             get => _rawX;
-            set { if (SetProperty(ref _rawX, value)) { OnPropertyChanged(nameof(OutDisplayX)); OnPropertyChanged(nameof(MonitorOutputX)); } }
+            set { if (SetProperty(ref _rawX, value)) { OnPropertyChanged(nameof(OutDisplayX)); OnPropertyChanged(nameof(MonitorOutputX)); OnPropertyChanged(nameof(MonitorOutputAngle)); } }
         }
 
         private short _rawY;
         public short RawY
         {
             get => _rawY;
-            set { if (SetProperty(ref _rawY, value)) { OnPropertyChanged(nameof(OutDisplayY)); OnPropertyChanged(nameof(MonitorOutputY)); } }
+            set { if (SetProperty(ref _rawY, value)) { OnPropertyChanged(nameof(OutDisplayY)); OnPropertyChanged(nameof(MonitorOutputY)); OnPropertyChanged(nameof(MonitorOutputAngle)); } }
         }
 
         /// <summary>The stick's reading before PadForge's pipeline, one axis
@@ -1348,13 +1418,13 @@ namespace PadForge.ViewModels
         public double RawPosX
         {
             get => _rawPosX;
-            set { if (SetProperty(ref _rawPosX, value)) { OnPropertyChanged(nameof(InDisplayX)); OnPropertyChanged(nameof(MonitorInputX)); } }
+            set { if (SetProperty(ref _rawPosX, value)) { OnPropertyChanged(nameof(InDisplayX)); OnPropertyChanged(nameof(MonitorInputX)); OnPropertyChanged(nameof(MonitorInputAngle)); } }
         }
         private double _rawPosX = 0.5;
         public double RawPosY
         {
             get => _rawPosY;
-            set { if (SetProperty(ref _rawPosY, value)) { OnPropertyChanged(nameof(InDisplayY)); OnPropertyChanged(nameof(MonitorInputY)); } }
+            set { if (SetProperty(ref _rawPosY, value)) { OnPropertyChanged(nameof(InDisplayY)); OnPropertyChanged(nameof(MonitorInputY)); OnPropertyChanged(nameof(MonitorInputAngle)); } }
         }
         private double _rawPosY = 0.5;
 
@@ -1451,6 +1521,7 @@ namespace PadForge.ViewModels
             AxisYIndex = axisYIndex;
             IconLabel = iconLabel ?? string.Empty;
             SupportsBoundaryCalibration = supportsBoundaryCalibration;
+            PropertyChanged += OnPresentationSettingChanged;
             // Weak event: no unsubscribe needed.
             Resources.Strings.Strings.CultureChanged += OnCultureChanged;
         }
@@ -1565,6 +1636,8 @@ namespace PadForge.ViewModels
         {
             DeadZoneShape = DeadZoneShape.ScaledRadial;
             InnerArmCurve = "";
+            DirectionalDeadzone = "";
+            AdaptiveSmoothing = "";
             if (SupportsOutputShape)
             {
                 DiagonalStability = "";

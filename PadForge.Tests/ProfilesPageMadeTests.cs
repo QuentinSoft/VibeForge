@@ -53,45 +53,6 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void TheStarterTiles_AddTheirProfile_OnceForADoubleClick()
-        {
-            PageRenderDumpPages.WithApp((app, dispatcher) =>
-            {
-                var vm = new SettingsViewModel();
-                vm.ProfileItems.Add(Profile(ProfileListItem.DefaultProfileId, "Default", active: true));
-                var page = new ProfilesPage { DataContext = vm };
-                var added = new List<string>();
-                page.AddStarter = info => added.Add(info.Key);
-                Lay(page, 1176);
-
-                var list = (ItemsControl)page.FindName("StarterTiles");
-                var first = StarterProfileCatalog.All.Take(ProfilesPage.StarterTileCount).ToList();
-                Assert.Equal(first, list.Items.Cast<StarterProfileInfo>());
-                var tiles = Descendants<Button>(list).Where(b => AutomationProperties.GetAutomationId(b) == "Profiles_Starter").ToList();
-                Assert.Equal(4, tiles.Count);
-                // A screen reader hears each starter's name, and its line as help.
-                Assert.Equal(first.Select(s => s.Name), tiles.Select(AutomationProperties.GetName));
-                Assert.Equal(first.Select(s => s.Description), tiles.Select(AutomationProperties.GetHelpText));
-
-                static void Click(Button tile) => tile.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-                Click(tiles[0]);
-                Assert.Equal(new[] { "desktop" }, added);
-                // The second click of a double click, and a third on its heels.
-                Click(tiles[0]);
-                Click(tiles[0]);
-                Assert.Equal(new[] { "desktop" }, added);
-                // Another tile adds at once.
-                Click(tiles[2]);
-                Assert.Equal(new[] { "desktop", "hotbar" }, added);
-
-                // With no one to hand the profile to, a click does nothing.
-                page.AddStarter = null;
-                Click(tiles[1]);
-                Assert.Equal(2, added.Count);
-            }, TimeSpan.FromMinutes(2), "the starter tiles test timed out");
-        }
-
-        [Fact]
         public void TheActiveCardAlone_IsLit_AndTheTilesStandWhereTheBoardPutsThem()
         {
             PageRenderDumpPages.WithApp((app, dispatcher) =>
@@ -136,14 +97,7 @@ namespace PadForge.Tests
                 wheel.IsActive = false;
                 standard.IsActive = true;
 
-                var list = (ItemsControl)page.FindName("StarterTiles");
-                List<Rect> Tiles() => Descendants<Button>(list).Where(b => AutomationProperties.GetAutomationId(b) == "Profiles_Starter")
-                    .Select(b => On(page, b)).ToList();
-                var four = Tiles();
-                double tile = (inner - 36) / 4;
-                Assert.All(four, r => Assert.Equal(tile, r.Width, 3));
-                Assert.All(four, r => Assert.Equal(four[0].Y, r.Y, 3));
-                Assert.Equal(new[] { 36.0, 36 + tile + 12, 36 + 2 * (tile + 12), 36 + 3 * (tile + 12) }, four.Select(r => Math.Round(r.X, 3)));
+                Assert.Null(page.FindName("StarterTiles"));
 
                 // One profile: the drop tile stands beside its card, as
                 // the board draws it, as wide and as tall as the card.
@@ -169,12 +123,6 @@ namespace PadForge.Tests
                 Assert.Equal(inner, drop.ActualWidth, 3);
                 Assert.Equal(On(page, cards[1]).Bottom + 16, On(page, drop).Y, 3);
                 Assert.Equal(190, drop.ActualHeight, 3);
-                var two = Tiles();
-                Assert.All(two, r => Assert.Equal((inner - 12) / 2, r.Width, 3));
-                Assert.Equal(two[0].Y, two[1].Y, 3);
-                Assert.Equal(two[2].Y, two[3].Y, 3);
-                Assert.True(two[2].Y > two[0].Y);
-                Assert.Equal(two[0].X, two[2].X, 3);
             }, TimeSpan.FromMinutes(2), "the Profiles layout test timed out");
         }
     }

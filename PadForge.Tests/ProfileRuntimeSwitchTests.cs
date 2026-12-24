@@ -105,6 +105,30 @@ namespace PadForge.Tests
             return (vm, svc, ss);
         }
 
+        [Fact]
+        public void GameLaunchUpdatesActiveCardAndRestoresDefaultCard()
+        {
+            var (vm, svc, _) = Arrange();
+            var match = IncomingProfile();
+            match.Name = "Rocket League";
+            match.ExecutableNames = @"C:\Games\RocketLeague.exe";
+            SettingsManager.Profiles.Add(match);
+            var root = new ProfileListItem { Id = ProfileListItem.DefaultProfileId, Name = "Default" };
+            var game = new ProfileListItem { Id = match.Id, Name = match.Name };
+            vm.Settings.ProfileItems.Clear();
+            vm.Settings.ProfileItems.Add(root);
+            vm.Settings.ProfileItems.Add(game);
+            Assert.True(root.IsActive);
+            svc.ApplyGameLaunchProfile(match.Id);
+            Assert.Equal(match.Id, SettingsManager.ActiveProfileId);
+            Assert.True(game.IsActive);
+            Assert.False(root.IsActive);
+            svc.ApplyGameLaunchProfile(null);
+            Assert.Null(SettingsManager.ActiveProfileId);
+            Assert.True(root.IsActive);
+            Assert.False(game.IsActive);
+        }
+
         /// <summary>Registers a named profile and makes it the active one, so
         /// SaveActiveProfileState takes its named-profile branch.</summary>
         private static ProfileData ArrangeActiveProfile()

@@ -86,6 +86,9 @@ namespace PadForge.Tests
                 page.Arrange(new Rect(0, 0, 1456, 1000));
                 page.UpdateLayout();
                 PageRenderDump.Settle(dispatcher);
+                page.ShowExpertTuningForSearch();
+                page.UpdateLayout();
+                PageRenderDump.Settle(dispatcher);
                 var tabs = Assert.IsType<TabControl>(page.FindName("StickTuningTabs"));
                 vm.SettingsSyncDirty = false;
 

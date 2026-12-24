@@ -2309,6 +2309,9 @@ namespace PadForge.Common.Input
                 hTimer = CreateWaitableTimerExW(IntPtr.Zero, IntPtr.Zero, 0, TIMER_ALL_ACCESS);
 
             bool fineClock = false;
+            var latencyCapture = Dev053LatencyCapture.TryStart();
+            int telemetryOwner = Environment.CurrentManagedThreadId;
+            LivePerformanceSession live = null;
 
             // The PADFORGE_POLL_PIN bench switch. Unset, it touches nothing.
             BeginPollPin();
@@ -2317,6 +2320,8 @@ namespace PadForge.Common.Input
 
             try
             {
+                using var mmcss = PollMmcssScope.Enter();
+                latencyCapture?.SetScheduling(mmcss.Status);
                 // Step 1 notes this run's enumerations by its stamp
                 // (NoteDevicesEnumerated).
                 t_runStamp = generation;
@@ -2353,6 +2358,14 @@ namespace PadForge.Common.Input
                 // check instead of running on (MouseInjectorLoop's rule).
                 while (_running && System.Threading.Volatile.Read(ref _runGeneration) == generation)
                 {
+                    // One volatile read per pass when the dashboard is disabled.
+                    var activeTelemetry = LivePerformanceSession.Current;
+                    if (!ReferenceEquals(live, activeTelemetry))
+                    {
+                        live?.Release(telemetryOwner);
+                        live = activeTelemetry != null && activeTelemetry.TryClaim(telemetryOwner) ? activeTelemetry : null;
+                    }
+
                     // The interface's sensor low-pass while its timer is
                     // parked, on the state the pass before left, ahead of
                     // every branch below.
@@ -2362,6 +2375,9 @@ namespace PadForge.Common.Input
                     if (BeginIdlePoll())
                     {
                         long tsIdleCycle = Stopwatch.GetTimestamp();
+                        latencyCapture?.Rest(tsIdleCycle);
+                        live?.Rest(tsIdleCycle);
+                        if (latencyCapture?.Finished == true) { latencyCapture.Publish(); latencyCapture = null; }
                         try
                         {
                             // #236: the feedback lane below never runs in
@@ -2449,6 +2465,9 @@ namespace PadForge.Common.Input
 
                     if (BeginSuspendedPass())
                     {
+                        latencyCapture?.Rest(Stopwatch.GetTimestamp());
+                        live?.Rest(Stopwatch.GetTimestamp());
+                        if (latencyCapture?.Finished == true) { latencyCapture.Publish(); latencyCapture = null; }
                         try { PublishLayerGatedHookKeys(evaluating: false); }
                         catch (Exception ex) { RaiseEngineError("Focus-suspend hook release", ex); }
                         HoldFineClock(ref fineClock, false);
@@ -2489,6 +2508,8 @@ namespace PadForge.Common.Input
                             : 1.0 / rateHz;
                     long passGap = lastPassStart != 0 ? passStart - lastPassStart : 0;
                     lastPassStart = passStart;
+                    latencyCapture?.BeginPass(passStart, passStart - schedule.Due, rateHz, passGap, GC.GetAllocatedBytesForCurrentThread());
+                    live?.BeginPass(passStart, passStart - schedule.Due, rateHz, passGap, GC.GetAllocatedBytesForCurrentThread());
 
                     try
                     {
@@ -2500,7 +2521,7 @@ namespace PadForge.Common.Input
                         long tsSdl = Stopwatch.GetTimestamp();
                         SDL_UpdateJoysticks();
                         long sdlMs = (Stopwatch.GetTimestamp() - tsSdl) * 1000 / Stopwatch.Frequency;
-                        _pollLoad.Mark(PollStep.Sdl);
+                        _pollLoad.Mark(PollStep.Sdl, latencyCapture, live);
 
                         // Advance the evaluator's poll-frame gate exactly once
                         // per cycle: SourceCoercion's smoothing/delta caches
@@ -2522,12 +2543,12 @@ namespace PadForge.Common.Input
                         }
                         FlydigiReprobeTick();
                         RunControllerDatabaseWork();
-                        _pollLoad.Mark(PollStep.Sweep);
+                        _pollLoad.Mark(PollStep.Sweep, latencyCapture, live);
 
                         using (EnterMenuPublication())
                         {
                             UpdateInputStates();
-                            _pollLoad.Mark(PollStep.Read);
+                            _pollLoad.Mark(PollStep.Read, latencyCapture, live);
                             UpdateGyroEngageStates();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.GyroEngage);
                             UpdateTriggerRouteEngageStates();
@@ -2536,14 +2557,14 @@ namespace PadForge.Common.Input
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MirrorEngage);
                             UpdateMotionSnapshots();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Motion);
-                            _pollLoad.Mark(PollStep.Engage);
+                            _pollLoad.Mark(PollStep.Engage, latencyCapture, live);
                             UpdateOutputStates();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MapRows);
                             CombineOutputStates();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Combine);
                             WorkOutOutputCauses();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Causes);
-                            _pollLoad.Mark(PollStep.Map);
+                            _pollLoad.Mark(PollStep.Map, latencyCapture, live);
                             CheckReadGateLate();
                             // The local-only pipeline has no macro or on-screen keyboard pass.
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MacroPass);
@@ -2554,16 +2575,16 @@ namespace PadForge.Common.Input
                             // inputs only while the engine evaluates the row.
                             PublishLayerGatedHookKeys(evaluating: true);
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Hooks);
-                            _pollLoad.Mark(PollStep.Macros);
+                            _pollLoad.Mark(PollStep.Macros, latencyCapture, live);
                             // The Motion Pitch, Yaw and Roll rows (#475) are
                             // evaluated in Step 3, so their motion composes
                             // here, after the macro pass's Gyro Recenter, and
                             // DSU sends the composed frame.
                             ApplyMotionRows();
                             BroadcastDsuMotion();
-                            _pollLoad.Mark(PollStep.Motion);
+                            _pollLoad.Mark(PollStep.Motion, latencyCapture, live);
                             UpdateVirtualDevices();
-                            _pollLoad.Mark(PollStep.Virtual);
+                            _pollLoad.Mark(PollStep.Virtual, latencyCapture, live);
                         }
                         if (QuietPassCount.Armed) _quietCount?.SubFrom();
                         UpdateDs3PlayerNumber();
@@ -2575,8 +2596,9 @@ namespace PadForge.Common.Input
                         // tick publishes zeros the same tick.
                         UpdateRumbleAudioLane();
                         if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Audio);
-                        _pollLoad.Mark(PollStep.Output);
-                        _pollLoad.EndPass();
+                        _pollLoad.Mark(PollStep.Output, latencyCapture, live);
+                        _pollLoad.EndPass(latencyCapture, live);
+                        if (latencyCapture?.Finished == true) { latencyCapture.Publish(); latencyCapture = null; }
                         RatePickPass(passGap);
 
                         // Stall watchdog report: only outliers write anything.
@@ -2610,6 +2632,8 @@ namespace PadForge.Common.Input
                     }
                     catch (Exception ex)
                     {
+                        latencyCapture?.FailedPass();
+                        live?.Failed(Stopwatch.GetTimestamp());
                         RaiseEngineError("Polling loop error", ex);
                     }
 
@@ -2635,7 +2659,13 @@ namespace PadForge.Common.Input
                 // logically down between polls; the loop's exit must release
                 // whatever is still latched or the key stays pressed in the
                 // OS after the engine stops.
+                live?.Release(telemetryOwner);
                 ReleaseLatchesOnExit(generation);
+                if (latencyCapture != null)
+                {
+                    latencyCapture.Seal(Stopwatch.GetTimestamp(), false);
+                    latencyCapture.Publish();
+                }
 
                 if (hTimer != IntPtr.Zero)
                     CloseHandle(hTimer);

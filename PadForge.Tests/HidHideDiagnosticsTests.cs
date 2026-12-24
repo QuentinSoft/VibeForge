@@ -558,7 +558,9 @@ namespace PadForge.Tests
             Assert.DoesNotContain("new byte[65536]", ctl);
             // The write's result is returned, never discarded.
             Assert.Contains("private static bool SetMultiSzList(uint ioctl, List<string> entries)", ctl);
-            Assert.Contains("if (!SetBlacklist(list)) return false;", ctl);
+            Assert.Contains("bool accepted = SetBlacklist(list);", ctl);
+            Assert.Contains("if (!accepted || actual == null) return false;", ctl);
+            Assert.Contains("if (!ReconcileOwnershipLocked(actual)) return false;", ctl);
         }
 
         /// <summary>The hiding path logs: the unavailable case with its

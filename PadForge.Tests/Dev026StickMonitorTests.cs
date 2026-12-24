@@ -137,9 +137,12 @@ namespace PadForge.Tests
             foreach (var name in new[] { "StickMonitorRawMarker", "StickMonitorOutputMarker" })
             {
                 var marker = Assert.Single(plot.Descendants(), e => (string)e.Attribute("AutomationProperties.AutomationId") == name);
-                Assert.Contains("200,0", (string)marker.Attribute("Canvas.Left"));
-                Assert.Contains("200,0", (string)marker.Attribute("Canvas.Top"));
-                Assert.Contains(marker.Descendants(), e => e.Name.LocalName == "TranslateTransform");
+                double half = double.Parse((string)marker.Attribute("Width"), System.Globalization.CultureInfo.InvariantCulture) / 2;
+                Assert.Equal(-half, double.Parse((string)marker.Attribute("Canvas.Left"), System.Globalization.CultureInfo.InvariantCulture));
+                Assert.Equal(-half, double.Parse((string)marker.Attribute("Canvas.Top"), System.Globalization.CultureInfo.InvariantCulture));
+                var transform = Assert.Single(marker.Descendants(), e => e.Name.LocalName == "TranslateTransform");
+                Assert.Contains("200,0", (string)transform.Attribute("X"));
+                Assert.Contains("200,0", (string)transform.Attribute("Y"));
             }
             var trail = Assert.Single(live.Descendants(), e => (string)e.Attribute(x + "Name") == "StickMonitorTrailToggle");
             Assert.Equal("False", (string)trail.Attribute("IsChecked"));

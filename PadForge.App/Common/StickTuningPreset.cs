@@ -19,6 +19,8 @@ namespace PadForge.Common
         public int Version { get; set; }
         public int DeadZoneShape { get; set; } = (int)PadForge.Engine.Data.DeadZoneShape.ScaledRadial;
         public string InnerArmCurve { get; set; } = "";
+        public string AdaptiveSmoothing { get; set; } = "";
+        public string DirectionalDeadzone { get; set; } = "";
         public string DiagonalStability { get; set; } = "";
         public int OutputShape { get; set; }
         public int CurveMode { get; set; }
@@ -68,6 +70,8 @@ namespace PadForge.Common
                 Version = CurrentVersion,
                 DeadZoneShape = (int)item.DeadZoneShape,
                 InnerArmCurve = item.InnerArmCurve,
+                AdaptiveSmoothing = item.AdaptiveSmoothing,
+                DirectionalDeadzone = item.DirectionalDeadzone,
                 DiagonalStability = item.DiagonalStability,
                 OutputShape = (int)item.OutputShape,
                 CurveMode = item.CurveMode,
@@ -133,6 +137,10 @@ namespace PadForge.Common
             RequireRange(AntiSnapbackStrength, 0, 100, nameof(AntiSnapbackStrength));
             RequireRange(AntiSnapbackWindowMs, 5, 50, nameof(AntiSnapbackWindowMs));
             RequireRange(JitterAmount, 0, 5, nameof(JitterAmount));
+            if (!PadForge.Engine.DirectionalDeadzoneOptions.TryParse(DirectionalDeadzone, out _))
+                throw new System.IO.InvalidDataException("Invalid DirectionalDeadzone settings.");
+            if (!PadForge.Engine.AdaptiveSmoothingOptions.TryParse(AdaptiveSmoothing, out _))
+                throw new System.IO.InvalidDataException("Invalid AdaptiveSmoothing settings.");
             if (!PadForge.Engine.InnerArmCurve.TryParse(InnerArmCurve, out _))
                 throw new InvalidDataException("Invalid inner deadzone arm curve.");
             if (!PadForge.Engine.DiagonalStabilityOptions.TryParse(DiagonalStability, out _))
@@ -180,6 +188,8 @@ namespace PadForge.Common
             Validate();
             item.DeadZoneShape = (PadForge.Engine.Data.DeadZoneShape)DeadZoneShape;
             item.InnerArmCurve = InnerArmCurve;
+            item.AdaptiveSmoothing = AdaptiveSmoothing;
+            item.DirectionalDeadzone = DirectionalDeadzone;
             item.DiagonalStability = DiagonalStability;
             item.OutputShape = (StickOutputShape)OutputShape;
             item.CurveMode = CurveMode;

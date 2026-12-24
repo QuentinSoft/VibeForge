@@ -176,6 +176,7 @@
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <Button.Style>
                             <Style TargetType="Button">
+                                <Setter Property="ToolTip" Value="Start Vibing"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="Button">
@@ -283,6 +284,32 @@
                             </Style.Triggers>
                         </Style>
                     </controls:Halo.Style>
+                    <Button x:Name="EngineVibingButton" Click="EngineVibing_Click" Padding="0"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Cursor="Hand" AutomationProperties.Name="Toggle Vibing"
+                            AutomationProperties.AutomationId="EngineVibingToggle">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Dashboard.EngineStateKey}" Value="Stopping">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Dashboard.EngineStateKey}" Value="Running">
+                                        <Setter Property="ToolTip" Value="Stop Vibing"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Dashboard.EngineStateKey}" Value="Idle">
+                                        <Setter Property="ToolTip" Value="Stop Vibing"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
                     <Border x:Name="EngineFoot" MinHeight="60" CornerRadius="12" BorderThickness="1">
                         <Border.Style>
                             <Style TargetType="Border">
@@ -401,6 +428,7 @@
                             </Grid>
                         </Grid>
                     </Border>
+                    </Button>
                 </controls:Halo>
             </ui:NavigationView.PaneFooter>
 

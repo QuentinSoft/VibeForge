@@ -42,7 +42,7 @@ namespace PadForge.ViewModels
             InputManager.ApplyPreviewDeadzone(ref x, ref y,
                 item.DeadZoneX, item.DeadZoneY, item.AntiDeadZoneX, item.AntiDeadZoneY,
                 item.Linear, item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
-                lutX, lutY, item.DeadZoneShape, radialLut, item.ActiveInnerArmCurve, item.CenterBlendWidth);
+                lutX, lutY, item.DeadZoneShape, radialLut, item.ActiveInnerArmCurve, item.CenterBlendWidth, item.ActiveDirectionalDeadzone);
             var afterDeadzone = new StickDiagnosticAxes(x, y);
 
             StickOutputTransform.ApplyAxisTuning(ref x, ref y, item.GainX, item.GainY, item.InvertX, item.InvertY);

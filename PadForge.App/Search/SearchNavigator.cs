@@ -310,6 +310,7 @@ namespace PadForge.Search
                     (tab.Parent as TabControl ?? ItemsControl.ItemsControlFromItemContainer(tab) as TabControl) is TabControl tabs &&
                     AutomationProperties.GetAutomationId(tabs) == "StickTuningTabs")
                 {
+                    if (stop is PadPage pad) pad.ShowExpertTuningForSearch();
                     if (!tab.IsSelected) tabs.SelectedItem = tab;
                 }
                 if (at is FoldPart fold && !fold.IsExpanded)

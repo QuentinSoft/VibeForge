@@ -94,6 +94,9 @@ namespace PadForge.Tests
                 page.UpdateLayout();
                 PageRenderDump.Settle(dispatcher);
 
+                page.ShowExpertTuningForSearch();
+                page.UpdateLayout();
+                PageRenderDump.Settle(dispatcher);
                 var tabs = Assert.IsType<TabControl>(page.FindName("StickTuningTabs"));
                 var pane = Assert.IsType<Border>(page.FindName("StickSettingsPane"));
                 tabs.SelectedIndex = 0;

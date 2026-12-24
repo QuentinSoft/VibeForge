@@ -124,6 +124,8 @@ namespace PadForge.Services
             ps.LeftThumbCurveMode = Number(p.CurveMode);
             ps.LeftThumbDeadZoneShape = Number(p.DeadZoneShape);
             ps.LeftThumbInnerArmCurve = p.InnerArmCurve;
+            ps.LeftThumbDirectionalDeadzone = p.DirectionalDeadzone;
+            ps.LeftThumbAdaptiveSmoothing = p.AdaptiveSmoothing;
             ps.LeftThumbDiagonalStability = p.DiagonalStability;
             ps.LeftThumbDeadZoneX = Number(p.DeadZoneX);
             ps.LeftThumbDeadZoneY = Number(p.DeadZoneY);
@@ -162,6 +164,8 @@ namespace PadForge.Services
             ps.RightThumbCurveMode = Number(p.CurveMode);
             ps.RightThumbDeadZoneShape = Number(p.DeadZoneShape);
             ps.RightThumbInnerArmCurve = p.InnerArmCurve;
+            ps.RightThumbDirectionalDeadzone = p.DirectionalDeadzone;
+            ps.RightThumbAdaptiveSmoothing = p.AdaptiveSmoothing;
             ps.RightThumbDiagonalStability = p.DiagonalStability;
             ps.RightThumbDeadZoneX = Number(p.DeadZoneX);
             ps.RightThumbDeadZoneY = Number(p.DeadZoneY);

@@ -18,6 +18,9 @@ namespace PadForge.Engine
         public const double MaxEasePercent = 150;
         public static InnerArmCurve Default { get; } = new(false, 0, 100, 50, 100, 100, 100, 0, 0, true);
 
+        private readonly PreparedSegment _centerSegment, _edgeSegment;
+        private readonly double _endSpan;
+
         private InnerArmCurve(bool enabled, double startX, double startY, double midX, double midY,
             double endX, double endY, double centerEase, double edgeEase, bool linked)
         {
@@ -27,6 +30,9 @@ namespace PadForge.Engine
             EndX = endX; EndY = endY;
             CenterEase = centerEase; EdgeEase = edgeEase;
             Linked = linked;
+            _centerSegment = new PreparedSegment(startX, startY, midX, midY, centerEase);
+            _edgeSegment = new PreparedSegment(midX, midY, endX, endY, edgeEase);
+            _endSpan = 100 - endX;
         }
 
         public bool Enabled { get; }
@@ -100,29 +106,47 @@ namespace PadForge.Engine
         {
             double x = Math.Clamp(distance, 0, 1) * 100;
             if (x < StartX) return StartY * x / StartX / 100;
-            if (x <= MidX) return Segment(x, StartX, StartY, MidX, MidY, CenterEase) / 100;
-            if (x <= EndX) return Segment(x, MidX, MidY, EndX, EndY, EdgeEase) / 100;
-            return EndY * (100 - x) / (100 - EndX) / 100;
+            if (x <= MidX) return _centerSegment.Evaluate(x) / 100;
+            if (x <= EndX) return _edgeSegment.Evaluate(x) / 100;
+            return EndY * (100 - x) / _endSpan / 100;
         }
 
-        private static double Segment(double x, double x0, double y0, double x1, double y1, double ease)
+        // Prepare the invariant differences and easing coefficients once.
+        // Keep division and multiplication order identical to the existing
+        // formula: a reciprocal or interpolated LUT could move a deadzone
+        // boundary by a quantization step.
+        private readonly struct PreparedSegment
         {
-            double t = (x - x0) / (x1 - x0);
-            // Preserve the original quadratic curve exactly within +/-100.
-            // Beyond that, blend the limiting quadratic toward a cubic.
-            // Unlike extrapolating the quadratic, this is monotone and
-            // cannot overshoot either endpoint at +/-150.
-            if (Math.Abs(ease) <= 100)
-                t -= ease * 0.01 * t * (1 - t);
-            else
+            private readonly double _x0, _y0, _span, _delta, _quadraticEase, _extension;
+            private readonly bool _extended, _positive, _flatPositive;
+
+            internal PreparedSegment(double x0, double y0, double x1, double y1, double ease)
             {
-                double u = ease > 0 ? t : 1 - t;
-                double quadratic = u * u;
-                double extension = (Math.Abs(ease) - 100) / (MaxEasePercent - 100);
-                double curved = quadratic + extension * (quadratic * u - quadratic);
-                t = ease > 0 ? curved : 1 - curved;
+                _x0 = x0; _y0 = y0;
+                _span = x1 - x0;
+                _delta = y1 - y0;
+                _extended = Math.Abs(ease) > 100;
+                _positive = ease > 0;
+                _quadraticEase = ease * 0.01;
+                _extension = _extended ? (Math.Abs(ease) - 100) / (MaxEasePercent - 100) : 0;
+                _flatPositive = y0 > 0 && _delta == 0;
             }
-            return y0 + (y1 - y0) * t;
+
+            internal double Evaluate(double x)
+            {
+                if (_flatPositive) return _y0; // finite x within this segment
+                double t = (x - _x0) / _span;
+                if (!_extended)
+                    t -= _quadraticEase * t * (1 - t);
+                else
+                {
+                    double u = _positive ? t : 1 - t;
+                    double quadratic = u * u;
+                    double curved = quadratic + _extension * (quadratic * u - quadratic);
+                    t = _positive ? curved : 1 - curved;
+                }
+                return _y0 + _delta * t;
+            }
         }
 
         // Shared by the visualizer and processing path. Sloped thresholds

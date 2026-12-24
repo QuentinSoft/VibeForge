@@ -1,0 +1,120 @@
+<UserControl x:Class="PadForge.Views.StickDiagnosticsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,10,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   Text="Record one mapped gamepad while Vibing. Keep the chosen stick still for 3 seconds, circle its outer rim for 7 seconds, then flick and release for 5 seconds. Replay is offline only."/>
+        <Grid Grid.Row="1" Margin="0,10,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="SourcePicker" SelectionChanged="SourceChanged" DisplayMemberPath="Label" MinWidth="100" Margin="0,0,8,0"/>
+            <ComboBox x:Name="SidePicker" Grid.Column="1" SelectedIndex="0" MinWidth="100" SelectionChanged="SideChanged" Margin="0,0,8,0">
+                <ComboBoxItem Content="Left stick"/>
+                <ComboBoxItem Content="Right stick"/>
+            </ComboBox>
+            <Button Grid.Column="2" x:Name="RefreshButton" Content="Refresh" Click="Refresh_Click" Margin="0,0,8,0"/>
+            <Button Grid.Column="3" x:Name="CaptureButton" Content="Record 15 s" Click="Capture_Click"/>
+        </Grid>
+        <StackPanel Grid.Row="2" Margin="0,2,0,10">
+            <TextBlock x:Name="CaptureStatus" TextWrapping="Wrap" FontWeight="SemiBold" Text="Choose a connected mapped gamepad."/>
+            <WrapPanel Margin="0,8,0,0">
+                <Button x:Name="CalibrationButton" Content="Guided calibration (20 s)" Click="Calibration_Click" Margin="0,0,8,4"/>
+                <Button x:Name="ApplyCalibrationButton" Content="Apply calibration" Click="ApplyCalibration_Click" IsEnabled="False" Margin="0,0,8,4"/>
+                <Button x:Name="UndoCalibrationButton" Content="Undo calibration" Click="UndoCalibration_Click" IsEnabled="False" Margin="0,0,8,4"/>
+                <Button x:Name="ImportTraceButton" Content="Import trace" Click="Import_Click" Margin="0,0,8,4"/>
+                <Button x:Name="SaveTraceButton" Content="Save trace" Click="Save_Click" IsEnabled="False" Margin="0,0,8,4"/>
+                <Button x:Name="ReplayOriginalButton" Content="Replay captured settings" Click="ReplayOriginal_Click" IsEnabled="False" Margin="0,0,8,4"/>
+                <Button x:Name="ReplayCurrentButton" Content="Replay selected settings" Click="ReplayCurrent_Click" IsEnabled="False" Margin="0,0,8,4"/>
+                <Button x:Name="ReplayDefaultButton" Content="Replay defaults" Click="ReplayDefault_Click" IsEnabled="False" Margin="0,0,0,4"/>
+            </WrapPanel>
+            <Expander Header="Rocket League mechanics analyzer" Margin="0,6,0,0">
+                <StackPanel Margin="0,6,0,0">
+                    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Text="Practice freely for 15 seconds (including while minimized) or import a trace. This measures the selected controller assignment only; it cannot tell whether a mechanic succeeded in Rocket League."/>
+                    <WrapPanel Margin="0,8,0,0">
+                        <ComboBox x:Name="MechanicPicker" SelectedIndex="0" MinWidth="140" Margin="0,0,8,4">
+                            <ComboBoxItem Content="Perfect cardinals"/>
+                            <ComboBoxItem Content="Perfect diagonals"/>
+                            <ComboBoxItem Content="Stall"/>
+                            <ComboBoxItem Content="Speedflip"/>
+                            <ComboBoxItem Content="Flip cancel"/>
+                            <ComboBoxItem Content="Half flip"/>
+                        </ComboBox>
+                        <TextBlock Text="Tolerance (°)" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                        <TextBox x:Name="MechanicTolerance" Text="3" Width="44" Margin="0,0,8,4"/>
+                        <TextBlock Text="Jump button" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                        <ComboBox x:Name="JumpPicker" SelectedIndex="0" Width="100" Margin="0,0,8,4">
+                            <ComboBoxItem Content="A / Cross" Tag="4096"/>
+                            <ComboBoxItem Content="B / Circle" Tag="8192"/>
+                            <ComboBoxItem Content="X / Square" Tag="16384"/>
+                            <ComboBoxItem Content="Y / Triangle" Tag="32768"/>
+                            <ComboBoxItem Content="LB / L1" Tag="256"/>
+                            <ComboBoxItem Content="RB / R1" Tag="512"/>
+                            <ComboBoxItem Content="L3" Tag="64"/>
+                            <ComboBoxItem Content="R3" Tag="128"/>
+                        </ComboBox>
+                        <TextBlock Text="Air roll (stall)" VerticalAlignment="Center" Margin="0,0,5,4"/>
+                        <ComboBox x:Name="RollPicker" SelectedIndex="0" Width="110" Margin="0,0,8,4">
+                            <ComboBoxItem Content="Not selected" Tag="0"/>
+                            <ComboBoxItem Content="A / Cross" Tag="4096"/>
+                            <ComboBoxItem Content="B / Circle" Tag="8192"/>
+                            <ComboBoxItem Content="X / Square" Tag="16384"/>
+                            <ComboBoxItem Content="Y / Triangle" Tag="32768"/>
+                            <ComboBoxItem Content="LB / L1" Tag="256"/>
+                            <ComboBoxItem Content="RB / R1" Tag="512"/>
+                            <ComboBoxItem Content="L3" Tag="64"/>
+                            <ComboBoxItem Content="R3" Tag="128"/>
+                        </ComboBox>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,4,0,0">
+                        <Button x:Name="PracticeButton" Content="Record practice (15 s)" Click="Practice_Click" Margin="0,0,8,4"/>
+                        <Button x:Name="AnalyzeMechanicsButton" Content="Analyze recording" Click="AnalyzeMechanics_Click" IsEnabled="False" Margin="0,0,8,4"/>
+                    </WrapPanel>
+                    <TextBlock Text="Cardinal and diagonal checks use samples at ≥70% radius. Jump timing uses mapped button edges, not game events. Select the buttons that match your game bindings."
+                               FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.05*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,12,0">
+                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" MaxHeight="310">
+                    <Canvas Width="280" Height="280" ClipToBounds="True" Background="{DynamicResource SteelLineSoftBrush}">
+                        <Rectangle Width="280" Height="280" Stroke="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.5"/>
+                        <Ellipse Width="280" Height="280" Stroke="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.5"/>
+                        <Line X1="140" X2="140" Y1="0" Y2="280" Stroke="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.5"/>
+                        <Line X1="0" X2="280" Y1="140" Y2="140" Stroke="{DynamicResource TextFillColorSecondaryBrush}" Opacity="0.5"/>
+                        <Polyline x:Name="PhysicalLine" Stroke="#9AA9BA" StrokeThickness="1" Opacity="0.8"/>
+                        <Polyline x:Name="MappedLine" Stroke="#55C7B5" StrokeThickness="1" Opacity="0.8"/>
+                        <Polyline x:Name="ProcessedLine" Stroke="#4B9DFF" StrokeThickness="1.5"/>
+                        <Polyline x:Name="ReplayLine" Stroke="#E9B15C" StrokeThickness="1.5"/>
+                    </Canvas>
+                </Viewbox>
+                <WrapPanel Margin="0,8,0,0">
+                    <TextBlock Foreground="#9AA9BA" Text="● Physical" Margin="0,0,12,3"/>
+                    <TextBlock Foreground="#55C7B5" Text="● Before tuning" Margin="0,0,12,3"/>
+                    <TextBlock Foreground="#4B9DFF" Text="● After tuning" Margin="0,0,12,3"/>
+                    <TextBlock Foreground="#E9B15C" Text="● Replay" Margin="0,0,12,3"/>
+                </WrapPanel>
+                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,5,0,0"
+                           Text="After tuning is the selected assignment, not the combined virtual-controller report."/>
+            </StackPanel>
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <TextBlock x:Name="ReportText" TextWrapping="Wrap" FontSize="13" Text="Record or import a trace to see results here."/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

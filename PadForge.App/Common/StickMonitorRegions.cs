@@ -27,8 +27,9 @@ namespace PadForge.Common
         public Geometry CenterGate { get; }
         public Geometry DirectionalGate { get; }
 
-        public static StickMonitorRegions Create(DeadZoneShape shape, double widthX, double widthY, InnerArmCurve armCurve = null)
+        public static StickMonitorRegions Create(DeadZoneShape shape, double widthX, double widthY, InnerArmCurve armCurve = null, DirectionalDeadzoneOptions directionalOptions = default)
         {
+            if (directionalOptions.ActiveFor(shape).Enabled) return CreateDirectional(shape, directionalOptions, armCurve);
             double x = Clamp(widthX), y = Clamp(widthY);
             if (armCurve?.ActiveFor(shape) != null)
                 return CreateCustom(shape, x, y, armCurve);
@@ -72,6 +73,65 @@ namespace PadForge.Common
                 directional = new CombinedGeometry(GeometryCombineMode.Exclude, directional, center);
 
             return new StickMonitorRegions(center, directional);
+        }
+
+        private static StickMonitorRegions CreateDirectional(DeadZoneShape shape, DirectionalDeadzoneOptions d, InnerArmCurve curve)
+        {
+            Geometry ellipse = Geometry.Empty, box = Geometry.Empty;
+            if (d.Left + d.Right > 0 && d.Up + d.Down > 0)
+            {
+                box = new RectangleGeometry(new Rect(Center - d.Left, Center - d.Up, d.Left + d.Right, d.Up + d.Down));
+                var path = new StreamGeometry();
+                using (var ctx = path.Open())
+                {
+                    for (int i = 0; i < 128; i++)
+                    {
+                        double a = i * 2 * Math.PI / 128, x = Math.Cos(a), y = Math.Sin(a);
+                        var pt = new Point(Center + x * (x < 0 ? d.Left : d.Right), Center + y * (y < 0 ? d.Up : d.Down));
+                        if (i == 0) ctx.BeginFigure(pt, true, true); else ctx.LineTo(pt, true, false);
+                    }
+                }
+                ellipse = path;
+            }
+            if (shape is DeadZoneShape.Radial or DeadZoneShape.ScaledRadial) return new(ellipse, Geometry.Empty);
+            if (shape == DeadZoneShape.Square) return new(box, Geometry.Empty);
+            var positions = new SortedSet<double>();
+            for (int i = -128; i <= 128; i++) positions.Add(i / 128.0);
+            if (curve != null)
+                foreach (double knot in new[] { curve.StartX / 100, curve.MidX / 100, curve.EndX / 100 })
+                { positions.Add(knot); positions.Add(-knot); }
+            bool sloped = shape != DeadZoneShape.Axial;
+            Geometry Strip(double negative, double positive, bool vertical)
+            {
+                if (negative + positive <= 0) return Geometry.Empty;
+                var path = new StreamGeometry();
+                using (var ctx = path.Open())
+                {
+                    Point At(double pos, bool neg)
+                    {
+                        double w = neg ? negative : positive;
+                        w = curve != null ? curve.WidthAt(shape, w, Math.Abs(pos)) : w * (sloped ? Math.Abs(pos) : 1);
+                        double v = Center + (neg ? -w : w);
+                        return vertical ? new Point(v, Center + pos * Center) : new Point(Center + pos * Center, v);
+                    }
+                    bool first = true;
+                    foreach (double pos in positions)
+                    {
+                        var pt = At(pos, true);
+                        if (first) { ctx.BeginFigure(pt, true, true); first = false; } else ctx.LineTo(pt, true, false);
+                    }
+                    var reversed = new List<double>(positions);
+                    reversed.Reverse();
+                    foreach (double pos in reversed) ctx.LineTo(At(pos, false), true, false);
+                }
+                return path;
+            }
+            var vertical = Strip(d.Left, d.Right, true);
+            var horizontal = Strip(d.Up, d.Down, false);
+            var center = Combine(GeometryCombineMode.Intersect, vertical, horizontal);
+            if (shape == DeadZoneShape.Hybrid) center = Combine(GeometryCombineMode.Union, center, ellipse);
+            var directional = Combine(GeometryCombineMode.Union, vertical, horizontal);
+            return new(center, Combine(GeometryCombineMode.Exclude, directional, center));
         }
 
         // The same analytic envelope as the engine, sampled in the calibrated

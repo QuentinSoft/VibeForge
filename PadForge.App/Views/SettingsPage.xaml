@@ -691,6 +691,31 @@
                                 </controls:SettingItem>
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44">
+                                        <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Profiles_AutoSwitch, Source={x:Static strings:Strings.Instance}}"
+                                                   ToolTip="Automatically load a profile associated with a running game. Keep it until the game exits."/>
+                                        <CheckBox Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding EnableAutoProfileSwitching, Mode=TwoWay}"
+                                                  Content="{Binding Profiles_AutoSwitch, Source={x:Static strings:Strings.Instance}}"
+                                                  common:Reach.Class="Asks" common:Reach.Why="Network"
+                                                  AutomationProperties.AutomationId="Profiles_AutoSwitch"/>
+                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableAutoProfileSwitching"
+                                                                  SettingLabel="{Binding Profiles_AutoSwitch, Source={x:Static strings:Strings.Instance}}"
+                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_EnableAutoProfileSwitching_75"/>
+                                    </controls:SettingRow>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Style="{StaticResource DzLabel}" Text="Start and stop Vibing for games"
+                                                   ToolTip="Optional. Only stop Vibing automatically when game switching started it."/>
+                                        <CheckBox Style="{StaticResource SwitchCheckBox}" Content="Start and stop Vibing for games"
+                                                  IsEnabled="{Binding EnableAutoProfileSwitching}" IsChecked="{Binding AutoVibingOnGameLaunch, Mode=TwoWay}"
+                                                  AutomationProperties.AutomationId="AutoVibingOnGameLaunch"/>
+                                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="AutoVibingOnGameLaunch"
+                                                                  SettingLabel="Start and stop Vibing for games"
+                                                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_AutoVibingOnGameLaunch_76"/>
+                                    </controls:SettingRow>
+                                </controls:SettingItem>
+                                <controls:SettingItem>
+                                    <controls:SettingRow MinHeight="44">
                                         <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_BackgroundPolling, Source={x:Static strings:Strings.Instance}}"/>
                                         <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Settings_BackgroundPolling, Source={x:Static strings:Strings.Instance}}"
                                                   IsChecked="{Binding EnablePollingOnFocusLoss}"/>
@@ -1630,6 +1655,13 @@
                                                    Text="{Binding Settings_SdlVersion, Source={x:Static strings:Strings.Instance}}"/>
                                         <TextBlock Text="{Binding SdlVersion}" FontSize="13" Typography.NumeralAlignment="Tabular"
                                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,44,0"/>
+                                    </controls:SettingRow>
+                                </controls:SettingItem>
+                                <controls:SettingItem controls:SettingSearch.Terms="Performance latency jitter controller connections duplicate input HidHide">
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Style="{StaticResource DiagnosticsLabel}" Text="Performance and controller diagnostics"/>
+                                        <Button Content="Open diagnostics" Click="OpenControllerDiagnostics_Click"
+                                                AutomationProperties.AutomationId="Settings_OpenControllerDiagnostics"/>
                                     </controls:SettingRow>
                                 </controls:SettingItem>
                                 <!-- Record a Problem (#600): start, make the problem

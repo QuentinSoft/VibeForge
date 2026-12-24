@@ -289,10 +289,22 @@ namespace PadForge
 
         /// <summary>Home's engine button: stops a running engine and starts
         /// a stopped one.</summary>
+        private void EngineVibing_Click(object sender, System.Windows.RoutedEventArgs e) => ToggleEngine();
+
         private void ToggleEngine()
         {
-            if (_viewModel.IsEngineRunning) StopEngine();
-            else StartEngine();
+            if (_shutdownStarted) return;
+            switch (ReadEngineState())
+            {
+                case AutomationEngineState.Running:
+                case AutomationEngineState.Idle:
+                    StopEngine();
+                    break;
+                case AutomationEngineState.Stopped:
+                    StartEngine();
+                    break;
+                // Do not restart or queue another teardown while stopping.
+            }
         }
 
         /// <summary>Starts the engine and draws the sidebar's controllers

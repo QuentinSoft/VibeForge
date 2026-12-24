@@ -5719,6 +5719,8 @@ namespace PadForge.ViewModels
             LeftPermanentEdgesEnabled = true;
             LeftOuterWidthX = 0;
             LeftInnerArmCurve = "";
+            LeftAdaptiveSmoothing = "";
+            LeftDirectionalDeadzone = "";
             LeftDiagonalStability = "";
             LeftOuterWidthY = 0;
             LeftMaxOutput = 100;
@@ -5761,6 +5763,8 @@ namespace PadForge.ViewModels
             RightPermanentEdgesEnabled = true;
             RightOuterWidthX = 0;
             RightInnerArmCurve = "";
+            RightAdaptiveSmoothing = "";
+            RightDirectionalDeadzone = "";
             RightDiagonalStability = "";
             RightOuterWidthY = 0;
             RightMaxOutput = 100;
@@ -5875,6 +5879,10 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _leftPermanentEdgesEnabled, value);
         }
 
+        private string _leftDirectionalDeadzone = "";
+        public string LeftDirectionalDeadzone { get => _leftDirectionalDeadzone; set => SetProperty(ref _leftDirectionalDeadzone, Engine.DirectionalDeadzoneOptions.Parse(value).ToStorage()); }
+        private string _leftAdaptiveSmoothing = "";
+        public string LeftAdaptiveSmoothing { get => _leftAdaptiveSmoothing; set => SetProperty(ref _leftAdaptiveSmoothing, Engine.AdaptiveSmoothingOptions.Parse(value).ToStorage()); }
         private string _leftInnerArmCurve = "";
         public string LeftInnerArmCurve
         {
@@ -6092,6 +6100,10 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _rightPermanentEdgesEnabled, value);
         }
 
+        private string _rightDirectionalDeadzone = "";
+        public string RightDirectionalDeadzone { get => _rightDirectionalDeadzone; set => SetProperty(ref _rightDirectionalDeadzone, Engine.DirectionalDeadzoneOptions.Parse(value).ToStorage()); }
+        private string _rightAdaptiveSmoothing = "";
+        public string RightAdaptiveSmoothing { get => _rightAdaptiveSmoothing; set => SetProperty(ref _rightAdaptiveSmoothing, Engine.AdaptiveSmoothingOptions.Parse(value).ToStorage()); }
         private string _rightInnerArmCurve = "";
         public string RightInnerArmCurve
         {
@@ -6536,6 +6548,8 @@ namespace PadForge.ViewModels
                             item.PermanentEdgesEnabled = LeftPermanentEdgesEnabled;
                             item.OuterWidthX = LeftOuterWidthX;
                             item.InnerArmCurve = LeftInnerArmCurve;
+                            item.AdaptiveSmoothing = LeftAdaptiveSmoothing;
+                            item.DirectionalDeadzone = LeftDirectionalDeadzone;
                             item.DiagonalStability = LeftDiagonalStability;
                             item.OuterWidthY = LeftOuterWidthY;
                             item.MaxOutput = LeftMaxOutput;
@@ -6587,6 +6601,8 @@ namespace PadForge.ViewModels
                             item.PermanentEdgesEnabled = RightPermanentEdgesEnabled;
                             item.OuterWidthX = RightOuterWidthX;
                             item.InnerArmCurve = RightInnerArmCurve;
+                            item.AdaptiveSmoothing = RightAdaptiveSmoothing;
+                            item.DirectionalDeadzone = RightDirectionalDeadzone;
                             item.DiagonalStability = RightDiagonalStability;
                             item.OuterWidthY = RightOuterWidthY;
                             item.MaxOutput = RightMaxOutput;
@@ -6720,6 +6736,8 @@ namespace PadForge.ViewModels
             nameof(StickConfigItem.HybridExpansionStart),
             nameof(StickConfigItem.PermanentEdgesEnabled),
             nameof(StickConfigItem.InnerArmCurve),
+            nameof(StickConfigItem.AdaptiveSmoothing),
+            nameof(StickConfigItem.DirectionalDeadzone),
             nameof(StickConfigItem.DiagonalStability),
             nameof(StickConfigItem.OuterWidthX),
             nameof(StickConfigItem.OuterWidthY),
@@ -6806,6 +6824,8 @@ namespace PadForge.ViewModels
                     right.HybridExpansionStart = left.HybridExpansionStart;
                     right.PermanentEdgesEnabled = left.PermanentEdgesEnabled;
                     right.InnerArmCurve = left.InnerArmCurve;
+                    right.AdaptiveSmoothing = left.AdaptiveSmoothing;
+                    right.DirectionalDeadzone = left.DirectionalDeadzone;
                     right.DiagonalStability = left.DiagonalStability;
                     right.OuterWidthX = left.OuterWidthX;
                     right.OuterWidthY = left.OuterWidthY;
@@ -6881,6 +6901,8 @@ namespace PadForge.ViewModels
                     case nameof(StickConfigItem.HybridExpansionStart): target.HybridExpansionStart = source.HybridExpansionStart; break;
                     case nameof(StickConfigItem.PermanentEdgesEnabled): target.PermanentEdgesEnabled = source.PermanentEdgesEnabled; break;
                     case nameof(StickConfigItem.InnerArmCurve): target.InnerArmCurve = source.InnerArmCurve; break;
+                    case nameof(StickConfigItem.AdaptiveSmoothing): target.AdaptiveSmoothing = source.AdaptiveSmoothing; break;
+                    case nameof(StickConfigItem.DirectionalDeadzone): target.DirectionalDeadzone = source.DirectionalDeadzone; break;
                     case nameof(StickConfigItem.DiagonalStability): target.DiagonalStability = source.DiagonalStability; break;
                     case nameof(StickConfigItem.OuterWidthX): target.OuterWidthX = source.OuterWidthX; break;
                     case nameof(StickConfigItem.OuterWidthY): target.OuterWidthY = source.OuterWidthY; break;
@@ -7003,6 +7025,12 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.InnerArmCurve):
                             if (item.SupportsOutputShape) LeftInnerArmCurve = item.InnerArmCurve;
                             break;
+                        case nameof(StickConfigItem.AdaptiveSmoothing):
+                            if (item.SupportsOutputShape) LeftAdaptiveSmoothing = item.AdaptiveSmoothing;
+                            break;
+                        case nameof(StickConfigItem.DirectionalDeadzone):
+                            if (item.SupportsOutputShape) LeftDirectionalDeadzone = item.DirectionalDeadzone;
+                            break;
                         case nameof(StickConfigItem.DiagonalStability):
                             if (item.SupportsOutputShape) LeftDiagonalStability = item.DiagonalStability;
                             break;
@@ -7106,6 +7134,12 @@ namespace PadForge.ViewModels
                         case nameof(StickConfigItem.DeadZoneShape): RightDeadZoneShape = (int)item.DeadZoneShape; break;
                         case nameof(StickConfigItem.InnerArmCurve):
                             if (item.SupportsOutputShape) RightInnerArmCurve = item.InnerArmCurve;
+                            break;
+                        case nameof(StickConfigItem.AdaptiveSmoothing):
+                            if (item.SupportsOutputShape) RightAdaptiveSmoothing = item.AdaptiveSmoothing;
+                            break;
+                        case nameof(StickConfigItem.DirectionalDeadzone):
+                            if (item.SupportsOutputShape) RightDirectionalDeadzone = item.DirectionalDeadzone;
                             break;
                         case nameof(StickConfigItem.DiagonalStability):
                             if (item.SupportsOutputShape) RightDiagonalStability = item.DiagonalStability;
@@ -10095,9 +10129,35 @@ namespace PadForge.ViewModels
         /// Also syncs live values to StickConfigs/TriggerConfigs items.
         /// </summary>
         public void UpdateDeviceState(Gamepad gp, Gamepad? actualOutput = null, int temporaryEdgeMask = 0,
-            Gamepad? combinedStickOutput = null)
+            Gamepad? combinedStickOutput = null, bool monitorOnly = false)
         {
             var stickOutput = combinedStickOutput ?? actualOutput;
+            if (monitorOnly)
+            {
+                // During gameplay, update only the visible standard-gamepad
+                // stick. Do not recalculate hidden stick/trigger curves or
+                // send unrelated Device* binding notifications.
+                var item = SelectedStickConfig;
+                int index = StickConfigs.IndexOf(item);
+                if (item == null || !item.SupportsOutputShape || index is < 0 or > 1) return;
+                bool right = index == 1;
+                short x = right ? gp.ThumbRX : gp.ThumbLX;
+                short y = right ? gp.ThumbRY : gp.ThumbLY;
+                item.TemporaryEdgesActive = (temporaryEdgeMask & (right ? 2 : 1)) != 0;
+                UpdateGamepadStickPreview(item, x, y,
+                    right ? stickOutput?.ThumbRX : stickOutput?.ThumbLX,
+                    right ? stickOutput?.ThumbRY : stickOutput?.ThumbLY);
+                item.HardwareRawX = x;
+                item.HardwareRawY = y;
+                item.RecordMonitorSources(right ? actualOutput?.ThumbRX : actualOutput?.ThumbLX,
+                    right ? actualOutput?.ThumbRY : actualOutput?.ThumbLY,
+                    right ? combinedStickOutput?.ThumbRX : combinedStickOutput?.ThumbLX,
+                    right ? combinedStickOutput?.ThumbRY : combinedStickOutput?.ThumbLY);
+                item.RawPosX = StickPlotPosition(x);
+                item.RawPosY = 1.0 - StickPlotPosition(y);
+                UpdateStickCurveDots(item, item.RawPosX, item.RawPosY);
+                return;
+            }
             DeviceRawLeftTrigger = gp.LeftTrigger;
             DeviceRawRightTrigger = gp.RightTrigger;
             DeviceLeftTrigger = gp.LeftTrigger / 65535.0;
@@ -10222,7 +10282,7 @@ namespace PadForge.ViewModels
                 if (item.IsRadialCurve)
                     item.LiveRadialInput = Common.Input.InputManager.GetRadialPreviewInput(x, y,
                         item.DeadZoneX, item.DeadZoneY, item.MaxRangeX, item.MaxRangeY,
-                        item.MaxRangeXNeg, item.MaxRangeYNeg, item.DeadZoneShape, item.ActiveInnerArmCurve);
+                        item.MaxRangeXNeg, item.MaxRangeYNeg, item.DeadZoneShape, item.ActiveInnerArmCurve, item.ActiveDirectionalDeadzone);
 
                 // Disconnected / pre-runtime preview: the same pure math as
                 // the engine. Temporal cleanup requires a real sample stream.
@@ -10236,7 +10296,7 @@ namespace PadForge.ViewModels
                         item.DeadZoneX, item.DeadZoneY, item.AntiDeadZoneX, item.AntiDeadZoneY,
                         item.Linear, item.MaxRangeX, item.MaxRangeY, item.MaxRangeXNeg, item.MaxRangeYNeg,
                         lutX, lutY, item.DeadZoneShape, radialLut, item.ActiveInnerArmCurve,
-                        item.CenterBlendWidth);
+                        item.CenterBlendWidth, item.ActiveDirectionalDeadzone);
                     Engine.StickOutputTransform.ApplyAxisTuning(ref x, ref y,
                         item.GainX, item.GainY, item.InvertX, item.InvertY);
                     bool edgeLocked = Engine.StickEdgeTuning.TryApplyOuterEdgeContact(ref x, ref y,

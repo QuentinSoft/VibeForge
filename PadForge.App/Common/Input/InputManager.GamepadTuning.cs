@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using PadForge.Engine;
@@ -16,22 +17,96 @@ namespace PadForge.Common.Input
         private sealed class GamepadTuningCacheEntry
         {
             public CompiledGamepadTuning Value;
+            // A live ViewModel writer holds this while updating the relevant
+            // fields. The poll path keeps the last published immutable value.
+            public int EditDepth;
         }
+
+        private static GamepadTuningCacheEntry EntryFor(PadSetting ps)
+            => s_gamepadTuningCache.GetValue(ps, static _ => new GamepadTuningCacheEntry());
 
         private static CompiledGamepadTuning GetCompiledGamepadTuning(PadSetting ps)
         {
-            var entry = s_gamepadTuningCache.GetValue(ps, static _ => new GamepadTuningCacheEntry());
+            var entry = EntryFor(ps);
             long revision = ps.GetGamepadTuningRevision();
             var value = Volatile.Read(ref entry.Value);
-            if (value != null && value.Revision == revision)
+            if (value != null && (value.Revision == revision || Volatile.Read(ref entry.EditDepth) != 0))
                 return value;
+            return CompileAndPublish(ps, entry, value, revision, allowDuringEdit: false);
+        }
 
-            value = new CompiledGamepadTuning(ps, revision);
-            // A live edit during compilation invalidates this snapshot.
-            // Do not publish it as current; the next poll will recompile.
-            if (ps.GetGamepadTuningRevision() == revision)
-                Volatile.Write(ref entry.Value, value);
-            return value;
+        private static CompiledGamepadTuning CompileAndPublish(PadSetting ps, GamepadTuningCacheEntry entry,
+            CompiledGamepadTuning value, long revision, bool allowDuringEdit)
+        {
+            var candidate = new CompiledGamepadTuning(ps, revision);
+            // Do not publish a mixed revision, or replace a newer snapshot
+            // built by the UI. A racing poll retains the last complete value.
+            if (ps.GetGamepadTuningRevision() == revision &&
+                (allowDuringEdit || Volatile.Read(ref entry.EditDepth) == 0))
+            {
+                var previous = Interlocked.CompareExchange(ref entry.Value, candidate, value);
+                return ReferenceEquals(previous, value) ? candidate : previous ?? candidate;
+            }
+            return Volatile.Read(ref entry.Value) ?? candidate;
+        }
+
+        // Called before starting the engine, never on a per-report path.
+        // Prewarming is optional: the existing lazy fallback is always retained.
+        internal static void TryPrewarmGamepadTuning(PadSetting ps)
+        {
+            if (ps == null) return;
+            try { GetCompiledGamepadTuning(ps); }
+            catch (Exception ex) { System.Diagnostics.Trace.TraceWarning("Gamepad tuning prewarm: " + ex.GetType().Name); }
+        }
+
+        internal static IDisposable BeginGamepadTuningEdit(PadSetting ps)
+            => new GamepadTuningEdit(ps);
+
+        private sealed class GamepadTuningEdit : IDisposable
+        {
+            private PadSetting _profile;
+            private readonly GamepadTuningCacheEntry _entry;
+
+            internal GamepadTuningEdit(PadSetting ps)
+            {
+                _profile = ps;
+                _entry = EntryFor(ps);
+                if (Interlocked.Increment(ref _entry.EditDepth) == 1)
+                    Prepare(); // prior complete settings, before the writer starts
+            }
+
+            private void Prepare()
+            {
+                try
+                {
+                    var value = Volatile.Read(ref _entry.Value);
+                    long revision = _profile.GetGamepadTuningRevision();
+                    if (value == null || value.Revision != revision)
+                        CompileAndPublish(_profile, _entry, value, revision, allowDuringEdit: true);
+                }
+                catch (Exception ex)
+                {
+                    // A malformed/unavailable optional cache must not break
+                    // the UI writer. The usual poll-side retry remains.
+                    System.Diagnostics.Trace.TraceWarning("Gamepad tuning prepare: " + ex.GetType().Name);
+                }
+            }
+
+            public void Dispose()
+            {
+                if (_profile == null) return;
+                try
+                {
+                    // The single UI writer publishes the new immutable revision
+                    // before opening the gate. Nested scopes defer to the outer.
+                    if (Volatile.Read(ref _entry.EditDepth) == 1) Prepare();
+                }
+                finally
+                {
+                    _profile = null;
+                    Interlocked.Decrement(ref _entry.EditDepth);
+                }
+            }
         }
 
         private sealed class CompiledGamepadTuning
@@ -78,6 +153,7 @@ namespace PadForge.Common.Input
             public readonly double[] CurveX, CurveY, RadialCurve, Boundary;
             public readonly DeadZoneShape DeadZoneShape;
             public readonly InnerArmCurve ArmCurve;
+            public readonly DirectionalDeadzoneOptions DirectionalDeadzone;
             public readonly PreparedDiagonalStability Diagonal;
             public readonly double CenterBlendWidth;
             public readonly StickOutputTransform.PreparedShape OutputGeometry;
@@ -108,8 +184,9 @@ namespace PadForge.Common.Input
                 MaxRangeYNeg = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbMaxRangeYNeg : ps.RightThumbMaxRangeYNeg, MaxRangeY), 0, 100);
                 DeadZoneShape = ParseDeadZoneShape(left ? ps.LeftThumbDeadZoneShape : ps.RightThumbDeadZoneShape);
                 ArmCurve = InnerArmCurve.Parse(left ? ps.LeftThumbInnerArmCurve : ps.RightThumbInnerArmCurve).ActiveFor(DeadZoneShape);
+                DirectionalDeadzone = DirectionalDeadzoneOptions.Parse(left ? ps.LeftThumbDirectionalDeadzone : ps.RightThumbDirectionalDeadzone).ActiveFor(DeadZoneShape);
                 Diagonal = new PreparedDiagonalStability(DiagonalStabilityOptions.Parse(left ? ps.LeftThumbDiagonalStability : ps.RightThumbDiagonalStability));
-                CenterBlendWidth = DeadZoneX > 0 || DeadZoneY > 0
+                CenterBlendWidth = (DirectionalDeadzone.Enabled ? DirectionalDeadzone.HasWidth : DeadZoneX > 0 || DeadZoneY > 0)
                     ? CenterDeadzoneSmoothing.Band(TryParseDoubleStatic(left ? ps.LeftThumbCenterDeadzoneSmoothing : ps.RightThumbCenterDeadzoneSmoothing, 0))
                     : 0;
 
@@ -146,7 +223,7 @@ namespace PadForge.Common.Input
                     ? TemporaryEdgeOptions.ClampWidth(TryParseDoubleStatic(left ? ps.LeftThumbOuterWidthY : ps.RightThumbOuterWidthY, 0))
                     : 0;
                 MaxOutput = System.Math.Clamp(TryParseDoubleStatic(left ? ps.LeftThumbMaxOutput : ps.RightThumbMaxOutput, 100), 0, 100);
-                DeadzonePassthrough = IsIdentityDeadzone(DeadZoneX, DeadZoneY,
+                DeadzonePassthrough = !DirectionalDeadzone.Enabled && IsIdentityDeadzone(DeadZoneX, DeadZoneY,
                     AntiDeadZoneX, AntiDeadZoneY, MaxRangeX, MaxRangeY,
                     MaxRangeXNeg, MaxRangeYNeg, CurveX, CurveY, RadialCurve);
                 IsPassthrough = CenterOffsetX == 0 && CenterOffsetY == 0 && Boundary == null

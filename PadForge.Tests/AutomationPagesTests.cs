@@ -797,7 +797,7 @@ namespace PadForge.Tests
             string automation = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.Automation.cs");
             Assert.Contains("if (!ExtrasPageView.HasPage(key)) return;", automation);
             Assert.Contains("<StackPanel x:Name=\"AutomationPage\" common:Reach.Class=\"UsersOwn\" Visibility=\"Collapsed\">", Page());
-            Assert.Contains("Click=\"OpenAutomation_Click\"", ExtrasPageTests.RepoText("PadForge.App", "Views", "ProfilesPage.xaml"));
+            Assert.DoesNotContain("Click=\"OpenAutomation_Click\"", ExtrasPageTests.RepoText("PadForge.App", "Views", "ProfilesPage.xaml"));
         }
 
         /// <summary>The window hands the page the host, and the card the

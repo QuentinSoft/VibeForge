@@ -24,6 +24,7 @@ New-Item -ItemType Directory -Path $results -Force | Out-Null
 $log = Join-Path $results 'validation.log'
 $trx = Join-Path $results 'vibeforge.trx'
 $summaryPath = Join-Path $results 'summary.txt'
+$failurePath = Join-Path $results 'failures.txt'
 
 # This deliberately excludes the unrelated upstream integration, hardware,
 # web, workshop, automation and locale-coverage suites.
@@ -67,6 +68,21 @@ $classes = @(
     'Dev049TemporaryEdgeMonitorTests',
     'Dev050CombinedEdgeContactTests',
     'AutomaticHidHideTests',
+    'Dev052HidHideOwnershipTests',
+    'Dev053LatencyCaptureTests',
+    'Dev054PerformanceDashboardTests',
+    'Dev055ControllerDiagnosticsTests',
+    'Dev056DisplayCadenceTests',
+    'Dev056CompiledTuningPublicationTests',
+    'Dev058PreparedArmCurveTests',
+    'Dev059SchedulingTests',
+    'Dev060StickDiagnosticsTests',
+    'Dev061StickReplayTests',
+    'Dev072DirectionalCalibrationTests',
+    'Dev072AdaptiveSmoothingTests',
+    'Dev073CleanupTests',
+    'Dev072GameProfilePolicyTests',
+    'Dev072MechanicsAndPresentationTests',
     'VibeForgeLocalOnlyTests',
     'StickTuningWorkspaceTests',
     'PercentEditTests',
@@ -98,7 +114,8 @@ $testArgs = @(
     '--filter', $filter,
     '--results-directory', $results,
     '--logger', 'trx;LogFileName=vibeforge.trx',
-    '--logger', 'console;verbosity=detailed'
+    '--logger', 'console;verbosity=detailed',
+    '--blame-hang', '--blame-hang-timeout', '10m', '--blame-hang-dump-type', 'none'
 )
 if ($NoBuild) {
     $testArgs += '--no-build'
@@ -143,8 +160,29 @@ catch {
     $diagnosticStatus = "failed: $($_.Exception.Message)"
     $exitCode = 1
 }
+# The portable latency tool's synthetic self-test does not access a device.
+# A real native-vs-virtual capture still requires a connected controller.
+$probeStatus = 'not run'
+if (-not $NoBuild) {
+    $oldEap = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $probeProject = Join-Path $PSScriptRoot 'VibeForgeLatencyProbe\VibeForgeLatencyProbe.csproj'
+        & dotnet run --project $probeProject -c Release -- --self-test 2>&1 |
+            Tee-Object -FilePath (Join-Path $results 'latency-probe.log')
+        if ($LASTEXITCODE -eq 0) { $probeStatus = 'passed' }
+        else { $probeStatus = "failed (exit $LASTEXITCODE)"; $exitCode = 1 }
+    }
+    catch {
+        $probeStatus = "failed: $($_.Exception.Message)"
+        $exitCode = 1
+    }
+    finally { $ErrorActionPreference = $oldEap }
+}
+$failures = [System.Collections.Generic.List[string]]::new()
 $summary = @(
     'VibeForge - release validation'
+    "Latency probe synthetic self-test: $probeStatus"
     "XInput diagnostic self-test: $diagnosticStatus"
     "dotnet exit code: $dotnetExitCode"
     "Benchmark requested: $(-not $SkipBenchmark)"
@@ -173,6 +211,13 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
                 $passedIds[$row.GetAttribute('testId')] = $true
             } else {
                 $exitCode = 1
+                $failures.Add("[$($row.GetAttribute('outcome'))] $($row.GetAttribute('testName'))")
+                $message = $row.SelectSingleNode("*[local-name()='Output']/*[local-name()='ErrorInfo']/*[local-name()='Message']")
+                $stdout = $row.SelectSingleNode("*[local-name()='Output']/*[local-name()='StdOut']")
+                if ($null -ne $message) { $failures.Add($message.InnerText) }
+                if ($null -ne $stdout -and $stdout.InnerText.Trim()) { $failures.Add($stdout.InnerText.Trim()) }
+                if ($null -eq $message -and $null -eq $stdout) { $failures.Add('No assertion details were emitted; check validation.log and the TRX.') }
+                $failures.Add('')
             }
         }
         $ranClasses = @{}
@@ -191,6 +236,7 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
         $summary += "Required groups: $($classes.Count - $missingClasses.Count)/$($classes.Count); individual cases: $($cases.Count - $missingCases.Count)/$($cases.Count)"
         if ($missingClasses.Count -gt 0 -or $missingCases.Count -gt 0) {
             $summary += "Missing or unsuccessful checks: $(($missingClasses + $missingCases) -join ', ')"
+            $failures.Add("Required groups/cases missing or unsuccessful: $(($missingClasses + $missingCases) -join ', ')")
             $exitCode = 1
         }
 
@@ -211,7 +257,8 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
                 'Hybrid cached pipeline + cleanup + temporary edges (two sticks + triggers)',
                 'Hybrid + advanced inner tuning + diagonal + center smoothing (two sticks + triggers)',
                 'Hybrid + advanced spatial tuning + cleanup + temporary edges (two sticks + triggers)',
-                'One-sided cleanup + cached calibration (two sticks + triggers)'
+                'One-sided cleanup + cached calibration (two sticks + triggers)',
+                'V1.2 directional + adaptive smoothing (two sticks + triggers)'
             )
             $benchLines = @(
                 $result.SelectNodes("//*[local-name()='StdOut']") |
@@ -228,6 +275,7 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
                 } | Select-Object -Unique)
                 if ($matchesForLabel.Count -ne 1) {
                     $summary += "Missing or inconsistent benchmark: $label"
+                    $failures.Add("Missing or inconsistent benchmark: $label")
                     $exitCode = 1
                 } else {
                     $summary += $matchesForLabel[0]
@@ -237,12 +285,24 @@ if (Test-Path -LiteralPath $trx -PathType Leaf) {
     }
     catch {
         $summary += "Unable to validate TRX results: $($_.Exception.Message)"
+        $failures.Add("Unable to validate TRX: $($_.Exception.Message)")
         $exitCode = 1
     }
 } else {
     $summary += 'No TRX produced; build or test startup did not complete.'
+    $failures.Add('No TRX produced. Build/test startup did not complete; see validation.log.')
+    if (Test-Path -LiteralPath $log) {
+        Get-Content -LiteralPath $log | Where-Object { $_ -match '(?i)error [A-Z]+[0-9]+|test run aborted|testhost.*exited|hang detected' } |
+            Select-Object -Unique -First 40 | ForEach-Object { $failures.Add([string]$_) }
+    }
     $exitCode = 1
 }
+if ($diagnosticStatus -ne 'passed') { $failures.Add("XInput diagnostic self-test: $diagnosticStatus") }
+if ($probeStatus.StartsWith('failed')) { $failures.Add("Latency probe: $probeStatus (see latency-probe.log)") }
+if ($exitCode -ne 0 -and $failures.Count -eq 0) { $failures.Add("Validation failed with dotnet exit $dotnetExitCode. Review validation.log and vibeforge.trx.") }
+if ($failures.Count -eq 0) { $failures.Add('No automated failures reported. Real controller latency and in-game behavior require manual testing.') }
+$failures | Set-Content -LiteralPath $failurePath -Encoding UTF8
+$summary += "Readable failure report: $failurePath"
 $summary += ''
 $validationClock.Stop()
 $summary += ("Validation elapsed: {0:F2} s" -f $validationClock.Elapsed.TotalSeconds)
