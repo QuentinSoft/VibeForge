@@ -2517,10 +2517,18 @@ namespace PadForge.Common.Input
                         // hiccup to the segment that ate it. SDL_UpdateJoysticks
                         // is where driver-side sync I/O would stall; the
                         // enumeration sweep is where device opens would.
+                        bool detailCapture = latencyCapture?.Collecting == true;
+                        long tsReopen = detailCapture ? Stopwatch.GetTimestamp() : 0;
                         if (System.Threading.Volatile.Read(ref _runGeneration) == generation) AdvanceUsioReopen(usioOwner);
                         long tsSdl = Stopwatch.GetTimestamp();
                         SDL_UpdateJoysticks();
-                        long sdlMs = (Stopwatch.GetTimestamp() - tsSdl) * 1000 / Stopwatch.Frequency;
+                        long tsSdlEnd = Stopwatch.GetTimestamp();
+                        long sdlMs = (tsSdlEnd - tsSdl) * 1000 / Stopwatch.Frequency;
+                        if (detailCapture)
+                        {
+                            latencyCapture.AddDetail(Dev053LatencyCapture.Detail.Reopen, tsSdl - tsReopen);
+                            latencyCapture.AddDetail(Dev053LatencyCapture.Detail.NativeUpdate, tsSdlEnd - tsSdl);
+                        }
                         _pollLoad.Mark(PollStep.Sdl, latencyCapture, live);
 
                         // Advance the evaluator's poll-frame gate exactly once
@@ -2545,9 +2553,18 @@ namespace PadForge.Common.Input
                         RunControllerDatabaseWork();
                         _pollLoad.Mark(PollStep.Sweep, latencyCapture, live);
 
+                        long tsMenuGate = detailCapture ? Stopwatch.GetTimestamp() : 0;
                         using (EnterMenuPublication())
                         {
-                            UpdateInputStates();
+                            if (detailCapture)
+                                latencyCapture.AddDetail(Dev053LatencyCapture.Detail.MenuWait, Stopwatch.GetTimestamp() - tsMenuGate);
+                            if (detailCapture)
+                            {
+                                t_readDetailCapture = latencyCapture;
+                                try { UpdateInputStates(); }
+                                finally { t_readDetailCapture = null; }
+                            }
+                            else UpdateInputStates();
                             _pollLoad.Mark(PollStep.Read, latencyCapture, live);
                             UpdateGyroEngageStates();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.GyroEngage);

@@ -68,6 +68,64 @@ namespace PadForge.Tests
         }
 
         [Fact]
+        public void DetailedCapture_SeparatesNativeAndManagedWaitsFromWrapperAndFeedback()
+        {
+            var c = new Dev053LatencyCapture(".", 0, T(100), 16);
+            long start = T(1);
+            c.BeginPass(start, 0, 1000, 0, 100);
+            c.AddDetail(Dev053LatencyCapture.Detail.Reopen, T(0.1));
+            c.AddDetail(Dev053LatencyCapture.Detail.NativeUpdate, T(60));
+            c.Mark(0, start + T(60.1));
+            c.Mark(1, start + T(60.2));
+            c.AddDetail(Dev053LatencyCapture.Detail.MenuWait, T(2));
+            c.AddDetail(Dev053LatencyCapture.Detail.ReadGate, T(0.1));
+            c.AddDetail(Dev053LatencyCapture.Detail.DeviceListWait, T(3));
+            c.AddDetail(Dev053LatencyCapture.Detail.DeviceListWork, T(0.1));
+            c.AddDetail(Dev053LatencyCapture.Detail.DeviceRead, T(4));
+            c.AddDetail(Dev053LatencyCapture.Detail.DeviceRead, T(5));
+            c.AddDetail(Dev053LatencyCapture.Detail.DeviceFeedback, T(1));
+            c.Mark(2, start + T(75.5));
+            for (int step = 3; step < 9; step++) c.Mark(step, start + T(75.5 + (step - 2) * 0.1));
+            c.EndPass(start + T(76.1), 100);
+            c.Seal(start + T(77), false);
+            string report = c.BuildReport();
+            Assert.Contains("Native SDL_UpdateJoysticks call: n=1, median=60.0000", report);
+            Assert.Contains("Menu publication gate acquisition: n=1, median=2.0000", report);
+            Assert.Contains("Device-list lock acquisition: n=1, median=3.0000", report);
+            Assert.Contains("Device wrapper reads (sum per pass): n=1, median=9.0000", report);
+            Assert.Contains("Longest individual wrapper read per pass: n=1, median=5.0000", report);
+            Assert.Contains("Other input-phase work: n=1, median=0.1000", report);
+            Assert.Contains("Passes with work >=5 ms: 1", report);
+            Assert.Contains("native=60.000 reopen=0.100", report);
+        }
+
+        [Fact]
+        public void DetailedCapture_DoesNotRetainFailedOrWarmupSamples()
+        {
+            var c = new Dev053LatencyCapture(".", T(5), T(100), 16);
+            c.BeginPass(T(1), 0, 1000, 0, 0);
+            Assert.False(c.Collecting);
+            c.AddDetail(Dev053LatencyCapture.Detail.NativeUpdate, T(90));
+            c.EndPass(T(2), 0);
+
+            c.BeginPass(T(6), 0, 1000, 0, 0);
+            Assert.True(c.Collecting);
+            c.AddDetail(Dev053LatencyCapture.Detail.NativeUpdate, T(90));
+            c.FailedPass();
+            Assert.False(c.Collecting);
+
+            c.BeginPass(T(7), 0, 1000, 0, 0);
+            c.AddDetail(Dev053LatencyCapture.Detail.NativeUpdate, T(0.1));
+            for (int step = 0; step < 9; step++) c.Mark(step, T(7 + (step + 1) * 0.1));
+            c.EndPass(T(7.9), 0);
+            c.Seal(T(8), false);
+            string report = c.BuildReport();
+            Assert.Contains("samples: 1; resting passes: 0; failed active passes: 1", report);
+            Assert.Contains("Native SDL_UpdateJoysticks call: n=1, median=0.1000", report);
+            Assert.Contains("Passes with work >=5 ms: 0", report);
+        }
+
+        [Fact]
         public void EmptyCapture_ExplainsMissingActiveSamples()
         {
             var c = new Dev053LatencyCapture(".", 0, T(100), 2);

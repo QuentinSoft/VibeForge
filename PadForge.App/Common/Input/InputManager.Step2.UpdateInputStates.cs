@@ -24,8 +24,15 @@ namespace PadForge.Common.Input
         ///   3. Apply supported force feedback from HIDMaestro output and
         ///      configured effects.
         /// </summary>
+        // A capture belongs only to the current polling thread and active pass.
+        // Keep the existing parameterless Step 2 entry point (also used by tests).
+        [ThreadStatic]
+        private static Dev053LatencyCapture t_readDetailCapture;
+
         private void UpdateInputStates()
         {
+            var detailCapture = t_readDetailCapture;
+            bool detail = detailCapture?.Collecting == true;
             // One frame for the travel inputs every reader without a wheel
             // of its own reads in this pass (TravelPosition). One clock
             // reading serves it, the programs' holds and the gyro tilt.
@@ -72,13 +79,22 @@ namespace PadForge.Common.Input
 
             // Whose reads pause while nothing reads the device
             // (InputManager.ReadGate.cs).
+            long tsReadGate = detail ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
             UpdateReadGate(devices);
+            if (detail) detailCapture.AddDetail(Dev053LatencyCapture.Detail.ReadGate, System.Diagnostics.Stopwatch.GetTimestamp() - tsReadGate);
             if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.GateKey);
 
             // Snapshot online devices into pre-allocated buffer (no LINQ allocation).
             int snapshotCount;
+            long tsListWait = detail ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
+            long tsListWork = 0;
             lock (SettingsManager.UserDevices.SyncRoot)
             {
+                if (detail)
+                {
+                    tsListWork = System.Diagnostics.Stopwatch.GetTimestamp();
+                    detailCapture.AddDetail(Dev053LatencyCapture.Detail.DeviceListWait, tsListWork - tsListWait);
+                }
                 PruneGyroTiltGravity(devices);
                 PruneGyroSimulation(devices);
                 if (_deviceSnapshotBuffer.Length < devices.Count)
@@ -104,6 +120,7 @@ namespace PadForge.Common.Input
                     }
                 }
                 _readGateOnline = online;
+                if (detail) detailCapture.AddDetail(Dev053LatencyCapture.Detail.DeviceListWork, System.Diagnostics.Stopwatch.GetTimestamp() - tsListWork);
             }
             if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.DeviceList);
             // A paused mouse's counts are dropped on each pass, outside the
@@ -161,12 +178,17 @@ namespace PadForge.Common.Input
                         // return while it hangs (#600).
                         var callWatch = Recording.RecordingCapture.Active;
                         if (callWatch != null) BeginRecordedRead(callWatch, ud, inputDevice);
+                        long tsDeviceRead = detail ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
                         try { newState = inputDevice.GetCurrentState(ud.ForceRawJoystickMode); }
                         // A read that throws is a failed read in the
                         // recording too. The filter answers false, so the
                         // pass's own handler below takes the exception.
                         catch (Exception ex) when (RecordReadThrew(callWatch, ud, ex)) { throw; }
-                        finally { callWatch?.EndCall(); }
+                        finally
+                        {
+                            if (detail) detailCapture.AddDetail(Dev053LatencyCapture.Detail.DeviceRead, System.Diagnostics.Stopwatch.GetTimestamp() - tsDeviceRead);
+                            callWatch?.EndCall();
+                        }
                         // A Bliss-Box port's pressure and native arrows ride
                         // its own state, ahead of the idle detector and every
                         // consumer after it (#469). The merge follows the
@@ -290,7 +312,9 @@ namespace PadForge.Common.Input
                     if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Pulls);
 
                     // Apply force feedback (rumble) if applicable.
+                    long tsFeedback = detail ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
                     WriteFeedback(ud);
+                    if (detail) detailCapture.AddDetail(Dev053LatencyCapture.Detail.DeviceFeedback, System.Diagnostics.Stopwatch.GetTimestamp() - tsFeedback);
                     if (QuietPassCount.Armed) { _quietCount?.SubMark(QuietPassCount.Sub.Feedback); _quietCount?.Mark(QuietPassCount.Part.Derived); }
                 }
                 catch (Exception ex)

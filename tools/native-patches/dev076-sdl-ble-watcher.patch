@@ -1,0 +1,304 @@
+diff --git a/src/joystick/SDL_joystick.c b/src/joystick/SDL_joystick.c
+index b465b4c..411dc15 100644
+--- a/src/joystick/SDL_joystick.c
++++ b/src/joystick/SDL_joystick.c
+@@ -29,6 +29,10 @@
+ #include "SDL_joystick_locked_c.h"
+ #include "SDL_steam_virtual_gamepad.h"
+ 
++#ifdef SDL_JOYSTICK_BLE
++#include "windows/SDL_ble_gatt.h"
++#endif
++
+ #include "../events/SDL_events_c.h"
+ #include "../video/SDL_sysvideo.h"
+ #include "../sensor/SDL_sensor_c.h"
+@@ -1695,6 +1699,10 @@ static void RunJoystickUpdates(void)
+ // This is called on the thread that runs joystick updates, without the joystick lock held
+ static void QuitJoystickUpdates(void)
+ {
++#ifdef SDL_JOYSTICK_BLE
++    // Join the shared watcher worker before taking the joystick lock to quit drivers.
++    SDL_BLEGATT_StopWatcherChecks();
++#endif
+     for (int i = 0; i < SDL_arraysize(SDL_joystick_drivers); ++i) {
+         SDL_JoystickDriver *driver = SDL_GetJoystickDriver(i);
+         if (driver && driver->QuitUpdates) {
+diff --git a/src/joystick/windows/SDL_ble_gatt.c b/src/joystick/windows/SDL_ble_gatt.c
+index 7e9678c..70d2aab 100644
+--- a/src/joystick/windows/SDL_ble_gatt.c
++++ b/src/joystick/windows/SDL_ble_gatt.c
+@@ -239,6 +239,13 @@ static struct
+     // Init and never destroyed, so a late caller never meets a destroyed
+     // mutex.
+     SDL_Mutex *watcher_lock;
++
++    // One maintenance worker for both BLE drivers. Requests never take watcher_lock.
++    SDL_Thread *watcher_check_thread;
++    SDL_Semaphore *watcher_check_wake;
++    SDL_AtomicInt watcher_check_pending;
++    SDL_AtomicInt watcher_check_stop;
++    SDL_AtomicInt watcher_check_failed;
+     // Under watcher_lock: the watchers that run, one per branch of the union
+     // of the listeners' branches, or one with no filter (hifihedgehog/SDL#55)
+     int nwatchers;
+@@ -265,7 +272,7 @@ static struct
+     bool watcher_started;
+     HRESULT watcher_hr;
+     int watcher_status;
+-    // Under watcher_lock: SDL_BLEGATT_CheckWatcher logged a failed restart,
++    // Under watcher_lock: SDL_BLEGATT_CheckWatcherNow logged a failed restart,
+     // so the retries after it stay quiet until one succeeds
+     bool watcher_failing;
+ 
+@@ -1442,7 +1449,7 @@ static void SDL_BLEGATT_ReleaseWatchers(void)
+ // (MicrosoftDocs/winrt-api
+ // windows.devices.bluetooth.advertisement/bluetoothleadvertisementwatcher_start_1587696324.md:26),
+ // so a set with a watcher Aborted after a Start that succeeded counts as not
+-// started, and SDL_BLEGATT_CheckWatcher puts a new set in its place.
++// started, and SDL_BLEGATT_CheckWatcherNow puts a new set in its place.
+ static bool SDL_BLEGATT_StartWatchers(void)
+ {
+     BleWatcherStatus status = BluetoothLEAdvertisementWatcherStatus_Started;
+@@ -1617,6 +1624,89 @@ static bool SDL_BLEGATT_ResolveRuntime(void)
+     return true;
+ }
+ 
++static void SDL_BLEGATT_CheckWatcherNow(void);
++
++// The two drivers request a check every two seconds, often at different offsets.
++// Limit redundant checks of the same shared watcher set without delaying input.
++#define SDL_BLEGATT_MIN_CHECK_GAP_MS 1500
++
++static int SDLCALL SDL_BLEGATT_WatcherCheckThread(void *unused)
++{
++    Uint64 last_check = 0;
++    bool checked = false;
++
++    (void)unused;
++    if (!SDL_BLEGATT_InitThread()) {
++        SDL_SetAtomicInt(&gatt.watcher_check_failed, 1);
++        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "BLE: watcher maintenance thread could not enter the MTA; using synchronous recovery");
++        return 0;
++    }
++
++    for (;;) {
++        SDL_WaitSemaphore(gatt.watcher_check_wake);
++        if (SDL_GetAtomicInt(&gatt.watcher_check_stop)) {
++            break;
++        }
++        SDL_SetAtomicInt(&gatt.watcher_check_pending, 0);
++        const Uint64 now = SDL_GetTicks();
++        if (checked && now - last_check < SDL_BLEGATT_MIN_CHECK_GAP_MS) {
++            continue;
++        }
++        last_check = now;
++        checked = true;
++        SDL_BLEGATT_CheckWatcherNow();
++    }
++
++    SDL_BLEGATT_QuitThread();
++    return 0;
++}
++
++static void SDL_BLEGATT_StartWatcherChecks(void)
++{
++    SDL_SetAtomicInt(&gatt.watcher_check_stop, 0);
++    SDL_SetAtomicInt(&gatt.watcher_check_pending, 0);
++    SDL_SetAtomicInt(&gatt.watcher_check_failed, 0);
++    gatt.watcher_check_wake = SDL_CreateSemaphore(0);
++    if (gatt.watcher_check_wake) {
++        gatt.watcher_check_thread = SDL_CreateThread(SDL_BLEGATT_WatcherCheckThread, "BLEWatcherCheck", NULL);
++        if (gatt.watcher_check_thread) {
++            return;
++        }
++        SDL_DestroySemaphore(gatt.watcher_check_wake);
++        gatt.watcher_check_wake = NULL;
++    }
++    SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "BLE: could not create watcher maintenance worker; using synchronous recovery");
++}
++
++void SDL_BLEGATT_StopWatcherChecks(void)
++{
++    // Called with no joystick lock held after the joystick update loop stops.
++    SDL_SetAtomicInt(&gatt.watcher_check_stop, 1);
++    if (gatt.watcher_check_thread) {
++        SDL_SignalSemaphore(gatt.watcher_check_wake);
++        SDL_WaitThread(gatt.watcher_check_thread, NULL);
++        gatt.watcher_check_thread = NULL;
++        SDL_DestroySemaphore(gatt.watcher_check_wake);
++        gatt.watcher_check_wake = NULL;
++    }
++    SDL_SetAtomicInt(&gatt.watcher_check_pending, 0);
++}
++
++void SDL_BLEGATT_RequestWatcherCheck(void)
++{
++    if (gatt.refcount <= 0 || SDL_GetAtomicInt(&gatt.watcher_check_stop)) {
++        return;
++    }
++    if (!gatt.watcher_check_thread || SDL_GetAtomicInt(&gatt.watcher_check_failed)) {
++        // Preserve the original recovery behavior if worker creation or COM init fails.
++        SDL_BLEGATT_CheckWatcherNow();
++        return;
++    }
++    if (SDL_CompareAndSwapAtomicInt(&gatt.watcher_check_pending, 0, 1)) {
++        SDL_SignalSemaphore(gatt.watcher_check_wake);
++    }
++}
++
+ bool SDL_BLEGATT_Init(void)
+ {
+     if (gatt.refcount > 0) {
+@@ -1649,6 +1739,7 @@ bool SDL_BLEGATT_Init(void)
+ 
+     SDL_SetAtomicInt(&gatt.quiet, 0);
+     gatt.refcount = 1;
++    SDL_BLEGATT_StartWatcherChecks();
+     return true;
+ }
+ 
+@@ -1661,6 +1752,8 @@ void SDL_BLEGATT_Quit(void)
+         return;
+     }
+ 
++    SDL_assert(!gatt.watcher_check_thread); // Stopped before driver teardown.
++
+     // The last holder is gone. Every driver removes its listener before it
+     // lets go, so this only stops watchers left behind.
+     SDL_LockMutex(gatt.watcher_lock);
+@@ -1765,7 +1858,7 @@ bool SDL_BLEGATT_AddListener(SDL_BLEGATT_Listener listener, void *userdata, cons
+                 gatt.watcher_failing = !report.running;
+             }
+             // A set that could not be created is retried by
+-            // SDL_BLEGATT_CheckWatcher, as after a failed restart
++            // SDL_BLEGATT_CheckWatcherNow, as after a failed restart
+         }
+     } else {
+         bool first = true;
+@@ -1779,13 +1872,13 @@ bool SDL_BLEGATT_AddListener(SDL_BLEGATT_Listener listener, void *userdata, cons
+         }
+         if (SDL_BLEGATT_StartWatchers()) {
+             // A set whose Start failed still counts, and
+-            // SDL_BLEGATT_CheckWatcher starts a new one later
++            // SDL_BLEGATT_CheckWatcherNow starts a new one later
+             result = true;
+             started = true;
+             SDL_BLEGATT_GetStartReport(&report);
+             gatt.watcher_failing = !report.running;
+         } else if (updated) {
+-            // The listener stays, and SDL_BLEGATT_CheckWatcher retries
++            // The listener stays, and SDL_BLEGATT_CheckWatcherNow retries
+             result = true;
+         } else {
+             // No watcher runs, so no callback can have copied the slot
+@@ -1865,7 +1958,7 @@ void SDL_BLEGATT_RemoveListener(SDL_BLEGATT_Listener listener, void *userdata)
+ // needs no delegate. Nothing here stops a set whose watchers all run, and one
+ // watcher that stopped takes a new set, since the radio that stopped it
+ // stopped the others too.
+-bool SDL_BLEGATT_CheckWatcher(void)
++static void SDL_BLEGATT_CheckWatcherNow(void)
+ {
+     BleWatcherStatus status = BluetoothLEAdvertisementWatcherStatus_Created;
+     SDL_BLEGATTStartReport report;
+@@ -1875,9 +1968,7 @@ bool SDL_BLEGATT_CheckWatcher(void)
+     bool failed = false;
+     int i;
+ 
+-    if (gatt.refcount <= 0) {
+-        return false;
+-    }
++    // The worker is joined before the final transport release. No refcount read here.
+     SDL_zero(report);
+     SDL_LockMutex(gatt.watcher_lock);
+     SDL_LockSpinlock(&gatt.listener_lock);
+@@ -1923,7 +2014,6 @@ bool SDL_BLEGATT_CheckWatcher(void)
+         SDL_BLEGATT_LOG("BLE: the advertisement watcher stopped, and a new one did not start, hr=0x%08lX, status %d",
+                      (unsigned long)report.hr, report.status);
+     }
+-    return restarted;
+ }
+ 
+ // ---------------------------------------------------------------------------
+diff --git a/src/joystick/windows/SDL_ble_gatt.h b/src/joystick/windows/SDL_ble_gatt.h
+index 692209a..bac169d 100644
+--- a/src/joystick/windows/SDL_ble_gatt.h
++++ b/src/joystick/windows/SDL_ble_gatt.h
+@@ -76,10 +76,13 @@ extern void SDL_BLEGATT_RemoveListener(SDL_BLEGATT_Listener listener, void *user
+ 
+ /* A watcher that aborts, as when the radio goes off, or one whose start
+    failed or left it Aborted, never runs again by itself. While any listener
+-   is added, this reads the status of every watcher and puts a new set of
+-   watchers in place when one is Aborted or Stopped or never started. It logs
+-   each change of state and returns true when a new set started. */
+-extern bool SDL_BLEGATT_CheckWatcher(void);
++   is added, request status/recovery work on the shared MTA worker, without
++   blocking normal joystick updates. Falls back to synchronous recovery only
++   if worker initialization failed. The worker logs changes of state. */
++extern void SDL_BLEGATT_RequestWatcherCheck(void);
++
++/* Called when joystick updates end, before driver Quit takes the joystick lock. */
++extern void SDL_BLEGATT_StopWatcherChecks(void);
+ 
+ /* One connection to one device, used by one thread at a time */
+ typedef struct SDL_BLEGATTLink SDL_BLEGATTLink;
+diff --git a/src/joystick/windows/SDL_ble_switch2joystick.c b/src/joystick/windows/SDL_ble_switch2joystick.c
+index 33804ac..97f9bef 100644
+--- a/src/joystick/windows/SDL_ble_switch2joystick.c
++++ b/src/joystick/windows/SDL_ble_switch2joystick.c
+@@ -2582,7 +2582,7 @@ static void BLE_DetectBody(void)
+     // watcher only while one of its own families is on.
+     if (ble.scanning && SDL_GetTicks() - ble.watcher_checked >= BLE_WATCHER_CHECK_MS) {
+         ble.watcher_checked = SDL_GetTicks();
+-        (void)SDL_BLEGATT_CheckWatcher();
++        SDL_BLEGATT_RequestWatcherCheck();
+     }
+     for (i = 0; i < ble.controller_count; ) {
+         BLE_Controller *ctrl = ble.controllers[i];
+diff --git a/src/joystick/windows/SDL_blegattjoystick.c b/src/joystick/windows/SDL_blegattjoystick.c
+index 9c224e6..f5fb0b0 100644
+--- a/src/joystick/windows/SDL_blegattjoystick.c
++++ b/src/joystick/windows/SDL_blegattjoystick.c
+@@ -1490,7 +1490,7 @@ static void BLEGATT_DetectBody(void)
+     /* A watcher that aborted, as when the radio went off, runs again */
+     if (blegatt_listening && SDL_GetTicks() - blegatt_watcher_checked >= BLEGATT_WATCHER_CHECK_MS) {
+         blegatt_watcher_checked = SDL_GetTicks();
+-        (void)SDL_BLEGATT_CheckWatcher();
++        SDL_BLEGATT_RequestWatcherCheck();
+     }
+     BLEGATT_TakeNewConnections();
+     for (connection = blegatt_connections; connection; connection = connection->next) {
+diff --git a/test/testblegattdriver.c b/test/testblegattdriver.c
+index 8a402de..1494b0a 100644
+--- a/test/testblegattdriver.c
++++ b/test/testblegattdriver.c
+@@ -530,7 +530,7 @@ void Fake_BLEGATT_QuitThread(void)
+ }
+ 
+ /* Starts a new watcher in place of one a scenario marked as stopped */
+-bool Fake_BLEGATT_CheckWatcher(void)
++void Fake_BLEGATT_RequestWatcherCheck(void)
+ {
+     FakeCall call;
+ 
+@@ -546,7 +546,6 @@ bool Fake_BLEGATT_CheckWatcher(void)
+     }
+     Fake_Record(&call);
+     SDL_UnlockMutex(fake.mutex);
+-    return call.result;
+ }
+ 
+ /* The listener added again with the same userdata takes its new branches,
+diff --git a/test/testblegattfake.h b/test/testblegattfake.h
+index c9d3079..58a052b 100644
+--- a/test/testblegattfake.h
++++ b/test/testblegattfake.h
+@@ -28,7 +28,7 @@
+ #define SDL_BLEGATT_QuitThread     Fake_BLEGATT_QuitThread
+ #define SDL_BLEGATT_AddListener    Fake_BLEGATT_AddListener
+ #define SDL_BLEGATT_RemoveListener Fake_BLEGATT_RemoveListener
+-#define SDL_BLEGATT_CheckWatcher   Fake_BLEGATT_CheckWatcher
++#define SDL_BLEGATT_RequestWatcherCheck Fake_BLEGATT_RequestWatcherCheck
+ #define SDL_BLEGATT_Open           Fake_BLEGATT_Open
+ #define SDL_BLEGATT_Pair           Fake_BLEGATT_Pair
+ #define SDL_BLEGATT_RemoveBond     Fake_BLEGATT_RemoveBond

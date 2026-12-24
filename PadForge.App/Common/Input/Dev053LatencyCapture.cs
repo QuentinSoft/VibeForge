@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -17,6 +18,8 @@ namespace PadForge.Common.Input
         {
             internal long Start, Late, Gap, Work, Bytes, ReadToVirtual;
             internal long Sdl, Sweep, Read, Engage, Map, Macros, Motion, Virtual, Output;
+            internal long Reopen, NativeUpdate, MenuWait, ReadGate, DeviceListWait, DeviceListWork, DeviceRead, MaxDeviceRead, DeviceFeedback;
+            internal bool Detailed;
             internal int Rate;
         }
 
@@ -30,6 +33,33 @@ namespace PadForge.Common.Input
         private Sample _pending;
         private bool _collect, _sealed, _capped, _completed, _published;
         internal bool Finished => _sealed;
+        internal bool Collecting => _collect;
+
+        // DEV075: non-overlapping, capture-only timings. DeviceRead and Feedback
+        // are sums across the devices read in this pass; MaxDeviceRead is the
+        // largest one-device wrapper call. No strings or allocations here.
+        internal enum Detail { Reopen, NativeUpdate, MenuWait, ReadGate, DeviceListWait, DeviceListWork, DeviceRead, DeviceFeedback }
+
+        internal void AddDetail(Detail detail, long ticks)
+        {
+            if (!_collect) return;
+            ticks = Math.Max(0, ticks);
+            _pending.Detailed = true;
+            switch (detail)
+            {
+                case Detail.Reopen: _pending.Reopen += ticks; break;
+                case Detail.NativeUpdate: _pending.NativeUpdate += ticks; break;
+                case Detail.MenuWait: _pending.MenuWait += ticks; break;
+                case Detail.ReadGate: _pending.ReadGate += ticks; break;
+                case Detail.DeviceListWait: _pending.DeviceListWait += ticks; break;
+                case Detail.DeviceListWork: _pending.DeviceListWork += ticks; break;
+                case Detail.DeviceRead:
+                    _pending.DeviceRead += ticks;
+                    _pending.MaxDeviceRead = Math.Max(_pending.MaxDeviceRead, ticks);
+                    break;
+                case Detail.DeviceFeedback: _pending.DeviceFeedback += ticks; break;
+            }
+        }
         private string _scheduling = "Not recorded";
         internal void SetScheduling(string status) => _scheduling = status + "; GC latency mode: " + System.Runtime.GCSettings.LatencyMode;
 
@@ -177,11 +207,12 @@ namespace PadForge.Common.Input
             b.AppendLine(_completed && !_capped ? "Capture window completed." : "INCOMPLETE: run stopped early or sample capacity reached.");
             if (_count == 0) { b.AppendLine("No completed active passes. Start Vibing and move a connected controller."); return b.ToString(); }
 
-            int minRate = int.MaxValue, maxRate = 0, behind = 0, overruns = 0, intervals = 0;
+            int minRate = int.MaxValue, maxRate = 0, behind = 0, overruns = 0, intervals = 0, detailed = 0;
             double sumGap = 0;
             for (int i = 0; i < _count; i++)
             {
                 Sample s = _samples[i];
+                if (s.Detailed) detailed++;
                 minRate = Math.Min(minRate, s.Rate); maxRate = Math.Max(maxRate, s.Rate);
                 double period = Stopwatch.Frequency / (double)s.Rate;
                 if (s.Late >= period) behind++;
@@ -219,6 +250,40 @@ namespace PadForge.Common.Input
             Metric("Input copy complete -> virtual update complete", s => Ms(s.ReadToVirtual));
             Metric("Feedback / output work", s => Ms(s.Output));
             Metric("Polling thread allocations per measured pass", s => s.Bytes, "bytes");
+            if (detailed > 0)
+            {
+                b.AppendLine();
+                b.AppendLine("DEV075 - detailed stall attribution (wall time, not CPU time)");
+                Metric("USIO reopen check", s => s.Detailed ? Ms(s.Reopen) : double.NaN);
+                Metric("Native SDL_UpdateJoysticks call", s => s.Detailed ? Ms(s.NativeUpdate) : double.NaN);
+                Metric("Menu publication gate acquisition", s => s.Detailed ? Ms(s.MenuWait) : double.NaN);
+                Metric("Read-gate update", s => s.Detailed ? Ms(s.ReadGate) : double.NaN);
+                Metric("Device-list lock acquisition", s => s.Detailed ? Ms(s.DeviceListWait) : double.NaN);
+                Metric("Device-list work under lock", s => s.Detailed ? Ms(s.DeviceListWork) : double.NaN);
+                Metric("Device wrapper reads (sum per pass)", s => s.Detailed ? Ms(s.DeviceRead) : double.NaN);
+                Metric("Longest individual wrapper read per pass", s => s.Detailed ? Ms(s.MaxDeviceRead) : double.NaN);
+                Metric("Device feedback (sum per pass)", s => s.Detailed ? Ms(s.DeviceFeedback) : double.NaN);
+                // Read includes the menu-publication acquisition and all of Step 2.
+                // Keep uninstrumented work visible rather than attributing it to a lock.
+                double RemainingRead(Sample s) => Ms(Math.Max(0, s.Read - s.MenuWait - s.ReadGate -
+                    s.DeviceListWait - s.DeviceListWork - s.DeviceRead - s.DeviceFeedback));
+                Metric("Other input-phase work", s => s.Detailed ? RemainingRead(s) : double.NaN);
+                var stalls = new List<Sample>();
+                for (int i = 0; i < _count; i++)
+                    if (_samples[i].Detailed && Ms(_samples[i].Work) >= 5)
+                        stalls.Add(_samples[i]);
+                stalls.Sort((a, z) => z.Work.CompareTo(a.Work));
+                b.AppendLine($"Passes with work >=5 ms: {stalls.Count}; showing up to 30 longest.");
+                b.AppendLine("Times are milliseconds except offset (seconds); gate/list are acquisition wait, not proof of lock contention.");
+                for (int i = 0; i < Math.Min(30, stalls.Count); i++)
+                {
+                    Sample s = stalls[i];
+                    b.AppendLine(FormattableString.Invariant(
+                        $"STALL +{Ms(s.Start - _start) / 1000:F3}s total={Ms(s.Work):F3} native={Ms(s.NativeUpdate):F3} reopen={Ms(s.Reopen):F3} sweep={Ms(s.Sweep):F3} input={Ms(s.Read):F3} menuGate={Ms(s.MenuWait):F3} readGate={Ms(s.ReadGate):F3} listWait={Ms(s.DeviceListWait):F3} listWork={Ms(s.DeviceListWork):F3} wrapperSum={Ms(s.DeviceRead):F3} wrapperMax={Ms(s.MaxDeviceRead):F3} feedback={Ms(s.DeviceFeedback):F3} otherInput={RemainingRead(s):F3} map={Ms(s.Map):F3} virtual={Ms(s.Virtual):F3}"));
+                }
+                b.AppendLine("Wrapper reads may contain several native calls; a slow native call can be waiting on another thread. This is attribution, not proof of the underlying cause.");
+                b.AppendLine();
+            }
             if (minRate != maxRate) b.AppendLine("NOTE: rate changed; jitter excludes intervals crossing a rate change. Repeat at a fixed rate for comparison.");
             if (_rests != 0 || _failures != 0) b.AppendLine("NOTE: idle/suspended or failed passes are excluded from stage percentiles. Repeat during continuous active input for a comparable window.");
             if (behind != 0 || overruns != 0) b.AppendLine("CHECK: some passes exceeded their timing budget. Compare stage tails and GC pause across repeated runs.");
