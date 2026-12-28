@@ -218,10 +218,10 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "Window", "InputEngine", "AssignmentPrompts", "BatteryAlerts", "Hardware" }, keys);
         }
 
-        /// <summary>The Settings page holds the app's own settings. Nothing a
-        /// single device or controller owns is set there (owner, 2026-10-25).</summary>
+        /// <summary>Device configuration is not bound through the app settings model.
+        /// The explicit controller lightbar shortcut resolves its own assignment.</summary>
         [Fact]
-        public void ThePageHasNoDeviceLevelSetting()
+        public void ThePageHasNoDeviceBindingsThroughAppSettings()
         {
             string page = PageText();
             foreach (string model in new[] { "DevicesViewModel", "DeviceRowViewModel", "PadViewModel" })
@@ -248,7 +248,7 @@ namespace PadForge.Tests
 
             var cards = page.Descendants().Where(e => (e.Name.LocalName == "Border" && (string)e.Attribute("Style") == "{StaticResource CardBorder}")
                                                       || e.Name.LocalName == "FoldList").ToList();
-            Assert.Equal(16, cards.Count); // 11 existing cards + 5 guide cards.
+            Assert.Equal(17, cards.Count); // 12 settings cards + 5 guide cards.
             Assert.All(cards, c => Assert.Contains(c.Attributes(), a => a.Name.LocalName == "SettingSearch.Card"));
             foreach (string group in new[] { "General", "Input", "Hardware", "Drivers", "Data", "Guide" })
             {
@@ -414,7 +414,7 @@ namespace PadForge.Tests
                 Assert.Equal("20,0,10,0", (string)h.Attribute("Margin"));
             });
             var alone = page.Descendants().Where(e => (string)e.Attribute("Style") == "{StaticResource CardTitle}"
-                && e.Parent.Name.LocalName == "StackPanel").ToList();
+                && e.Parent.Name.LocalName == "StackPanel" && !e.Ancestors().Contains(Named("GuideGroup"))).ToList();
             Assert.Equal(5, alone.Count);
             Assert.All(alone, t => Assert.Equal("20,16,10,16", (string)t.Attribute("Margin")));
 

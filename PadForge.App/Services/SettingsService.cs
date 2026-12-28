@@ -2655,11 +2655,10 @@ namespace PadForge.Services
             // The theme files were read again above. The same pick puts no
             // look on through SetTheme, so it goes on here: a picked file
             // that was missing and is back, or that changed, shows.
-            bool samePick = vm.SelectedThemeIndex == appSettings.ThemeIndex
-                && string.Equals(vm.SelectedThemeId, appSettings.ThemeId ?? string.Empty, StringComparison.Ordinal);
-            vm.SetTheme(appSettings.ThemeIndex, appSettings.ThemeId);
-            if (samePick)
-                PadForge.Common.Themes.ThemeManager.Apply(appSettings.ThemeIndex, appSettings.ThemeId);
+            var appColors = PadForge.Common.Themes.AppColorPalette.Parse(
+                appSettings.AppPrimaryColor, appSettings.AppSecondaryColor, appSettings.AppTertiaryColor);
+            if (!vm.SetTheme(appSettings.ThemeIndex, appSettings.ThemeId, appColors))
+                PadForge.Common.Themes.ThemeManager.Apply(appSettings.ThemeIndex, appSettings.ThemeId, appColors);
             vm.EnableInputHiding = appSettings.EnableInputHiding;
             vm.AutoHidePhysicalControllers = appSettings.AutoHidePhysicalControllers;
             vm.KeepHidHideCloaksBetweenLaunches = appSettings.KeepHidHideCloaksBetweenLaunches;
@@ -5595,6 +5594,9 @@ namespace PadForge.Services
                 HmInactivityDestroyTimeoutSeconds = vm.HmInactivityDestroyTimeoutSeconds,
                 ThemeIndex = vm.SelectedThemeIndex,
                 ThemeId = string.IsNullOrEmpty(vm.SelectedThemeId) ? null : vm.SelectedThemeId,
+                AppPrimaryColor = PadForge.Common.Themes.AppColorPalette.SaveColor(vm.AppColors.Primary),
+                AppSecondaryColor = PadForge.Common.Themes.AppColorPalette.SaveColor(vm.AppColors.Secondary),
+                AppTertiaryColor = PadForge.Common.Themes.AppColorPalette.SaveColor(vm.AppColors.Tertiary),
                 ThemeFiles = themeFiles.Length > 0 ? themeFiles : null,
                 Language = vm.LanguageCode,
                 EnableAutoProfileSwitching = vm.EnableAutoProfileSwitching,
@@ -8246,6 +8248,12 @@ namespace PadForge.Services
         /// file's id. Absent for PadForge's own look.</summary>
         [XmlElement]
         public string ThemeId { get; set; }
+        [XmlElement]
+        public string AppPrimaryColor { get; set; }
+        [XmlElement]
+        public string AppSecondaryColor { get; set; }
+        [XmlElement]
+        public string AppTertiaryColor { get; set; }
 
         /// <summary>The listed theme files (#591): the name each last gave
         /// and its stored path, exe-relative when the file is in the

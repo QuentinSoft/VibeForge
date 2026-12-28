@@ -12,6 +12,7 @@ namespace PadForge.Common.Themes
     {
         internal bool Dark = true;
         internal Color? Background, Accent, Secondary, Attention;
+        internal bool OnlyChosenColors;
     }
 
     /// <summary>The few colors a theme's gallery tile is drawn in.</summary>
@@ -58,10 +59,15 @@ namespace PadForge.Common.Themes
         /// <summary>The two grounds text is read on: a card and the page.</summary>
         private readonly Color _card, _page;
         private readonly Color? _background;
+        private readonly bool _onlyChosenColors, _hasAccent, _hasSecondary, _hasAttention;
 
         internal ThemeEngine(ThemeSeeds seeds)
         {
             _dark = seeds.Dark;
+            _onlyChosenColors = seeds.OnlyChosenColors;
+            _hasAccent = seeds.Accent.HasValue;
+            _hasSecondary = seeds.Secondary.HasValue;
+            _hasAttention = seeds.Attention.HasValue;
             Color refGround = StockGround(_dark);
             _refAccent = Lch.From(StockAccent);
             _refSecondary = Lch.From(StockSecondary(_dark));
@@ -198,8 +204,9 @@ namespace PadForge.Common.Themes
                 if (themed != null) Set(key, themed);
             }
             // The words on the accent's fills, from the fills as mapped.
-            HoldButtonInk(key => IsOwn(res, key) ? res[key] : app.TryFindResource(key), key => IsOwn(res, key),
-                (key, value) => Set(key, value), DarkInk(), _card, _page);
+            if (!_onlyChosenColors || _hasAccent)
+                HoldButtonInk(key => IsOwn(res, key) ? res[key] : app.TryFindResource(key), key => IsOwn(res, key),
+                    (key, value) => Set(key, value), DarkInk(), _card, _page);
             return () =>
             {
                 foreach (var pair in before) res[pair.Key] = pair.Value;
@@ -396,9 +403,31 @@ namespace PadForge.Common.Themes
         internal Color Map(string key, Color color)
         {
             if (color.A == 0 && color.R == 0 && color.G == 0 && color.B == 0) return color;
+            // These are overlays, not steel grounds. Keep their alpha, and use
+            // a readable guide hue even when the chosen color matches the well.
+            if (_onlyChosenColors && _hasAttention && key is ("DeadZoneFillBrush" or "DeadZoneFaintFillBrush"))
+            {
+                var guide = Held(_attention.ToColor(), MarkContrast);
+                return Color.FromArgb(color.A, guide.R, guide.G, guide.B);
+            }
+            // Marker, trail, and faded guides all share the same readable RGB.
+            // Keep each token's original opacity rather than boosting the fades.
+            if (_onlyChosenColors && _hasSecondary && key?.StartsWith("ColdInput", StringComparison.Ordinal) == true)
+            {
+                var raw = Held(_secondary.ToColor(), MarkContrast);
+                return Color.FromArgb(color.A, raw.R, raw.G, raw.B);
+            }
             var c = Lch.From(color);
+            var family = FamilyOf(key, c);
+            if (_onlyChosenColors && !(family switch
+                {
+                    Family.Accent => _hasAccent,
+                    Family.Secondary => _hasSecondary,
+                    Family.Attention => _hasAttention,
+                    _ => false,
+                })) return color;
             Color mapped;
-            switch (FamilyOf(key, c))
+            switch (family)
             {
                 case Family.Accent:
                     mapped = Tinted(c, color, _refAccent, _accent,

@@ -431,6 +431,25 @@
                                     </controls:SettingRow>
                                     <viewControls:ThemeGallery x:Name="ThemeGalleryView" Margin="16,6,8,2"/>
                                 </controls:SettingItem>
+                                <controls:SettingItem controls:SettingSearch.Terms="{Binding Settings_AppColorsTip, Source={x:Static strings:Strings.Instance}}">
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Style="{StaticResource DzLabel}"
+                                                   Text="{Binding ThemeBuilder_Colors, Source={x:Static strings:Strings.Instance}}"/>
+                                        <controls:FlexLinePanel Gap="8" LineGap="8" controls:SettingRow.Fills="True" Margin="0,4">
+                                            <Button Tag="Primary" Content="{Binding Settings_AppColorPrimary, Source={x:Static strings:Strings.Instance}}"
+                                                    Click="AppColor_Click" IsEnabled="{Binding UsesStockTheme}"/>
+                                            <Button Tag="Secondary" Content="{Binding Settings_AppColorSecondary, Source={x:Static strings:Strings.Instance}}"
+                                                    Click="AppColor_Click" IsEnabled="{Binding UsesStockTheme}"/>
+                                            <Button Tag="Tertiary" Content="{Binding Settings_AppColorTertiary, Source={x:Static strings:Strings.Instance}}"
+                                                    Click="AppColor_Click" IsEnabled="{Binding UsesStockTheme}"/>
+                                            <Button Content="{Binding Common_Reset, Source={x:Static strings:Strings.Instance}}"
+                                                    AutomationProperties.Name="{Binding Settings_AppColorsReset, Source={x:Static strings:Strings.Instance}}"
+                                                    Click="ResetAppColors_Click"/>
+                                        </controls:FlexLinePanel>
+                                    </controls:SettingRow>
+                                    <TextBlock Margin="20,0,10,10" Style="{StaticResource GuideBody}"
+                                               Text="{Binding Settings_AppColorsTip, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingItem>
                             </StackPanel>
                         </Border>
 
@@ -1028,6 +1047,43 @@
                                 controls:SettingSearch.Group="{Binding Settings_Group_Hardware, Source={x:Static strings:Strings.Instance}}">
                         <TextBlock x:Name="HardwareHeading" Style="{StaticResource SectionTitle}" Visibility="Collapsed" Margin="0,0,0,12"
                                    Text="{Binding Settings_Group_Hardware, Source={x:Static strings:Strings.Instance}}"/>
+
+                        <Border Style="{StaticResource CardBorder}"
+                                controls:SettingSearch.Card="{Binding Settings_ControllerLightColor, Source={x:Static strings:Strings.Instance}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Settings_ControllerLightColor, Source={x:Static strings:Strings.Instance}}"
+                                           Style="{StaticResource CardTitle}" Margin="20,16,10,16"/>
+                                <controls:SettingItem>
+                                    <StackPanel>
+                                        <controls:SettingRow MinHeight="44">
+                                            <TextBlock x:Name="ControllerLightTargetLabel" Style="{StaticResource DzLabel}"
+                                                       Text="{Binding Settings_ControllerLightTarget, Source={x:Static strings:Strings.Instance}}"/>
+                                            <ComboBox x:Name="ControllerLightTargetPicker" Width="320" MinWidth="96" IsEnabled="False"
+                                                      controls:SettingRow.Aside="True" controls:SettingRow.Fills="True"
+                                                      DisplayMemberPath="Label" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}"
+                                                      Loaded="ControllerLightTarget_Loaded"
+                                                      Unloaded="ControllerLightTarget_Unloaded" IsVisibleChanged="ControllerLightTarget_IsVisibleChanged"
+                                                      DropDownOpened="ControllerLightTarget_DropDownOpened" SelectionChanged="ControllerLightTarget_SelectionChanged"
+                                                      AutomationProperties.AutomationId="Settings_ControllerLight_Target"
+                                                      AutomationProperties.LabeledBy="{Binding ElementName=ControllerLightTargetLabel}">
+                                                <ComboBox.ItemContainerStyle>
+                                                    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                                        <Setter Property="ToolTip" Value="{Binding Label}"/>
+                                                    </Style>
+                                                </ComboBox.ItemContainerStyle>
+                                            </ComboBox>
+                                            <Button x:Name="ControllerLightColorButton" IsEnabled="False" Margin="8,0,0,0"
+                                                    Content="{Binding Pad_Lighting_Mode_Static, Source={x:Static strings:Strings.Instance}}"
+                                                    Click="ControllerLightColor_Click" AutomationProperties.AutomationId="Settings_ControllerLight_Color"/>
+                                        </controls:SettingRow>
+                                        <TextBlock x:Name="ControllerLightEmpty" Margin="20,0,10,6" TextWrapping="Wrap"
+                                                   Text="{Binding Settings_ControllerLightEmpty, Source={x:Static strings:Strings.Instance}}"/>
+                                        <TextBlock Margin="20,0,10,10" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                   Text="{Binding Settings_ControllerLightDescription, Source={x:Static strings:Strings.Instance}}"/>
+                                    </StackPanel>
+                                </controls:SettingItem>
+                            </StackPanel>
+                        </Border>
 
                         <!-- Hardware Support: a switch for each hardware PadForge can read
                              or drive, each with what it reports in the row's free width. -->

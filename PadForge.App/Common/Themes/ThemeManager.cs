@@ -228,13 +228,16 @@ namespace PadForge.Common.Themes
         //  Putting a look on
         // ─────────────────────────────────────────────
 
+        private static AppColorPalette _appColors;
+
         /// <summary>Puts on the look the settings name: the stock look of
         /// that index (0 System, 1 Light, 2 Dark), or the theme of that id
         /// over its own base.</summary>
-        internal static void Apply(int stockIndex, string themeId)
+        internal static void Apply(int stockIndex, string themeId, AppColorPalette appColors = default)
         {
             _stockIndex = stockIndex;
             _selectedId = themeId ?? string.Empty;
+            _appColors = appColors;
             Reapply();
         }
 
@@ -331,6 +334,10 @@ namespace PadForge.Common.Themes
                         undoCard();
                         undoEngine();
                     };
+                }
+                else if (theme == null && !contrast && !_appColors.IsDefault)
+                {
+                    _undo = new ThemeEngine(_appColors.Seeds(EmberTheme.DarkGround)).Apply(app);
                 }
             }
             finally

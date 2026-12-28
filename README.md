@@ -19,6 +19,7 @@ VibeForge is an independent, controller-focused fork of [PadForge](https://githu
 - Local profiles for switching between different tuning configurations, plus built-in Rocket League starting profiles.
 - Xbox and PlayStation virtual controller output with HIDMaestro, and optional automatic physical-controller hiding through HidHide to help prevent double input.
 - A built-in offline Rocket League setup and tuning guide.
+- Custom primary, secondary, and tertiary colors for the app and stick monitor, plus a static lightbar color picker for assigned DualShock 4, DualSense, and DualSense Edge controllers.
 
 Full precision tuning is designed for Xbox and PlayStation virtual outputs. Actual controller, driver and game compatibility may vary.
 
@@ -79,7 +80,7 @@ On Windows, install the .NET 10 SDK (see [global.json](global.json)) and use Pow
 
 The script runs the focused VibeForge validation suite and managed tuning benchmarks before packaging the release. Successful packages and SHA-256 files are written to `publish_output/`. The managed microbenchmarks measure the tuning pipeline, not controller-to-game latency.
 
-The About page shows the VibeForge public version (1.1.2 for this release); inherited assembly identity is retained for compatibility.
+The About page shows the VibeForge public version (1.2.3 for this release); inherited assembly identity is retained for compatibility.
 
 The default release retains the inherited language set. For the optional smaller build with US/UK English and Dutch only, use:
 

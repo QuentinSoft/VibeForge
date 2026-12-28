@@ -88,6 +88,8 @@ $classes = @(
     'PercentEditTests',
     'VibingBrandingTests',
     'VibeForgeBlueThemeTests',
+    'VibeForgePaletteTests',
+    'SettingsControllerLightTests',
     'VibeFlameGeometryTests',
     'SettingsViewModelProfilesTests',
     'ProfileRuntimeSwitchTests',

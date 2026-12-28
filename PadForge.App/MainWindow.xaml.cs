@@ -599,6 +599,7 @@ namespace PadForge
 
                 if (e.PropertyName is nameof(SettingsViewModel.SelectedThemeIndex)
                      or nameof(SettingsViewModel.SelectedThemeId)
+                     or nameof(SettingsViewModel.AppColors)
                      or nameof(SettingsViewModel.AutoStartEngine)
                      or nameof(SettingsViewModel.MinimizeToTray)
                      or nameof(SettingsViewModel.CloseToTray)
@@ -8085,7 +8086,7 @@ namespace PadForge
             // PadForge's own look of that index, or the picked theme over its
             // own base. It pins Ember after the theme apply (#175), and its
             // Applied event re-evaluates the steel ground.
-            PadForge.Common.Themes.ThemeManager.Apply(themeIndex, _viewModel.Settings.SelectedThemeId);
+            PadForge.Common.Themes.ThemeManager.Apply(themeIndex, _viewModel.Settings.SelectedThemeId, _viewModel.Settings.AppColors);
         }
 
         // Ember steel ground is a dark-theme surface. In Light the Mica

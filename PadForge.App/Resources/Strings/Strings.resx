@@ -1141,6 +1141,11 @@
   <data name="ThemeBuilder_Background" xml:space="preserve"><value>Background</value></data>
   <data name="ThemeBuilder_BackgroundTip" xml:space="preserve"><value>The page. The window, the sidebar, cards and lines are steps from it.</value></data>
   <data name="ThemeBuilder_Accent" xml:space="preserve"><value>Accent</value></data>
+  <data name="Settings_AppColorPrimary" xml:space="preserve"><value>Primary color</value></data>
+  <data name="Settings_AppColorSecondary" xml:space="preserve"><value>Secondary color</value></data>
+  <data name="Settings_AppColorTertiary" xml:space="preserve"><value>Tertiary color</value></data>
+  <data name="Settings_AppColorsReset" xml:space="preserve"><value>Reset app colors</value></data>
+  <data name="Settings_AppColorsTip" xml:space="preserve"><value>For System, Light and Dark. Primary colors accents and stick output; secondary colors raw input; tertiary colors deadzone guides and waiting states. Named themes, game looks and Windows contrast themes keep their own colors.</value></data>
   <data name="ThemeBuilder_AccentTip" xml:space="preserve"><value>Everything live: the engine, the main button, the picked item.</value></data>
   <data name="ThemeBuilder_Secondary" xml:space="preserve"><value>Secondary</value></data>
   <data name="ThemeBuilder_SecondaryTip" xml:space="preserve"><value>Measured values and device marks: rates, battery levels, raw inputs.</value></data>
@@ -7476,4 +7481,8 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="VibeForge_GuideOutputVerificationBody" xml:space="preserve"><value>The portable release includes inspect-vibeforge-xinput.ps1. From its folder, run .\inspect-vibeforge-xinput.ps1 -List in PowerShell and identify the intended virtual Xbox controller. For slot 0, run .\inspect-vibeforge-xinput.ps1 -Slot 0 -Stick Left -ExpectedDirection Left -Summary and hold left after the countdown. For an exact cardinal direction, the perpendicular raw axis must be 0, not just close to zero. Test the other directions and right stick separately. The source checkout has the same tool under tools. The inspector samples Windows XInput only; its optional minimum magnitude and diagonal angle tolerance are diagnostic criteria, not Rocket League thresholds. It does not measure game latency or support native PlayStation output.</value></data>
   <data name="VibeForge_GuideManualComparison" xml:space="preserve"><value>Compare in Free Play</value></data>
   <data name="VibeForge_GuideManualComparisonBody" xml:space="preserve"><value>Record the game version, controller and connection, virtual controller type, profile, camera mode, bindings and all five controller setting values. Keep them unchanged for a baseline test. Check neutral, small deflections, full cardinal directions and diagonals; then manually compare ground steering, aerial control, dodge versus double jump and camera movement. Change one value at a time and record observations separately from XInput captures. Exact controller output does not guarantee a stall or flip cancel; game state and timing also matter.</value></data>
+  <data name="Settings_ControllerLightColor" xml:space="preserve"><value>Controller Light Color</value></data>
+  <data name="Settings_ControllerLightTarget" xml:space="preserve"><value>Assigned Controller</value></data>
+  <data name="Settings_ControllerLightEmpty" xml:space="preserve"><value>Assign a DualShock 4 or DualSense controller to a virtual controller to set its light color.</value></data>
+  <data name="Settings_ControllerLightDescription" xml:space="preserve"><value>Applying a color switches this assignment’s lightbar base mode to Static Color. It leaves overlays and overrides unchanged, so they can still take priority.</value></data>
 </root>

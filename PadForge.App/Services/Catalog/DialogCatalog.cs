@@ -43,6 +43,7 @@ namespace PadForge.Services.Catalog
                 ["SdlMappingDialog"] = (SearchPage.Devices, "SdlPaste_Click"),
                 // Download From's Change… on the Controller Database row (#600).
                 ["DownloadFromDialog"] = (SearchPage.Settings, "ChangeDatabaseAddress_Click"),
+                ["RgbColorDialog"] = (SearchPage.Settings, "AppColor_Click"),
                 // Commands of the page's data, whose button or menu item
                 // names them.
                 ["GetProfilesDialog"] = (SearchPage.Profiles, "GetProfilesCommand"),

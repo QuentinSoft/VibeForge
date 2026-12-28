@@ -1462,6 +1462,11 @@ public class Strings : INotifyPropertyChanged
     public string Settings_ThemeAddTip => Get("Settings_ThemeAddTip");
     public string Settings_ThemeSaveCopy => Get("Settings_ThemeSaveCopy");
     public string Settings_ThemeSaveCopyTip => Get("Settings_ThemeSaveCopyTip");
+    public string Settings_AppColorPrimary => Get("Settings_AppColorPrimary");
+    public string Settings_AppColorSecondary => Get("Settings_AppColorSecondary");
+    public string Settings_AppColorTertiary => Get("Settings_AppColorTertiary");
+    public string Settings_AppColorsReset => Get("Settings_AppColorsReset");
+    public string Settings_AppColorsTip => Get("Settings_AppColorsTip");
     public string Settings_ThemeEdit => Get("Settings_ThemeEdit");
     public string Settings_ThemeRemoveTip => Get("Settings_ThemeRemoveTip");
     public string Settings_ThemeMissing => Get("Settings_ThemeMissing");
@@ -7231,4 +7236,8 @@ public class Strings : INotifyPropertyChanged
     public string Devices_Group_Hidden => Get("Devices_Group_Hidden");
     public string Devices_RemoveDevices => Get("Devices_RemoveDevices");
     public string Devices_RemoveDevicesConfirm_Format => Get("Devices_RemoveDevicesConfirm_Format");
+    public string Settings_ControllerLightColor => Get("Settings_ControllerLightColor");
+    public string Settings_ControllerLightTarget => Get("Settings_ControllerLightTarget");
+    public string Settings_ControllerLightEmpty => Get("Settings_ControllerLightEmpty");
+    public string Settings_ControllerLightDescription => Get("Settings_ControllerLightDescription");
 }

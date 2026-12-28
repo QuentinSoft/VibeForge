@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Common;
 using PadForge.Common.Input;
+using PadForge.Common.Themes;
 using PadForge.Resources.Strings;
 
 namespace PadForge.ViewModels
@@ -61,23 +62,43 @@ namespace PadForge.ViewModels
             set
             {
                 if (SetProperty(ref _selectedThemeId, value ?? string.Empty))
+                {
+                    OnPropertyChanged(nameof(UsesStockTheme));
                     ThemeChanged?.Invoke(this, _selectedThemeIndex);
+                }
             }
         }
 
-        /// <summary>Sets the stock look and the picked theme together and
-        /// puts the look on once, where setting the two one after the other
-        /// would put it on twice.</summary>
-        public void SetTheme(int stockIndex, string themeId)
+        public bool UsesStockTheme => SelectedThemeId.Length == 0;
+
+        private AppColorPalette _appColors;
+        internal AppColorPalette AppColors
+        {
+            get => _appColors;
+            set => SetTheme(SelectedThemeIndex, SelectedThemeId, value);
+        }
+
+        /// <summary>Changes the theme selection without changing the saved stock palette.</summary>
+        public void SetTheme(int stockIndex, string themeId) => SetTheme(stockIndex, themeId, AppColors);
+
+        internal bool SetTheme(int stockIndex, string themeId, AppColorPalette appColors)
         {
             themeId ??= string.Empty;
             bool index = _selectedThemeIndex != stockIndex, id = _selectedThemeId != themeId;
-            if (!index && !id) return;
+            bool colors = _appColors != appColors;
+            if (!index && !id && !colors) return false;
             _selectedThemeIndex = stockIndex;
             _selectedThemeId = themeId;
+            _appColors = appColors;
             if (index) OnPropertyChanged(nameof(SelectedThemeIndex));
-            if (id) OnPropertyChanged(nameof(SelectedThemeId));
+            if (id)
+            {
+                OnPropertyChanged(nameof(SelectedThemeId));
+                OnPropertyChanged(nameof(UsesStockTheme));
+            }
+            if (colors) OnPropertyChanged(nameof(AppColors));
             ThemeChanged?.Invoke(this, stockIndex);
+            return true;
         }
 
         /// <summary>Raised when the theme selection changes. Arg = the

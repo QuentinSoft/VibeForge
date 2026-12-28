@@ -5,7 +5,10 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
+using PadForge.Common;
+using PadForge.Common.Themes;
 using PadForge.Controls;
 using PadForge.Resources.Strings;
 using PadForge.ViewModels;
@@ -276,6 +279,35 @@ namespace PadForge.Views
         // The Theme row's buttons (#591). The gallery holds the work, since a
         // theme file's own tile opens the builder too.
         private void NewTheme_Click(object sender, RoutedEventArgs e) => ThemeGalleryView.NewTheme();
+
+        private void AppColor_Click(object sender, RoutedEventArgs e)
+        {
+            if (_vm is not { UsesStockTheme: true } vm || sender is not Button { Tag: string role } button) return;
+            var palette = vm.AppColors;
+            bool dark = EmberTheme.DarkGround;
+            Color? initial = role switch
+            {
+                "Primary" => palette.Primary ?? ThemeEngine.StockAccent,
+                "Secondary" => palette.Secondary ?? ThemeEngine.StockSecondary(dark),
+                "Tertiary" => palette.Tertiary ?? ThemeEngine.StockAttention(dark),
+                _ => null,
+            };
+            if (initial is not Color color || RgbColorDialog.ShowPicker(Window.GetWindow(this), button.Content as string, color) is not Color picked)
+                return;
+
+            vm.AppColors = role switch
+            {
+                "Primary" => palette with { Primary = picked },
+                "Secondary" => palette with { Secondary = picked },
+                "Tertiary" => palette with { Tertiary = picked },
+                _ => palette,
+            };
+        }
+
+        private void ResetAppColors_Click(object sender, RoutedEventArgs e)
+        {
+            if (_vm != null) _vm.AppColors = default;
+        }
 
         private void AddTheme_Click(object sender, RoutedEventArgs e) => ThemeGalleryView.AddTheme();
 
